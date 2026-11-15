@@ -1,5 +1,29 @@
 # 数据资产与重建
 
+2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
+当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
+
+2026-11-15 13:25（**8 书家×书体筛选包已从 4090 拉到 J 盘**）：
+先核对清洗状态：4090 `/root/Workspace/xy/UNIFIED_RAW/` 是 2026-10-05 的清洗版
+（412,169 张原始 → 393,486 张 256×256 干净 PNG、6.9G；`meta/train_clean.csv` 393,486 行，
+含 `calligrapher/script/character/source/slot_name`，脚本 `unify_and_clean_raw_dataset.py` 在包内）。
+清洗规则：墨量 0.005–0.95、最大笔宽≤60px、CJK 字符校验、256×256 灰度归一；18,683 张被拒。
+- 按用户表筛选（严格配对 + **额外把 8 位书家的全部草书也纳入**，因"主要是草书有需求"）：
+  颜真卿/王羲之/欧阳询/宋徽宗(赵佶)/楷；苏轼/黄庭坚/米芾/行；黄庭坚/怀素/草。
+  `赵佶`→`宋徽宗` 按仓库既有别名归一（`tools/analysis/aggregate_other_calligraphers.py`）。
+- **结果**：16,437 张、原始 316,115,725 bytes（0.29 GiB），tar.gz **322,872,278 bytes（308 MiB）**，
+  sha256 `771cfbad…3e5b136`；分 4 片（3×100MiB + 8.0MiB），每片 sha256 全 OK。
+  来源：mccd 11,602 / hcsu_wild 4,028 / hcsu_bei 449 / hcsu_tie 358，0 缺失。
+- 落地 `J:/DiT_raw_selection_20261115/`：4 分片 + `PARTS.sha256` + 合并后的完整 tar.gz +
+  `extracted/`（16,437 PNG + `meta/` 全量映射与 393,486 行清洗表 + `selection/manifest.csv`
+  逐图标注 strict/extra_cursive + `summary.json` + 清洗脚本/报告）。合并后 sha256 与远端一致。
+- 严格配对计数：颜真卿楷 1847 / 王羲之楷 812 / 欧阳询楷 1468 / 宋徽宗楷 769 /
+  苏轼行 2176 / 黄庭坚行 1339 / 黄庭坚草 632 / 怀素草 1948 / 米芾行 2126 = 13,117；
+  额外草书 3,320（王羲之 1093、宋徽宗 1151、米芾 575、欧阳询 454、苏轼 26、颜真卿 21）。
+- 口径边界：这是**清洗后的 256×256 PNG**，不是原始未裁切大图；用户后续"重筛选"若需原图，
+  需另从 HCSU `wild.zip`/`bei.zip`/`tie.zip` 与 MCCD 原 ZIP 按 `img_id` 回溯，尚未传。
+  4090→本机实测约 50MB/s（42MB shard 0.84s），本次 308MiB 传输秒级完成。
+
 2026-10-29 20:28：本地冻结JSON/CSV展开为docs/1029/full_report明文总报告与早期run/曲线附录；不重采样、不迁移数据，未改变任何数据划分。来源台账随sources.json保留；训练现场快照与外推分开标注。
 
 2026-10-29 19:22：完成两端本地PNG的HWD 30面板评测，输入PNG/CSV身份和特征留于`assets/eval_hwd_20261029/<machine>/`。只下载KB级结果JSON到本地文档，未跨机搬运图像、latent或模型。官方CHAED ZIP在4090 `/root/Workspace/xy/eval_sources/CHAED/`；标注1000条但仅990张/99字，缺GB3632全部10张，覆盖逐项记录于`docs/1029/chaed/coverage.json`，不重映射标签。新回归结果属于明确可用子集，不是完整论文复现。领域指标原始JSON无损压缩为.json.gz，符合文档规模约定。

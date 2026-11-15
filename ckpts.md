@@ -1,5 +1,106 @@
 # Checkpoint登记
 
+2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
+当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
+
+2026-11-15 14:58（**96 上 S4 架构从头训已拉起：new8 协议**）：
+用户确认「S4 从头训」+「新词表从头定义 8 writer」+ 全部 16,437 张（含额外草书）。
+- 数据契约：`assets/new8_20261115/train.csv` 16,428 行（剔除 4 个字体 OOV 字 𢃄/𦗟 共 9 行，
+  不伪造字形），8 书家连续 id 0–7、4 书体（楷0/行1/草2/隶3，raw id 0/3/8/11），
+  3,885 字、15 个 (书家×书体) slot；`char/callig/font_remap.json` 全在同目录。
+  `赵佶`→`宋徽宗` 归一；额外草书 3,320 张 manifest 标 `extra_cursive`。
+- 资产：`std_bbox64` 用仓库 canonical `render_base_mask` 重建 7,246 对，草书明确标注
+  「以行书 TTF 作内容先验，非草书风格」；`latents/` 5 shards / 16,428 行，
+  SD-VAE mode + SF=0.18215 + SHIFT=0，PROVENANCE 与 config 一致，0 读图失败；
+  VAE 来自自包含包 `pretrained_models/sd-vae-ft-ema`（96 上加载自检 83,653,863 参数）。
+- spec `new8_S4_scratch.json`：`initialization=scratch`、无 source、S4 架构
+  (channels 192/384/576, 4 res blocks, repr=2/inj=1)，`num_writers=8/num_scripts=4`，
+  batch 512 / micro 256 / lr 6e-5 / warmup 1000 / 50k 步 / seed 90 / compile=False
+  （torch 2.13+cu132 先避开编译）；`std_shape_aug=off` 不重建 2.8G bank；`eval_csv=''`。
+- 入口修正：`python -m tools.style_matrix.runtime.train`（直接跑文件会相对导入失败）；
+  按用户要求 **不设 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments`**（脚本里显式 unset）。
+- smoke 20 步通过（loss 2.23→2.27、ckpt 1.8G、completion.json rc=0）。
+- 正式训练：tmux `new8train`，日志 `logs/new8_S4_scratch.log`，run
+  `assets/new8_20261115/runs/S4_scratch`。90 步实测 ~0.91 step/s、GPU0 25GiB/100%，
+  GPU1 空闲；ckpt 每 2,500 步约 1.8G，根盘剩 15G，需定期把旧 ckpt 挪到 `/dev/shm`
+  或只留最近 2 个（50k 共 20 个 ckpt 会占 36G）。
+- 附带：J 盘全量原始数据三批已全部拉完（`clean_full` 6.1G / `mccd_orig` 13G /
+  `hcsu_orig` 12G，含合并包与分片，日志 `ALL DONE`）。
+
+2026-11-15 12:45（**新增第二条公网入口：本机 SSH 转发 + Cloudflare quick tunnel**）：
+cpolar 通道（`https://323cb187.r6.cpolar.top`）保持原样不动，用户反馈"有点卡"后并行加一条更顺的。
+链路：4090 Gradio(:7860) → 本机 `ssh -L 7860:127.0.0.1:7860` → 本机 `cloudflared tunnel --url http://127.0.0.1:7860
+→ https://wires-kiss-commissioner-catering.trycloudflare.com`。避开 4090 出网白名单
+（4090 连不上 Cloudflare 边缘/`api.gradio.app`，但本机直连正常），且本机 `cloudflared 2026.8.2` 已装。
+- 同口径 3 次实测（静态页 `/config`）：cpolar 1.10–1.32s；Cloudflare 0.77–1.01s。
+- **真实生成请求**（POST `/gradio_api/call/_on_generate` + 读 SSE 到 `event: complete`，字=用/苏轼/8步/1.6/heun）：
+  cpolar 2.17–2.98s；Cloudflare 1.82–2.24s；两条都实际出图，非 HTML 落地页。
+- 生成图资源下载：cpolar 1.13–1.44s；Cloudflare 0.80–1.08s。
+- 注意：Gradio 6 的 `writer` 参数必须是 int（`"1"` 会被拒：`Value: '1' ... not in the list of choices`）；
+  本地 curl 传中文 payload 须用 `--data-binary @C:/...`（Windows 原生 curl 不认 `/m/` 路径）。
+- 守护脚本 [tunnel_local.sh](scripts/ops/tunnel_local.sh)：分别看护 SSH 转发与 cloudflared，
+  断线各自重连，新 URL 写 `_upload/cloudflared_url.txt`。当前进程已跑、地址未重启（避免换域名）。
+- 边界：quick tunnel 无账号，Cloudflare 重启后域名会变；本机必须开机且 SSH 会话存活。
+  这是与 cpolar **并行**的备用/更快入口，不是替换。
+
+2026-11-15 12:20（**推理服务默认改为 K + 苏轼；cpolar 转发与推理服务解耦**）：
+服务端 `bundlecheck/dist/inference_s5/` 两处默认值改动（已备份原文件 `*.bak_20261115_*`）：
+- `ckpts.json`：`default` 由 S5 改为 **K**（`assets/imported_4090/K_0043429.pt`，step 43429，47 writers）。
+  `run.py` 读注册表并把 default 置首，UI 启动即加载 K。S4/S5 仍在列表里可切换。
+- `tools/gradio_ui/app.py`：书家默认 `value=1`（**苏轼**，标签同步），smoke 默认也走 id=1。
+  已核对 `assets/p125_20261030/stage_p2.csv` 的 calligrapher_id→name：0 王羲之、**1 苏轼**、
+  2 欧阳询…，且 K/S4/S5 三套映射中 id=1 恒为苏轼，切换 ckpt 后默认值依然有效。
+- 验证：`run.py check` 三模型全过；live `/config` 显示 Checkpoint=`assets/K_0043429.pt`、
+  书家 value=1；`--smoke` 输出 `writer=1(id=1)` 并出图；公网 `/` 与 `/gradio_api/info` 均 200。
+- 转发解耦：新增 `/root/Workspace/xy/DiT/cpolar_tunnel.sh`（独立 tmux `cpolar` 守护，断线自动重连，
+  当前地址写 `logs/tunnel_url.txt`）；`serve_inference.sh` 只管理 tmux `infsrv`，不再启停隧道。
+  因此**重启推理服务/换 ckpt 不会改变公网地址**；仅 cpolar 自身重连时随机域名会变。
+  当前地址 `https://323cb187.r6.cpolar.top`（重启服务后未变，已验证）。
+- **书家列表回归修复**：K 有 47 个 writer 槽位，`writer_choices()` 原先按 `range(n_writers)` 展开，
+  默认改 K 后 UI 冒出 37 个匿名「书家 10..46」。已改为 `named = min(n_writers, 10)`，
+  只保留 0–9 具名书家 + `无条件 (null)`（null 值取该模型真实 `num_writers`，K=47、S4/S5=10）；
+  并把 `_switch` 的返回值加上书家选项刷新（`gr.update(choices=..., value=1)`），
+  避免 K↔S5 切换后 null 槽位错位。live 实测：K 与 S5 都是 11 项（10 具名 + null），默认仍为苏轼。
+
+2026-11-09 01:55（**推理发行包已落地本地：自包含、只需外部 Python 环境**）：
+`M:/DiT/rescue_4090_20261105/inference_s5_selfcontained.tar.gz`（5,721,319,091 bytes / 5.33GiB，
+sha256 `64107555…33512d`，解压后 5.80GiB，15,096 个文件）。由 4090 `make_release.py` 生成，
+**符号链接全部解引用成实体文件**，在临时目录用包内权重跑 `run.py check` + `run.py smoke` 均 rc=0。
+- 内容：`run.py`（serve/smoke/check/list）、`src/`+`tools/` 推理代码闭包、`ckpts.json` 三模型注册表、
+  K@43429 / S4@50000 / S5@85000（默认）三份**实体权重** 5.15GiB、VAE `sd-vae-ft-ema` 639MB、
+  真实字形库 `std_bbox64` 14999 张 61MB、各模型自己的 writer/char/font remap、
+  `requirements.txt`（torch 2.5.1 / diffusers 0.32.2 / gradio 6.31.0 / numpy 2.2.6 / lpips / fonttools / Pillow）、
+  `serve.sh`（check/smoke/serve/--no-share）、`MANIFEST.sha256`（逐文件）。
+- 用法：`tar xzf … && cd inference_s5_selfcontained && pip install -r requirements.txt && ./serve.sh`。
+  无 GPU 时 `DEVICE=cpu ./serve.sh --check` 仅验证资产。
+- 剔除项（刻意）：`assets/sweep_models/` 原为同一批权重的第二份软链接拷贝（省 5.2GiB）、
+  `__pycache__`、`.gradio` 缓存、`logs`/`rlhf` 运行产物。
+- 边界：`src/eval/decoder.py` 的 `VAE_CANDIDATES` 仍有两条 4090 绝对路径，**只是兜底候选**，
+  前面的相对路径 `pretrained_models/sd-vae-ft-ema` 已包内命中（verify 证明）。仅支持 U-Net 架构。
+
+2026-11-05 03:00（**本地 G 盘丢失，从 4090 救援下载到 `M:/DiT/rescue_4090_20261105/`**）：
+用户报告本机磁盘故障。按[AGENTS.md](AGENTS.md)数据规则例外处理（GB 级传输需明确理由）——此处
+理由成立：**G 盘已不存在**（原 48 备份 `G:\DiT-48-artifacts-20261027` 与其 `completed.json` 一并丢失），
+其余历史权重无第二条路径。本次只下**推理/起跑必需**的祖先节点，中间 step 不下。
+- `ckpt/K_0043429.pt`（1,833,904,557 bytes）← `assets/imported_4090/K/checkpoints/0043429.pt`，
+  sha256 `41e1f501…9519e97`。即主线 **K**（= `abc_20261031/A/0043429`，D/C31/GAR 系列共同起点）。
+- `ckpt/S0_0085000.pt`（1,827,105,304 bytes）← `assets/style_focus_85k_20261029/4090/runs/S0/checkpoints/0085000.pt`，
+  sha256 `34cff94a…9d5fc6be`。S0@85k，val100 SSIM 0.59814 的最强 S 线权重。
+- `ckpt/S4_0051024.pt`（step 51024）← `assets/style_focus_85k_20261029/4090/runs/S4/checkpoints/0051024.pt`，
+  sha256 `1ce4f782…5de0139`。S4 在 85k 计划下实际只跑到 51024；另核 `matrix64/4090/.../S4/0050000.pt`
+  与 `imported_4090/S4/0050000.pt` **同 SHA**（`b4dc1e4f…b904363`），故两者是同一权重、已由 51024 覆盖。
+- `small/_rescue_small_20261105/`（**996 文件 / 584MB**，包 sha256 `59883e70…31f8de4b`，传输后 tar 已删）：
+  remap/身份表与 `triple_tables_best_minimal`、校准（`calibration_D1/D2`、`char_features`、`hard_chars`）、
+  各计划 specs/state/preflight/日志、p125 与 d_20261101 全部评测 JSON+CSV（已剥离 PNG/GT/权重）、
+  `metrics_index`、小权重（`style_disc_ce_holdout.pt` 45MB、`writer_brush_critic.pt` 4.2MB 等）。
+  **本地 `sha256sum -c MANIFEST.sha256`：996/996 通过。**
+- 三个 ckpt 的本地 `sha256sum` 与远端逐一相同，清单在 `rescue_4090_20261105/ckpt.sha256`；总 ≈5.5GB。
+- 解包时 `abc_20261031/.../0020000.pt.done` 是远端软链接（指向 P3A），tar 未跟随 → 本地缺该 `.done`。
+  它只是 159 字节的标记文件，需要时按 spec 重建，不影响权重。
+- **仍只在 4090 上、未下载**：P0@50k、P3A/P3B@20k、P125 分段权重（~1.8GB/个）、
+  D1b@2500/GAR@672/GARL@4000（~1.7GB/个）、48 侧 Deep-Sym4 50k/75k/85k 与 J 组（G 盘丢失后已成单副本）。
+  如需备份，按上游 ~440KB/s 每个 1.1–1.7h 逐个补。
+
 2026-11-01 22:34（**GARL 4h 长跑进行中；GARU 解冻臂已就位未训练**，4090）：
 - **GARL**：`assets/d_20261101/runs/GARL/checkpoints/`，spec `specs/GARL.json`。
   同 GAR 实验的 4h 预算版：起点 K、冻结生成器、GAR 目标，4000 步（11.93 epoch），
