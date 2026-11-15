@@ -3,6 +3,22 @@
 2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
 当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
 
+2026-11-15 16:55（**new8 协议修订 + 评测集建立 + 推理评测进行中，96**）：
+- **评测集已建**（`assets/new8_20261115/eval/`）：`eval_seen.csv` 225 行（训练对内 held-out 抽样，复现口径）；`eval_unseen.csv` 438 行（**8 个训练中不存在的 (书家,书体) 组合**：王羲之/欧阳询/颜真卿/黄庭坚_行、苏轼/黄庭坚_楷、米芾_楷、怀素_行、宋徽宗_行，GT 为 UNIFIED_RAW 真实书迹图，已传 96 `data/new8_eval/imgs/`）。隶书组合因无 STD 覆盖全部排除。
+- **隶书槽确认死亡**：train.csv 中 raw script_id=11 行数=0；全量数据该 8 书家仅 16 张隶书且无 STD。**已改 spec `num_scripts` 4→3**、font_remap/script_names/summary 同步删除隶；待重启生效。
+- **草书 STD 可升级**：从 4090 传入 MaShanZheng（真草书）+ LongCang（行草）字体；实测 2,143 个草书 (script,char) 中 1,469 可用草书字体（其余仅 simkai 楷体兜底）。`tools/rebuild_std8_cursive.py` 只重建 script_id=8（0/3 字形不动），待旧评测跑完、旧训练停止后执行。
+- **推理评测**：GPU1 tmux `new8eval` 对 ckpt 100/500/1000/2500/5000 × seen/unseen 两面板跑 `tools.f_20261101.eval_arm`（--skip-writer，OCR 模型 dugang_ft_ext.pt+vocab 已传 96）。首个 smoke（2500/seen）：SSIM 0.438 / LPIPS 0.597 / frag 3.54，生成非空白，管线可用。
+- **训练已于 09:23 UTC 重启**（tmux `new8train`，新 run `runs/S4_scratch/`）：旧 run（止于 step 8721，fm 0.19）已挪 `runs/S4_scratch_r1/` 存档。新 run 实测 `num_scripts=3`、batch 512/256、同 seed 同 fm 起点 2.225，50k 步 ETA ≈14h。草书 STD 已重建（MaShanZheng 1469 + simkai 674）。
+- **infra 基准结论**：batch/microbatch/compile 四组实测，512/256 是单卡甜点（~505 样本/s）；1024 无收益、compile 更慢。用户决定 GPU1 留空不跑第二臂，DDP 未做。
+- **待办**：新 run 期间可用 `eval_seen.csv`/`eval_unseen.csv` + `tools.f_20261101.eval_arm --skip-writer` 在 GPU1 持续评测（OCR 资产已在 96 就位）。
+
+2026-11-15 18:20（**S10-cali-BW decoder 蒸馏已开工，96 GPU1**，方案见 [VAE.md](VAE.md)）：
+- 全量清洗集 393,486 张已在 96 `data/unified_raw/`（含 meta）。`tools/vae/s10_cali_bw/` 已实现并部署：prepare（划分+缓存）→ P0（384 张书法 Taylor 校准剪枝 [64,128,192,256]、单通道 conv_out 亮度合并）→ P1 4k/P2 12k/P3 4k 串行训练 → eval/export。
+- 数据划分已定：train 385,294 / val 4,096 / test 4,096（12 书体各≥64，内容哈希不跨集；new8 两个 eval CSV 的 663 个 img_id 强制入 test 防污染）。`is_inverted` 已实测：反白=白字黑底（均值 177<201），m=g 口径成立。
+- 缓存契约：`latents_f16.bin` 存 quant_conv 均值原始 latent（=DiT stored/0.18215，shift=0），post_quant_conv 可训练不缓存；图像 u8 mmap 25.8GB。
+- 进行中：tmux `s10prep` 跑 latent 编码（bs256，GPU1 ~38GB/100%，~170img/s，ETA ~35min）。训练阶段未启动；microbatch 探测已改为从 effective_batch=64 起跳、按真实 loss 图（含 LPIPS@512）探测 OOM 减半，目标吃满 ~40GB。
+- 待办：prepare 完成后 tmux `s10train` 跑 `run`（p0→p1→p2→p3→eval→export）；P3 λ 由一次梯度范数标定（edge 20%/hf 5% 预算）；baseline（原版 SD decoder 同 val）与 bench 待跑。
+
 # 训练进度
 
 2026-11-02 11:55（**P0→S4 三阶段串行训练已拉起（S4-W 进行中）**）：
@@ -510,3 +526,31 @@ S11 val100：SSIM0.59396、LPIPS0.35151、E-G K64 Macro51.25%；187字Macro48.09
 - 实测：A 段 1.46s/step（batch 512, compile）。ETA：A@45k ≈ +10.1h；B@75k ≈ +10.1h；C1+C2 ≈ +10.1h；评测 12 面板 ≈ +2.5h。总计 ≈ 34h。
 - 评测点：A 25k/35k/45k（用户口径 80k/90k/100k），B/C2 @75000。协议：187×3 seeds + val100。
 - 参照（不重训）：S0@85k 内容参照、S5@85k 风格参照。
+
+## 2026-11-15 96 GPU1：S10-cali-BW VAE decoder 蒸馏（进行中）
+
+按 `VAE.md` 方案在 96 GPU1 跑 `tools/vae/s10_cali_bw`（数据 `data/unified_raw` 393,486 张全量，train/val/test=385294/4096/4096，按 12 书体分层 + 内容 hash 隔离；eval_seen/eval_unseen 已排除）。
+
+- 数据缓存 `experiments/s10_cali_bw/data`：images_u8.bin 25.8G + latents_f16.bin 3.2G（冻结 SD encoder，raw latent 未缩放），编码 ~2304s。
+- baseline（原版 SD-VAE decoder，val n=2048）：L1 0.01927 / PSNR 32.86 / SSIM 0.9714 / LPIPS 0.0157 / edge 0.00778 / hf 0.00073。
+- P0 完成：384 张分层校准（12 书体×32，墨量分位×笔画宽度），Taylor importance 四流均值 A4.15/B2.85/C4.72/D8.92；剪枝后 **10.657M 参数**（decoder 21.5%）；剪枝初值 cos(A0_gray,pruned)=0.26 属预期（待 P1 恢复）。identity check 修复：cuDNN 对 requires_grad T/F 选不同 conv engine（TF32 舍入差 ~1e-2），已对齐推理 engine 后逐位一致。
+- P1 进行中：4000 upd，LR 1e-4 cosine，eff batch 64，实测 ~0.68s/upd ≈ 95 img/s，ETA ~45min；之后 P2 12000 upd（+LPIPS）/ P3 4000 upd（+edge/HF），预计全程数小时。tmux `s10train`，日志 `experiments/s10_cali_bw_run.log`。
+- GPU0 `new8train`（8书家×3书体 DiT）不受影响，继续 ~0.99 it/s。
+
+## 2026-11-15 MOSS-Calli-Prune 启动（docs/Moss 方案）
+
+按 `docs/Moss/MOSS_CALLI_IMPLEMENTATION.md` + `Distill.md` 开工，当前阶段=下载+权重处理+代码骨架。
+
+- 资产：`pretrained_models/moss_image_base_minimal/`（96），revision `85975793d8b3d432f1b6e27f352abaa4c2a4c0d3`，10 文件 ~10.4GB（transformer 3 分片+VAE+pipeline 引用+LICENSE），不含 text_encoder/tokenizer。下载 tmux `mossdl` 进行中（~4MB/s）。
+- 环境：新 conda env `mosscalli`（torch 2.15.0+cu132 / diffusers 0.39 / transformers 5.23），与 py312 训练环境隔离；ENV_DONE。
+- 代码（已同步 96）：`src/moss_calli/` = model.py(NoTextMOSS 4.843B 主干+22.2M 条件，meta 实例化验证 key 齐全)、conditions.py(GlyphEncoder→(64,128,192)@(32,16,8) 金字塔 + StyleInjector I1-token 版零初始化 + ScriptCondition)、weight_loader.py(text_embedder.* DROP_TEXT 白名单审计)、vae_contract.py(pack2/unpack2/BN/encode_moss/decode_moss)、pruning.py(ARCH A0/P1/P2/P3 + slice_state_dict，小模型形状/数值双验证通过)；`tools/moss_calli/` = audit_weights.py(T0 meta 审计)、cache_latents.py(FP16 [128,16,16] mmap+断点)、smoke_forward.py(T1)。
+- 本地验证：小尺寸 NoTextMOSS 前向 finite/形状正确；剪枝切片 key 集合与目标 arch 完全一致、抽查张量逐位相等；零初始化条件在 step0 上游梯度为 0 属预期（输出层先学）。
+- 待办：下载完成→verify/audit→（GPU 空出后）T1 前向+权重加载→P0 LoRA 训练器→calibrate/prune_export→P1-P4 trainer。
+
+## 2026-11-15 12:22 new8 评测口径修正 + 重训（r3）
+
+- 发现 eval_seen 225 张 img_id 全部 ⊂ train.csv（复现面板非测试）；eval_unseen 是 8 个训练外组合（组合泛化，非主测试）。
+- 重新切分：train.csv 16,428→**16,228**（剔除 test200），`eval/eval_test200.csv` 200 张按书家×书体比例分层（seed 20261115，排除 eval_seen），tag=test，为唯一干净测试集。原 train.csv 备份 `train_r1_16428.csv`。
+- 协议文档：`assets/new8_20261115/eval/PROTOCOL.md`。
+- 旧 run 存档 `runs/S4_scratch_r2`（止于 ~step 10,550，fm~0.19）；**新 run 12:22 UTC 重启**，同 spec/seed，Dataset 16,228 ✓，fm 初值 2.239，ETA ~14h。
+- 后续评测点：10k/25k/50k 跑 test200 + seen + unseen 三面板。

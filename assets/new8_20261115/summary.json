@@ -1,0 +1,65 @@
+{
+ "protocol": "new8_from_s4",
+ "n_rows": 16428,
+ "n_writers": 8,
+ "n_scripts": 3,
+ "n_chars": 3885,
+ "n_slots": 15,
+ "writers": [
+  "颜真卿",
+  "王羲之",
+  "欧阳询",
+  "宋徽宗",
+  "苏轼",
+  "黄庭坚",
+  "怀素",
+  "米芾"
+ ],
+ "script_model_ids": {
+  "楷": 0,
+  "行": 1,
+  "草": 2
+ },
+ "script_raw_ids": {
+  "楷": 0,
+  "行": 3,
+  "草": 8
+ },
+ "char_id_note": "character_id is already contiguous; char_remap is identity",
+ "writer_id_note": "new contiguous ids; old S4 10-writer embedding semantics are NOT inherited",
+ "by_pair": {
+  "宋徽宗_楷": 769,
+  "宋徽宗_草": 1151,
+  "怀素_草": 1947,
+  "欧阳询_楷": 1466,
+  "欧阳询_草": 453,
+  "王羲之_楷": 809,
+  "王羲之_草": 1093,
+  "米芾_草": 575,
+  "米芾_行": 2124,
+  "苏轼_草": 26,
+  "苏轼_行": 2176,
+  "颜真卿_楷": 1847,
+  "颜真卿_草": 21,
+  "黄庭坚_草": 632,
+  "黄庭坚_行": 1339
+ },
+ "by_tag": {
+  "strict": 13109,
+  "extra_cursive": 3319
+ },
+ "by_source": {
+  "mccd": 11593,
+  "hcsu_wild": 4028,
+  "hcsu_bei": 449,
+  "hcsu_tie": 358
+ },
+ "missing_files": 0,
+ "csv": "/root/Workspace/xy/DiT/assets/new8_20261115/train.csv",
+ "train_csv_sha256": "c5438c36f3cdbce641d4fd85e67b20b74ac597807777ab3e594bf66fad95a0eb",
+ "oov_dropped": [
+  "𢃄",
+  "𦗟"
+ ],
+ "li_slot": "removed 2026-11-15: zero training rows (raw script_id 11 unused); num_scripts 4->3"
+}

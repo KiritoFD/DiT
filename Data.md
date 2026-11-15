@@ -1,5 +1,14 @@
 # 数据资产与重建
 
+2026-11-15 17:35（**全量清洗集已传到 96，供 GPU1 VAE decoder 蒸馏**）：
+4090 `/root/Workspace/xy/UNIFIED_RAW/` → 96 `/root/Workspace/xy/DiT/data/unified_raw/`，
+tar 流直传（约 10MB/s，~7 分钟），**393,486 张 256×256 灰度 PNG 共 6.9G + `meta/` 全量**
+（`train_clean.csv` 393,486 行 + callig/script/char 三张 id map + callig_script_map）。
+96 侧实测：文件数一致、随机 5 张 PNG verify 通过、meta 行数一致。来源与清洗口径同上条
+（2026-10-05 清洗版，412,169→393,486）。96 根盘余 ~111G，暂不挪 `/dev/shm`。
+注意：96 上 `data/selection_8writers/meta/train_clean.csv` 是同一文件的子集副本，
+蒸馏若要全量 40 万行请用 `data/unified_raw/meta/train_clean.csv`。
+
 2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
 当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
 

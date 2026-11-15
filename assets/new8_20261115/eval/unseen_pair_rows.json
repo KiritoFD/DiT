@@ -1,0 +1,4382 @@
+[
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315111",
+  "image_path": "imgs/315111.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "行",
+  "source": "mccd",
+  "ink_ratio": "0.2388"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315100",
+  "image_path": "imgs/315100.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "獻",
+  "source": "mccd",
+  "ink_ratio": "0.3819"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315106",
+  "image_path": "imgs/315106.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "義",
+  "source": "mccd",
+  "ink_ratio": "0.2624"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315097",
+  "image_path": "imgs/315097.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "想",
+  "source": "mccd",
+  "ink_ratio": "0.3034"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315096",
+  "image_path": "imgs/315096.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "恭",
+  "source": "mccd",
+  "ink_ratio": "0.258"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315120",
+  "image_path": "imgs/315120.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "難",
+  "source": "mccd",
+  "ink_ratio": "0.2825"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315119",
+  "image_path": "imgs/315119.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "還",
+  "source": "mccd",
+  "ink_ratio": "0.3188"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315109",
+  "image_path": "imgs/315109.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "蔡",
+  "source": "mccd",
+  "ink_ratio": "0.2181"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315101",
+  "image_path": "imgs/315101.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "盛",
+  "source": "mccd",
+  "ink_ratio": "0.2929"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315118",
+  "image_path": "imgs/315118.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "違",
+  "source": "mccd",
+  "ink_ratio": "0.2851"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315105",
+  "image_path": "imgs/315105.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "稱",
+  "source": "mccd",
+  "ink_ratio": "0.3474"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315110",
+  "image_path": "imgs/315110.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "衆",
+  "source": "mccd",
+  "ink_ratio": "0.2095"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315102",
+  "image_path": "imgs/315102.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "省",
+  "source": "mccd",
+  "ink_ratio": "0.2925"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315108",
+  "image_path": "imgs/315108.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "職",
+  "source": "mccd",
+  "ink_ratio": "0.2951"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315107",
+  "image_path": "imgs/315107.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "而",
+  "source": "mccd",
+  "ink_ratio": "0.2169"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315114",
+  "image_path": "imgs/315114.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "謂",
+  "source": "mccd",
+  "ink_ratio": "0.2883"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315099",
+  "image_path": "imgs/315099.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "更",
+  "source": "mccd",
+  "ink_ratio": "0.2973"
+ },
+ {
+  "pair": "宋徽宗_行",
+  "img_id": "315104",
+  "image_path": "imgs/315104.png",
+  "calligrapher": "宋徽宗",
+  "script": "行",
+  "character": "眾",
+  "source": "mccd",
+  "ink_ratio": "0.2095"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157407",
+  "image_path": "imgs/157407.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "全",
+  "source": "mccd",
+  "ink_ratio": "0.1243"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157377",
+  "image_path": "imgs/157377.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "上",
+  "source": "mccd",
+  "ink_ratio": "0.1884"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157516",
+  "image_path": "imgs/157516.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "西",
+  "source": "mccd",
+  "ink_ratio": "0.4147"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157395",
+  "image_path": "imgs/157395.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "亦",
+  "source": "mccd",
+  "ink_ratio": "0.1064"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157480",
+  "image_path": "imgs/157480.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "水",
+  "source": "mccd",
+  "ink_ratio": "0.2146"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157466",
+  "image_path": "imgs/157466.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "施",
+  "source": "mccd",
+  "ink_ratio": "0.1671"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157428",
+  "image_path": "imgs/157428.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "古",
+  "source": "mccd",
+  "ink_ratio": "0.2357"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157418",
+  "image_path": "imgs/157418.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "功",
+  "source": "mccd",
+  "ink_ratio": "0.1446"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157426",
+  "image_path": "imgs/157426.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "叛",
+  "source": "mccd",
+  "ink_ratio": "0.2521"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157403",
+  "image_path": "imgs/157403.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "位",
+  "source": "mccd",
+  "ink_ratio": "0.1826"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157514",
+  "image_path": "imgs/157514.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "薄",
+  "source": "mccd",
+  "ink_ratio": "0.1588"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157430",
+  "image_path": "imgs/157430.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "囊",
+  "source": "mccd",
+  "ink_ratio": "0.1836"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157439",
+  "image_path": "imgs/157439.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "寸",
+  "source": "mccd",
+  "ink_ratio": "0.2235"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157429",
+  "image_path": "imgs/157429.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "史",
+  "source": "mccd",
+  "ink_ratio": "0.2032"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157436",
+  "image_path": "imgs/157436.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "妙",
+  "source": "mccd",
+  "ink_ratio": "0.2707"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157402",
+  "image_path": "imgs/157402.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "仙",
+  "source": "mccd",
+  "ink_ratio": "0.0857"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157455",
+  "image_path": "imgs/157455.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "形",
+  "source": "mccd",
+  "ink_ratio": "0.1465"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157431",
+  "image_path": "imgs/157431.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "坐",
+  "source": "mccd",
+  "ink_ratio": "0.0574"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157414",
+  "image_path": "imgs/157414.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "减",
+  "source": "mccd",
+  "ink_ratio": "0.2907"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157484",
+  "image_path": "imgs/157484.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "洛",
+  "source": "mccd",
+  "ink_ratio": "0.1045"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157462",
+  "image_path": "imgs/157462.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "捕",
+  "source": "mccd",
+  "ink_ratio": "0.295"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157481",
+  "image_path": "imgs/157481.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "江",
+  "source": "mccd",
+  "ink_ratio": "0.1152"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157513",
+  "image_path": "imgs/157513.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "芒",
+  "source": "mccd",
+  "ink_ratio": "0.1615"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157499",
+  "image_path": "imgs/157499.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "秋",
+  "source": "mccd",
+  "ink_ratio": "0.2374"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157497",
+  "image_path": "imgs/157497.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "神",
+  "source": "mccd",
+  "ink_ratio": "0.1323"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157422",
+  "image_path": "imgs/157422.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "勢",
+  "source": "mccd",
+  "ink_ratio": "0.1056"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157485",
+  "image_path": "imgs/157485.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "浮",
+  "source": "mccd",
+  "ink_ratio": "0.1609"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157506",
+  "image_path": "imgs/157506.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "翔",
+  "source": "mccd",
+  "ink_ratio": "0.0888"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157458",
+  "image_path": "imgs/157458.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "恨",
+  "source": "mccd",
+  "ink_ratio": "0.1244"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157398",
+  "image_path": "imgs/157398.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "人",
+  "source": "mccd",
+  "ink_ratio": "0.074"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157390",
+  "image_path": "imgs/157390.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "二",
+  "source": "mccd",
+  "ink_ratio": "0.1344"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157392",
+  "image_path": "imgs/157392.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "于",
+  "source": "mccd",
+  "ink_ratio": "0.1361"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157459",
+  "image_path": "imgs/157459.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "悚",
+  "source": "mccd",
+  "ink_ratio": "0.2605"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157524",
+  "image_path": "imgs/157524.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "顔",
+  "source": "mccd",
+  "ink_ratio": "0.2041"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157492",
+  "image_path": "imgs/157492.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "生",
+  "source": "mccd",
+  "ink_ratio": "0.06"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157432",
+  "image_path": "imgs/157432.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "夕",
+  "source": "mccd",
+  "ink_ratio": "0.1683"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157456",
+  "image_path": "imgs/157456.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "志",
+  "source": "mccd",
+  "ink_ratio": "0.2296"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157387",
+  "image_path": "imgs/157387.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "久",
+  "source": "mccd",
+  "ink_ratio": "0.1021"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157470",
+  "image_path": "imgs/157470.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "李",
+  "source": "mccd",
+  "ink_ratio": "0.0922"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157420",
+  "image_path": "imgs/157420.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "勉",
+  "source": "mccd",
+  "ink_ratio": "0.2308"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157441",
+  "image_path": "imgs/157441.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "岡",
+  "source": "mccd",
+  "ink_ratio": "0.1134"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157487",
+  "image_path": "imgs/157487.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "火",
+  "source": "mccd",
+  "ink_ratio": "0.1352"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157460",
+  "image_path": "imgs/157460.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "投",
+  "source": "mccd",
+  "ink_ratio": "0.1798"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157517",
+  "image_path": "imgs/157517.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "象",
+  "source": "mccd",
+  "ink_ratio": "0.1535"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157483",
+  "image_path": "imgs/157483.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "泉",
+  "source": "mccd",
+  "ink_ratio": "0.149"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157405",
+  "image_path": "imgs/157405.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "俊",
+  "source": "mccd",
+  "ink_ratio": "0.2401"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157413",
+  "image_path": "imgs/157413.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "凉",
+  "source": "mccd",
+  "ink_ratio": "0.1893"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157477",
+  "image_path": "imgs/157477.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "歩",
+  "source": "mccd",
+  "ink_ratio": "0.1694"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157393",
+  "image_path": "imgs/157393.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "五",
+  "source": "mccd",
+  "ink_ratio": "0.2624"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157385",
+  "image_path": "imgs/157385.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "乃",
+  "source": "mccd",
+  "ink_ratio": "0.1518"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157521",
+  "image_path": "imgs/157521.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "雨",
+  "source": "mccd",
+  "ink_ratio": "0.1005"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157446",
+  "image_path": "imgs/157446.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "己",
+  "source": "mccd",
+  "ink_ratio": "0.1888"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157474",
+  "image_path": "imgs/157474.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "樹",
+  "source": "mccd",
+  "ink_ratio": "0.2963"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157384",
+  "image_path": "imgs/157384.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "主",
+  "source": "mccd",
+  "ink_ratio": "0.1063"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157424",
+  "image_path": "imgs/157424.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "及",
+  "source": "mccd",
+  "ink_ratio": "0.1489"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157409",
+  "image_path": "imgs/157409.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "八",
+  "source": "mccd",
+  "ink_ratio": "0.0788"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157468",
+  "image_path": "imgs/157468.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "星",
+  "source": "mccd",
+  "ink_ratio": "0.2227"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157438",
+  "image_path": "imgs/157438.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "宇",
+  "source": "mccd",
+  "ink_ratio": "0.1412"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157447",
+  "image_path": "imgs/157447.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "巾",
+  "source": "mccd",
+  "ink_ratio": "0.0787"
+ },
+ {
+  "pair": "怀素_行",
+  "img_id": "157465",
+  "image_path": "imgs/157465.png",
+  "calligrapher": "怀素",
+  "script": "行",
+  "character": "文",
+  "source": "mccd",
+  "ink_ratio": "0.1636"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206239",
+  "image_path": "imgs/206239.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "晩",
+  "source": "mccd",
+  "ink_ratio": "0.3986"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206041",
+  "image_path": "imgs/206041.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "優",
+  "source": "mccd",
+  "ink_ratio": "0.2586"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375526",
+  "image_path": "imgs/375526.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "冬",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0706"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206561",
+  "image_path": "imgs/206561.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "駕",
+  "source": "mccd",
+  "ink_ratio": "0.2846"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206086",
+  "image_path": "imgs/206086.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "嚴",
+  "source": "mccd",
+  "ink_ratio": "0.287"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206254",
+  "image_path": "imgs/206254.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "染",
+  "source": "mccd",
+  "ink_ratio": "0.3158"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "408849",
+  "image_path": "imgs/408849.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "没",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.0866"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375867",
+  "image_path": "imgs/375867.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "升",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.4509"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375777",
+  "image_path": "imgs/375777.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "从",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3985"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206492",
+  "image_path": "imgs/206492.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "賴",
+  "source": "mccd",
+  "ink_ratio": "0.3137"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375691",
+  "image_path": "imgs/375691.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "弟",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3077"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206046",
+  "image_path": "imgs/206046.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "其",
+  "source": "mccd",
+  "ink_ratio": "0.1417"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "408865",
+  "image_path": "imgs/408865.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "使",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.1185"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206225",
+  "image_path": "imgs/206225.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "攝",
+  "source": "mccd",
+  "ink_ratio": "0.2468"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206334",
+  "image_path": "imgs/206334.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "獲",
+  "source": "mccd",
+  "ink_ratio": "0.3649"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206430",
+  "image_path": "imgs/206430.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "至",
+  "source": "mccd",
+  "ink_ratio": "0.1858"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206248",
+  "image_path": "imgs/206248.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "有",
+  "source": "mccd",
+  "ink_ratio": "0.2894"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375657",
+  "image_path": "imgs/375657.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "嶽",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2345"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206504",
+  "image_path": "imgs/206504.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "迷",
+  "source": "mccd",
+  "ink_ratio": "0.1951"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206066",
+  "image_path": "imgs/206066.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "召",
+  "source": "mccd",
+  "ink_ratio": "0.2592"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375916",
+  "image_path": "imgs/375916.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "植",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1351"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206332",
+  "image_path": "imgs/206332.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "牋",
+  "source": "mccd",
+  "ink_ratio": "0.1345"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206345",
+  "image_path": "imgs/206345.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "甚",
+  "source": "mccd",
+  "ink_ratio": "0.2583"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375737",
+  "image_path": "imgs/375737.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "兄",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.211"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375900",
+  "image_path": "imgs/375900.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "右",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0765"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375466",
+  "image_path": "imgs/375466.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "咸",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0669"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "205988",
+  "image_path": "imgs/205988.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "並",
+  "source": "mccd",
+  "ink_ratio": "0.3012"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375839",
+  "image_path": "imgs/375839.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "䢖",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2568"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375758",
+  "image_path": "imgs/375758.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "垢",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2438"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206428",
+  "image_path": "imgs/206428.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "背",
+  "source": "mccd",
+  "ink_ratio": "0.2215"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206212",
+  "image_path": "imgs/206212.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "我",
+  "source": "mccd",
+  "ink_ratio": "0.2389"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206200",
+  "image_path": "imgs/206200.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "意",
+  "source": "mccd",
+  "ink_ratio": "0.3113"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206546",
+  "image_path": "imgs/206546.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "霜",
+  "source": "mccd",
+  "ink_ratio": "0.3952"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375617",
+  "image_path": "imgs/375617.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "怡",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1076"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375547",
+  "image_path": "imgs/375547.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "园",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1509"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375855",
+  "image_path": "imgs/375855.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "引",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.082"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375898",
+  "image_path": "imgs/375898.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "后",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0923"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206500",
+  "image_path": "imgs/206500.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "辰",
+  "source": "mccd",
+  "ink_ratio": "0.3013"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206360",
+  "image_path": "imgs/206360.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "省",
+  "source": "mccd",
+  "ink_ratio": "0.3125"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "408891",
+  "image_path": "imgs/408891.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "待",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.0937"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206221",
+  "image_path": "imgs/206221.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "拱",
+  "source": "mccd",
+  "ink_ratio": "0.3309"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375622",
+  "image_path": "imgs/375622.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "宣",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2596"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375926",
+  "image_path": "imgs/375926.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "佳",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0886"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375781",
+  "image_path": "imgs/375781.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "妍",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1136"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375778",
+  "image_path": "imgs/375778.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "廣",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2618"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206329",
+  "image_path": "imgs/206329.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "然",
+  "source": "mccd",
+  "ink_ratio": "0.1736"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375942",
+  "image_path": "imgs/375942.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "志",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2873"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206368",
+  "image_path": "imgs/206368.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "神",
+  "source": "mccd",
+  "ink_ratio": "0.2509"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206443",
+  "image_path": "imgs/206443.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "菜",
+  "source": "mccd",
+  "ink_ratio": "0.2412"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206515",
+  "image_path": "imgs/206515.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "適",
+  "source": "mccd",
+  "ink_ratio": "0.2482"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375811",
+  "image_path": "imgs/375811.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "成",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.065"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375903",
+  "image_path": "imgs/375903.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "拍",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0784"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375635",
+  "image_path": "imgs/375635.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "圡",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2252"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206574",
+  "image_path": "imgs/206574.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "鳯",
+  "source": "mccd",
+  "ink_ratio": "0.3698"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206115",
+  "image_path": "imgs/206115.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "子",
+  "source": "mccd",
+  "ink_ratio": "0.1637"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206095",
+  "image_path": "imgs/206095.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "塞",
+  "source": "mccd",
+  "ink_ratio": "0.3214"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206106",
+  "image_path": "imgs/206106.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "夲",
+  "source": "mccd",
+  "ink_ratio": "0.1472"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "375756",
+  "image_path": "imgs/375756.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "巾",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.4009"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206550",
+  "image_path": "imgs/206550.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "非",
+  "source": "mccd",
+  "ink_ratio": "0.2807"
+ },
+ {
+  "pair": "欧阳询_行",
+  "img_id": "206024",
+  "image_path": "imgs/206024.png",
+  "calligrapher": "欧阳询",
+  "script": "行",
+  "character": "何",
+  "source": "mccd",
+  "ink_ratio": "0.2765"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236102",
+  "image_path": "imgs/236102.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "摧",
+  "source": "mccd",
+  "ink_ratio": "0.2115"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237390",
+  "image_path": "imgs/237390.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "雲",
+  "source": "mccd",
+  "ink_ratio": "0.1433"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235729",
+  "image_path": "imgs/235729.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "宣",
+  "source": "mccd",
+  "ink_ratio": "0.07"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235471",
+  "image_path": "imgs/235471.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "卿",
+  "source": "mccd",
+  "ink_ratio": "0.2552"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237007",
+  "image_path": "imgs/237007.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "萬",
+  "source": "mccd",
+  "ink_ratio": "0.3089"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237255",
+  "image_path": "imgs/237255.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "遭",
+  "source": "mccd",
+  "ink_ratio": "0.078"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236271",
+  "image_path": "imgs/236271.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "末",
+  "source": "mccd",
+  "ink_ratio": "0.1511"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235468",
+  "image_path": "imgs/235468.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "却",
+  "source": "mccd",
+  "ink_ratio": "0.1601"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235094",
+  "image_path": "imgs/235094.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "七",
+  "source": "mccd",
+  "ink_ratio": "0.1035"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237107",
+  "image_path": "imgs/237107.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "託",
+  "source": "mccd",
+  "ink_ratio": "0.2859"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235299",
+  "image_path": "imgs/235299.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "作",
+  "source": "mccd",
+  "ink_ratio": "0.1474"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235559",
+  "image_path": "imgs/235559.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "善",
+  "source": "mccd",
+  "ink_ratio": "0.13"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236305",
+  "image_path": "imgs/236305.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "樂",
+  "source": "mccd",
+  "ink_ratio": "0.1032"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237170",
+  "image_path": "imgs/237170.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "足",
+  "source": "mccd",
+  "ink_ratio": "0.2853"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391298",
+  "image_path": "imgs/391298.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "举",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1689"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "410494",
+  "image_path": "imgs/410494.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "常",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.1171"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236393",
+  "image_path": "imgs/236393.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "民",
+  "source": "mccd",
+  "ink_ratio": "0.0816"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236767",
+  "image_path": "imgs/236767.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "紙",
+  "source": "mccd",
+  "ink_ratio": "0.4492"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391272",
+  "image_path": "imgs/391272.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "员",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2531"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236409",
+  "image_path": "imgs/236409.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "沙",
+  "source": "mccd",
+  "ink_ratio": "0.21"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236181",
+  "image_path": "imgs/236181.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "日",
+  "source": "mccd",
+  "ink_ratio": "0.2164"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235386",
+  "image_path": "imgs/235386.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "切",
+  "source": "mccd",
+  "ink_ratio": "0.3106"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235249",
+  "image_path": "imgs/235249.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "今",
+  "source": "mccd",
+  "ink_ratio": "0.2033"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391129",
+  "image_path": "imgs/391129.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "妾",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1874"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235565",
+  "image_path": "imgs/235565.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "喻",
+  "source": "mccd",
+  "ink_ratio": "0.3346"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235241",
+  "image_path": "imgs/235241.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "仁",
+  "source": "mccd",
+  "ink_ratio": "0.2254"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235704",
+  "image_path": "imgs/235704.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "孫",
+  "source": "mccd",
+  "ink_ratio": "0.1034"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236262",
+  "image_path": "imgs/236262.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "期",
+  "source": "mccd",
+  "ink_ratio": "0.3316"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236003",
+  "image_path": "imgs/236003.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "悼",
+  "source": "mccd",
+  "ink_ratio": "0.1342"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391153",
+  "image_path": "imgs/391153.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "奏",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2121"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236654",
+  "image_path": "imgs/236654.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "相",
+  "source": "mccd",
+  "ink_ratio": "0.3453"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391316",
+  "image_path": "imgs/391316.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "怜",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0899"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236394",
+  "image_path": "imgs/236394.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "氣",
+  "source": "mccd",
+  "ink_ratio": "0.278"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391110",
+  "image_path": "imgs/391110.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "亟",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2457"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237219",
+  "image_path": "imgs/237219.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "迷",
+  "source": "mccd",
+  "ink_ratio": "0.1863"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235537",
+  "image_path": "imgs/235537.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "和",
+  "source": "mccd",
+  "ink_ratio": "0.2405"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236966",
+  "image_path": "imgs/236966.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "舍",
+  "source": "mccd",
+  "ink_ratio": "0.2412"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237270",
+  "image_path": "imgs/237270.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "遷",
+  "source": "mccd",
+  "ink_ratio": "0.3267"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236616",
+  "image_path": "imgs/236616.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "發",
+  "source": "mccd",
+  "ink_ratio": "0.0945"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236541",
+  "image_path": "imgs/236541.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "理",
+  "source": "mccd",
+  "ink_ratio": "0.1856"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235461",
+  "image_path": "imgs/235461.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "南",
+  "source": "mccd",
+  "ink_ratio": "0.2564"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237028",
+  "image_path": "imgs/237028.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "處",
+  "source": "mccd",
+  "ink_ratio": "0.124"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235976",
+  "image_path": "imgs/235976.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "思",
+  "source": "mccd",
+  "ink_ratio": "0.1344"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236867",
+  "image_path": "imgs/236867.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "而",
+  "source": "mccd",
+  "ink_ratio": "0.0997"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236635",
+  "image_path": "imgs/236635.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "盛",
+  "source": "mccd",
+  "ink_ratio": "0.3872"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236643",
+  "image_path": "imgs/236643.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "盡",
+  "source": "mccd",
+  "ink_ratio": "0.1642"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235864",
+  "image_path": "imgs/235864.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "平",
+  "source": "mccd",
+  "ink_ratio": "0.1881"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236145",
+  "image_path": "imgs/236145.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "文",
+  "source": "mccd",
+  "ink_ratio": "0.1475"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "237244",
+  "image_path": "imgs/237244.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "過",
+  "source": "mccd",
+  "ink_ratio": "0.424"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235136",
+  "image_path": "imgs/235136.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "並",
+  "source": "mccd",
+  "ink_ratio": "0.0734"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391217",
+  "image_path": "imgs/391217.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "好",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1376"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235648",
+  "image_path": "imgs/235648.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "奉",
+  "source": "mccd",
+  "ink_ratio": "0.1034"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235179",
+  "image_path": "imgs/235179.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "九",
+  "source": "mccd",
+  "ink_ratio": "0.1384"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235100",
+  "image_path": "imgs/235100.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "万",
+  "source": "mccd",
+  "ink_ratio": "0.1136"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236072",
+  "image_path": "imgs/236072.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "或",
+  "source": "mccd",
+  "ink_ratio": "0.3257"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236031",
+  "image_path": "imgs/236031.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "意",
+  "source": "mccd",
+  "ink_ratio": "0.1291"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "235297",
+  "image_path": "imgs/235297.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "何",
+  "source": "mccd",
+  "ink_ratio": "0.0917"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "236087",
+  "image_path": "imgs/236087.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "手",
+  "source": "mccd",
+  "ink_ratio": "0.2391"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391341",
+  "image_path": "imgs/391341.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "关",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1653"
+ },
+ {
+  "pair": "王羲之_行",
+  "img_id": "391182",
+  "image_path": "imgs/391182.png",
+  "calligrapher": "王羲之",
+  "script": "行",
+  "character": "护",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1325"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278080",
+  "image_path": "imgs/278080.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "慶",
+  "source": "mccd",
+  "ink_ratio": "0.1977"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278088",
+  "image_path": "imgs/278088.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "時",
+  "source": "mccd",
+  "ink_ratio": "0.3471"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278094",
+  "image_path": "imgs/278094.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "清",
+  "source": "mccd",
+  "ink_ratio": "0.233"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278052",
+  "image_path": "imgs/278052.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "佐",
+  "source": "mccd",
+  "ink_ratio": "0.2145"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278130",
+  "image_path": "imgs/278130.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "魚",
+  "source": "mccd",
+  "ink_ratio": "0.3023"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278100",
+  "image_path": "imgs/278100.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "發",
+  "source": "mccd",
+  "ink_ratio": "0.1848"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278104",
+  "image_path": "imgs/278104.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "知",
+  "source": "mccd",
+  "ink_ratio": "0.2073"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278071",
+  "image_path": "imgs/278071.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "幄",
+  "source": "mccd",
+  "ink_ratio": "0.3847"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278101",
+  "image_path": "imgs/278101.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "眞",
+  "source": "mccd",
+  "ink_ratio": "0.167"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278063",
+  "image_path": "imgs/278063.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "后",
+  "source": "mccd",
+  "ink_ratio": "0.161"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278060",
+  "image_path": "imgs/278060.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "叱",
+  "source": "mccd",
+  "ink_ratio": "0.2334"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278123",
+  "image_path": "imgs/278123.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "賢",
+  "source": "mccd",
+  "ink_ratio": "0.2026"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278053",
+  "image_path": "imgs/278053.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "光",
+  "source": "mccd",
+  "ink_ratio": "0.205"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278066",
+  "image_path": "imgs/278066.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "字",
+  "source": "mccd",
+  "ink_ratio": "0.2575"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278120",
+  "image_path": "imgs/278120.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "變",
+  "source": "mccd",
+  "ink_ratio": "0.2453"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278078",
+  "image_path": "imgs/278078.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "恩",
+  "source": "mccd",
+  "ink_ratio": "0.2928"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278096",
+  "image_path": "imgs/278096.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "源",
+  "source": "mccd",
+  "ink_ratio": "0.2422"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278051",
+  "image_path": "imgs/278051.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "仁",
+  "source": "mccd",
+  "ink_ratio": "0.1624"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278092",
+  "image_path": "imgs/278092.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "武",
+  "source": "mccd",
+  "ink_ratio": "0.209"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278105",
+  "image_path": "imgs/278105.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "等",
+  "source": "mccd",
+  "ink_ratio": "0.2251"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278087",
+  "image_path": "imgs/278087.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "文",
+  "source": "mccd",
+  "ink_ratio": "0.1505"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278056",
+  "image_path": "imgs/278056.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "剛",
+  "source": "mccd",
+  "ink_ratio": "0.3262"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278110",
+  "image_path": "imgs/278110.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "群",
+  "source": "mccd",
+  "ink_ratio": "0.1845"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278107",
+  "image_path": "imgs/278107.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "米",
+  "source": "mccd",
+  "ink_ratio": "0.1791"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278109",
+  "image_path": "imgs/278109.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "置",
+  "source": "mccd",
+  "ink_ratio": "0.3047"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278061",
+  "image_path": "imgs/278061.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "右",
+  "source": "mccd",
+  "ink_ratio": "0.313"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278128",
+  "image_path": "imgs/278128.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "餘",
+  "source": "mccd",
+  "ink_ratio": "0.2607"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278122",
+  "image_path": "imgs/278122.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "賜",
+  "source": "mccd",
+  "ink_ratio": "0.3485"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278075",
+  "image_path": "imgs/278075.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "徳",
+  "source": "mccd",
+  "ink_ratio": "0.2781"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278113",
+  "image_path": "imgs/278113.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "荆",
+  "source": "mccd",
+  "ink_ratio": "0.2684"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278074",
+  "image_path": "imgs/278074.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "後",
+  "source": "mccd",
+  "ink_ratio": "0.2187"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278098",
+  "image_path": "imgs/278098.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "照",
+  "source": "mccd",
+  "ink_ratio": "0.261"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278129",
+  "image_path": "imgs/278129.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "魄",
+  "source": "mccd",
+  "ink_ratio": "0.2274"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278117",
+  "image_path": "imgs/278117.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "規",
+  "source": "mccd",
+  "ink_ratio": "0.1962"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278085",
+  "image_path": "imgs/278085.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "推",
+  "source": "mccd",
+  "ink_ratio": "0.2701"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278108",
+  "image_path": "imgs/278108.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "素",
+  "source": "mccd",
+  "ink_ratio": "0.2406"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278112",
+  "image_path": "imgs/278112.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "舊",
+  "source": "mccd",
+  "ink_ratio": "0.2613"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278072",
+  "image_path": "imgs/278072.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "幾",
+  "source": "mccd",
+  "ink_ratio": "0.1781"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278067",
+  "image_path": "imgs/278067.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "存",
+  "source": "mccd",
+  "ink_ratio": "0.3078"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278099",
+  "image_path": "imgs/278099.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "獻",
+  "source": "mccd",
+  "ink_ratio": "0.2729"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278073",
+  "image_path": "imgs/278073.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "廉",
+  "source": "mccd",
+  "ink_ratio": "0.2654"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278076",
+  "image_path": "imgs/278076.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "德",
+  "source": "mccd",
+  "ink_ratio": "0.2781"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278062",
+  "image_path": "imgs/278062.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "司",
+  "source": "mccd",
+  "ink_ratio": "0.2805"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278097",
+  "image_path": "imgs/278097.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "溫",
+  "source": "mccd",
+  "ink_ratio": "0.3545"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278124",
+  "image_path": "imgs/278124.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "邪",
+  "source": "mccd",
+  "ink_ratio": "0.149"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278111",
+  "image_path": "imgs/278111.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "聖",
+  "source": "mccd",
+  "ink_ratio": "0.3659"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278091",
+  "image_path": "imgs/278091.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "樂",
+  "source": "mccd",
+  "ink_ratio": "0.2354"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278095",
+  "image_path": "imgs/278095.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "温",
+  "source": "mccd",
+  "ink_ratio": "0.3545"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278065",
+  "image_path": "imgs/278065.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "太",
+  "source": "mccd",
+  "ink_ratio": "0.1508"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278127",
+  "image_path": "imgs/278127.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "靜",
+  "source": "mccd",
+  "ink_ratio": "0.3197"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278090",
+  "image_path": "imgs/278090.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "朝",
+  "source": "mccd",
+  "ink_ratio": "0.3066"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278089",
+  "image_path": "imgs/278089.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "朙",
+  "source": "mccd",
+  "ink_ratio": "0.4094"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278069",
+  "image_path": "imgs/278069.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "已",
+  "source": "mccd",
+  "ink_ratio": "0.2074"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278070",
+  "image_path": "imgs/278070.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "常",
+  "source": "mccd",
+  "ink_ratio": "0.1456"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278126",
+  "image_path": "imgs/278126.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "静",
+  "source": "mccd",
+  "ink_ratio": "0.3197"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278064",
+  "image_path": "imgs/278064.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "報",
+  "source": "mccd",
+  "ink_ratio": "0.2387"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278055",
+  "image_path": "imgs/278055.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "制",
+  "source": "mccd",
+  "ink_ratio": "0.1703"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278068",
+  "image_path": "imgs/278068.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "寶",
+  "source": "mccd",
+  "ink_ratio": "0.2836"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278081",
+  "image_path": "imgs/278081.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "戡",
+  "source": "mccd",
+  "ink_ratio": "0.2624"
+ },
+ {
+  "pair": "米芾_楷",
+  "img_id": "278093",
+  "image_path": "imgs/278093.png",
+  "calligrapher": "米芾",
+  "script": "楷",
+  "character": "淸",
+  "source": "mccd",
+  "ink_ratio": "0.233"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284636",
+  "image_path": "imgs/284636.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "受",
+  "source": "mccd",
+  "ink_ratio": "0.2592"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "411386",
+  "image_path": "imgs/411386.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "徳",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.2067"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400171",
+  "image_path": "imgs/400171.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "侵",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1075"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400347",
+  "image_path": "imgs/400347.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "持",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2768"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "411415",
+  "image_path": "imgs/411415.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "姓",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.0889"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284929",
+  "image_path": "imgs/284929.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "色",
+  "source": "mccd",
+  "ink_ratio": "0.4215"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284811",
+  "image_path": "imgs/284811.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "水",
+  "source": "mccd",
+  "ink_ratio": "0.2318"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400345",
+  "image_path": "imgs/400345.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "即",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.225"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284907",
+  "image_path": "imgs/284907.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "而",
+  "source": "mccd",
+  "ink_ratio": "0.3541"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400246",
+  "image_path": "imgs/400246.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "他",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2446"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284970",
+  "image_path": "imgs/284970.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "躍",
+  "source": "mccd",
+  "ink_ratio": "0.2136"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400118",
+  "image_path": "imgs/400118.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "牟",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2054"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400339",
+  "image_path": "imgs/400339.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "知",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.217"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284830",
+  "image_path": "imgs/284830.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "清",
+  "source": "mccd",
+  "ink_ratio": "0.2373"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284999",
+  "image_path": "imgs/284999.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "閒",
+  "source": "mccd",
+  "ink_ratio": "0.4403"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284622",
+  "image_path": "imgs/284622.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "化",
+  "source": "mccd",
+  "ink_ratio": "0.2416"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400235",
+  "image_path": "imgs/400235.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "亩",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1873"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400454",
+  "image_path": "imgs/400454.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "右",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2332"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284916",
+  "image_path": "imgs/284916.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "脩",
+  "source": "mccd",
+  "ink_ratio": "0.3093"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400249",
+  "image_path": "imgs/400249.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "所",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2712"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "411411",
+  "image_path": "imgs/411411.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "幼",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.1685"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284657",
+  "image_path": "imgs/284657.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "固",
+  "source": "mccd",
+  "ink_ratio": "0.5921"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284646",
+  "image_path": "imgs/284646.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "周",
+  "source": "mccd",
+  "ink_ratio": "0.3845"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400155",
+  "image_path": "imgs/400155.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "是",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1753"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284575",
+  "image_path": "imgs/284575.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "也",
+  "source": "mccd",
+  "ink_ratio": "0.2026"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400444",
+  "image_path": "imgs/400444.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "尘",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3492"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400327",
+  "image_path": "imgs/400327.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "激",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2569"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400150",
+  "image_path": "imgs/400150.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "云",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3148"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284785",
+  "image_path": "imgs/284785.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "果",
+  "source": "mccd",
+  "ink_ratio": "0.3509"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284884",
+  "image_path": "imgs/284884.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "稱",
+  "source": "mccd",
+  "ink_ratio": "0.3784"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400200",
+  "image_path": "imgs/400200.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "奥",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2648"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400197",
+  "image_path": "imgs/400197.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "子",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2064"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284560",
+  "image_path": "imgs/284560.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "上",
+  "source": "mccd",
+  "ink_ratio": "0.2206"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400328",
+  "image_path": "imgs/400328.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "中",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1145"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284827",
+  "image_path": "imgs/284827.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "消",
+  "source": "mccd",
+  "ink_ratio": "0.2453"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400194",
+  "image_path": "imgs/400194.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "使",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1985"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284632",
+  "image_path": "imgs/284632.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "又",
+  "source": "mccd",
+  "ink_ratio": "0.1958"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400306",
+  "image_path": "imgs/400306.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "因",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2118"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284631",
+  "image_path": "imgs/284631.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "去",
+  "source": "mccd",
+  "ink_ratio": "0.2817"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "411365",
+  "image_path": "imgs/411365.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "三",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.1046"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400173",
+  "image_path": "imgs/400173.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "益",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2217"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284826",
+  "image_path": "imgs/284826.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "海",
+  "source": "mccd",
+  "ink_ratio": "0.2751"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284932",
+  "image_path": "imgs/284932.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "荆",
+  "source": "mccd",
+  "ink_ratio": "0.4652"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284571",
+  "image_path": "imgs/284571.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "之",
+  "source": "mccd",
+  "ink_ratio": "0.1526"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284829",
+  "image_path": "imgs/284829.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "淸",
+  "source": "mccd",
+  "ink_ratio": "0.2373"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400428",
+  "image_path": "imgs/400428.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "由",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3532"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400350",
+  "image_path": "imgs/400350.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "否",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2622"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400299",
+  "image_path": "imgs/400299.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "弟",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2305"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284945",
+  "image_path": "imgs/284945.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "裴",
+  "source": "mccd",
+  "ink_ratio": "0.3585"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284904",
+  "image_path": "imgs/284904.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "翁",
+  "source": "mccd",
+  "ink_ratio": "0.1731"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284814",
+  "image_path": "imgs/284814.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "汚",
+  "source": "mccd",
+  "ink_ratio": "0.3162"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "284625",
+  "image_path": "imgs/284625.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "升",
+  "source": "mccd",
+  "ink_ratio": "0.2706"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400408",
+  "image_path": "imgs/400408.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "滿",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1863"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400467",
+  "image_path": "imgs/400467.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "婴",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2285"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400217",
+  "image_path": "imgs/400217.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "從",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2063"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400229",
+  "image_path": "imgs/400229.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "柳",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1625"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400228",
+  "image_path": "imgs/400228.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "乞",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1735"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400183",
+  "image_path": "imgs/400183.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "春",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1888"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "400475",
+  "image_path": "imgs/400475.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "真",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.218"
+ },
+ {
+  "pair": "苏轼_楷",
+  "img_id": "285018",
+  "image_path": "imgs/285018.png",
+  "calligrapher": "苏轼",
+  "script": "楷",
+  "character": "頌",
+  "source": "mccd",
+  "ink_ratio": "0.3251"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362620",
+  "image_path": "imgs/362620.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "唯",
+  "source": "mccd",
+  "ink_ratio": "0.2551"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362926",
+  "image_path": "imgs/362926.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "眞",
+  "source": "mccd",
+  "ink_ratio": "0.3036"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363001",
+  "image_path": "imgs/363001.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "行",
+  "source": "mccd",
+  "ink_ratio": "0.135"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362898",
+  "image_path": "imgs/362898.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "率",
+  "source": "mccd",
+  "ink_ratio": "0.0573"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362873",
+  "image_path": "imgs/362873.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "溪",
+  "source": "mccd",
+  "ink_ratio": "0.209"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "394107",
+  "image_path": "imgs/394107.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "如",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2498"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362957",
+  "image_path": "imgs/362957.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "終",
+  "source": "mccd",
+  "ink_ratio": "0.0913"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363086",
+  "image_path": "imgs/363086.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "顏",
+  "source": "mccd",
+  "ink_ratio": "0.2424"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362710",
+  "image_path": "imgs/362710.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "廷",
+  "source": "mccd",
+  "ink_ratio": "0.1906"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362509",
+  "image_path": "imgs/362509.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "九",
+  "source": "mccd",
+  "ink_ratio": "0.3034"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362911",
+  "image_path": "imgs/362911.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "異",
+  "source": "mccd",
+  "ink_ratio": "0.1711"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362634",
+  "image_path": "imgs/362634.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "壬",
+  "source": "mccd",
+  "ink_ratio": "0.203"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362915",
+  "image_path": "imgs/362915.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "發",
+  "source": "mccd",
+  "ink_ratio": "0.1263"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362919",
+  "image_path": "imgs/362919.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "相",
+  "source": "mccd",
+  "ink_ratio": "0.1428"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362670",
+  "image_path": "imgs/362670.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "射",
+  "source": "mccd",
+  "ink_ratio": "0.2093"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "410823",
+  "image_path": "imgs/410823.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "悴",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.1339"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362782",
+  "image_path": "imgs/362782.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "摧",
+  "source": "mccd",
+  "ink_ratio": "0.1158"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362615",
+  "image_path": "imgs/362615.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "命",
+  "source": "mccd",
+  "ink_ratio": "0.1942"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "394094",
+  "image_path": "imgs/394094.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "业",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.3184"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362807",
+  "image_path": "imgs/362807.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "晩",
+  "source": "mccd",
+  "ink_ratio": "0.1882"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "393993",
+  "image_path": "imgs/393993.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "夷",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2068"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363097",
+  "image_path": "imgs/363097.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "食",
+  "source": "mccd",
+  "ink_ratio": "0.1143"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362815",
+  "image_path": "imgs/362815.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "服",
+  "source": "mccd",
+  "ink_ratio": "0.191"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362528",
+  "image_path": "imgs/362528.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "住",
+  "source": "mccd",
+  "ink_ratio": "0.0861"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "393946",
+  "image_path": "imgs/393946.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "堪",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2164"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362876",
+  "image_path": "imgs/362876.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "溺",
+  "source": "mccd",
+  "ink_ratio": "0.4979"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363111",
+  "image_path": "imgs/363111.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "髙",
+  "source": "mccd",
+  "ink_ratio": "0.2054"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362567",
+  "image_path": "imgs/362567.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "其",
+  "source": "mccd",
+  "ink_ratio": "0.2268"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362718",
+  "image_path": "imgs/362718.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "得",
+  "source": "mccd",
+  "ink_ratio": "0.1956"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362612",
+  "image_path": "imgs/362612.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "否",
+  "source": "mccd",
+  "ink_ratio": "0.081"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362597",
+  "image_path": "imgs/362597.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "卿",
+  "source": "mccd",
+  "ink_ratio": "0.1626"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362691",
+  "image_path": "imgs/362691.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "左",
+  "source": "mccd",
+  "ink_ratio": "0.2129"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362809",
+  "image_path": "imgs/362809.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "曾",
+  "source": "mccd",
+  "ink_ratio": "0.2082"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "394009",
+  "image_path": "imgs/394009.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "夭",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0962"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362650",
+  "image_path": "imgs/362650.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "子",
+  "source": "mccd",
+  "ink_ratio": "0.1638"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363047",
+  "image_path": "imgs/363047.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "都",
+  "source": "mccd",
+  "ink_ratio": "0.3412"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362743",
+  "image_path": "imgs/362743.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "惠",
+  "source": "mccd",
+  "ink_ratio": "0.132"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "410874",
+  "image_path": "imgs/410874.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "弦",
+  "source": "hcsu_tie",
+  "ink_ratio": "0.2331"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362880",
+  "image_path": "imgs/362880.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "澤",
+  "source": "mccd",
+  "ink_ratio": "0.1885"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362562",
+  "image_path": "imgs/362562.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "八",
+  "source": "mccd",
+  "ink_ratio": "0.0301"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363055",
+  "image_path": "imgs/363055.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "長",
+  "source": "mccd",
+  "ink_ratio": "0.1214"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362627",
+  "image_path": "imgs/362627.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "圖",
+  "source": "mccd",
+  "ink_ratio": "0.4136"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362625",
+  "image_path": "imgs/362625.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "囚",
+  "source": "mccd",
+  "ink_ratio": "0.1905"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362613",
+  "image_path": "imgs/362613.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "吾",
+  "source": "mccd",
+  "ink_ratio": "0.301"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362661",
+  "image_path": "imgs/362661.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "寒",
+  "source": "mccd",
+  "ink_ratio": "0.1405"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363013",
+  "image_path": "imgs/363013.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "諸",
+  "source": "mccd",
+  "ink_ratio": "0.0808"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362912",
+  "image_path": "imgs/362912.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "病",
+  "source": "mccd",
+  "ink_ratio": "0.0841"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "394008",
+  "image_path": "imgs/394008.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "特",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0872"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362942",
+  "image_path": "imgs/362942.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "禄",
+  "source": "mccd",
+  "ink_ratio": "0.1444"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362536",
+  "image_path": "imgs/362536.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "使",
+  "source": "mccd",
+  "ink_ratio": "0.3329"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362559",
+  "image_path": "imgs/362559.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "光",
+  "source": "mccd",
+  "ink_ratio": "0.098"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362556",
+  "image_path": "imgs/362556.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "兄",
+  "source": "mccd",
+  "ink_ratio": "0.2191"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "393980",
+  "image_path": "imgs/393980.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "前",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.246"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362636",
+  "image_path": "imgs/362636.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "外",
+  "source": "mccd",
+  "ink_ratio": "0.3374"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362889",
+  "image_path": "imgs/362889.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "父",
+  "source": "mccd",
+  "ink_ratio": "0.2743"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362757",
+  "image_path": "imgs/362757.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "我",
+  "source": "mccd",
+  "ink_ratio": "0.2841"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362939",
+  "image_path": "imgs/362939.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "祿",
+  "source": "mccd",
+  "ink_ratio": "0.2366"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "363102",
+  "image_path": "imgs/363102.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "首",
+  "source": "mccd",
+  "ink_ratio": "0.1"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "394012",
+  "image_path": "imgs/394012.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "儿",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2061"
+ },
+ {
+  "pair": "颜真卿_行",
+  "img_id": "362779",
+  "image_path": "imgs/362779.png",
+  "calligrapher": "颜真卿",
+  "script": "行",
+  "character": "授",
+  "source": "mccd",
+  "ink_ratio": "0.204"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366827",
+  "image_path": "imgs/366827.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "寇",
+  "source": "mccd",
+  "ink_ratio": "0.1436"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405426",
+  "image_path": "imgs/405426.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "當",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.196"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366983",
+  "image_path": "imgs/366983.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "變",
+  "source": "mccd",
+  "ink_ratio": "0.1884"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377357",
+  "image_path": "imgs/377357.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "而",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1472"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405441",
+  "image_path": "imgs/405441.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "旌",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1788"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405424",
+  "image_path": "imgs/405424.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "影",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.136"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377636",
+  "image_path": "imgs/377636.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "思",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0124"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366965",
+  "image_path": "imgs/366965.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "號",
+  "source": "mccd",
+  "ink_ratio": "0.6368"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377552",
+  "image_path": "imgs/377552.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "寫",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1277"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "367014",
+  "image_path": "imgs/367014.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "銘",
+  "source": "mccd",
+  "ink_ratio": "0.2652"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377597",
+  "image_path": "imgs/377597.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "行",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0897"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377315",
+  "image_path": "imgs/377315.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "收",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.047"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377452",
+  "image_path": "imgs/377452.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "多",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0855"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405508",
+  "image_path": "imgs/405508.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "脅",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1559"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405470",
+  "image_path": "imgs/405470.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "得",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.206"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377427",
+  "image_path": "imgs/377427.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "荘",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0425"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366929",
+  "image_path": "imgs/366929.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "簿",
+  "source": "mccd",
+  "ink_ratio": "0.3971"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377582",
+  "image_path": "imgs/377582.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "數",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0357"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377573",
+  "image_path": "imgs/377573.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "清",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0313"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "367026",
+  "image_path": "imgs/367026.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "霆",
+  "source": "mccd",
+  "ink_ratio": "0.1423"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377717",
+  "image_path": "imgs/377717.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "率",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1768"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405497",
+  "image_path": "imgs/405497.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "彂",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1683"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405463",
+  "image_path": "imgs/405463.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "割",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1566"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405492",
+  "image_path": "imgs/405492.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "篆",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1815"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377775",
+  "image_path": "imgs/377775.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "鼎",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2227"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377433",
+  "image_path": "imgs/377433.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "又",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.091"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "367036",
+  "image_path": "imgs/367036.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "魯",
+  "source": "mccd",
+  "ink_ratio": "0.1986"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366724",
+  "image_path": "imgs/366724.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "九",
+  "source": "mccd",
+  "ink_ratio": "0.2321"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377670",
+  "image_path": "imgs/377670.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "滿",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1412"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377614",
+  "image_path": "imgs/377614.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "館",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2099"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377431",
+  "image_path": "imgs/377431.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "伏",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0113"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366953",
+  "image_path": "imgs/366953.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "荆",
+  "source": "mccd",
+  "ink_ratio": "0.1461"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377421",
+  "image_path": "imgs/377421.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "錄",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2239"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377386",
+  "image_path": "imgs/377386.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "倦",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2496"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366854",
+  "image_path": "imgs/366854.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "愈",
+  "source": "mccd",
+  "ink_ratio": "0.118"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377405",
+  "image_path": "imgs/377405.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "丞",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2245"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377449",
+  "image_path": "imgs/377449.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "散",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0763"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366866",
+  "image_path": "imgs/366866.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "昆",
+  "source": "mccd",
+  "ink_ratio": "0.2475"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "367013",
+  "image_path": "imgs/367013.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "銓",
+  "source": "mccd",
+  "ink_ratio": "0.2127"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377294",
+  "image_path": "imgs/377294.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "卿",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1857"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366799",
+  "image_path": "imgs/366799.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "圖",
+  "source": "mccd",
+  "ink_ratio": "0.3633"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377691",
+  "image_path": "imgs/377691.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "代",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1715"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377380",
+  "image_path": "imgs/377380.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "本",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0251"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377682",
+  "image_path": "imgs/377682.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "况",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0206"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366760",
+  "image_path": "imgs/366760.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "共",
+  "source": "mccd",
+  "ink_ratio": "0.2172"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377523",
+  "image_path": "imgs/377523.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "翁",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.094"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377559",
+  "image_path": "imgs/377559.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "下",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.1537"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377638",
+  "image_path": "imgs/377638.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "舟",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.169"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377737",
+  "image_path": "imgs/377737.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "騎",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.2658"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377352",
+  "image_path": "imgs/377352.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "与",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0912"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377347",
+  "image_path": "imgs/377347.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "次",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0871"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377697",
+  "image_path": "imgs/377697.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "五",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0211"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366765",
+  "image_path": "imgs/366765.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "冀",
+  "source": "mccd",
+  "ink_ratio": "0.1807"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377502",
+  "image_path": "imgs/377502.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "喜",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0994"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405425",
+  "image_path": "imgs/405425.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "屬",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1537"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377286",
+  "image_path": "imgs/377286.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "尊",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.043"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "405461",
+  "image_path": "imgs/405461.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "婆",
+  "source": "hcsu_bei",
+  "ink_ratio": "0.1264"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377621",
+  "image_path": "imgs/377621.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "尽",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.0938"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "377671",
+  "image_path": "imgs/377671.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "重",
+  "source": "hcsu_wild",
+  "ink_ratio": "0.075"
+ },
+ {
+  "pair": "黄庭坚_楷",
+  "img_id": "366978",
+  "image_path": "imgs/366978.png",
+  "calligrapher": "黄庭坚",
+  "script": "楷",
+  "character": "説",
+  "source": "mccd",
+  "ink_ratio": "0.0282"
+ }
+]

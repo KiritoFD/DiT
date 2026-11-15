@@ -1,0 +1,23 @@
+{
+  "step": 1000,
+  "set": "eval200fix",
+  "n": 225,
+  "seed": 0,
+  "cfg": 1.0,
+  "steps": 50,
+  "sampler": "heun",
+  "sde_gamma": 0.0,
+  "g_kind": "std_soft",
+  "g_shape": [
+    225,
+    1,
+    64,
+    64
+  ],
+  "g_sha256": "b28560653d2a9a8ae766058435ea57881d0fc13308f1ee22a7cdbaf910ceecb8",
+  "std_soft_root": "assets/new8_20261115/std_bbox64",
+  "std_soft_sigma": 0.65,
+  "vae_path": "pretrained_models/sd-vae-ft-ema",
+  "vae_scaling_factor": 0.18215,
+  "vae_shift_factor": 0.0
+}

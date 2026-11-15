@@ -1,0 +1,34 @@
+{
+ "tag": "new8_0001000_seen",
+ "checkpoint": "assets/new8_20261115/runs/S4_scratch/checkpoints/0001000.pt",
+ "step": 1000,
+ "disabled_injection_sites": [],
+ "off_sites_this_eval": [],
+ "decoder_override": null,
+ "panel": "assets/new8_20261115/eval/eval_seen.csv",
+ "panel_kind": "eval200fix",
+ "n_png": 225,
+ "content": {
+  "n": 225,
+  "ssim": 0.26662880211101775,
+  "mse": 0.6389788925647736,
+  "lpips": 0.6481091234419081,
+  "ink_iou": 0.054238086022625046,
+  "skel_iou": 0.054238086022625046,
+  "frag": 32.516015288911156,
+  "hole": 0.00989535096807046
+ },
+ "ocr": {
+  "n": 209,
+  "top1": 0.0,
+  "top5": 0.0
+ },
+ "ink": {
+  "width_p50": 2.934,
+  "width_p90": 7.6727,
+  "width_jump": 0.6528,
+  "ink_ratio": 0.0611,
+  "fragment_share": 0.1414
+ },
+ "writer": null
+}

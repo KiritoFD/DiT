@@ -1,0 +1,2 @@
+exp,step,set,code_rev,cfg,steps,sf,eval_csv,n,ssim_mean,ssim_p10,ssim_q1,ssim_med,ssim_q3,ssim_p90,mse_mean,lpips_mean,ink_ssim_mean,ink_iou_mean,skel_iou_mean,frag_ratio,hole_pred,hole_gt,soft_ink_ratio,near_blank_rate,gt_soft_mass,nn_ssim,nn_mean,tgt_spec,cal_enrich,ckpt_sha256
+new8_0005000_seen,5000,eval200fix,unknown,1.0,50,0.18215,assets/new8_20261115/eval/eval_seen.csv,225,0.5012,0.2855,0.4114,0.5145,0.6116,0.6738,0.62247,0.45533,0.39643,0.29935,0.29935,11.4107,0.0584,0.0583,1.3888,0.0000,0.21410,,,,,02f74082faa7d5ff757448998c3227234820988ae3550e2eb2ce72b13d6465e0
