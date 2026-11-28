@@ -1,0 +1,1225 @@
+{
+  "collected_at": "2026-11-28T19:34:19.065839+08:00",
+  "training_3090": {
+    "checked_unix": 1795865668.2454638,
+    "run": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5",
+    "latest": {
+      "step": 55720,
+      "fm": 0.13531461358070374,
+      "grad_norm": 0.34762364625930786,
+      "clipped": false,
+      "steps_per_s": 0.8152597540712216,
+      "lr": [
+        7.073209840747379e-06,
+        7.073209840747379e-06,
+        7.073209840747379e-06
+      ],
+      "peak_GiB": 11.313024044036865,
+      "peak_reserved_GiB": 12.521484375
+    },
+    "target_steps": 60672,
+    "remaining_seconds": 6074.137690804482,
+    "parameter_count": 115679940,
+    "trainable_parameter_count": 115662756,
+    "buffer_elements": 3,
+    "checkpoint": {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0055672.pt",
+      "bytes": 1851285961,
+      "marker": {
+        "sha256": "951e5f3ffdfbc1654db64b6940272ff5248f3e3f1f9f796eb6888c31a420dfe0",
+        "size": 1851285961,
+        "step": 55672,
+        "step_source": "train_steps",
+        "atomic": true
+      }
+    },
+    "evaluation_status": {
+      "checkpoint": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0055000.pt",
+      "phase": "evaluating",
+      "started": 1795864830.8985796,
+      "device": "cpu",
+      "step": 55000
+    },
+    "completion": null,
+    "process": "PID    PPID     SID TT       STAT     ELAPSED COMMAND\n  44285       1   44285 ?        Ssl     05:10:08 /root/miniconda3/envs/flux_klein_clean/bin/python -u -m tools.top8_clean_v5_train.train --spec /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/spec.json --resume /root/Workspace/DiT/assets/top8_merged_v4_20261127/runs/S4_top8_merged_v4/checkpoints/0040672.pt --stop 60672 --run /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5",
+    "gpu": "100 %, 13217 MiB, 24576 MiB",
+    "dataset": {
+      "rows": 124486,
+      "characters": 4067,
+      "groups": {
+        "flux": 11214,
+        "new": 113272
+      },
+      "slots": [
+        {
+          "slot": "宋徽宗/楷",
+          "rows": 1980,
+          "characters": 1071,
+          "groups": {
+            "flux": 673,
+            "new": 1307
+          },
+          "target_fraction": 0.06997411804105132,
+          "eval_observations": 18,
+          "expected_draws_per_image_20k": {
+            "new": 383.7601209780075,
+            "flux": 319.4063753671763
+          }
+        },
+        {
+          "slot": "怀素/草",
+          "rows": 2442,
+          "characters": 1349,
+          "groups": {
+            "flux": 1780,
+            "new": 662
+          },
+          "target_fraction": 0.10204795406363368,
+          "eval_observations": 50,
+          "expected_draws_per_image_20k": {
+            "new": 1104.9542820666559,
+            "flux": 176.11871622667564
+          }
+        },
+        {
+          "slot": "欧阳询/楷",
+          "rows": 18182,
+          "characters": 1891,
+          "groups": {
+            "flux": 1346,
+            "new": 16836
+          },
+          "target_fraction": 0.12541390815883396,
+          "eval_observations": 32,
+          "expected_draws_per_image_20k": {
+            "new": 53.39551518665489,
+            "flux": 286.23441743234616
+          }
+        },
+        {
+          "slot": "王羲之/楷",
+          "rows": 17014,
+          "characters": 1361,
+          "groups": {
+            "flux": 743,
+            "new": 16271
+          },
+          "target_fraction": 0.17224398287028017,
+          "eval_observations": 18,
+          "expected_draws_per_image_20k": {
+            "new": 75.88008537976572,
+            "flux": 712.1581633613737
+          }
+        },
+        {
+          "slot": "王羲之/行",
+          "rows": 12596,
+          "characters": 1302,
+          "groups": {
+            "new": 12596
+          },
+          "target_fraction": 0.1076524892939251,
+          "eval_observations": 0,
+          "expected_draws_per_image_20k": {
+            "new": 87.51679028023126
+          }
+        },
+        {
+          "slot": "米芾/行",
+          "rows": 18366,
+          "characters": 2102,
+          "groups": {
+            "flux": 1887,
+            "new": 16479
+          },
+          "target_fraction": 0.09692988404016042,
+          "eval_observations": 70,
+          "expected_draws_per_image_20k": {
+            "new": 42.16235261847624,
+            "flux": 157.80000199860774
+          }
+        },
+        {
+          "slot": "苏轼/行",
+          "rows": 11253,
+          "characters": 1951,
+          "groups": {
+            "flux": 1912,
+            "new": 9341
+          },
+          "target_fraction": 0.12376566923686785,
+          "eval_observations": 50,
+          "expected_draws_per_image_20k": {
+            "new": 94.9740196006711,
+            "flux": 198.8536275604906
+          }
+        },
+        {
+          "slot": "颜真卿/楷",
+          "rows": 35921,
+          "characters": 2924,
+          "groups": {
+            "flux": 1653,
+            "new": 34268
+          },
+          "target_fraction": 0.10834828062631222,
+          "eval_observations": 46,
+          "expected_draws_per_image_20k": {
+            "new": 22.66372346006204,
+            "flux": 201.35869212585067
+          }
+        },
+        {
+          "slot": "黄庭坚/行",
+          "rows": 6732,
+          "characters": 1548,
+          "groups": {
+            "flux": 1220,
+            "new": 5512
+          },
+          "target_fraction": 0.09362371366893525,
+          "eval_observations": 24,
+          "expected_draws_per_image_20k": {
+            "new": 121.75159281185192,
+            "flux": 235.7475806483353
+          }
+        }
+      ]
+    },
+    "evaluations": [
+      {
+        "phase": "V4",
+        "step": 5000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0005000/complete.json",
+        "metrics": {
+          "ssim": 0.4841552935212165,
+          "mse": 0.892463532090187,
+          "lpips": 0.4583937757462263,
+          "ink_ssim": 0.3680224998877996,
+          "ink_iou": 0.23250536766996854,
+          "skel_iou": 0.01417928345036255,
+          "frag": 1.3697426030408013,
+          "hole": 0.04786271971661127,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.138464349898853,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 7500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0007500/complete.json",
+        "metrics": {
+          "ssim": 0.4867272308375981,
+          "mse": 0.8802377496659756,
+          "lpips": 0.453831417709589,
+          "ink_ssim": 0.3699349494132616,
+          "ink_iou": 0.24111122478097058,
+          "skel_iou": 0.014910301554959576,
+          "frag": 1.9596928661888262,
+          "hole": 0.05771326902797316,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.135289246148358,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 10000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0010000/complete.json",
+        "metrics": {
+          "ssim": 0.49372574283426346,
+          "mse": 0.864530672878027,
+          "lpips": 0.450387110337615,
+          "ink_ssim": 0.3761437571904823,
+          "ink_iou": 0.24467027238060104,
+          "skel_iou": 0.015424029786753729,
+          "frag": 1.4658682285467943,
+          "hole": 0.04596452839969725,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.1030472574790549,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 12500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0012500/complete.json",
+        "metrics": {
+          "ssim": 0.49605094987579745,
+          "mse": 0.8560055713355541,
+          "lpips": 0.4481581475585699,
+          "ink_ssim": 0.37845683812976566,
+          "ink_iou": 0.247728627371459,
+          "skel_iou": 0.01647938021154411,
+          "frag": 1.7291600324064718,
+          "hole": 0.046862383864946046,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.089874799633631,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 15000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0015000/complete.json",
+        "metrics": {
+          "ssim": 0.49902829870796894,
+          "mse": 0.8442491678148508,
+          "lpips": 0.44576245680451393,
+          "ink_ssim": 0.3790637891282379,
+          "ink_iou": 0.25163514560332056,
+          "skel_iou": 0.017017852483992298,
+          "frag": 1.7644952752011454,
+          "hole": 0.04762317905829952,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.082876380960002,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 17500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0017500/complete.json",
+        "metrics": {
+          "ssim": 0.4974683149541881,
+          "mse": 0.8424294029176235,
+          "lpips": 0.44901611596345903,
+          "ink_ssim": 0.38001758965720384,
+          "ink_iou": 0.2500648773208821,
+          "skel_iou": 0.017031787625583543,
+          "frag": 2.6661621065853534,
+          "hole": 0.042186429085436995,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0763904475629547,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 20000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0020000/complete.json",
+        "metrics": {
+          "ssim": 0.4981684780107746,
+          "mse": 0.8369231072068214,
+          "lpips": 0.44822614893317225,
+          "ink_ssim": 0.3804373385778772,
+          "ink_iou": 0.25290885557704074,
+          "skel_iou": 0.01812885099054664,
+          "frag": 2.3488217491849923,
+          "hole": 0.04445915440874237,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0748136957746635,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 22500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0022500/complete.json",
+        "metrics": {
+          "ssim": 0.5036012400621396,
+          "mse": 0.8230207961797714,
+          "lpips": 0.444567988216877,
+          "ink_ssim": 0.38274682579182695,
+          "ink_iou": 0.2528261354227461,
+          "skel_iou": 0.01818838815187483,
+          "frag": 2.483721560192552,
+          "hole": 0.04695731914794466,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0354383203938127,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 25000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0025000/complete.json",
+        "metrics": {
+          "ssim": 0.5038918471161314,
+          "mse": 0.8155697881430387,
+          "lpips": 0.4448206262290478,
+          "ink_ssim": 0.38466502054415636,
+          "ink_iou": 0.25610197204119073,
+          "skel_iou": 0.019083984622483147,
+          "frag": 2.7682158946980246,
+          "hole": 0.04863474157518912,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.028368936544921,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 27500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0027500/complete.json",
+        "metrics": {
+          "ssim": 0.5022344887994875,
+          "mse": 0.8150330254435539,
+          "lpips": 0.44617792703211306,
+          "ink_ssim": 0.3857441353420613,
+          "ink_iou": 0.2577652589312683,
+          "skel_iou": 0.019182977071757375,
+          "frag": 3.752704650561675,
+          "hole": 0.04775085080638111,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0370438179004458,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 30000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0030000/complete.json",
+        "metrics": {
+          "ssim": 0.5056104491448826,
+          "mse": 0.8097184929996729,
+          "lpips": 0.4449423712491989,
+          "ink_ssim": 0.3885829413575192,
+          "ink_iou": 0.25687762266865827,
+          "skel_iou": 0.019245850680946974,
+          "frag": 4.351841001270099,
+          "hole": 0.040211738862426266,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0198109133533675,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 32500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0032500/complete.json",
+        "metrics": {
+          "ssim": 0.5068615469431382,
+          "mse": 0.8088303542882204,
+          "lpips": 0.44291378639638423,
+          "ink_ssim": 0.38921837513594326,
+          "ink_iou": 0.2597878086771419,
+          "skel_iou": 0.019752210701422232,
+          "frag": 3.2300377762342727,
+          "hole": 0.04731061485170196,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0258811523785938,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 35000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0035000/complete.json",
+        "metrics": {
+          "ssim": 0.509192224172526,
+          "mse": 0.7985216888040304,
+          "lpips": 0.4433367520570755,
+          "ink_ssim": 0.39022472565683763,
+          "ink_iou": 0.2600116561403458,
+          "skel_iou": 0.019722510985389078,
+          "frag": 4.894789612936717,
+          "hole": 0.044157747296737104,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0026484168210532,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 37500,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0037500/complete.json",
+        "metrics": {
+          "ssim": 0.5082061500493308,
+          "mse": 0.797325202897191,
+          "lpips": 0.4443879109621048,
+          "ink_ssim": 0.3897532670275018,
+          "ink_iou": 0.2600596064006643,
+          "skel_iou": 0.020119082851020792,
+          "frag": 4.831126621060936,
+          "hole": 0.04457095089736183,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0019750231559144,
+          "near_blank_rate": 0.01,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 40000,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0040000/complete.json",
+        "metrics": {
+          "ssim": 0.5077278325378937,
+          "mse": 0.7879889962077141,
+          "lpips": 0.4433197820931673,
+          "ink_ssim": 0.3891730026180574,
+          "ink_iou": 0.26535832679161936,
+          "skel_iou": 0.019027896342047323,
+          "frag": 4.062728036541575,
+          "hole": 0.04444829320373014,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.003012237354859,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V4",
+        "step": 40672,
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0040672/complete.json",
+        "metrics": {
+          "ssim": 0.509224748409054,
+          "mse": 0.7885535012930631,
+          "lpips": 0.44308417208492756,
+          "ink_ssim": 0.39006904815590226,
+          "ink_iou": 0.2645675656683227,
+          "skel_iou": 0.018747200055739932,
+          "frag": 3.813923025193992,
+          "hole": 0.04513684681592164,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.000157614624889,
+          "near_blank_rate": 0.01,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 40772,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0040772/complete.json",
+        "metrics": {
+          "ssim": 0.5090948432348938,
+          "mse": 0.7934610249847174,
+          "lpips": 0.44251709535717965,
+          "ink_ssim": 0.38970736991138544,
+          "ink_iou": 0.2641911388469246,
+          "skel_iou": 0.01845017245271371,
+          "frag": 3.0210820288835563,
+          "hole": 0.044403616539284346,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.010235058279128,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 42500,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0042500/complete.json",
+        "metrics": {
+          "ssim": 0.5119488653907232,
+          "mse": 0.8029267757385969,
+          "lpips": 0.4372860863804817,
+          "ink_ssim": 0.390521124747628,
+          "ink_iou": 0.2596292027649993,
+          "skel_iou": 0.015121898458885738,
+          "frag": 1.2802116757713555,
+          "hole": 0.04279915317352203,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0160973199176357,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 43172,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0043172/complete.json",
+        "metrics": {
+          "ssim": 0.5130447141843522,
+          "mse": 0.8010196619480848,
+          "lpips": 0.43609289564192294,
+          "ink_ssim": 0.39175110797098356,
+          "ink_iou": 0.2596768791079945,
+          "skel_iou": 0.015592636864385959,
+          "frag": 1.2267495734228353,
+          "hole": 0.04473879000102585,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0128668717494302,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 45672,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0045672/complete.json",
+        "metrics": {
+          "ssim": 0.5147656523093869,
+          "mse": 0.797784688770771,
+          "lpips": 0.4354676529020071,
+          "ink_ssim": 0.39221974901926154,
+          "ink_iou": 0.2571243527886545,
+          "skel_iou": 0.015283741894487047,
+          "frag": 1.2414515063305833,
+          "hole": 0.05054935401800131,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9992677465051885,
+          "near_blank_rate": 0.0,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 47500,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0047500/complete.json",
+        "metrics": {
+          "ssim": 0.515693443284622,
+          "mse": 0.7925380437076092,
+          "lpips": 0.43454337991774084,
+          "ink_ssim": 0.395119797053739,
+          "ink_iou": 0.2619947493502451,
+          "skel_iou": 0.015776521229888606,
+          "frag": 1.2191033454963858,
+          "hole": 0.04643594762735626,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0038915412731015,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 50000,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0050000/complete.json",
+        "metrics": {
+          "ssim": 0.5161293394040442,
+          "mse": 0.7876830024272203,
+          "lpips": 0.43351318389177323,
+          "ink_ssim": 0.39656906750922594,
+          "ink_iou": 0.2665263969313706,
+          "skel_iou": 0.01568783158868866,
+          "frag": 1.1733606903111915,
+          "hole": 0.047474592038682505,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.0139903621154867,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 50672,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0050672/complete.json",
+        "metrics": {
+          "ssim": 0.5168033747389849,
+          "mse": 0.7848548501729965,
+          "lpips": 0.4327400066703558,
+          "ink_ssim": 0.39644946967639155,
+          "ink_iou": 0.26942328215121586,
+          "skel_iou": 0.015778615763920856,
+          "frag": 1.1584701432556948,
+          "hole": 0.04635390236094681,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.015419809061086,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 52500,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0052500/complete.json",
+        "metrics": {
+          "ssim": 0.518912179061649,
+          "mse": 0.7754840006679297,
+          "lpips": 0.43128734432160853,
+          "ink_ssim": 0.397970838461692,
+          "ink_iou": 0.2719477846275303,
+          "skel_iou": 0.0163917864192795,
+          "frag": 1.1942353099415324,
+          "hole": 0.048132257326859856,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 1.003238463077074,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      }
+    ],
+    "pixel_audit": {
+      "eval_gt": {
+        "n": 200,
+        "sizes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "non_endpoint_fraction_mean": 0.35714012145996094,
+        "unique_gray_values_median": 255.0
+      },
+      "sampled_train_new": {
+        "n": 95,
+        "sizes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "non_endpoint_fraction_mean": 0.0,
+        "unique_gray_values_median": 2.0
+      },
+      "sampled_latest_generated": {
+        "n": 100,
+        "sizes": [
+          [
+            256,
+            256
+          ]
+        ],
+        "non_endpoint_fraction_mean": 0.8538346862792969,
+        "unique_gray_values_median": 250.0
+      }
+    },
+    "diagnostics": {
+      "v4_40000": {
+        "legacy_writer_leakage": false,
+        "disabled_matches_source_null": true,
+        "swap_rms": 0.3012271821498871,
+        "null_gap": 0.28210943937301636,
+        "output_rms": 1.2063487768173218,
+        "layers": [
+          {
+            "parameter_spatial_variance": 0.00038874847814440727,
+            "base_rms": 0.9226543307304382,
+            "delta_rms": 0.43391817808151245,
+            "spatial_variance": 0.0975193977355957,
+            "shared_energy": 0.09086082875728607
+          },
+          {
+            "parameter_spatial_variance": 0.00047512230230495334,
+            "base_rms": 1.8238625526428223,
+            "delta_rms": 0.7326627969741821,
+            "spatial_variance": 0.3681274354457855,
+            "shared_energy": 0.17010536789894104
+          },
+          {
+            "parameter_spatial_variance": 0.0016143666580319405,
+            "base_rms": 2.4524638652801514,
+            "delta_rms": 1.6648130416870117,
+            "spatial_variance": 1.1881051063537598,
+            "shared_energy": 1.6020616292953491
+          }
+        ],
+        "tokens_effective_rank": 1.0010517835617065,
+        "tokens_off_diagonal_cosine": 0.9999041557312012,
+        "gradient": {
+          "style_representation": 0.018887773156166077,
+          "style_injections": 0.07709264755249023,
+          "backbone": 0.32100909948349
+        }
+      },
+      "v5_50672": {
+        "legacy_writer_leakage": false,
+        "disabled_matches_source_null": true,
+        "swap_rms": 0.3924229145050049,
+        "null_gap": 0.3589269816875458,
+        "output_rms": 1.2524816989898682,
+        "layers": [
+          {
+            "parameter_spatial_variance": 0.0004779652808792889,
+            "base_rms": 0.9514015316963196,
+            "delta_rms": 0.4525390863418579,
+            "spatial_variance": 0.11894088983535767,
+            "shared_energy": 0.08596690744161606
+          },
+          {
+            "parameter_spatial_variance": 0.0004790682578459382,
+            "base_rms": 1.8656433820724487,
+            "delta_rms": 0.7302163243293762,
+            "spatial_variance": 0.3812357187271118,
+            "shared_energy": 0.15346933901309967
+          },
+          {
+            "parameter_spatial_variance": 0.0014626915799453855,
+            "base_rms": 2.61128568649292,
+            "delta_rms": 1.5768256187438965,
+            "spatial_variance": 1.1160473823547363,
+            "shared_energy": 1.3877699375152588
+          }
+        ],
+        "tokens_effective_rank": 1.0010218620300293,
+        "tokens_off_diagonal_cosine": 0.9999041557312012,
+        "gradient": {
+          "style_representation": 0.008375352248549461,
+          "style_injections": 0.0677722916007042,
+          "backbone": 0.3225976824760437
+        }
+      }
+    },
+    "source_sha256": {
+      "src/unet/model.py": "2e1173b5c43650c3b13d98b27f53e1847cf39ed58ba5bdc6041418fae1ea95e5",
+      "src/unet/style/interface.py": "b6d02f6fc3259bee6837a65ed30df12c1ab255e72eabf35987e4c872d5c36492",
+      "src/unet/style/representations.py": "8520bc08856699e68a258b0b2e8d86275fbded4bc668b8a0a642f486eab0c423",
+      "src/unet/style/injections.py": "0ada350bf83f46144c60e62c7f4a016442298b442a079dd185abe20f2a440b68",
+      "src/unet/style/diagnostics.py": "40eb4fc6d03dd9a50204f523a19b278b5f83742175ca548211e8ec6da08531bb",
+      "tools/style_matrix/runtime/common.py": "94c3f468580de98709be95c344ee934ca18c33a46120e737a64f4a9ffcebf6c9",
+      "tools/style_matrix/runtime/train.py": "478f56b435f3cb5a7346d977eca1bc4ef2fa6d2098b21c70891d72a35869f1be",
+      "src/unet/io.py": "d6099acd2e716f03696295972c28225ddc29093566e0c5cf0921b81796c96bba",
+      "tools/fid_compare/kid_check.py": "b7a11614305e9386405bdbbe4b61ca451ada4ce41261e3c13c1134f50e0cbda3"
+    }
+  },
+  "cleaning_4090": {
+    "checked_unix": 1795865654.8981385,
+    "root": "/root/Workspace/DiT_clean_v5_20261128",
+    "status": {
+      "state": "running",
+      "completed": 27112,
+      "total": 124486,
+      "last_batch_seconds": 4.1560863389167935,
+      "images_per_second": 1.934976083336895,
+      "remaining_hours": 13.978639615373478,
+      "inference_images_per_second": 1.9351900510883908,
+      "peak_allocated_GiB": 9.315526485443115,
+      "peak_reserved_GiB": 10.583984375,
+      "batch": 8,
+      "compile_mode": "regional",
+      "prefetch_batches": 8,
+      "eta_basis": "wall clock of saved and journaled images",
+      "updated": 1795865653.1197078
+    },
+    "done": null,
+    "config": {
+      "batch": 8,
+      "vae_slicing": true,
+      "compile_mode": "regional"
+    },
+    "process": "PID    PPID     SID TT       STAT     ELAPSED COMMAND\n1808737 1803883 1803883 ?        Rl      03:01:01 /root/Workspace/DiT_clean_v5_20261128/venv/bin/python -u /root/Workspace/DiT_clean_v5_20261128/tools/worker.py --root /root/Workspace/DiT_clean_v5_20261128 --config /root/Workspace/DiT_clean_v5_20261128/setup/performance/selected.json",
+    "gpu": "100 %, 13145 MiB, 24564 MiB"
+  },
+  "distribution_diagnostics": {
+    "protocol.json": {
+      "implementation": "clean-fid",
+      "mode": "clean",
+      "feature_dimension": 2048,
+      "extractor": "inception-2015-12-05.pt",
+      "weights_sha256": "f58cb9b6ec323ed63459aa4fb441fe750cfe39fafad6da5cb504a16f19e958f4",
+      "fid_computation": "exact empirical FID via low-rank SVD of centered features; covariance ddof=1; no PCA",
+      "generated_resolution": 256,
+      "feature_batch": 8,
+      "feature_device": "cuda",
+      "memory_fraction": 0.2,
+      "n_all": 200,
+      "n_allowed": 154,
+      "allowed_slots": [
+        [
+          "宋徽宗",
+          "楷"
+        ],
+        [
+          "怀素",
+          "草"
+        ],
+        [
+          "欧阳询",
+          "楷"
+        ],
+        [
+          "王羲之",
+          "楷"
+        ],
+        [
+          "王羲之",
+          "行"
+        ],
+        [
+          "米芾",
+          "行"
+        ],
+        [
+          "苏轼",
+          "行"
+        ],
+        [
+          "颜真卿",
+          "楷"
+        ],
+        [
+          "黄庭坚",
+          "行"
+        ]
+      ],
+      "missing_allowed_eval_slots": [
+        [
+          "王羲之",
+          "行"
+        ]
+      ],
+      "comparison": "Same ordered sample IDs and image paths; one fixed GT reference; per-image EMA CPU incremental PNG for every checkpoint",
+      "caveat": "Small-sample FID; fixed eval200 used for allocation tuning, not independent final test"
+    },
+    "results.json": [
+      {
+        "phase": "V4",
+        "step": 10000,
+        "new_phase_steps": null,
+        "fid_200": 198.18946582126975,
+        "fid_allowed_154": 216.50425028418277,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.49372574283426346,
+        "lpips": 0.450387110337615,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0010000",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "V4",
+        "step": 20000,
+        "new_phase_steps": null,
+        "fid_200": 207.72857286226008,
+        "fid_allowed_154": 223.33325466531693,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.4981684780107746,
+        "lpips": 0.44822614893317225,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0020000",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "V4",
+        "step": 30000,
+        "new_phase_steps": null,
+        "fid_200": 210.54652122518934,
+        "fid_allowed_154": 220.4060194306982,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.5056104491448826,
+        "lpips": 0.4449423712491989,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0030000",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "V4",
+        "step": 40672,
+        "new_phase_steps": null,
+        "fid_200": 206.10567572172747,
+        "fid_allowed_154": 216.77998763687657,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.509224748409054,
+        "lpips": 0.44308417208492756,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/cpu_eval/0040672",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "clean_V5",
+        "step": 43172,
+        "new_phase_steps": 2500,
+        "fid_200": 211.19892127822663,
+        "fid_allowed_154": 218.70442799373427,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.5130447141843522,
+        "lpips": 0.43609289564192294,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0043172",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "clean_V5",
+        "step": 45672,
+        "new_phase_steps": 5000,
+        "fid_200": 214.8214791137954,
+        "fid_allowed_154": 223.05541155138886,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.5147656523093869,
+        "lpips": 0.4354676529020071,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0045672",
+        "gpu_peak_GiB": 0.08944559097290039
+      },
+      {
+        "phase": "clean_V5",
+        "step": 52500,
+        "new_phase_steps": 11828,
+        "fid_200": 210.76240889209768,
+        "fid_allowed_154": 218.93871982013184,
+        "n": 200,
+        "n_allowed": 154,
+        "ssim": 0.518912179061649,
+        "lpips": 0.43128734432160853,
+        "image_source": "per-image CPU incremental PNG",
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0052500",
+        "gpu_peak_GiB": 0.19760990142822266
+      }
+    ],
+    "kid_results.json": {
+      "protocol": {
+        "estimator": "unbiased polynomial-kernel MMD^2",
+        "degree": 3,
+        "gamma": 1.0,
+        "coef0": 1.0,
+        "feature_dim": 2048,
+        "eval_reference": "fixed 200-image GT; used for V5 allocation tuning",
+        "train_reference": "random 4096 training images; fit diagnostic only"
+      },
+      "results": [
+        {
+          "phase": "V4",
+          "step": 10000,
+          "kid_gt200": 0.15480494499206543,
+          "kid_gt200_ci95": [
+            0.14022691547870636,
+            0.17859694361686707
+          ],
+          "kid_real4096_train_diagnostic": 0.019079208374023438,
+          "fid_train4096_diagnostic": 82.04584510006066
+        },
+        {
+          "phase": "V4",
+          "step": 20000,
+          "kid_gt200": 0.1697559356689453,
+          "kid_gt200_ci95": [
+            0.15307241678237915,
+            0.19333571195602417
+          ],
+          "kid_real4096_train_diagnostic": 0.02666759490966797,
+          "fid_train4096_diagnostic": 87.99967565513788
+        },
+        {
+          "phase": "V4",
+          "step": 30000,
+          "kid_gt200": 0.17145299911499023,
+          "kid_gt200_ci95": [
+            0.15533222258090973,
+            0.19609186053276062
+          ],
+          "kid_real4096_train_diagnostic": 0.036365509033203125,
+          "fid_train4096_diagnostic": 96.03969162426637
+        },
+        {
+          "phase": "V4",
+          "step": 40672,
+          "kid_gt200": 0.1632983684539795,
+          "kid_gt200_ci95": [
+            0.14722631871700287,
+            0.18920055031776428
+          ],
+          "kid_real4096_train_diagnostic": 0.039507389068603516,
+          "fid_train4096_diagnostic": 98.50992599855306
+        },
+        {
+          "phase": "clean_V5",
+          "step": 43172,
+          "kid_gt200": 0.17316389083862305,
+          "kid_gt200_ci95": [
+            0.15666818618774414,
+            0.19944053888320923
+          ],
+          "kid_real4096_train_diagnostic": 0.03469347953796387,
+          "fid_train4096_diagnostic": 89.88965281098865
+        },
+        {
+          "phase": "clean_V5",
+          "step": 45672,
+          "kid_gt200": 0.1762697696685791,
+          "kid_gt200_ci95": [
+            0.15888692438602448,
+            0.20404252409934998
+          ],
+          "kid_real4096_train_diagnostic": 0.03226280212402344,
+          "fid_train4096_diagnostic": 88.7287031822101
+        },
+        {
+          "phase": "clean_V5",
+          "step": 52500,
+          "kid_gt200": 0.170454740524292,
+          "kid_gt200_ci95": [
+            0.1539355218410492,
+            0.19685876369476318
+          ],
+          "kid_real4096_train_diagnostic": 0.031035423278808594,
+          "fid_train4096_diagnostic": 89.16472937203935
+        }
+      ],
+      "permutation_check": {
+        "gt_vs_same": -0.004000186920166016,
+        "gt_vs_permuted": -0.004000425338745117,
+        "row_permutation_abs_delta": 2.384185791015625e-07
+      }
+    },
+    "kid_stratified.json": {
+      "sizes": {
+        "train_real_only": 3773,
+        "train_flux_only": 323
+      },
+      "results": [
+        {
+          "phase": "V4",
+          "step": 10000,
+          "kid_train_real_only": 0.020069360733032227,
+          "kid_train_flux_only": 0.011558294296264648
+        },
+        {
+          "phase": "V4",
+          "step": 20000,
+          "kid_train_real_only": 0.027463912963867188,
+          "kid_train_flux_only": 0.0214083194732666
+        },
+        {
+          "phase": "V4",
+          "step": 30000,
+          "kid_train_real_only": 0.03725838661193848,
+          "kid_train_flux_only": 0.02998805046081543
+        },
+        {
+          "phase": "V4",
+          "step": 40672,
+          "kid_train_real_only": 0.04035758972167969,
+          "kid_train_flux_only": 0.03362679481506348
+        },
+        {
+          "phase": "clean_V5",
+          "step": 43172,
+          "kid_train_real_only": 0.03563570976257324,
+          "kid_train_flux_only": 0.027735233306884766
+        },
+        {
+          "phase": "clean_V5",
+          "step": 45672,
+          "kid_train_real_only": 0.0331120491027832,
+          "kid_train_flux_only": 0.026384592056274414
+        },
+        {
+          "phase": "clean_V5",
+          "step": 52500,
+          "kid_train_real_only": 0.031894683837890625,
+          "kid_train_flux_only": 0.025044918060302734
+        }
+      ]
+    }
+  }
+}
