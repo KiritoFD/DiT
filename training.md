@@ -1,3 +1,9 @@
+2026-11-29 01:1x（**✅ 3090 V5 清洗数据续训完成；4090 Klein 清洗 53.2%**）：
+- **V5 `S4_top8_clean_v5` 正常跑完 60,672/60,672**（resume V4@40,672 +20k，LR restart 峰值 3e-5），completion.json：checkpoint 0060672.pt，sha256=0a81aced…ce1377，全程 24,532s（6.8h，0.815 steps/s），stopped=false 非中断完成，完成时间 ≈11-28 21:15。
+- 终点 eval200fix（CPU EMA，n=200，灰度 GT）：ssim 0.5211 / lpips 0.4304 / mse 0.769 / ink_ssim 0.3994 / ink_iou 0.2718 / skel_iou 0.0171 / frag 1.17 —— 相比 V4 终点 40,672（ssim 0.5092 / lpips 0.4431）继续小幅改善。**eval200 已参与配比调参，仅为训练诊断口径**；60,672 的 FID/KID 待增量重算（Inception 特征有缓存）。
+- 3090 GPU 已空闲（0%，15MiB）；V4/V5 两个 cpu_eval_watch 仍在挂机。
+- 4090 Klein 清洗运行中：**66,192/124,486（53.2%）**，1.927 img/s，剩余 8.40h，**ETA ≈ 11-29 09:38**（01:13:57 +0800 快照）。DONE.json 未写；峰值 9.32/10.58 GiB，regional compile 正常。
+
 2026-11-19 00:1x（**✅ Klein 后训练 P0–P5 队列全部完成**，96 GPU1，总用时 ≈9.2h 纯计算）：
 - P1 pt_A 2.9h → P2 pt_A0 2.9h → P3 pt_B 2.3h（0.61 steps/s，图像分支 −37%）→ P4 Enhancer 1.5h
   → P5 评测。**11-17 03:02 P5 途中 pod 再次重启杀掉 tmux**（P5 产物已落盘但 marker 未写）；

@@ -1,5 +1,8 @@
 # Checkpoint登记
 
+2026-11-29 01:1x（**3090 V5 终点 checkpoint 登记**）：
+- **`S4_top8_clean_v5` 0060672.pt**（3090，`assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/`）：sha256=0a81acedd4dce1e8ff53e08fc6b2180022fb8c60bb6f771f52d2e71f66ce1377，`.pt.done` 原子标记；resume 链 = `S4_top8_merged_v4`@40,672（076a024b…197f）+ 20k 清洗数据续训（identity 绑定 V4）。终点 eval200fix ssim 0.5211 / lpips 0.4304。磁盘共 16 个边界 ckpt（每 2.5k 一个），**60,672 为当前该线最优权重**；3090 GPU 已空闲。
+
 2026-11-17 01:45（**96 new8 线 checkpoint 台账更新 + 后训练 fork 登记**）：
 - **`S4_binary_scratch`**（binary 数据线，96）：止于 32,564（graceful），磁盘保留 0030000/0032500/
   0032564 及更早边界（根盘 116G 暂不挪）；**0030000.pt sha256=65858ef0…34bbf5a（step 30000，EMA）

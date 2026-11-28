@@ -1,48 +1,77 @@
 {
-  "collected_at": "2026-11-28T19:34:19.065839+08:00",
+  "collected_at": "2026-11-29T01:15:28.882479+08:00",
   "training_3090": {
-    "checked_unix": 1795865668.2454638,
+    "checked_unix": 1795886144.6621015,
     "run": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5",
     "latest": {
-      "step": 55720,
-      "fm": 0.13531461358070374,
-      "grad_norm": 0.34762364625930786,
+      "step": 60670,
+      "fm": 0.13297586143016815,
+      "grad_norm": 0.32619354128837585,
       "clipped": false,
-      "steps_per_s": 0.8152597540712216,
+      "steps_per_s": 0.8160843930284138,
       "lr": [
-        7.073209840747379e-06,
-        7.073209840747379e-06,
-        7.073209840747379e-06
+        3.0000007008003073e-06,
+        3.0000007008003073e-06,
+        3.0000007008003073e-06
       ],
       "peak_GiB": 11.313024044036865,
       "peak_reserved_GiB": 12.521484375
     },
     "target_steps": 60672,
-    "remaining_seconds": 6074.137690804482,
+    "remaining_seconds": 2.450726931044698,
     "parameter_count": 115679940,
     "trainable_parameter_count": 115662756,
     "buffer_elements": 3,
     "checkpoint": {
-      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0055672.pt",
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0060672.pt",
       "bytes": 1851285961,
       "marker": {
-        "sha256": "951e5f3ffdfbc1654db64b6940272ff5248f3e3f1f9f796eb6888c31a420dfe0",
+        "sha256": "0a81acedd4dce1e8ff53e08fc6b2180022fb8c60bb6f771f52d2e71f66ce1377",
         "size": 1851285961,
-        "step": 55672,
+        "step": 60672,
         "step_source": "train_steps",
         "atomic": true
       }
     },
     "evaluation_status": {
-      "checkpoint": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0055000.pt",
-      "phase": "evaluating",
-      "started": 1795864830.8985796,
+      "checkpoint": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0060672.pt",
+      "phase": "complete",
+      "started": 1795872689.8212233,
       "device": "cpu",
-      "step": 55000
+      "step": 60672,
+      "seconds": 1723.777424812317,
+      "result": {
+        "eval200fix": {
+          "ssim": 0.5211063703705243,
+          "mse": 0.7690115730464459,
+          "lpips": 0.43036903254687786,
+          "ink_ssim": 0.39943698733574307,
+          "ink_iou": 0.2717840372658068,
+          "skel_iou": 0.01708764374721816,
+          "frag": 1.1720110980312266,
+          "hole": 0.042465401411534404,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9840916229376805,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      }
     },
-    "completion": null,
-    "process": "PID    PPID     SID TT       STAT     ELAPSED COMMAND\n  44285       1   44285 ?        Ssl     05:10:08 /root/miniconda3/envs/flux_klein_clean/bin/python -u -m tools.top8_clean_v5_train.train --spec /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/spec.json --resume /root/Workspace/DiT/assets/top8_merged_v4_20261127/runs/S4_top8_merged_v4/checkpoints/0040672.pt --stop 60672 --run /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5",
-    "gpu": "100 %, 13217 MiB, 24576 MiB",
+    "completion": {
+      "step": 60672,
+      "requested": 60672,
+      "stopped": false,
+      "checkpoint": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/0060672.pt",
+      "checkpoint_sha256": "0a81acedd4dce1e8ff53e08fc6b2180022fb8c60bb6f771f52d2e71f66ce1377",
+      "seconds": 24531.915449389024
+    },
+    "process": "44839 flock -n /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/worker.lock env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 nice -n 19 ionice -c 3 taskset -c 0-9,14-19,20-29,34-39 /root/miniconda3/envs/s4_cpu_eval/bin/python -u -m tools.cpu_eval_watch --run /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5 --csv /root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv --out /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval\n44840 /root/miniconda3/envs/s4_cpu_eval/bin/python -u -m tools.cpu_eval_watch --run /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5 --csv /root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv --out /root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval",
+    "gpu": "0 %, 15 MiB, 24576 MiB",
     "dataset": {
       "rows": 124486,
       "characters": 4067,
@@ -762,6 +791,126 @@
           "tgt_spec": null,
           "cal_enrich": null
         }
+      },
+      {
+        "phase": "V5",
+        "step": 55000,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0055000/complete.json",
+        "metrics": {
+          "ssim": 0.5188758968385071,
+          "mse": 0.7785084076225758,
+          "lpips": 0.4321856862306595,
+          "ink_ssim": 0.3974810336780139,
+          "ink_iou": 0.2672501115783458,
+          "skel_iou": 0.016226172179356964,
+          "frag": 1.21571784848183,
+          "hole": 0.04261863089861015,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9911442366573116,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 55672,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0055672/complete.json",
+        "metrics": {
+          "ssim": 0.5192478658122642,
+          "mse": 0.7774394150078296,
+          "lpips": 0.4318999543786049,
+          "ink_ssim": 0.3970732129728083,
+          "ink_iou": 0.2665244735435901,
+          "skel_iou": 0.016308065142419878,
+          "frag": 1.187052634382251,
+          "hole": 0.04249449431300559,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9859899727637833,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 57500,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0057500/complete.json",
+        "metrics": {
+          "ssim": 0.5201690799257377,
+          "mse": 0.7730332653224469,
+          "lpips": 0.4312007462233305,
+          "ink_ssim": 0.398774790394288,
+          "ink_iou": 0.2696330250209862,
+          "skel_iou": 0.016629399696314766,
+          "frag": 1.229533920535334,
+          "hole": 0.040869648577271045,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9841802439467312,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 60000,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0060000/complete.json",
+        "metrics": {
+          "ssim": 0.5215583370259881,
+          "mse": 0.7673078973591327,
+          "lpips": 0.430050635561347,
+          "ink_ssim": 0.40010044909104403,
+          "ink_iou": 0.27206446207853324,
+          "skel_iou": 0.01726955694072908,
+          "frag": 1.1476514123789032,
+          "hole": 0.041547526756511764,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9817650137890882,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
+      },
+      {
+        "phase": "V5",
+        "step": 60672,
+        "source": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/cpu_eval/0060672/complete.json",
+        "metrics": {
+          "ssim": 0.5211063703705243,
+          "mse": 0.7690115730464459,
+          "lpips": 0.43036903254687786,
+          "ink_ssim": 0.39943698733574307,
+          "ink_iou": 0.2717840372658068,
+          "skel_iou": 0.01708764374721816,
+          "frag": 1.1720110980312266,
+          "hole": 0.042465401411534404,
+          "hole_gt": 0.05889988477448943,
+          "soft_ink_ratio": 0.9840916229376805,
+          "near_blank_rate": 0.005,
+          "gt_soft_mass": 0.228642265368253,
+          "n": 200,
+          "nn_ssim": null,
+          "nn_mean": null,
+          "tgt_spec": null,
+          "cal_enrich": null
+        }
       }
     ],
     "pixel_audit": {
@@ -795,8 +944,8 @@
             256
           ]
         ],
-        "non_endpoint_fraction_mean": 0.8538346862792969,
-        "unique_gray_values_median": 250.0
+        "non_endpoint_fraction_mean": 0.859718017578125,
+        "unique_gray_values_median": 249.0
       }
     },
     "diagnostics": {
@@ -888,23 +1037,23 @@
     }
   },
   "cleaning_4090": {
-    "checked_unix": 1795865654.8981385,
+    "checked_unix": 1795886132.3420017,
     "root": "/root/Workspace/DiT_clean_v5_20261128",
     "status": {
       "state": "running",
-      "completed": 27112,
+      "completed": 66424,
       "total": 124486,
-      "last_batch_seconds": 4.1560863389167935,
-      "images_per_second": 1.934976083336895,
-      "remaining_hours": 13.978639615373478,
-      "inference_images_per_second": 1.9351900510883908,
+      "last_batch_seconds": 4.164816529955715,
+      "images_per_second": 1.9260470886906995,
+      "remaining_hours": 8.373800115290615,
+      "inference_images_per_second": 1.9267063066439107,
       "peak_allocated_GiB": 9.315526485443115,
       "peak_reserved_GiB": 10.583984375,
       "batch": 8,
       "compile_mode": "regional",
       "prefetch_batches": 8,
       "eta_basis": "wall clock of saved and journaled images",
-      "updated": 1795865653.1197078
+      "updated": 1795886132.2679205
     },
     "done": null,
     "config": {
@@ -912,8 +1061,8 @@
       "vae_slicing": true,
       "compile_mode": "regional"
     },
-    "process": "PID    PPID     SID TT       STAT     ELAPSED COMMAND\n1808737 1803883 1803883 ?        Rl      03:01:01 /root/Workspace/DiT_clean_v5_20261128/venv/bin/python -u /root/Workspace/DiT_clean_v5_20261128/tools/worker.py --root /root/Workspace/DiT_clean_v5_20261128 --config /root/Workspace/DiT_clean_v5_20261128/setup/performance/selected.json",
-    "gpu": "100 %, 13145 MiB, 24564 MiB"
+    "process": "1808737 /root/Workspace/DiT_clean_v5_20261128/venv/bin/python -u /root/Workspace/DiT_clean_v5_20261128/tools/worker.py --root /root/Workspace/DiT_clean_v5_20261128 --config /root/Workspace/DiT_clean_v5_20261128/setup/performance/selected.json",
+    "gpu": "55 %, 13145 MiB, 24564 MiB"
   },
   "distribution_diagnostics": {
     "protocol.json": {

@@ -63,7 +63,8 @@ payload=dict(checked_unix=time.time(),run=str(run),latest=last,target_steps=6067
  buffer_elements=sum(buffer.numel() for buffer in model.buffers()),
  checkpoint=dict(path=str(checkpoint),bytes=checkpoint.stat().st_size,marker=read(marker)),
  evaluation_status=read(phase/'cpu_eval/status.json'),completion=read(run/'completion.json'),
- process=subprocess.check_output(['ps','-p','44285','-o','pid,ppid,sid,tty,stat,etime,args'],text=True).strip(),
+ process=subprocess.run(['bash','-c','pgrep -af "top8_clean_v5_trai[n]" || true'],
+   capture_output=True,text=True).stdout.strip() or 'no matching process',
  gpu=subprocess.check_output(['nvidia-smi','--query-gpu=utilization.gpu,memory.used,memory.total','--format=csv,noheader'],text=True).strip(),
  dataset=dict(rows=len(rows),characters=len({row['character'] for row in rows}),
   groups=dict(collections.Counter(row['dataset_group'] for row in rows)),slots=slots),
@@ -82,7 +83,8 @@ read=lambda path: json.loads(path.read_text()) if path.exists() else None
 print(json.dumps(dict(checked_unix=time.time(),root=str(root),
  status=read(root/'output/status.json'),done=read(root/'output/DONE.json'),
  config=read(root/'setup/performance/selected.json'),
- process=subprocess.check_output(['ps','-p','1808737','-o','pid,ppid,sid,tty,stat,etime,args'],text=True).strip(),
+ process=subprocess.run(['bash','-c','pgrep -af "worke[r].py" || true'],
+   capture_output=True,text=True).stdout.strip() or 'no matching process',
  gpu=subprocess.check_output(['nvidia-smi','--query-gpu=utilization.gpu,memory.used,memory.total','--format=csv,noheader'],text=True).strip())))
 '''
 
