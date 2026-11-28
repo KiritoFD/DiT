@@ -1,3 +1,9 @@
+2026-11-29 02:12（**✅ pure-clean S4 scratch 预训练启动（3090）**）：
+- 新 clean 集 `assets/top8_pure_clean_20261129/`：68,384 行 = 57,170 张 Klein 清洗图（4090 产出，tar 中转逐文件 sha 0 差异）+ 11,214 张原 top8 flux；train.csv sha 7903a949…f5a，3,693 字，9 槽位全覆盖。latent 缓存完成（复用 flux 11,214 + 编码 57,170，8 shards，~508s）。
+- **训练已启动**：`S4_top8_pure_clean`（`tools/pure_clean_v6/`），S4 配方 scratch、max_steps 50,000、lr 6e-5 / warmup 1500 / batch 512（micro 256）/ seed 90、pair_fraction=0、compile on、style_matrix repr=2/inj=1。运行目录 `assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/`。
+- 实测（02:11 快照）：step 150，fm 1.617，**0.78 steps/s** 稳定，显存 13.5 GiB / 24 GiB，GPU 100%。**ETA ≈ 17.8h，预计 11-29 20:00 前后到 50K**。
+- 按用户指令移除运行时哈希校验：cache.py load_image 指纹 assert 已删（远端已同步），prepare.py pixel_fingerprint 仅存元数据，训练/编码路径零校验。
+
 2026-11-29 01:1x（**✅ 3090 V5 清洗数据续训完成；4090 Klein 清洗 53.2%**）：
 - **V5 `S4_top8_clean_v5` 正常跑完 60,672/60,672**（resume V4@40,672 +20k，LR restart 峰值 3e-5），completion.json：checkpoint 0060672.pt，sha256=0a81aced…ce1377，全程 24,532s（6.8h，0.815 steps/s），stopped=false 非中断完成，完成时间 ≈11-28 21:15。
 - 终点 eval200fix（CPU EMA，n=200，灰度 GT）：ssim 0.5211 / lpips 0.4304 / mse 0.769 / ink_ssim 0.3994 / ink_iou 0.2718 / skel_iou 0.0171 / frag 1.17 —— 相比 V4 终点 40,672（ssim 0.5092 / lpips 0.4431）继续小幅改善。**eval200 已参与配比调参，仅为训练诊断口径**；60,672 的 FID/KID 待增量重算（Inception 特征有缓存）。

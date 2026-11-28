@@ -1,5 +1,7 @@
 # Checkpoint登记
 
+2026-11-29 02:12（**3090 pure-clean S4 scratch 训练启动**）：run `S4_top8_pure_clean`（3090，`assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/`），scratch（无 resume），终点 50,000，边界 ckpt 落盘节奏沿用 S4 规格。尚无 ckpt 产出，启动时 fm 1.617@step150。V5 线 `S4_top8_clean_v5`@60,672 仍为当前最优权重，与本 run 为并行对比关系。
+
 2026-11-29 01:1x（**3090 V5 终点 checkpoint 登记**）：
 - **`S4_top8_clean_v5` 0060672.pt**（3090，`assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5/checkpoints/`）：sha256=0a81acedd4dce1e8ff53e08fc6b2180022fb8c60bb6f771f52d2e71f66ce1377，`.pt.done` 原子标记；resume 链 = `S4_top8_merged_v4`@40,672（076a024b…197f）+ 20k 清洗数据续训（identity 绑定 V4）。终点 eval200fix ssim 0.5211 / lpips 0.4304。磁盘共 16 个边界 ckpt（每 2.5k 一个），**60,672 为当前该线最优权重**；3090 GPU 已空闲。
 
