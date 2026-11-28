@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'binary_clean'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[0] / 'binary_clean'))
 from clean_v4_130k import strong_clean_v4_arr
 
 ROOT = Path('/root/Workspace/DiT')
