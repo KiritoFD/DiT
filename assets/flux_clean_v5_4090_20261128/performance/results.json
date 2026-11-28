@@ -1,0 +1,74 @@
+[
+  {
+    "name": "baseline_b8_slicing",
+    "batch": 8,
+    "vae_slicing": true,
+    "compile_mode": "none",
+    "warmup_seconds": 5.712949595181271,
+    "seconds": 21.145637542009354,
+    "images_per_second": 1.5133145045367695,
+    "peak_allocated_GiB": 10.018163204193115,
+    "peak_reserved_GiB": 12.751953125,
+    "mean_pixel_absolute_error": 0.0,
+    "ink_mask_agreement": 1.0,
+    "status": "ok"
+  },
+  {
+    "name": "b8_batched_vae",
+    "batch": 8,
+    "vae_slicing": false,
+    "compile_mode": "none",
+    "warmup_seconds": 5.329614525893703,
+    "seconds": 21.171673110919073,
+    "images_per_second": 1.5114535271894185,
+    "peak_allocated_GiB": 11.529210567474365,
+    "peak_reserved_GiB": 13.65234375,
+    "mean_pixel_absolute_error": 0.0010067103430628777,
+    "ink_mask_agreement": 0.9994970560073853,
+    "status": "ok"
+  },
+  {
+    "name": "b16_batched_vae",
+    "batch": 16,
+    "vae_slicing": false,
+    "compile_mode": "none",
+    "warmup_seconds": 10.62282441998832,
+    "seconds": 21.20806508907117,
+    "images_per_second": 1.5088599485905045,
+    "peak_allocated_GiB": 15.661168575286865,
+    "peak_reserved_GiB": 19.82421875,
+    "mean_pixel_absolute_error": 0.0010196963557973504,
+    "ink_mask_agreement": 0.9994795322418213,
+    "status": "ok"
+  },
+  {
+    "name": "b32_batched_vae",
+    "batch": 32,
+    "vae_slicing": false,
+    "compile_mode": "none",
+    "status": "failed",
+    "error": "OutOfMemoryError:CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.70 GiB is free. Process 1091267 has 1.77 GiB memory in use. Process 1538464 has 20.02 GiB memory in use. Of the allocated memory 14.92 GiB is allocated by PyTorch, and 4.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+  },
+  {
+    "name": "regional_compile_b8",
+    "batch": 8,
+    "vae_slicing": true,
+    "compile_mode": "regional",
+    "status": "failed",
+    "error": "CacheLimitExceeded:cache_size_limit reached"
+  },
+  {
+    "name": "regional_shared_compile_b8",
+    "batch": 8,
+    "vae_slicing": true,
+    "compile_mode": "regional",
+    "warmup_seconds": 7.287318662973121,
+    "seconds": 16.451028370065615,
+    "images_per_second": 1.9451671518740665,
+    "peak_allocated_GiB": 9.315038204193115,
+    "peak_reserved_GiB": 10.59375,
+    "mean_pixel_absolute_error": 0.0010795665439218283,
+    "ink_mask_agreement": 0.99949049949646,
+    "status": "ok"
+  }
+]

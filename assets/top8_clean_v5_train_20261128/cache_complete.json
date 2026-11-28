@@ -1,0 +1,84 @@
+{
+  "rows": 124486,
+  "reused": 113272,
+  "encoded": 11214,
+  "train_csv_sha256": "b7dfc82f7738cfb0dbfec9c19f7f062383e85b1cc32972ba8d115bbb0b4ab2f7",
+  "source_csv_sha256": "bc582f85cfde7cb3ef5886ea7df6521587dad1a290c0e05166f6777770301e69",
+  "source_spec_sha256": "d6328399462f57cd36b8b0a990268d47a594ed60c663874843b9c7a1e6b519a0",
+  "scaling_factor": 0.17382337054525954,
+  "shift_factor": 1.227033472576295,
+  "reuse_rule": "same img_id, same condition IDs, original image_path, preserve_v4_bytes and equal audited pixel hashes",
+  "shards": [
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00000.npz",
+      "rows": 5783,
+      "sha256": "87525f14ebf4c5169e99240f1f16c94d2c52db62b5de427363bbf7946bc5f844"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00001.npz",
+      "rows": 10255,
+      "sha256": "df51a73f4088b0b7e0f1b3e16a6dbda0c413a554c95757a83d4993f47b3d912c"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00002.npz",
+      "rows": 10229,
+      "sha256": "53f7e5f4fa3ca42b5195fe4b2833d41e53220947d9c3eacee21cbf7a3f9c62c9"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00003.npz",
+      "rows": 10093,
+      "sha256": "f11354c7aa20e59cbb309ae87034b04956d06334879d62ed51cfa02b199887f5"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00004.npz",
+      "rows": 10129,
+      "sha256": "0edeea06e4ba549e6ad3df660d88678ac617dcff9742979890662b46350c417f"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00005.npz",
+      "rows": 9973,
+      "sha256": "e4933891ccdbcd08daa6aa7fb924f60d19e6617461931b039fb176b5e1bee993"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00006.npz",
+      "rows": 10167,
+      "sha256": "6cc51965afa115a8aab91e78560f78963e75bd9f6c30f24b2853346924fa1419"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00007.npz",
+      "rows": 8877,
+      "sha256": "e3eba4640798cfa5d73d2678b964ead73ba9a91b21441e035c7a69fcd091e3a4"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00008.npz",
+      "rows": 10038,
+      "sha256": "2ea93d6d558fabaaf9fa2723edc2641434ea8ba26efa41e3c03a0f311e8b1979"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00009.npz",
+      "rows": 10169,
+      "sha256": "1be05687c89f882e558e9f7a9cd50c698e91f07cd1acb063d87c9fe7da25ee98"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00010.npz",
+      "rows": 10024,
+      "sha256": "024fbf71b7cd66f61cf2f3c7e0e5816831ac8352108ada1039484dbb6e5c2e3a"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00011.npz",
+      "rows": 7535,
+      "sha256": "62d8913b1fccce415669b74f34b44d35408aefc9b8372e5b905675188550108f"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00012.npz",
+      "rows": 10368,
+      "sha256": "3965f966f83bfb0e43a5767df57b2e8cbb43af5bc739dfd9b07781a5e9c2de9e"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/latents/shard_00013.npz",
+      "rows": 846,
+      "sha256": "1d2448ac01011d59624c431f59ba977cb263d7fe858b1107a89f0271b2043703"
+    }
+  ],
+  "seconds": 110.61386709404178
+}

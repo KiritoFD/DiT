@@ -1,0 +1,35 @@
+{
+  "model": "/root/Workspace/models/FLUX.2-klein-4B",
+  "pipeline": "Flux2KleinPipeline",
+  "is_distilled": true,
+  "transformer_parameters": 3875544576,
+  "model_files": [
+    {
+      "component": "transformer",
+      "path": "/root/Workspace/models/FLUX.2-klein-4B/transformer/diffusion_pytorch_model.safetensors",
+      "bytes": 7751109744,
+      "parameters": 3875544576
+    },
+    {
+      "component": "vae",
+      "path": "/root/Workspace/models/FLUX.2-klein-4B/vae/diffusion_pytorch_model.safetensors",
+      "bytes": 168120878,
+      "parameters": 84046372
+    },
+    {
+      "component": "text_encoder",
+      "path": "/root/Workspace/models/FLUX.2-klein-4B/text_encoder/model-00002-of-00002.safetensors",
+      "bytes": 3077766632,
+      "parameters": 1538873600
+    },
+    {
+      "component": "text_encoder",
+      "path": "/root/Workspace/models/FLUX.2-klein-4B/text_encoder/model-00001-of-00002.safetensors",
+      "bytes": 4967215360,
+      "parameters": 2483594496
+    }
+  ],
+  "total_weight_bytes": 15964212614,
+  "source": "black-forest-labs/FLUX.2-klein-4B via ModelScope",
+  "safetensor_headers_verified": true
+}

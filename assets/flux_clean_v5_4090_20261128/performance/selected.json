@@ -1,0 +1,5 @@
+{
+  "batch": 8,
+  "vae_slicing": true,
+  "compile_mode": "regional"
+}

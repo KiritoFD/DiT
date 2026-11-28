@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-28T14:29:30.368186+08:00",
+  "old_stopped_step": 40672,
+  "training_pid": 44285,
+  "latest": {
+    "step": 40790,
+    "fm": 0.18602554500102997,
+    "grad_norm": 0.3405410945415497,
+    "clipped": false,
+    "steps_per_s": 0.7414612096479755,
+    "lr": [
+      7.14e-06,
+      7.14e-06,
+      7.14e-06
+    ],
+    "peak_GiB": 11.313024044036865,
+    "peak_reserved_GiB": 12.51953125
+  },
+  "first_checkpoint": {
+    "sha256": "aafbe0ae41c89a1124bd3e6bd601378faedf48fa7b89f06550e7e621a10af6d9",
+    "size": 1851285961,
+    "step": 40772,
+    "step_source": "train_steps",
+    "atomic": true
+  },
+  "run": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/runs/S4_top8_clean_v5",
+  "sampling_audit": "/root/Workspace/DiT/assets/top8_clean_v5_train_20261128/sampler_verified.json"
+}

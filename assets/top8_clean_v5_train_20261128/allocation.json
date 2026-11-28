@@ -1,0 +1,149 @@
+{
+  "rows": 124486,
+  "input_csv": "/root/Workspace/DiT/assets/top8_clean_v5_final2_20261128/train.csv",
+  "input_sha256": "26a4e4f05798145b8c1e600da8a393e574081d2b878740447d97879a0d1c42f4",
+  "train_csv_sha256": "b7dfc82f7738cfb0dbfec9c19f7f062383e85b1cc32972ba8d115bbb0b4ab2f7",
+  "eval_steps": [
+    35000,
+    37500
+  ],
+  "difficulty_rule": "mean(0.5*LPIPS + 0.5*(1-ink_SSIM)); slot multiplier=clip((difficulty/slot_mean)^2,0.65,1.6); no-eval slot=1",
+  "source_rule": "within each slot: 70% new / 30% cleaned flux when both available",
+  "evaluation_use": "eval200 is now allocation tuning evidence; not an independent final test",
+  "source_checkpoint": {
+    "step": 40672,
+    "requested": 50000,
+    "stopped": true,
+    "checkpoint": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/runs/S4_top8_merged_v4/checkpoints/0040672.pt",
+    "checkpoint_sha256": "076a024b8cb0aab1e9aadaaf94e7f923ce3db35dcc9782ebef11f13a4441197f",
+    "seconds": 49901.896014621016
+  },
+  "slots": [
+    {
+      "slot": "宋徽宗/楷",
+      "rows": 1980,
+      "new": 1307,
+      "flux": 673,
+      "eval_observations": 18,
+      "difficulty": 0.36938777777777776,
+      "multiplier": 0.65,
+      "target_fraction": 0.06997411804105132,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "怀素/草",
+      "rows": 2442,
+      "new": 662,
+      "flux": 1780,
+      "eval_observations": 50,
+      "difficulty": 0.5054932,
+      "multiplier": 0.9479386378610413,
+      "target_fraction": 0.10204795406363368,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "欧阳询/楷",
+      "rows": 18182,
+      "new": 16836,
+      "flux": 1346,
+      "eval_observations": 32,
+      "difficulty": 0.560384375,
+      "multiplier": 1.1649884640977934,
+      "target_fraction": 0.12541390815883396,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "王羲之/楷",
+      "rows": 17014,
+      "new": 16271,
+      "flux": 743,
+      "eval_observations": 18,
+      "difficulty": 0.6638572222222222,
+      "multiplier": 1.6,
+      "target_fraction": 0.17224398287028017,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "王羲之/行",
+      "rows": 12596,
+      "new": 12596,
+      "flux": 0,
+      "eval_observations": 0,
+      "difficulty": null,
+      "multiplier": 1.0,
+      "target_fraction": 0.1076524892939251,
+      "source_fraction": {
+        "new": 1.0,
+        "flux": 0.0
+      }
+    },
+    {
+      "slot": "米芾/行",
+      "rows": 18366,
+      "new": 16479,
+      "flux": 1887,
+      "eval_observations": 70,
+      "difficulty": 0.492654,
+      "multiplier": 0.9003961234515572,
+      "target_fraction": 0.09692988404016042,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "苏轼/行",
+      "rows": 11253,
+      "new": 9341,
+      "flux": 1912,
+      "eval_observations": 50,
+      "difficulty": 0.5566898,
+      "multiplier": 1.1496777273672578,
+      "target_fraction": 0.12376566923686785,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "颜真卿/楷",
+      "rows": 35921,
+      "new": 34268,
+      "flux": 1653,
+      "eval_observations": 46,
+      "difficulty": 0.5208638043478261,
+      "multiplier": 1.0064633092736703,
+      "target_fraction": 0.10834828062631222,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    },
+    {
+      "slot": "黄庭坚/行",
+      "rows": 6732,
+      "new": 5512,
+      "flux": 1220,
+      "eval_observations": 24,
+      "difficulty": 0.48417916666666666,
+      "multiplier": 0.8696846146614698,
+      "target_fraction": 0.09362371366893525,
+      "source_fraction": {
+        "new": 0.7,
+        "flux": 0.3
+      }
+    }
+  ]
+}

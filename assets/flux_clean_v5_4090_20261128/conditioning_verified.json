@@ -1,0 +1,12 @@
+{
+  "prompt": "请参考输入图像，创作一幅图像质量更好的中国传统毛笔书法作品。\n以原图为字形和书写风格依据，保持汉字正确、偏旁结构和必要的笔画连接关系，保留原作品的结体特点、运笔习惯和书法韵味。在此基础上进行图像质量优化，锐化和噪点去除：允许笔画细节如飞白噪点与原图有所不同但不要改变字的结构，结果应当比原图更自然、更协调、更有表现力，减少破碎。画面只包含一个完整汉字，黑色墨迹、纯白背景，构图居中，留白自然，保留真实毛笔书写的质感。",
+  "embedding_shape": [
+    1,
+    512,
+    7680
+  ],
+  "embedding_dtype": "torch.bfloat16",
+  "embedding_sha256": "51a445910ed1dc0408769c22e32ae207e22c6c67e9b2b04a83f11fde90c3b8bc",
+  "text_encoder_needed_during_generation": false,
+  "source": "existing verified uniform cache from 3090"
+}

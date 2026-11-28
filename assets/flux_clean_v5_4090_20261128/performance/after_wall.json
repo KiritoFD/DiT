@@ -1,0 +1,11 @@
+{
+  "completed": 6440,
+  "total": 124486,
+  "window_seconds": 78.61285853385925,
+  "wall_images_per_second": 1.9335259248273264,
+  "remaining_hours": 16.958942796944353,
+  "finish": "2026-11-29T09:33:48.650872+08:00",
+  "checked_at": "2026-11-28T16:36:17.700357+08:00",
+  "unique_journal_rows": 6440,
+  "last16_output_pairs_verified": true
+}

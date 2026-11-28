@@ -1,0 +1,15 @@
+{
+  "completed": 6008,
+  "measured_wall_images_per_second": 1.390287392773171,
+  "last_status": {
+    "state": "running",
+    "completed": 6008,
+    "total": 124486,
+    "last_batch_seconds": 5.291903117205948,
+    "images_per_second": 1.512269255470999,
+    "remaining_hours": 21.76236502626346,
+    "peak_allocated_GiB": 10.018651485443115,
+    "peak_reserved_GiB": 12.7421875,
+    "updated": 1795854514.7161298
+  }
+}

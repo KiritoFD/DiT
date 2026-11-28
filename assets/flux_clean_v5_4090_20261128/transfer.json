@@ -1,0 +1,9 @@
+{
+  "rows": 124486,
+  "archive": "clean_train_and_conditioning.tar.gz",
+  "bytes": 386930911,
+  "sha256": "9f4f03278e46fd49bf4e73c77498250ffd2e5e7b860221880aaeb159ee227246",
+  "source_csv_sha256": "26a4e4f05798145b8c1e600da8a393e574081d2b878740447d97879a0d1c42f4",
+  "prompt_cache_sha256": "51a445910ed1dc0408769c22e32ae207e22c6c67e9b2b04a83f11fde90c3b8bc",
+  "source": "/root/Workspace/DiT/assets/top8_clean_v5_final2_20261128"
+}

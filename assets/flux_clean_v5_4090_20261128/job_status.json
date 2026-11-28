@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-28T15:05:09.434702+08:00",
+  "root": "/root/Workspace/DiT_clean_v5_20261128",
+  "state": "waiting_for_existing_paper_audit: pid=1680248",
+  "pipeline_pid": 1683269,
+  "transferred_rows": 124486,
+  "prompt_cache_verified": true,
+  "model_verified": true,
+  "generated_images": 0,
+  "input_csv": "/root/Workspace/DiT_clean_v5_20261128/input/train.csv",
+  "log": "/root/Workspace/DiT_clean_v5_20261128/setup/cleaning.log",
+  "progress": "/root/Workspace/DiT_clean_v5_20261128/output/status.json",
+  "preview": "/root/Workspace/DiT_clean_v5_20261128/output/preview16.png",
+  "batch": 8,
+  "steps": 4,
+  "resolution": 512,
+  "output_train_resolution": 256,
+  "protected_job_pid": 1680248,
+  "reason": "Existing WEAVE paper_audit occupies GPU; queue waits for its exit, then free memory >=19000 MiB and utilization <=10%"
+}
