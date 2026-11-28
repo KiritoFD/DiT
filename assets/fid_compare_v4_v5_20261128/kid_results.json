@@ -1,0 +1,95 @@
+{
+  "protocol": {
+    "estimator": "unbiased polynomial-kernel MMD^2",
+    "degree": 3,
+    "gamma": 1.0,
+    "coef0": 1.0,
+    "feature_dim": 2048,
+    "eval_reference": "fixed 200-image GT; used for V5 allocation tuning",
+    "train_reference": "random 4096 training images; fit diagnostic only"
+  },
+  "results": [
+    {
+      "phase": "V4",
+      "step": 10000,
+      "kid_gt200": 0.15480494499206543,
+      "kid_gt200_ci95": [
+        0.14022691547870636,
+        0.17859694361686707
+      ],
+      "kid_real4096_train_diagnostic": 0.019079208374023438,
+      "fid_train4096_diagnostic": 82.04584510006066
+    },
+    {
+      "phase": "V4",
+      "step": 20000,
+      "kid_gt200": 0.1697559356689453,
+      "kid_gt200_ci95": [
+        0.15307241678237915,
+        0.19333571195602417
+      ],
+      "kid_real4096_train_diagnostic": 0.02666759490966797,
+      "fid_train4096_diagnostic": 87.99967565513788
+    },
+    {
+      "phase": "V4",
+      "step": 30000,
+      "kid_gt200": 0.17145299911499023,
+      "kid_gt200_ci95": [
+        0.15533222258090973,
+        0.19609186053276062
+      ],
+      "kid_real4096_train_diagnostic": 0.036365509033203125,
+      "fid_train4096_diagnostic": 96.03969162426637
+    },
+    {
+      "phase": "V4",
+      "step": 40672,
+      "kid_gt200": 0.1632983684539795,
+      "kid_gt200_ci95": [
+        0.14722631871700287,
+        0.18920055031776428
+      ],
+      "kid_real4096_train_diagnostic": 0.039507389068603516,
+      "fid_train4096_diagnostic": 98.50992599855306
+    },
+    {
+      "phase": "clean_V5",
+      "step": 43172,
+      "kid_gt200": 0.17316389083862305,
+      "kid_gt200_ci95": [
+        0.15666818618774414,
+        0.19944053888320923
+      ],
+      "kid_real4096_train_diagnostic": 0.03469347953796387,
+      "fid_train4096_diagnostic": 89.88965281098865
+    },
+    {
+      "phase": "clean_V5",
+      "step": 45672,
+      "kid_gt200": 0.1762697696685791,
+      "kid_gt200_ci95": [
+        0.15888692438602448,
+        0.20404252409934998
+      ],
+      "kid_real4096_train_diagnostic": 0.03226280212402344,
+      "fid_train4096_diagnostic": 88.7287031822101
+    },
+    {
+      "phase": "clean_V5",
+      "step": 52500,
+      "kid_gt200": 0.170454740524292,
+      "kid_gt200_ci95": [
+        0.1539355218410492,
+        0.19685876369476318
+      ],
+      "kid_real4096_train_diagnostic": 0.031035423278808594,
+      "fid_train4096_diagnostic": 89.16472937203935
+    }
+  ],
+  "permutation_check": {
+    "gt_vs_same": -0.004000186920166016,
+    "gt_vs_permuted": -0.004000425338745117,
+    "row_permutation_abs_delta": 2.384185791015625e-07
+  }
+}
