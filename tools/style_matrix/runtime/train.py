@@ -41,7 +41,7 @@ def main():
     if not a.resume and any((run/'checkpoints').glob('*.pt')):
         raise FileExistsError('Existing checkpoint: resume explicitly, never restart over it')
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(message)s');log=logging.getLogger('matrix')
-    torch.set_num_threads(8);torch.backends.cudnn.benchmark=True
+    torch.set_num_threads(8);torch.backends.cudnn.benchmark=True;torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
     raw,cfg,transfer=construct(spec,initialize_source=not bool(a.resume))
     if spec.get('config',{}).get('train_scope')=='writer_table_only':
         keep=('style_representation.table.','style_representation.project.')
@@ -128,6 +128,14 @@ def main():
             assert cal['vae_frozen_sha256']==auxiliary.frozen_sha
             reader=GTImages(list(csv.DictReader(open(cfg.data_csv,encoding='utf-8-sig'))))
         if resume:auxiliary.restore(resume)
+    elif spec.get('perceptual'):
+        # 2026-11-17 [Klein pt-B]: FM stays on real GT; an image branch adds the
+        # Klein ink/structure terms with a calibrated gradient share. The base
+        # checkpoint predates this arm, so its state is absent there by design.
+        from src.unet.joint.perceptual import PairedTargets,PerceptualObjective
+        pc=spec['perceptual']
+        auxiliary=PerceptualObjective(cfg,pc);reader=PairedTargets(pc['manifest'])
+        if resume and 'perceptual' in resume:auxiliary.restore(resume)
     ema=copy.deepcopy(raw).eval().requires_grad_(False)
     opt=optimizer(raw,cfg,auxiliary.vae.decoder if auxiliary else None,scratch=spec.get('initialization')=='scratch')
     if spec.get('decoder_lr'):
@@ -200,11 +208,12 @@ def main():
     signal.signal(signal.SIGTERM,request_stop);signal.signal(signal.SIGINT,request_stop)
     begun=time.monotonic();checkpoint=None;step_number=start
     milestones=set(spec['milestones'])|{a.stop}
+    trainable=[p for p in raw.parameters() if p.requires_grad]
     while step_number<a.stop and not stop_requested:
         epoch=step_number//1000;offset=(step_number%1000)*cfg.batch
         gen=torch.Generator().manual_seed(cfg.seed+epoch)
         batches=DataLoader(dataset,batch_size=cfg.batch,sampler=OffsetSampler(sampler,epoch,offset),
-            num_workers=cfg.workers,pin_memory=True,drop_last=True,generator=gen)
+            num_workers=cfg.workers,pin_memory=True,drop_last=True,generator=gen,**({'prefetch_factor':4} if cfg.workers else {}))
         for batch in batches:
             if step_number>=a.stop or stop_requested:break
             z=batch['latent'].cuda(non_blocking=True).float().to(memory_format=torch.channels_last)
@@ -225,7 +234,6 @@ def main():
             if pair_weight:
                 pair_loss=pair_budget.backward(forward,z,g,w,s,batch,pair_rows,cfg.pair_fraction,
                                                cfg.microbatch or cfg.batch,step_number)
-            trainable=[p for p in raw.parameters() if p.requires_grad]
             norm=torch.nn.utils.clip_grad_norm_(trainable,1.,error_if_nonfinite=True) \
                 if trainable else torch.zeros((),device=z.device)
             opt.step();scheduler.step();step_number+=1

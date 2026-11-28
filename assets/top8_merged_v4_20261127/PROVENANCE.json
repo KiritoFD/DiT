@@ -1,0 +1,95 @@
+{
+  "flux_rows": 16228,
+  "new_rows": 121920,
+  "total_rows": 138148,
+  "dropped_from_v4": {
+    "missing_std": 1045
+  },
+  "unique_chars": 4373,
+  "flux_by_writer": {
+    "怀素": 1922,
+    "欧阳询": 1896,
+    "王羲之": 1880,
+    "米芾": 2657,
+    "苏轼": 2177,
+    "宋徽宗": 1899,
+    "颜真卿": 1845,
+    "黄庭坚": 1952
+  },
+  "new_by_writer": {
+    "怀素": 5520,
+    "苏轼": 9948,
+    "黄庭坚": 5738,
+    "宋徽宗": 1433,
+    "欧阳询": 20488,
+    "王羲之": 29726,
+    "颜真卿": 39692,
+    "米芾": 17322
+  },
+  "default_sampling_balance": "30% flux (1/8 per writer) + 70% new (1/8 per writer)",
+  "sampling_balance": {
+    "unit": "calligrapher_x_script (9 active slots; 7 flux-only non-target cao slots set to weight=0)",
+    "active_slots": {
+      "宋徽宗_楷": {
+        "flux_count": 760,
+        "new_count": 1433,
+        "slot_weight": 0.12,
+        "flux_share": 0.45
+      },
+      "怀素_草": {
+        "flux_count": 1922,
+        "new_count": 5520,
+        "slot_weight": 0.12,
+        "flux_share": 0.25
+      },
+      "黄庭坚_行": {
+        "flux_count": 1327,
+        "new_count": 5738,
+        "slot_weight": 0.108571,
+        "flux_share": 0.25
+      },
+      "颜真卿_楷": {
+        "flux_count": 1824,
+        "new_count": 34950,
+        "slot_weight": 0.108571,
+        "flux_share": 0.15
+      },
+      "王羲之_楷": {
+        "flux_count": 800,
+        "new_count": 16773,
+        "slot_weight": 0.108571,
+        "flux_share": 0.15
+      },
+      "王羲之_行": {
+        "flux_count": 0,
+        "new_count": 12953,
+        "slot_weight": 0.108571,
+        "flux_share": 0.0
+      },
+      "欧阳询_楷": {
+        "flux_count": 1450,
+        "new_count": 17283,
+        "slot_weight": 0.108571,
+        "flux_share": 0.15
+      },
+      "米芾_行": {
+        "flux_count": 2089,
+        "new_count": 17322,
+        "slot_weight": 0.108571,
+        "flux_share": 0.15
+      },
+      "苏轼_行": {
+        "flux_count": 2151,
+        "new_count": 9948,
+        "slot_weight": 0.108571,
+        "flux_share": 0.15
+      }
+    },
+    "overall_flux_share": 0.192571,
+    "overall_new_share": 0.807429
+  },
+  "dropped_non_rep_xing": {
+    "欧阳询_行": 3205,
+    "颜真卿_行": 4742
+  }
+}
