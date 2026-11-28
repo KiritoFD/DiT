@@ -1,0 +1,243 @@
+{
+  "source": "/root/Workspace/jdj/data.xlsx",
+  "headers": {
+    "草书": {
+      "A": "id",
+      "B": "author",
+      "C": "works",
+      "D": "font",
+      "E": "char",
+      "F": "path",
+      "G": "rel"
+    },
+    "楷书": {
+      "A": "id",
+      "B": "author",
+      "C": "works",
+      "D": "font",
+      "E": "char",
+      "F": "path",
+      "G": "rel"
+    },
+    "隶书": {
+      "A": "id",
+      "B": "author",
+      "C": "works",
+      "D": "font",
+      "E": "char",
+      "F": "path",
+      "G": "rel"
+    },
+    "行书": {
+      "A": "id",
+      "B": "author",
+      "C": "works",
+      "D": "font",
+      "E": "char",
+      "F": "path",
+      "G": "rel"
+    },
+    "篆书": {
+      "A": "id",
+      "B": "author",
+      "C": "works",
+      "D": "font",
+      "E": "char",
+      "F": "path",
+      "G": "rel"
+    }
+  },
+  "sheet_rows": {
+    "草书": 607956,
+    "楷书": 863726,
+    "隶书": 205954,
+    "行书": 985011,
+    "篆书": 189226
+  },
+  "authors": {
+    "颜真卿": {
+      "rows": 98793,
+      "sheets": {
+        "草书": 2055,
+        "楷书": 77755,
+        "隶书": 34,
+        "行书": 18900,
+        "篆书": 49
+      },
+      "raw_authors": {
+        "颜真卿": 98793
+      },
+      "unique_metadata_paths": 73026,
+      "png_files": 67607,
+      "jpg_files": 0,
+      "missing_png": 5419,
+      "missing_examples": [
+        "zitie/F0/c06c980a81a30c9425209d48d08dfd59/slices/8/fd7d4edd8ade8a7739d205cf72842b90.png",
+        "zitie/F0/b4ab8b9bc7c2b50d9579f7ff4504699d/slices/5/1dc9789cf5ad956f5ceddb8510c515d4.png",
+        "zitie/F0/10e5fa6fd5263dba2a8b946edc7a18df/slices/13/7c72779dc474445da4cc765d5989d61a.png",
+        "zitie/F0/c06c980a81a30c9425209d48d08dfd59/slices/3/0f5ace92fe489efd4d3300653b8a4c32.png",
+        "zitie/F0/e6ca4aa325f72d07447305242b87de29/slices/18/b8d7d12f3cb22526feb1f25794f787f6.png"
+      ]
+    },
+    "王羲之": {
+      "rows": 174799,
+      "sheets": {
+        "草书": 80224,
+        "楷书": 52706,
+        "隶书": 2,
+        "行书": 41856,
+        "篆书": 11
+      },
+      "raw_authors": {
+        "王羲之": 174799
+      },
+      "unique_metadata_paths": 133354,
+      "png_files": 107090,
+      "jpg_files": 0,
+      "missing_png": 26264,
+      "missing_examples": [
+        "zitie/F0/26066edccdbd4c0b1252f263b322ac34/slices/13/cf4b18bf50ba5d33528e504665833284.png",
+        "zitie/F0/a5b3e32055613fca7f4bb303715be0c9/slices/33/fd0c17c60161ffdb724df76e849f60cb.png",
+        "zitie/F0/a5b3e32055613fca7f4bb303715be0c9/slices/28/dcbb0c9838a01e6634f494ad6042e302.png",
+        "zitie/F0/8e6f174a6ecf9624e6d0e4dc37a076bf/slices/10/295d193fc484e05588e39c3945529862.png",
+        "zitie/F0/feb3a8cb5a5933e716961f97ed5c9727/slices/19/f4c48ee5f70dd6196687e7b498bbeb83.png"
+      ]
+    },
+    "欧阳询": {
+      "rows": 54210,
+      "sheets": {
+        "草书": 1185,
+        "楷书": 42856,
+        "行书": 10158,
+        "篆书": 11
+      },
+      "raw_authors": {
+        "欧阳询": 54210
+      },
+      "unique_metadata_paths": 39403,
+      "png_files": 37010,
+      "jpg_files": 0,
+      "missing_png": 2393,
+      "missing_examples": [
+        "zitie/F0/0091e219d03023146a4491158497780b/slices/13/0ea94663c15fc20ac7b4f476c410a8a4.png",
+        "zitie/F0/66bfa86ff71cc18b5ce00d7b879d3ca5/slices/6/8833b59c66920cc860f8c950a46a2fc3.png",
+        "zitie/F0/d88d7563939e60919b96e112f6ebf960/slices/35/cb5e26549c54d7dd57de852c1c7006b5.png",
+        "zitie/F0/d5e54863256b17451d47547f1411f30f/slices/9/053c579039e053158725bc14fc7a43ef.png",
+        "zitie/F0/66bfa86ff71cc18b5ce00d7b879d3ca5/slices/9/e5b77931b31d29028b001459539bbac8.png"
+      ]
+    },
+    "宋徽宗": {
+      "rows": 5494,
+      "sheets": {
+        "草书": 2476,
+        "楷书": 2608,
+        "行书": 407,
+        "篆书": 3
+      },
+      "raw_authors": {
+        "宋徽宗": 3743,
+        "赵佶": 1751
+      },
+      "unique_metadata_paths": 3881,
+      "png_files": 3849,
+      "jpg_files": 0,
+      "missing_png": 32,
+      "missing_examples": [
+        "zitie/F0/d5e54863256b17451d47547f1411f30f/slices/26/30b8bb5704392a1db3bd96ede2f60501.png",
+        "zitie/F0/ac4359acf7a18ae60f9e9b3a8e158075/slices/3/20491f63e1b8c4ba657e528e67d8bf11.png",
+        "zitie/F0/d5e54863256b17451d47547f1411f30f/slices/11/e03bb9e4f75136ae9b261b82d8b60c54.png",
+        "zitie/F0/a5b3e32055613fca7f4bb303715be0c9/slices/30/098f7499554b8005b2a807ff4014cb45.png",
+        "zitie/F0/d73bf3aa02c8c4b17aeeef999562ad97/slices/13/1102d249c237aaeb4ff47c03144e42a3.png"
+      ]
+    },
+    "苏轼": {
+      "rows": 37907,
+      "sheets": {
+        "草书": 1557,
+        "楷书": 4376,
+        "行书": 31974
+      },
+      "raw_authors": {
+        "苏轼": 37907
+      },
+      "unique_metadata_paths": 27676,
+      "png_files": 23365,
+      "jpg_files": 0,
+      "missing_png": 4311,
+      "missing_examples": [
+        "zitie/F0/ac4359acf7a18ae60f9e9b3a8e158075/slices/2/cfd36cd8b4cc929b7b8fac017667511e.png",
+        "zitie/F0/f47f38725b605a27549aef1f57f952f2/slices/11/55440d33df9273cc803ee6afb8f7287d.png",
+        "zitie/F0/ac4359acf7a18ae60f9e9b3a8e158075/slices/5/eeda80332ade7fc55f4859996fe3c697.png",
+        "zitie/F0/18b1d5a8d910944efd73b1d3241ab729/slices/19/16058688711ce509ea87f6502f33f90f.png",
+        "zitie/F0/f47f38725b605a27549aef1f57f952f2/slices/20/1cda0c007d160e611c5f1311aa33a097.png"
+      ]
+    },
+    "黄庭坚": {
+      "rows": 21923,
+      "sheets": {
+        "草书": 4136,
+        "楷书": 902,
+        "隶书": 33,
+        "行书": 16852
+      },
+      "raw_authors": {
+        "黄庭坚": 21923
+      },
+      "unique_metadata_paths": 16049,
+      "png_files": 14630,
+      "jpg_files": 0,
+      "missing_png": 1419,
+      "missing_examples": [
+        "zitie/F0/20dad4526e50555cd657dcb2dd57aaad/slices/24/2fd585d20ebfcee273d1e5d4c0b61138.png",
+        "zitie/F0/16094b50f55a7b82852ce2e091fc676a/slices/8/7997b9e96a27e44426b6bdcb4b43c818.png",
+        "zitie/F0/cd4985640accf0c0226646c4813648af/slices/17/053255dcb8e4e6e8b1dbdd400720810a.png",
+        "zitie/F0/abdfcfe82151c9b61b165b80b7098670/slices/7/7a2630305c401df271c0b865cf889fad.png",
+        "zitie/F0/cd4985640accf0c0226646c4813648af/slices/15/b3163b3bd27b6a8c6835cce6cfc6eded.png"
+      ]
+    },
+    "怀素": {
+      "rows": 13436,
+      "sheets": {
+        "草书": 13239,
+        "行书": 197
+      },
+      "raw_authors": {
+        "怀素": 13436
+      },
+      "unique_metadata_paths": 9563,
+      "png_files": 9223,
+      "jpg_files": 0,
+      "missing_png": 340,
+      "missing_examples": [
+        "zitie/F0/5144a2da440d9839cd557f8a1d16237e/slices/11/f6f76b3e7adbc79a9da25f3ed947b966.png",
+        "zitie/F0/1e1379f0e73b29801255bd991e9ac23c/slices/2/c89560a5fdc258cd6902d71007223b42.png",
+        "zitie/F0/1e1379f0e73b29801255bd991e9ac23c/slices/2/270dfea40ec9c22dfdfe89d83572ae23.png",
+        "zitie/F0/10e5fa6fd5263dba2a8b946edc7a18df/slices/15/5691cec0102ab76ea1da9c83515bf49d.png",
+        "zitie/F0/5144a2da440d9839cd557f8a1d16237e/slices/11/2a616cb132f0d7a2e9c3dc83052c008f.png"
+      ]
+    },
+    "米芾": {
+      "rows": 65214,
+      "sheets": {
+        "草书": 7767,
+        "楷书": 3165,
+        "行书": 54282
+      },
+      "raw_authors": {
+        "米芾": 65214
+      },
+      "unique_metadata_paths": 48142,
+      "png_files": 43883,
+      "jpg_files": 0,
+      "missing_png": 4259,
+      "missing_examples": [
+        "zitie/F0/bd77ba3c7becf61e60049140525c04d1/slices/4/861fc55ad813d48f72db9e65b820a39d.png",
+        "zitie/F0/55a91eb7be02a16e5a12f53caa45e461/slices/14/18a066d4ce1de11a8c14b54fb96629f9.png",
+        "zitie/F0/a0c9a268cd5c83cc79e8c3fff05a4498/slices/25/4190d5418afcaf62044094f7191e622b.png",
+        "zitie/F0/e66cc680fc26c5e4b6c13e821567e889/slices/7/57449368601da6e037f6d5b52294ec92.png",
+        "zitie/F0/55a91eb7be02a16e5a12f53caa45e461/slices/15/126fcf29e07c3b449325826c48889889.png"
+      ]
+    }
+  },
+  "elapsed_seconds": 178.37
+}

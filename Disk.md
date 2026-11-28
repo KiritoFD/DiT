@@ -1,5 +1,15 @@
 # 磁盘台账
 
+2026-11-17 01:55（**96 磁盘现状 + 后训练留存政策**）：
+- 根盘 500G 已用 384G / 余 116G（pod 11-16 夜重启后实测；数据全在）。
+- `/dev/shm` 24G：`DiT_96_archive`（自包含包等）+ `DiT_96_ckpts/assets_new8_20261115_runs_S4_scratch/`
+  （S4_scratch 的 10 个旧 ckpt，~19G，**减压性质非备份**——tmpfs 随 pod 消失）。
+- 后训练新增占用预估 ~15G：pt_A/pt_A0 各 4 ckpt（每 2.5k 一个，1.85G/个）、pt_B 2 个、
+  enhancer 小 ckpt、P5 评测样图；**队列 janitor 每 run 只留磁盘最近 2 个 ckpt**，更旧挪
+  `/dev/shm/DiT_96_ckpts/<run>/`。基座 binary run 的 ckpt 不动（根盘余量充足时 janitor 跳过）。
+- 唯一副本风险：`S4_binary_0030000.pt` 已备份本地 `M:/DiT/rescue_96_20261117/`（sha 验证）；
+  0032500/0032564 仍为 96 单副本。
+
 2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
 当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
 

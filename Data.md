@@ -1,5 +1,20 @@
 # 数据资产与重建
 
+2026-11-17 01:50（**Klein 后训练数据资产登记，96 `assets/klein_posttrain_20261117/`**）：
+- `manifest.csv`（16,228 行 = train_binary.csv 全量，img_id 与 train.csv 完全一致）：
+  每行 `gt_path`(=data_binary 二值图)、`klein_path`、二值 ink-IoU、双方墨量、`qualified`
+  （τ=0.70 → **合格 14,875 / 回退 1,353**，IoU p50=0.909）；`manifest_report.json` 直方图 +
+  `fallback_preview.png` 抽查板。**重建配方**：`python -m tools.klein_posttrain.p0_prepare --plan …/plan.json`。
+- `latents_klein_a/`（16,228 行 / 4 shards，**binary 契约 SF=0.17382337054525954 SHIFT=1.227…**，
+  与 `latents_binary`/S4_binary_scratch 坐标系一致；PROVENANCE 内含 klein/gt 行数与来源）：
+  合格行 = `assets/klein_quality256_capacity/latents_s4`（昨日编码，复用无需重编），回退行 = latents_binary。
+  解码 round-trip SSIM klein=0.9816 / gt=0.9831。供 pt_A 的 `latent_shards_dir`。
+- `specs/pt_{A,A0,B}.json`+smoke、`plan.json`（origin=30000）、`enhancer.json`。
+- VAE：`pretrained_models/sd-vae-ft-ema` 已持久化到 96 仓库根（原 binary spec 指向 /dev/shm，
+  fork spec 已改写为仓库根相对路径；副本源 = /dev/shm 自包含包解出目录）。
+- 旧目录 `assets/klein_posttrain_20261116/`（scratch@22500 基座产物，含 0.18215 坐标的
+  latents_klein_v2/klein_a）**作废保留**，勿用于 binary 基座实验。
+
 2026-11-15 17:35（**全量清洗集已传到 96，供 GPU1 VAE decoder 蒸馏**）：
 4090 `/root/Workspace/xy/UNIFIED_RAW/` → 96 `/root/Workspace/xy/DiT/data/unified_raw/`，
 tar 流直传（约 10MB/s，~7 分钟），**393,486 张 256×256 灰度 PNG 共 6.9G + `meta/` 全量**

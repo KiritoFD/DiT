@@ -1,5 +1,17 @@
 # Checkpoint登记
 
+2026-11-17 01:45（**96 new8 线 checkpoint 台账更新 + 后训练 fork 登记**）：
+- **`S4_binary_scratch`**（binary 数据线，96）：止于 32,564（graceful），磁盘保留 0030000/0032500/
+  0032564 及更早边界（根盘 116G 暂不挪）；**0030000.pt sha256=65858ef0…34bbf5a（step 30000，EMA）
+  = 后训练四臂共同分叉点**。本地救援副本 `M:/DiT/rescue_96_20261117/S4_binary_0030000.pt`（sha 核验一致）。
+- **`S4_scratch`**（原 new8 线，96）：止于 23,440（崩溃），磁盘保留 0020000/0022500，
+  0010000–0017500 等 10 个旧 ckpt 已挪 `/dev/shm/DiT_96_ckpts/assets_new8_20261115_runs_S4_scratch/`
+  （tmpfs 不可依赖，仅为减压，非备份）。**该线已被 binary 线取代，其 ckpt 不再作为分叉基座。**
+- **后训练 fork runs**（96，`assets/new8_20261115/runs/`）：`pt_A`（Klein-GT →40,000，运行中）、
+  `pt_A0`（GT 对照 →40,000）、`pt_B`（感知 FM →35,000）；均 resume 0030000 并以
+  `continues_identity`=S4_binary_scratch identity 绑定。完成后由队列 P5 统一评测。
+- Enhancer（pt_C）非 matrix run：`assets/klein_posttrain_20261117/runs/pt_C/enh_*.pt`（小文件）。
+
 2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。
 当前 S4 架构从头训正在 tmux `new8train` 运行（step 180/50k，GPU0 ~25GiB），原始全量数据已在 J 盘 `ALL DONE`，96 根盘剩 14G 需定期挪旧 ckpt 到 `/dev/shm`。本页细节以交接文档为准。
 

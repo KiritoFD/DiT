@@ -1,3 +1,48 @@
+2026-11-19 00:1x（**✅ Klein 后训练 P0–P5 队列全部完成**，96 GPU1，总用时 ≈9.2h 纯计算）：
+- P1 pt_A 2.9h → P2 pt_A0 2.9h → P3 pt_B 2.3h（0.61 steps/s，图像分支 −37%）→ P4 Enhancer 1.5h
+  → P5 评测。**11-17 03:02 P5 途中 pod 再次重启杀掉 tmux**（P5 产物已落盘但 marker 未写）；
+  11-18 16:02 UTC 重拉队列，marker 跳过 P0–P4、评测 done-key 跳过重采样，102s 收尾
+  `queue_complete`（六枚 marker 全落盘）。
+- **eval_test200 四臂（n=200，Heun50/CFG1/seed90，vs 灰度 GT，横向可比）：**
+  base@30k: ssim 0.5120 / lpips 0.4502 / ink_iou 0.2606 / frag 4.77；
+  pt_A0(GT对照): 0.5164 / 0.4493 / 0.2534 / 4.75；
+  **pt_A(Klein-GT): 0.5213 / 0.4392 / 0.2612 / 3.98（ssim/lpips/ink_iou/frag 全面最优）**；
+  pt_B(感知FM): 0.5179 / 0.4488 / 0.2524 / 4.80。
+- **Enhancer 交叉测试**（200 对/臂）：ssim 四臂全部 +0.018~0.020（0.530–0.536），ink_iou 微升
+  （pt_A_enh 0.2717 最高），LPIPS 一致 +0.049、ink_pred 0.19<gt 0.229 —— 变干净但偏离 GT 分布，
+  收益跨模型迁移成立。
+- 读数：A 臂改善主要来自 Klein 数据本身（A0 对照排除了"多训 10k 步"解释）；B 在 5k+10% 预算下
+  聚合指标不动，笔锋留盲评；C 迁移成立、推理末端可用。盲评板
+  `assets/klein_posttrain_20261117/eval/boards/`（4 组匿名对比+reference_grid），待人工盲评。
+- 磁盘：pt_A/pt_A0/pt_B 各留 0037500+0040000（或 032500/035000），更旧在 /dev/shm；
+  根盘余 85G。30k 基座本地副本 `M:/DiT/rescue_96_20261117/`。
+
+2026-11-17 07:2x（**巡检：P2=pt_A0 完成，P3=pt_B 运行中**）：
+- **P2 pt_A0（GT 对照）✓ 到 40,000**：fm 终值 0.0203（尾段 0.018–0.020），10,445s（2.9h，0.96 steps/s），
+  边界 ckpt 0040000.pt 落盘（janitor 同政策）。两臂同规格 10k 续训完成：A(Klein) fm 0.057 vs A0(GT) 0.020，
+  差异留待 P5 eval_test200 判定。
+- **P3 pt_B（感知 FM）运行中**：step 31,610/35,000，**0.61 steps/s**（VAE 图像分支开销 -37%，符合预估），
+  fm 0.0215（GT 主目标不受扰动），感知分支 ink=0.036/grad=0.017/low=0.010/mass=0.0025，
+  预算 weight=0.0216（每 500 步重校准到 FM 梯度的 ~10%），峰值显存 40.2 GiB（<48G ✓）。
+  P3 ETA ≈1.6h，其后 P4=Enhancer。
+
+2026-11-17 05:2x（**巡检：P1=pt_A 完成，P2=pt_A0 运行中**）：
+- **P1 pt_A（Klein-GT）✓ 到 40,000**：fm 终值 0.0566（起点 0.276），10,437s（2.9h，0.96 steps/s），
+  边界 ckpt 0040000.pt 落盘（磁盘保留 0037500/0040000，0032500/0035000 已 janitor 挪 /dev/shm）。
+- **P2 pt_A0（GT 对照）运行中**：step 32,220，fm 0.0234（与基座 binary run 同期水平一致，GT 续训稳定），
+  0.96 steps/s。队列 fail-fast 无任何中断，根盘 113G。P2 ETA ≈2.3h（→40,000），其后 P3=pt_B。
+
+2026-11-17 01:40（**96 Klein 后训练 P0–P5 队列上线，GPU1 串行**）：
+- **S4_scratch 崩溃记录补录**：11-15 19:04 UTC 止于 step 23,440（DataLoader worker 被 SIGTERM、
+  tmux server 同死，疑平台级）；边界 ckpt 0022500 完好。同日 binary 修订后从头重训的
+  **`S4_binary_scratch` 止于 32,564（graceful）**，0030000 完整——后训练统一从它分叉。
+- 96 夜间发生 SSH 公钥失效（pod 重启非重建，数据全在），已补 key 恢复；详见 [1117.md](1117.md)。
+- **tmux `posttrain`（GPU1 专用）串行队列运行中**：P1=pt_A（Klein-GT 10k，→40,000，step 30,170，
+  0.91 steps/s，fm 0.276→0.169）→ P2=pt_A0（GT 对照 →40k）→ P3=pt_B（感知 FM →35k）→
+  P4=Enhancer（15k updates）→ P5=统一评测+盲评板。ETA ≈11.7h < 18 GPU·h。
+  日志 `assets/klein_posttrain_20261117/logs/queue.log`；每 run `console.log`/`train.jsonl`。
+- GPU0 留给 zlt（supervisor 自动拉起 ~1.2G，不动）；队列预检 GPU1 ≥40G、根盘 ≥20G，fail-fast 可续。
+
 2026-10-30 00:45跨会话进度汇总：48的S5已到85,000步（train.jsonl实读），187字×3seed终评待确认；4090侧00:26后SSH入口超时，S0以19:22核验的56.7k/85k为准。本轮matrix64旧计划50k矩阵8臂全部完成评测（S0 0.6027最高、S8 0.6001次之、全距0.016），J0–J3延长按10-28 22:28第二代方案有意终止于J0@11,654。48关键权重18.6GiB已于10-28 12:42完整备份至本地。以下各条目保留。
 
 2026-11-15 15:00：**96 双 4090 48G 新 8 书家训练交接文档** → [HANDOVER_20261115_96_new8.md](docs/HANDOVER_20261115_96_new8.md)。

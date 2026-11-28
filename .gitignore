@@ -297,3 +297,15 @@ assets/posters/u100_pipeline_20261024/
 
 # regenerable in minutes by tools/poster_20261101/collect_metrics.py (2 MB total)
 assets/metrics_index/index_*.json
+# 2026-11-28 sync: machine-local experiment artifacts, backups, caches
+assets/
+_fonts/
+rescue_*/
+__pycache__/
+.arts/
+.freebuff/
+.commandcode/
+*.flac
+_sess_export/session.v4.jsonl
+_sess_export/bw_probe.bin
+scripts/misc/train.csv
