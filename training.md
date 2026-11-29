@@ -1,3 +1,9 @@
+2026-11-29 10:50（**pure-clean 训练过半；22.5k 首个评测达标；4090 清洗恢复**）：
+- `S4_top8_pure_clean` step 25,860，**0.825 steps/s 稳定**（较启动 0.78 提升），fm 0.220，显存 13.5 GiB，GPU 100%。ETA ≈ 11-29 20:30（50K）。
+- 22.5k CPU eval（eval200fix n=200）：**ssim 0.5067 / lpips 0.4448 / ink_iou 0.2387 / frag 1.356**。参照：V4 终点 40,672 = 0.5092/0.4431，V5 终点 60,672 = 0.5211/0.4304/1.172。scratch 45% 预算即接近 V4 终点，清洗数据方向有效。
+- CPU eval watcher 挂起（nice 19 + taskset，不干扰训练），将继续滚动评测 25k+ ckpt。
+- 4090 flux 清洗恢复运行：journal 断点续跑，68,384 → 68,592+，1.8-1.9 img/s，ETA ≈ 19:00 完成 124,486。
+
 2026-11-29 02:12（**✅ pure-clean S4 scratch 预训练启动（3090）**）：
 - 新 clean 集 `assets/top8_pure_clean_20261129/`：68,384 行 = 57,170 张 Klein 清洗图（4090 产出，tar 中转逐文件 sha 0 差异）+ 11,214 张原 top8 flux；train.csv sha 7903a949…f5a，3,693 字，9 槽位全覆盖。latent 缓存完成（复用 flux 11,214 + 编码 57,170，8 shards，~508s）。
 - **训练已启动**：`S4_top8_pure_clean`（`tools/pure_clean_v6/`），S4 配方 scratch、max_steps 50,000、lr 6e-5 / warmup 1500 / batch 512（micro 256）/ seed 90、pair_fraction=0、compile on、style_matrix repr=2/inj=1。运行目录 `assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/`。
