@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'assets/pure_poster_22500/pure_poster_22500'
+V4 = ROOT / 'assets/pure_poster_22500/v4_20k_imgs'
 
 
 def font(size, bold=False):
@@ -20,12 +21,12 @@ def render():
     samples = manifest['samples']
     cell, gap, label, margin = 224, 12, 195, 38
     header, row_height = 250, 244
-    columns = [('输入', 'input'), ('V5@60k', 'v5'), ('clean@22.5k', 'new'), ('GT', 'gt')]
+    columns = [('GT', 'gt'), ('旧数据@20k', 'v4'), ('V5@60k', 'v5'), ('clean@22.5k', 'new')]
     width = margin * 2 + label + len(columns) * cell + (len(columns) - 1) * gap
     height = header + len(samples) * row_height + 95
     image = Image.new('RGB', (width, height), '#f3f5f8')
     draw = ImageDraw.Draw(image)
-    draw.text((margin, 27), 'pure-clean S4 scratch · 22.5k vs V5@60k 对比 · 固定 20 字', font=font(44, True), fill='#152238')
+    draw.text((margin, 27), 'pure-clean S4 scratch · 22.5k vs 旧数据线 · 固定 20 字', font=font(44, True), fill='#152238')
     draw.text((margin, 92), '8 位书法家  |  同一样本、同一输入条件  |  eval200（训练外测试集）', font=font(24), fill='#536175')
     draw.text((margin, 130), 'eval200fix n=200：V5@60k ssim 0.5211 / lpips 0.4304 / frag 1.172    '
                              'clean@22.5k ssim 0.5067 / lpips 0.4448 / frag 1.356（scratch 仅 45% 预算）',
@@ -41,13 +42,14 @@ def render():
         draw.text((margin, y + 132), f'#{ident}', font=font(19), fill='#65748b')
         for col, (_, prefix) in enumerate(columns):
             x = margin + label + col * (cell + gap)
-            with Image.open(SRC / f'{prefix}_{row["index"]}.png') as sample:
+            base = V4 if prefix == 'v4' else SRC
+            with Image.open(base / f'{prefix}_{row["index"]}.png') as sample:
                 tile = sample.convert('RGB').resize((cell, cell), Image.Resampling.LANCZOS)
             image.paste(tile, (x, y))
             draw.rectangle((x, y, x + cell, y + cell), outline='#ccd3df', width=1)
         if number < len(samples) - 1 and writer != samples[number + 1]['calligrapher']:
             draw.line((margin, y + row_height - 10, width - margin, y + row_height - 10), fill='#aab7c9', width=2)
-    draw.text((margin, height - 62), '清洗数据从头预训（57,170 Klein 清洗 + 11,214 flux）·  输入为评测保存的笔画条件图 ·  GT 为评测真值。',
+    draw.text((margin, height - 62), '清洗数据从头预训（57,170 Klein 清洗 + 11,214 flux）·  旧数据@20k = V4 线 20k 步（V5 由其 40k 续训）·  GT 为评测真值。',
               font=font(21), fill='#536175')
     output = ROOT / 'assets/pure_clean_poster_22500.png'
     image.save(output)
