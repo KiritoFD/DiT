@@ -1,5 +1,17 @@
 # Checkpoint登记
 
+2026-11-29 20:12（**pure-clean 50k 终点 + flux-full 启动登记**）：
+- **`S4_top8_pure_clean` 0050000.pt**（3090，`assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/checkpoints/`）：sha256=a2c5e50d5b75e3d4cc6b6db5d11eed55083b0127f040cae2e12eca8c80b3a911，completion.json stopped=false 非中断完成，fm 0.1526@50000。该线终点权重。
+- **`S4_top8_flux_full`**（3090，`assets/flux-full/runs/S4_top8_flux_full/`）已启动：scratch，终点 50,000，spec sha 89819ae7…（train.csv）。尚无 ckpt 产出，fm 1.98@step70。与 pure-clean 同配方，仅数据集不同（124,486 全清洗 vs 68,384 全清洗）。
+
+2026-11-29 16:30 +0800（**40k 已评测，最新发布权重 40k**）：`0040000.pt` + `.pt.done` 已在（16:27 核实）；CPU EMA eval200fix n=200：SSIM 0.5165 / LPIPS 0.4403 / ink-IoU 0.2424 / frag 1.7056。35k 权重也已生成。
+
+2026-11-29 12:55 +0800（**pure-clean 训练最新发布权重仍为 30k**）：训练已到 31,960/50,000，30k 权重仍是最新完成发布的 checkpoint（文件/`.pt.done` 已在 12:50 核实）；CPU EMA eval200fix n=200：SSIM 0.5111 / LPIPS 0.4423 / ink-IoU 0.2435 / frag 1.5646。
+
+2026-11-29 12:50 +0800（**pure-clean 最新发布权重 30k**）：
+- 3090 `/root/Workspace/DiT/assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/checkpoints/0030000.pt`，1,851,285,577 bytes；已有 `.pt.done` 的 step=30000、atomic=true。未进行重新哈希或额外加载测试；远端已完成该权重的 CPU EMA eval200fix（n=200）。
+- SSIM 0.5111 / LPIPS 0.4423 / ink-IoU 0.2435 / frag 1.5646；运行训练步为 31,730/50,000。该线为 scratch，与 V5@60,672 是不同训练路径，不能只按步数宣称数据清洗的因果收益。
+- 本 run 已发布 15 个 checkpoint，总计 27,769,283,655 bytes；本次未下载权重。
 2026-11-29 02:12（**3090 pure-clean S4 scratch 训练启动**）：run `S4_top8_pure_clean`（3090，`assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/`），scratch（无 resume），终点 50,000，边界 ckpt 落盘节奏沿用 S4 规格。尚无 ckpt 产出，启动时 fm 1.617@step150。V5 线 `S4_top8_clean_v5`@60,672 仍为当前最优权重，与本 run 为并行对比关系。
 
 2026-11-29 01:1x（**3090 V5 终点 checkpoint 登记**）：

@@ -1,5 +1,17 @@
 # 数据资产与重建
 
+2026-11-29 20:12（**flux-full 数据集台账**）：
+- 3090 `assets/flux-full/train256/`：124,486 张 Klein 清洗图（train/<书家>/<书体>/<字>/(new_|flux_)<img_id>.png），来源 4090 `DiT_clean_v5_20261128` 全量清洗输出，tar 传输逐级 sha256 校验一致（c2a5860e…f46）。
+- `assets/flux-full/train.csv`：124,486 行，sha256 89819ae7ae51bbd80d57e5403a8986d5fab4d3f04393a620d08e6657e0a1ccbe，源 csv = `assets/top8_clean_v5_final2_20261128/train.csv`（sha 26a4e4f0…f4），image_path 全部指向 flux-full 清洗图，sample_weight 统一 1/124486，processing=klein_clean_full_20261129。
+- `assets/flux-full/latents/`：13 shards 覆盖全部 124,486 行，cache_complete.json 记录 scaling/shift 与逐 shard sha。audit.json：无空白图，heavy(ink>0.45) 56 张。
+- 4090 端 native512 输出（~23 GiB）按用户指令未归档，4090 /tmp tar 已删；native512 原始输出仍在 4090 output/ 目录。本地 J 盘 `DiT_archive_4090_20261129/train256_full.tar` 为 256 全量存档。
+
+2026-11-29 12:55 +0800（**4090 清洗继续推进**）：87,096/124,486 已落盘，status 与 journal 行数一致，约余 37,390；当前输出目录 native512≈17 GiB、train256≈4.4 GiB。卷余 153 GiB，预计剩余输出增长约 9.2 GiB。任务仍在跑，DONE 标记未生成；新增数据未同步进 3090 的在训数据。
+
+2026-11-29 12:50 +0800（**pure-clean 资产与清洗进度**）：
+- 3090 当前训练沿用 `assets/top8_pure_clean_20261129/train.csv`（此前构建 68,384 行：57,170 Klein 清洗 + 11,214 原 top8 flux）；本次未变更清单、latent 或标签映射。
+- 4090 `/root/Workspace/DiT_clean_v5_20261128/output/` 的 `completed.jsonl` 实读 86,648 行，status 同数 / 总计 124,486，最新记录包含 native512 与 train256 输出路径；全量 DONE 尚不存在。新完成部分仍留在 4090，未并入当前训练。
+- 本次只读日志/元数据，未遍历图片、重编码、哈希图片或进行跨机大文件传输。
 2026-11-17 01:50（**Klein 后训练数据资产登记，96 `assets/klein_posttrain_20261117/`**）：
 - `manifest.csv`（16,228 行 = train_binary.csv 全量，img_id 与 train.csv 完全一致）：
   每行 `gt_path`(=data_binary 二值图)、`klein_path`、二值 ink-IoU、双方墨量、`qualified`
