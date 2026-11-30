@@ -1,5 +1,7 @@
 # Checkpoint登记
 
+2026-12-01 02:38 +0800（**flux-full 85k checkpoint 与评测已完成，训练继续**）：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0085000.pt` 的 `.pt.done` 存在；训练日志最新 86,920/100,000，约 0.8055 step/s，训练 PID 64485 存活。CPU EMA eval200fix n=200：SSIM 0.5263324 / LPIPS 0.4309270 / Ink-IoU 0.2517560 / skeleton-IoU 0.0170086 / frag 1.9883317 / soft ink 0.8955984。汇总 `code_rev=unknown`；对 82.5k 为小幅混合变化。只登记状态，未触碰训练或评测。
+
 2026-12-01 01:55 +0800（**flux-full 82.5k checkpoint 与评测已核实**）：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0082500.pt`（约 1.85 GB，`.pt.done` 存在）。CPU EMA eval200fix n=200：SSIM 0.5267719 / LPIPS 0.4303401 / Ink-IoU 0.2538599 / skeleton-IoU 0.0168293 / frag 2.0323366 / soft ink ratio 0.8965854。训练继续到 84,820/100,000，未中断。
 
 2026-11-30 17:22 +0800（**flux-full 续训到 60k，T3 重启未中断远端**）：
