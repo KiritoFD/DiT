@@ -1,5 +1,9 @@
 # Checkpoint登记
 
+2026-11-30 17:22 +0800（**flux-full 续训到 60k，T3 重启未中断远端**）：
+- 最新权重：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0060000.pt`，1,851,288,137 bytes，已有 `.pt.done`；训练到 60,010，目标 100,000。此次仅检查现有发布标记与文件大小，未额外计算哈希。
+- 已评测到 57,500，CPU EMA eval200fix n=200：SSIM 0.5140026 / LPIPS 0.4381235 / ink-IoU 0.2487385 / frag 2.0207955。训练 PID 64485、CPU watcher PID 64896 保持原进程。
+
 2026-11-29 20:12（**pure-clean 50k 终点 + flux-full 启动登记**）：
 - **`S4_top8_pure_clean` 0050000.pt**（3090，`assets/top8_pure_clean_20261129/runs/S4_top8_pure_clean/checkpoints/`）：sha256=a2c5e50d5b75e3d4cc6b6db5d11eed55083b0127f040cae2e12eca8c80b3a911，completion.json stopped=false 非中断完成，fm 0.1526@50000。该线终点权重。
 - **`S4_top8_flux_full`**（3090，`assets/flux-full/runs/S4_top8_flux_full/`）已启动：scratch，终点 50,000，spec sha 89819ae7…（train.csv）。尚无 ckpt 产出，fm 1.98@step70。与 pure-clean 同配方，仅数据集不同（124,486 全清洗 vs 68,384 全清洗）。
