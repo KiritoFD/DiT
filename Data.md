@@ -1,5 +1,7 @@
 # 数据资产与重建
 
+2026-12-01 01:55 +0800（**4090 native512 中间结果已清理，256 数据完整保留**）：原始 512px 输出目录已删除；J 盘完整 256px 归档和 3090 `assets/flux-full/train256/` 的 124,486 张 PNG 已核实。3090 训练集/latent 没有改动。
+
 2026-11-30 17:22 +0800（**flux-full 续训清单核实**）：
 - 远端在训配置仍指向 `assets/flux-full/train_weighted_50k.csv`，复用原图像与 latent。九槽目标比例：怀素/草11%、欧阳询/楷16%、王羲之/楷20%、王羲之/行10%、米芾/行7%、苏轼/行7%、宋徽宗/楷11%、颜真卿/楷12%、黄庭坚/行6%。
 - T3 重启后未重新准备数据、传输文件或修改采样权重；仅从远端配置与运行日志确认原任务继续运行。
@@ -8,7 +10,7 @@
 - 3090 `assets/flux-full/train256/`：124,486 张 Klein 清洗图（train/<书家>/<书体>/<字>/(new_|flux_)<img_id>.png），来源 4090 `DiT_clean_v5_20261128` 全量清洗输出，tar 传输逐级 sha256 校验一致（c2a5860e…f46）。
 - `assets/flux-full/train.csv`：124,486 行，sha256 89819ae7ae51bbd80d57e5403a8986d5fab4d3f04393a620d08e6657e0a1ccbe，源 csv = `assets/top8_clean_v5_final2_20261128/train.csv`（sha 26a4e4f0…f4），image_path 全部指向 flux-full 清洗图，sample_weight 统一 1/124486，processing=klein_clean_full_20261129。
 - `assets/flux-full/latents/`：13 shards 覆盖全部 124,486 行，cache_complete.json 记录 scaling/shift 与逐 shard sha。audit.json：无空白图，heavy(ink>0.45) 56 张。
-- 4090 端 native512 输出（~23 GiB）按用户指令未归档，4090 /tmp tar 已删；native512 原始输出仍在 4090 output/ 目录。本地 J 盘 `DiT_archive_4090_20261129/train256_full.tar` 为 256 全量存档。
+- 4090 端 native512 输出（删除前约 23 GiB）未归档；按用户“只要 256”要求已于 2026-12-01 从 4090 工作区删除。J 盘 `DiT_archive_4090_20261129/train256_full.tar` 为完整 256px 存档，3090 上仍有对应全量训练图片及 latent。
 
 2026-11-29 12:55 +0800（**4090 清洗继续推进**）：87,096/124,486 已落盘，status 与 journal 行数一致，约余 37,390；当前输出目录 native512≈17 GiB、train256≈4.4 GiB。卷余 153 GiB，预计剩余输出增长约 9.2 GiB。任务仍在跑，DONE 标记未生成；新增数据未同步进 3090 的在训数据。
 

@@ -1,5 +1,7 @@
 # Checkpoint登记
 
+2026-12-01 01:55 +0800（**flux-full 82.5k checkpoint 与评测已核实**）：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0082500.pt`（约 1.85 GB，`.pt.done` 存在）。CPU EMA eval200fix n=200：SSIM 0.5267719 / LPIPS 0.4303401 / Ink-IoU 0.2538599 / skeleton-IoU 0.0168293 / frag 2.0323366 / soft ink ratio 0.8965854。训练继续到 84,820/100,000，未中断。
+
 2026-11-30 17:22 +0800（**flux-full 续训到 60k，T3 重启未中断远端**）：
 - 最新权重：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0060000.pt`，1,851,288,137 bytes，已有 `.pt.done`；训练到 60,010，目标 100,000。此次仅检查现有发布标记与文件大小，未额外计算哈希。
 - 已评测到 57,500，CPU EMA eval200fix n=200：SSIM 0.5140026 / LPIPS 0.4381235 / ink-IoU 0.2487385 / frag 2.0207955。训练 PID 64485、CPU watcher PID 64896 保持原进程。

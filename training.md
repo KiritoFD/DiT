@@ -1,4 +1,5 @@
 2026-11-30 17:22 +0800（**T3 重启后核实：续训与 CPU 评测均正常，无需重启**）：
+- 2026-12-01 01:55 CST：3090 `S4_top8_flux_full_100k` 实测 84,820/100,000，最近 0.8049 step/s；GPU 100%，显存 13,205/24,576 MiB。估算余约 5.3h（ETA 约 07:18，按 01:55 日志速度外推）。最新发布权重 82,500；82.5k CPU EMA eval200fix n=200 完成：SSIM 0.526772 / LPIPS 0.430340 / Ink-IoU 0.253860 / skeleton-IoU 0.016829 / frag 2.032337 / soft ink 0.896586。训练进程 PID 64485、续训管理 PID 64484、CPU watcher 64896 存活。4090 native512 中间目录已删除，约释放 23 GiB；256px 全量仍在 4090 与 3090。详见 [12-01 归因报告](docs/1201/README.md)。
 - 3090 `S4_top8_flux_full_100k`：step 60,010/100,000，fm 0.1982，0.8004 steps/s，训练 PID 64485、续训管理 PID 64484 均存活；仍是 13:53 启动的原进程。GPU 100%，显存 13,205/24,576 MiB。按当前吞吐余 13.88h，预计 **12-01 07:15** 达 100k。
 - 最新发布 checkpoint：`assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0060000.pt`，1,851,288,137 bytes，已有 `.pt.done`。CPU watcher PID 64896 存活；57.5k eval200fix n=200 已完成（SSIM 0.5140 / LPIPS 0.4381 / ink-IoU 0.2487 / frag 2.0208）。
 - T3 取消的是本地 SSH 包装任务，远端已脱离会话。此次仅核实状态，未重传代码、重复启动训练或评测，也未改动配比。实时快照：`assets/progress_flux_full_restart_check_20261130.json`；当日登记：`1130.md`。

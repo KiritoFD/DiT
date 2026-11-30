@@ -1,0 +1,142 @@
+{
+  "snapshot": {
+    "date": "2026-12-01",
+    "timezone": "Asia/Shanghai",
+    "3090_observed_at": "2026-12-01 01:55:19",
+    "3090_train_step": 84820,
+    "3090_target_step": 100000,
+    "3090_steps_per_second": 0.8049,
+    "3090_gpu_util_percent": 100,
+    "3090_gpu_memory_mib": 13205,
+    "3090_gpu_memory_total_mib": 24576,
+    "3090_latest_completed_evaluation_step": 82500,
+    "3090_latest_completed_evaluation_sample_count": 200,
+    "3090_eval_device": "CPU",
+    "3090_82500_evaluation_state": "complete at 2026-12-01 01:55",
+    "3090_82500_metrics": {"ssim": 0.5267718687, "lpips": 0.4303401209, "ink_iou": 0.2538598804, "skeleton_iou": 0.0168293089, "fragment_ratio": 2.0323365696, "soft_ink_ratio": 0.8965853585},
+    "3090_latest_published_checkpoint": 82500,
+    "3090_observed_training_log_step": 84820,
+    "4090_observed_at": "2026-12-01 01:55",
+    "4090_gpu_util_percent": 0,
+    "4090_gpu_memory_mib": 15,
+    "4090_workspace_available_gib_before_cleanup": 510,
+    "4090_workspace_available_gib_after_cleanup": 533,
+    "4090_native512_bytes": 24264112628,
+    "4090_native512_files": 124486,
+    "4090_train256_bytes": 6224730387,
+    "4090_train256_files": 124486,
+    "4090_native512_deleted": true,
+    "4090_native512_freed_bytes": 24264112628,
+    "4090_train256_retained_files": 124486,
+    "4090_cleanup_scope": "/root/Workspace/DiT_clean_v5_20261128/output/native512"
+  },
+  "historical_s4_top10_50k_val100": {
+    "sample_count": 100,
+    "config_source": "4090 assets/style_matrix_20261027/matrix64/4090/specs/S4.json",
+    "config": {
+      "model": "latent CNN U-Net",
+      "parameters": 115679940,
+      "train_rows": 23485,
+      "repr": "R2 LocalCNN",
+      "injection": "I1 Spatial AdaGN",
+      "pair_fraction": 0.3,
+      "std_augmentation": "Strong",
+      "batch": 512,
+      "microbatch": 512,
+      "steps": 50000,
+      "compile": true
+    },
+    "arms": {
+      "S0": {"repr": "Writer Vector", "injection": "Global AdaGN", "ssim": 0.6027462866, "lpips": 0.3395041353, "ink_iou": 0.2858659638, "skeleton_iou": 0.0253384755, "fragment_ratio": 2.626657883, "ink_ratio": 1.024897066},
+      "S1": {"repr": "Writer Vector", "injection": "Spatial AdaGN", "ssim": 0.5865878637, "lpips": 0.3493963214, "ink_iou": 0.2806152956, "skeleton_iou": 0.0237297466, "fragment_ratio": 2.265474198, "ink_ratio": 1.156131928},
+      "S4": {"repr": "LocalCNN", "injection": "Spatial AdaGN", "ssim": 0.5987530829, "lpips": 0.3405460794, "ink_iou": 0.2951307854, "skeleton_iou": 0.0254695076, "fragment_ratio": 2.299401326, "ink_ratio": 1.092120421}
+    },
+    "paired_result": {
+      "S1_minus_S0_ssim": -0.0162,
+      "S1_minus_S0_ssim_bootstrap95": [-0.0262, -0.0076],
+      "S4_minus_S0_ssim": -0.0040,
+      "S4_minus_S0_ssim_bootstrap95": [-0.0112, 0.0035]
+    },
+    "writer_identity_probe_old_protocol_auc_percent": {"S0": 82.13, "S4": 84.91},
+    "writer_identity_probe_recomputed_protocol_auc_percent": {"S0": 83.86, "S4": 85.89}
+  },
+  "top8_data_support": {
+    "test_manifest": "assets/remote96_eval_20261121/eval/eval_test200.csv",
+    "test_samples": 200,
+    "unique_test_characters": 192,
+    "test_characters_globally_unseen": 19,
+    "support_by_exact_writer_script_character_cell": {
+      "pure_clean_68384": {"zero": 104, "one_to_four": 62, "five_or_more": 34, "mean_training_images_for_test_cell": 4.5},
+      "flux_full_124486": {"zero": 80, "one_to_four": 61, "five_or_more": 59, "mean_training_images_for_test_cell": 8.31}
+    },
+    "training_distribution": {
+      "pure_clean_68384": {"rows": 68384, "unique_characters": 3693, "writer_script_character_cells": 12582, "singleton_cells": 5818, "singleton_cell_fraction": 0.4624},
+      "flux_full_124486": {"rows": 124486, "unique_characters": 4067, "writer_script_character_cells": 15499, "singleton_cells": 5179, "singleton_cell_fraction": 0.3342}
+    },
+    "support_group_metrics_at_flux_full_80k": {
+      "zero_support_n80": {"ssim": 0.52593, "lpips": 0.43896, "ink_iou": 0.17051, "skeleton_iou": 0.01312, "fragment_ratio": 1.94928},
+      "one_to_four_support_n61": {"ssim": 0.52332, "lpips": 0.44645, "ink_iou": 0.28902, "skeleton_iou": 0.02052, "fragment_ratio": 1.75068},
+      "five_or_more_support_n59": {"ssim": 0.52731, "lpips": 0.40788, "ink_iou": 0.32748, "skeleton_iou": 0.01910, "fragment_ratio": 1.97857}
+    }
+  },
+  "top8_eval200fix_n200": {
+    "protocol": "Same eval_test200 CSV order, img_id-derived seed, EMA, Heun 50 / NFE100, CFG1; earlier 50k flux arm evaluated on GPU, later runs on CPU.",
+    "arms": {
+      "V5_resume_60672": {"ssim": 0.5211063704, "lpips": 0.4303690325, "ink_iou": 0.2717840373, "skeleton_iou": 0.0170876437, "fragment_ratio": 1.1720110980, "soft_ink_ratio": 0.9840916229},
+      "pure_clean_scratch_50000": {"ssim": 0.5165655577, "lpips": 0.4398012649, "ink_iou": 0.2426281417, "skeleton_iou": 0.0155582728, "fragment_ratio": 1.6698756507, "soft_ink_ratio": 0.9618476717},
+      "flux_full_scratch_50000_gpu": {"ssim": 0.5179491061, "lpips": 0.4393677429, "ink_iou": 0.2487521984, "skeleton_iou": 0.0161432032, "fragment_ratio": 2.1635368151, "soft_ink_ratio": 0.9222164521},
+      "flux_full_continue_80000_cpu": {"ssim": 0.5255365644, "lpips": 0.4320746647, "ink_iou": 0.2529612414, "skeleton_iou": 0.0171385035, "fragment_ratio": 1.8973496525, "soft_ink_ratio": 0.9035827506}
+    },
+    "paired_character_cluster_bootstrap_5000": {
+      "pure_clean_50000_to_flux_full_50000": {
+        "ssim": {"delta": 0.001377, "ci95": [-0.004599, 0.007626]},
+        "lpips": {"delta": -0.000434, "ci95": [-0.005843, 0.004865]},
+        "ink_iou": {"delta": 0.006124, "ci95": [-0.004329, 0.016616]},
+        "skeleton_iou": {"delta": 0.000585, "ci95": [-0.000603, 0.001801]},
+        "fragment_ratio": {"delta": 0.493664, "ci95": [0.135031, 0.866460]},
+        "soft_ink_ratio": {"delta": -0.039631, "ci95": [-0.084702, 0.004644]}
+      },
+      "pure_clean_50000_to_flux_full_80000": {
+        "ssim": {"delta": 0.008975, "ci95": [0.003021, 0.015221]},
+        "lpips": {"delta": -0.007727, "ci95": [-0.013204, -0.002356]},
+        "ink_iou": {"delta": 0.010333, "ci95": [-0.001009, 0.021656]},
+        "skeleton_iou": {"delta": 0.001580, "ci95": [0.000213, 0.002982]},
+        "fragment_ratio": {"delta": 0.227474, "ci95": [-0.010142, 0.476708]},
+        "soft_ink_ratio": {"delta": -0.058265, "ci95": [-0.100571, -0.017287]}
+      },
+      "flux_full_50000_to_80000_same_run": {
+        "ssim": {"delta": 0.007599, "ci95": [0.002718, 0.012617]},
+        "lpips": {"delta": -0.007293, "ci95": [-0.011176, -0.003351]},
+        "ink_iou": {"delta": 0.004209, "ci95": [-0.004217, 0.012369]},
+        "skeleton_iou": {"delta": 0.000995, "ci95": [-0.000156, 0.002167]},
+        "fragment_ratio": {"delta": -0.266190, "ci95": [-0.633586, 0.057215]},
+        "soft_ink_ratio": {"delta": -0.018634, "ci95": [-0.050110, 0.011692]}
+      },
+      "v5_60672_to_pure_clean_50000": {
+        "ssim": {"delta": -0.004538, "ci95": [-0.010872, 0.001298]},
+        "lpips": {"delta": 0.009433, "ci95": [0.004171, 0.014880]},
+        "ink_iou": {"delta": -0.029155, "ci95": [-0.042826, -0.015366]},
+        "skeleton_iou": {"delta": -0.001530, "ci95": [-0.003101, 0.000062]},
+        "fragment_ratio": {"delta": 0.497864, "ci95": [0.270915, 0.750778]},
+        "soft_ink_ratio": {"delta": -0.022244, "ci95": [-0.068162, 0.023120]}
+      }
+    },
+    "hard_character_cases": {
+      "ouyang_kai_cheng_img204638_train_cell_n12": {
+        "test_ssim": {"v5_60672": 0.0048, "pure_clean_50000": 0.0041, "flux_full_50000": -0.0020, "flux_full_80000": -0.0059},
+        "test_ink_iou": {"v5_60672": 0.06241, "pure_clean_50000": 0.07015, "flux_full_50000": 0.07031, "flux_full_80000": 0.06000}
+      },
+      "ouyang_kai_guan_img404903_train_cell_n46_full_data_but_n2_pure_clean": {
+        "data_support": {"v5": 46, "pure_clean": 2, "flux_full": 46},
+        "interpretation": "This pair separates sample scarcity from a persistent hard case: 46 full-data training examples still yielded weak similarity, while the smaller pure-clean subset has only two."
+      }
+    }
+  },
+  "analysis_limits": [
+    "The 200-example panel was used for mixture decisions and is diagnostic, not an untouched final test.",
+    "The pure-clean 50k to flux-full 50k comparison changes data construction and also differs by GPU versus CPU evaluation; it is not an isolated causal estimate of data size or cleaning.",
+    "Comparisons involving flux-full 80k change training duration and schedule as well as data source; they cannot attribute gains solely to data.",
+    "One sampled output per eval image does not establish the full conditional distribution or the model's best possible output.",
+    "The 50k historical Top10 S4 and current Top8 full-clean experiments differ in data, STD policy, pair sampling and training contract; architectural lessons and score levels should not be conflated."
+  ]
+}
