@@ -3,11 +3,13 @@
 import argparse
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, "/root/Workspace/DiT")
 from tools.data_audit.export.common import IDENTITY_FIELDS, SF, SHIFT, encode_rows, load_cache, read_rows
 
 ROOT = Path("/root/Workspace/DiT")

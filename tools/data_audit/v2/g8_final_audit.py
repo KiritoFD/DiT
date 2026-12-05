@@ -11,6 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+sys.path.insert(0, "/root/Workspace/DiT")
 from tools.data_audit.export.common import IDENTITY_FIELDS, read_rows
 
 
