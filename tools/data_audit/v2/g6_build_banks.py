@@ -190,9 +190,9 @@ def build_defect_bank(args):
     patch_dir.mkdir(parents=True, exist_ok=True)
     index = []
     counts = Counter()
-    for row in rows:
+    for row_idx, row in enumerate(rows):
         img_id = row["img_id"]
-        winner = winners.get(int(img_id), 0)
+        winner = winners.get(row_idx, 0)
         if winner not in {1, 2, 4}:
             continue
         final_path = args.audit_root / "cleaned_images" / f"{img_id}.png"
