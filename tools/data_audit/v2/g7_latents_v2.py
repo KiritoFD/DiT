@@ -229,8 +229,8 @@ def main():
     exp.add_argument("--shard-rows", type=int, default=4096)
     check = sub.add_parser("verify")
     check.add_argument("--gpu", action="store_true")
-    check.add_argument("--sample", type=int, default=16)
-    check.add_argument("--batch-size", type=int, default=16)
+    check.add_argument("--sample", type=int, default=64)
+    check.add_argument("--batch-size", type=int, default=64)
     args = parser.parse_args()
     if args.command == "export":
         assert args.batch_size > 0 and args.shard_rows > 0
