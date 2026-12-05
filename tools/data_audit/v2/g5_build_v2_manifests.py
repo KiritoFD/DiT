@@ -155,8 +155,9 @@ def main():
                 and g1["cell_dup97"][i] == 0
                 and g2b["s4_writer_gain"][i] >= writer_floor[slots[i]]
             )
+            recovered_bronze = v1 == "Bronze" and trio_w[i] == 1 and eq >= 4.0
             silver_ok = (
-                v1 in {"Silver", "Reject"} and source_known and clean_choice
+                (v1 in {"Silver", "Reject"} or recovered_bronze) and source_known and clean_choice
                 and manual_ok and eq >= args.silver_grade and not direct_defect and g1["eval_same_cos"][i] < 0.94
             )
             if gold_ok:
@@ -283,6 +284,7 @@ def main():
         "near_duplicate_exclusions": 0,
         "near_duplicate_policy": "review candidates only; no automatic exclusion without exact-pixel or source-identity evidence",
         "source_work_unknown_rows": int(sum(r["dataset_group"] == "flux" for r in rows)),
+        "recovered_bronze_to_silver": int(sum(v1_tiers[r["img_id"]] == "Bronze" and tier[i] == "Silver" for i, r in enumerate(rows))),
         "gold_policy": f"direct Qwen3-VL only; grade>={args.gold_grade}; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
         "gold_grade_threshold": args.gold_grade, "silver_grade_threshold": args.silver_grade,
         "by_slot": {s: dict(v) for s, v in by_slot.items()},

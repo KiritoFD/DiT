@@ -53,6 +53,7 @@ G1b PP-OCRv5 在 40,192/124,486 后中断，未生成完整结果；它不是 v2
 2. Surrogate OOF 各轴 Pearson/Spearman 与 defect AUC 被记录；低相关轴不单独用于 Reject。
 3. Restoration 候选与 final 的高风险样本完成 Qwen3-VL trio 比较；`both unusable` 不进入训练。
 4. Gold 只从直接 VLM 高等级且无风险标记的样本产生，禁止为凑 3,000–10,000 目标降标。
+5. v1 Bronze 只有在 trio 明确选择 Restoration v2、赢家等级≥4.0、来源已知且无 eval/人工来源 hold 时才可恢复为 Silver；其余 Bronze 不自动放行。
 5. `cell_dup97` 仅生成近重复审阅候选；P0 精确像素重复为 0，没有来源/扫描身份证据时不自动排除同格合法异体。
 5. 最终 manifest、图像路径、latent 身份与来源组切分全部校验通过后，才编码 `latents/v2/`。
 
