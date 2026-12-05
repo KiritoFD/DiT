@@ -110,6 +110,7 @@ def main():
     args = parse_args()
     root = args.audit_root
     manifests = root / "manifests_v2"
+    v2_summary = json.loads((manifests / "v2_summary.json").read_text(encoding="utf-8"))
     master = read_csv(manifests / "master_v2.csv")
     clean = read_csv(manifests / "clean.csv")
     source = {int(r["img_id"]): r for r in read_rows(args.train_csv)}
@@ -130,7 +131,7 @@ def main():
             assert "EVAL200_NEAR_DUPLICATE_HOLDOUT" not in row["v2_quality_flags"]
         if row["v2_quality_tier"] == "Gold":
             assert row["qc_score_source"] == "qwen3vl_direct"
-            assert float(row["effective_q_grade"]) >= 4.0
+            assert float(row["effective_q_grade"]) >= v2_summary["gold_grade_threshold"]
             assert not row["v2_quality_flags"]
 
     expected_images = {f"{r['img_id']}.png" for r in clean}
@@ -159,7 +160,6 @@ def main():
         for flag in row["v2_quality_flags"].split(";"):
             if flag:
                 flags[flag] += 1
-    v2_summary = json.loads((manifests / "v2_summary.json").read_text(encoding="utf-8"))
     summary = {
         **v2_summary,
         "characters": len({r["character"] for r in master}),

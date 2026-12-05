@@ -18,6 +18,8 @@ def parse_args():
     p.add_argument("--pair-npz", type=Path, required=True)
     p.add_argument("--surrogate-npz", type=Path, required=True)
     p.add_argument("--trio-npz", type=Path, required=True)
+    p.add_argument("--gold-grade", type=float, default=4.0)
+    p.add_argument("--silver-grade", type=float, default=3.5)
     p.add_argument("--workers", type=int, default=16)
     return p.parse_args()
 
@@ -148,42 +150,42 @@ def main():
             clean_choice = trio_w[i] in {1, 2, 3}
             direct_defect = False if chosen_is_restored else (d > 1.0 or b > 0.5 or p > 0.5)
             gold_ok = (
-                v1 == "Silver" and source_known and clean_choice and eq >= 4.0
+                v1 == "Silver" and source_known and clean_choice and eq >= args.gold_grade
                 and manual_ok and not row_flags and g1["eval_same_cos"][i] < 0.94
                 and g1["cell_dup97"][i] == 0
                 and g2b["s4_writer_gain"][i] >= writer_floor[slots[i]]
             )
             silver_ok = (
                 v1 in {"Silver", "Reject"} and source_known and clean_choice
-                and manual_ok and eq >= 3.5 and not direct_defect and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and eq >= args.silver_grade and not direct_defect and g1["eval_same_cos"][i] < 0.94
             )
             if gold_ok:
-                tier[i], reason[i] = "Gold", "direct_vlm_trio_grade_ge4_no_risk_flags"
+                tier[i], reason[i] = "Gold", "direct_vlm_trio_gold_gate"
             elif silver_ok:
-                tier[i], reason[i] = "Silver", "direct_vlm_trio_grade_ge3p5_recovered_or_clean"
+                tier[i], reason[i] = "Silver", "direct_vlm_trio_silver_gate"
             else:
                 tier[i], reason[i] = "Bronze", "direct_vlm_trio_risk_or_provenance_hold"
         elif direct[i]:
             gold_ok = (
                 v1 == "Silver" and source_known and d <= 0.5 and b <= 0.0 and p <= 0.0
-                and manual_ok and q >= 4.0 and not row_flags and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and q >= args.gold_grade and not row_flags and g1["eval_same_cos"][i] < 0.94
                 and g1["cell_dup97"][i] == 0
                 and g2b["s4_writer_gain"][i] >= writer_floor[slots[i]]
             )
             silver_ok = (
                 v1 == "Silver" and source_known and d <= 1.0 and b <= 0.5 and p <= 0.5
-                and manual_ok and q >= 3.5 and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and q >= args.silver_grade and g1["eval_same_cos"][i] < 0.94
             )
             if gold_ok:
-                tier[i], reason[i] = "Gold", "direct_vlm_pair_grade_ge4_no_risk_flags"
+                tier[i], reason[i] = "Gold", "direct_vlm_pair_gold_gate"
             elif silver_ok:
-                tier[i], reason[i] = "Silver", "direct_vlm_pair_grade_ge3p5_clean"
+                tier[i], reason[i] = "Silver", "direct_vlm_pair_silver_gate"
             else:
                 tier[i], reason[i] = "Bronze", "direct_vlm_pair_risk_or_provenance_hold"
         else:
             silver_ok = (
                 v1 == "Silver" and source_known and d <= 1.0 and b <= 0.5 and p <= 0.5
-                and manual_ok and q >= 3.5 and g1["eval_same_cos"][i] < 0.94 and g1["cell_dup97"][i] == 0
+                and manual_ok and q >= args.silver_grade and g1["eval_same_cos"][i] < 0.94 and g1["cell_dup97"][i] == 0
             )
             if silver_ok:
                 tier[i], reason[i] = "Silver", "surrogate_visual_qc_pass_v1_silver"
@@ -282,7 +284,8 @@ def main():
         "eval200_holdout_rows": int((g1["eval_same_cos"] >= 0.94).sum()),
         "near_duplicate_groups": len(duplicate_groups), "near_duplicate_exclusions": int((duplicate_of != "").sum()),
         "source_work_unknown_rows": int(sum(r["dataset_group"] == "flux" for r in rows)),
-        "gold_policy": "direct Qwen3-VL only; grade>=4; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
+        "gold_policy": f"direct Qwen3-VL only; grade>={args.gold_grade}; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
+        "gold_grade_threshold": args.gold_grade, "silver_grade_threshold": args.silver_grade,
         "by_slot": {s: dict(v) for s, v in by_slot.items()},
     }
     (out_manifests / "v2_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
