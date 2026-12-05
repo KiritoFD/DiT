@@ -140,6 +140,7 @@ def main():
         row_flags = [x for x in row["quality_flags"].split(";") if x]
         has_trio = trio_w[i] != 0
         chosen_is_restored = selected_source[i] == "restoration_v2"
+        manual_ok = manual.get(img_id) != "needs_source"
 
         if trio_w[i] == 4 or manual.get(img_id) == "reject":
             tier[i], reason[i] = "Reject", "vlm_trio_both_unusable_or_manual_reject"
@@ -148,13 +149,13 @@ def main():
             direct_defect = False if chosen_is_restored else (d > 1.0 or b > 0.5 or p > 0.5)
             gold_ok = (
                 v1 == "Silver" and source_known and clean_choice and eq >= 4.0
-                and not row_flags and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and not row_flags and g1["eval_same_cos"][i] < 0.94
                 and g1["cell_dup97"][i] == 0
                 and g2b["s4_writer_gain"][i] >= writer_floor[slots[i]]
             )
             silver_ok = (
                 v1 in {"Silver", "Reject"} and source_known and clean_choice
-                and eq >= 3.5 and not direct_defect and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and eq >= 3.5 and not direct_defect and g1["eval_same_cos"][i] < 0.94
             )
             if gold_ok:
                 tier[i], reason[i] = "Gold", "direct_vlm_trio_grade_ge4_no_risk_flags"
@@ -165,13 +166,13 @@ def main():
         elif direct[i]:
             gold_ok = (
                 v1 == "Silver" and source_known and d <= 0.5 and b <= 0.0 and p <= 0.0
-                and q >= 4.0 and not row_flags and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and q >= 4.0 and not row_flags and g1["eval_same_cos"][i] < 0.94
                 and g1["cell_dup97"][i] == 0
                 and g2b["s4_writer_gain"][i] >= writer_floor[slots[i]]
             )
             silver_ok = (
                 v1 == "Silver" and source_known and d <= 1.0 and b <= 0.5 and p <= 0.5
-                and q >= 3.5 and g1["eval_same_cos"][i] < 0.94
+                and manual_ok and q >= 3.5 and g1["eval_same_cos"][i] < 0.94
             )
             if gold_ok:
                 tier[i], reason[i] = "Gold", "direct_vlm_pair_grade_ge4_no_risk_flags"
@@ -182,21 +183,22 @@ def main():
         else:
             silver_ok = (
                 v1 == "Silver" and source_known and d <= 1.0 and b <= 0.5 and p <= 0.5
-                and q >= 3.5 and g1["eval_same_cos"][i] < 0.94 and g1["cell_dup97"][i] == 0
+                and manual_ok and q >= 3.5 and g1["eval_same_cos"][i] < 0.94 and g1["cell_dup97"][i] == 0
             )
             if silver_ok:
                 tier[i], reason[i] = "Silver", "surrogate_visual_qc_pass_v1_silver"
             else:
                 tier[i], reason[i] = "Bronze", "surrogate_or_v1_risk_provenance_hold"
 
+        flag_list = []
         if not source_known:
-            flags[i] = "SOURCE_WORK_UNKNOWN"
-        elif g1["eval_same_cos"][i] >= 0.94:
-            flags[i] = "EVAL200_NEAR_DUPLICATE_HOLDOUT"
-        elif manual.get(img_id) == "needs_source":
-            flags[i] = "MANUAL_NEEDS_SOURCE"
-        else:
-            flags[i] = ";".join(row_flags)
+            flag_list.append("SOURCE_WORK_UNKNOWN")
+        if g1["eval_same_cos"][i] >= 0.94:
+            flag_list.append("EVAL200_NEAR_DUPLICATE_HOLDOUT")
+        if manual.get(img_id) == "needs_source":
+            flag_list.append("MANUAL_NEEDS_SOURCE")
+        flag_list.extend(row_flags)
+        flags[i] = ";".join(dict.fromkeys(flag_list))
 
     edges = []
     for i in np.where(g1["cell_dup97"] > 0)[0]:
