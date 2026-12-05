@@ -55,4 +55,13 @@ G1b PP-OCRv5 在 40,192/124,486 后中断，未生成完整结果；它不是 v2
 4. Gold 只从直接 VLM 高等级且无风险标记的样本产生，禁止为凑 3,000–10,000 目标降标。
 5. 最终 manifest、图像路径、latent 身份与来源组切分全部校验通过后，才编码 `latents/v2/`。
 
+## V2 交付脚本
+
+- `g3c_vlm_surrogate.py`：分组 5-fold CV，输出全量五轴预测与 OOF 指标。
+- `run_after_pair.sh`：等待并校验 pair 产物后，在 `pipeline.lock` 下串行执行 trio 与 surrogate，防止重复 GPU 任务。
+- `g5_build_v2_manifests.py`：生成 Gold/Silver/Bronze/Reject、master_v2 与 clean 清单，并把 clean 图像 hardlink 到 `cleaned_images_v2/`。
+- `g6_build_banks.py`：从 Gold 提取 8/16/32/64 StrokeBank，从 trio 判定构建成对或非成对 DefectBank。
+- `g7_latents_v2.py`：冻结 clean manifest，仅对 Restoration v2 或 v1 已改图重编码，其余按 img_id 复用原 latent。
+- `g8_final_audit.py`：独立检查清单、图像身份、银行资产、latent 覆盖与有限性，生成 `FINAL_REPORT.md`。
+
 当前状态：G1a/G2a/G2b/G3a/G4a 已完成；G3 全量 VLM 与 G3c 尚在执行/待执行。v2 数据尚未验收，不得称为最终 clean 资产。

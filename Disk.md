@@ -1,5 +1,9 @@
 # 磁盘台账
 
+2026-12-05 19:35 +0800（**3090 数据清洗 v2 工作区**）：3090 `/root/Workspace` 可用约 **4.6 TiB**；`data_audit/deep_clean_v2/` 约 459 MiB，`data_audit/cleaned_images/` 约 592 MiB，`data_audit/latents/v1/` 约 674 MiB。后续 v2 图像使用同文件系统 hardlink，latent 仅对变更图重编码；未删除、移动或覆盖旧资产，未访问 4090。
+
+2026-12-05 01:30 +0800（**4090 DiT 后训练工作区建立**）：4090 `/root/Workspace` 总量 3.5T、可用 **504 GiB**（建 `4090:/root/Workspace/DiT/` 前实测）。通过软链复用 `DiT_clean_v5_20261128/output/train256`（6.1 GB）与 `sd-vae-ft-ema`，原地重建 13 个 `latents` shards（~981 MB），迁入 `0100000.pt`（1.85 GB）及 53 MB 元数据；旧 `/root/Workspace/xy/DiT` 未改动。
+
 2026-12-01 01:54 +0800（**4090 Klein 清洗中间结果清理**）：确认清洗/训练 worker 不在运行、目标是仓库内非软链接目录、J 盘 256px 完整 tar 存在且 3090 已有全量 256 数据后，删除 `4090:/root/Workspace/DiT_clean_v5_20261128/output/native512/`。删除前 124,486 个文件 / 24,264,112,628 bytes；之后该路径不存在，`output/train256/` 保留 124,486 PNG（6,224,730,387 bytes），输入、manifest、日志、环境和推理服务未动。4090 仓库盘 `df` 可用空间从 510 GiB 增至 533 GiB（约净释放 23 GiB）。
 
 2026-12-01 01:30 +0800（**3090 flux-full 续训与评测**）：训练 83,590/100,000、0.8044 step/s，GPU 97%、13,205/24,576 MiB；80k CPU EMA eval200fix 已完成，82.5k 当时在评。活动 checkpoint 最新 82.5k；估算 ETA 约 01:30 +5.7h。没有清理或移动 3090 checkpoint。
@@ -170,3 +174,9 @@
 ## 2026-10-29 focused85k保存预算
 
 4090原有约1.5TB可用，预计S0/S4各7个新增checkpoint共约26GB；48当前约83GB可用，S5新增7份约13GB，预计仍高于25GiB串行保护门槛。不删除历史权重。新50k起点是本机软链接，不重复复制1.8GB文件；48两次启动前失败目录仅保留小型计划/日志与链接。[有效目录](docs/1029/style_focus_85k/README.md)。
+
+## 2026-12-03 posttrain资产
+
+3090新增前景occupancy缓存128,470,070bytes，control101k/102k/102516/103k各约1.851GB；用途分别为进度/中断恢复/正式端点。原parent和其他meaningfulcheckpoint均保留，没有清理删除。训练处理臂将继续新增checkpoint；仅源文件和小型JSON/CSV证据传输，未传GB权重或训练图片。
+
+2026-12-03 16:09 CST终态核查：foreground-FM研究结束，control/treatment各原子发布103k endpoint（约1.851GB）；parent与中间101/102/102516 checkpoint保留。occupancy缓存0.128GB保留供复现。本地新增真实poster约3.49MB及报告/逐样本轻量JSON，未下载200张原始图；未删除数据或模型资产。

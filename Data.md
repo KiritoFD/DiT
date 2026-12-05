@@ -1,5 +1,18 @@
 # 数据资产与重建
 
+2026-12-05 19:35 +0800（**3090 书法数据 v2 深度清洗进行中，未触碰 4090**）：
+- 全量 124,486 行已完成 G1a 视觉 embedding、G2a VGG16 LPIPS、G2b S4@100k FM/writer-affinity 审计；产物在 3090 `data_audit/deep_clean_v2/`。
+- Qwen3-VL-8B 已在 690 行高风险校准集跑通，`D_logodds` 对人工 `restore_original` 建议 AUC=0.854；19,611 行直接 VLM 队列运行中。
+- Restoration v2 已对同队列生成 19,609/19,611 个 raw 恢复候选；后续按 trio 与 surrogate 构建 `manifests_v2/`、`cleaned_images_v2/`、StrokeBank/DefectBank 与 `latents/v2/`。
+- 现役 `assets/flux-full/`、v1 `data_audit/cleaned_images/` 和 `latents/v1/` 均未覆盖；v2 尚未验收，不能作为最终 clean 资产。细节见 [docs/data/08](docs/data/08_G3_G4_VLM_V2_PIPELINE.md)。
+
+2026-12-05 01:30 +0800（**4090 原地重建 `flux-full` 124,486 行 `latents` 完成；`0100000.pt` 迁移校验通过**）：
+- 复用 4090 本机已有的 `DiT_clean_v5_20261128/output/train256`（124,486 PNG，约 6.1 GB，软链至 `4090:/root/Workspace/DiT/assets/flux-full/train256`）与 `xy/DiT/pretrained_models/sd-vae-ft-ema`（软链至 `pretrained_models/sd-vae-ft-ema`），未跨机传 PNG。
+- 仅传输源码包（7.06 MB）、元数据与 STD/评测小包（53 MB，含 `train.csv`、`train_weighted_50k.csv`、`std_bbox64`、`new8` remaps、`eval_test200.csv` 及 200 张评测图），并经用户明确授权分 18 片上传 `0100000.pt`（1,851,288,137 bytes，SHA-256 `5473c2d5…c4e0` 与 `.pt.done` 逐位一致）。
+- 在 4090 上用 `tools/flux_full_v7/cache.py` 原地重建全部 13 个 `latents/shard_*.npz`（`rows=encoded=124486`，`SF=0.17382337054525954`，`SHIFT=1.227033472576295`，耗时 `744.1s`），`cache_complete.json` 校验通过。
+
+2026-12-04（**Top8 full-clean 质量计数边界与复查路线**）：已有台账称124,486张Klein输出的自动空白检查为0、ink ratio>0.45为56张（0.045%）高墨量候选；该56不是人工确认坏图数。当前本地checkout缺完整full-clean逐行审计表和输出生成journal，不能给出“剩余差图总数”。输入包的像素hash transfer验证不等价于输出质量审计。OCR144/来源28审查存在富集/缺失来源偏差，不能外推全量错误率。数据保持不变；先复查56行并恢复逐图source→output provenance、做分层盲审，确认后才另建版本化manifest/latent，细节见[docs/122数据质量章](docs/122/09_DATA_QUALITY_AND_CLEANING_20261204.md)。
+
 2026-12-01 01:55 +0800（**4090 native512 中间结果已清理，256 数据完整保留**）：原始 512px 输出目录已删除；J 盘完整 256px 归档和 3090 `assets/flux-full/train256/` 的 124,486 张 PNG 已核实。3090 训练集/latent 没有改动。
 
 2026-11-30 17:22 +0800（**flux-full 续训清单核实**）：
@@ -168,3 +181,28 @@ GPU占用分钟级；build_rasters为CPU渲染约万五千键。**不要**用别
 三模型原50k训练CSV SHA、seed90及B512已跨机核对一致；每模型追加17,920,000样本曝光。不新建训练数据、不改STD/VAE、不传GB权重。新计划输入封存位于各有效根`inputs.json/ready.json/plan.json`；>1MB资产按path+size封存，小文件校验SHA。
 
 本地`docs/1029/style_focus_85k/evidence/`保存三份既有query统计与两机inputs（均KB级）。三种配对区间见同目录上层`paired_verification.json`。新终点生成统一187字×3seed；共享训练字面板只作诊断。
+
+## 2026-12-03 foreground-FM与评测覆盖
+
+3090 `assets/flux-full/posttrain_1203/foreground_occupancy_32.npz`128,470,070bytes：124486行×32×32uint8+int64 img_id，按CSV行ID绑定；target256PNG一次CPU8×8池化生成，无图片/latent新增hash。训练仍124486图/15499格/9槽。eval200：80zero中46来自5个未训练Writer×Script槽，34来自训练槽内zero；61低支持/59高支持。eval不含王羲之·行(训练12596行)。[面板审计](assets/posttrain_1203/current_panel_audit_20261203.json)、[foreground结果](assets/posttrain_1203/current_result_report.json)。control及foreground-alpha2均已正常发布103k端点。
+
+
+## 2026-12-03 · GT极性与Klein清洗样本复核
+
+eval200的欧阳询楷书“乘”img204638（idx19）同一原图/归档图/三臂保存GT均为黑色拓片底、白色字；本轮sidecar仅对该行做冻结反色敏感性重算，不改官方GT、指标CSV、训练PNG或训练清单。结果见[极性与来源链审计](docs/122/07_POLARITY_AND_CLEANING_AUDIT_20261203.md)。冻结极性后全局趋势几乎不变，“近空字”结论撤回，但alpha2过墨及LPIPS/SSIM退化仍在。
+
+按当前`train_weighted_50k.csv`同一row重读source/selected/final目标，抽样发现ID1000026“一”、381561“托”、404857“务”有较大源/目标变化。进一步查看J盘V4 tar发现381561“托”和404857“务”在早期输入阶段已极淡/近空，现target可能是成功修复；1000026从“一横”变多笔仍需核对。源/目标取自同CSV行，未见按列排序join错配，但最早扫描及cleaning journal未找到，语义仍未定；不得自动反色、修复、剔除或替换训练资产。Klein README既有说明也指出结构可能变化；以上仅登记审查候选，需先回溯最早来源并冻结人工身份判断。alpha=.5探索训练从原100k父权重开始，结果待评。
+
+
+后续同ID历史证据：原始灰度scan381561本身已是言旁託，旧bin阈值版弱至OCR託→記；CSV literal为托。404857灰度源是務、CSV literal为务。source selector早期已输出简化literal，历史二级OCR又使用OpenCC T2S后再比对，不能把“简体匹配”解读成literal字形一致。历史OCR结果指向不同cohort，不覆盖current full数据。后续audit须并列literal OCR、T2S结果、CSV标签且只供人工复核，不自动改标/删除。current manifest未改。详见07审计补节。
+
+
+2026-12-03 20:30: foreground alpha=.5 continuation completed from original100k parent; no training CSV/data changed. The preexisting 128,470,070-byte occupancy cache remains unchanged; new103k checkpoint/evaluation outputs are on3090. Results: global ink IoU rises, SSIM/LPIPS worsen and soft-ink ratio reaches1.043, so model rejected/inconclusive. Original/source label literal normalization ambiguity (托/託, 务/務) remains a data-schema question; do not silently OpenCC-canonicalize. Current full training manifest and PNGs preserved.
+
+
+## 2026-12-03 · literal OCR triage of a frozen current-target sample
+
+On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive current `train_weighted_50k.csv` rows across eight available writer/script slots and flux/new cohorts, 720 stage/view tasks total. Target gray view:105 literal CSV-codepoint agreements,18 literal disagreements,21 low-confidence cases. Pilot deliberately enriched a14-row low-input-ink tail (0 high-confidence label agreements); it cannot estimate full-dataset error prevalence. Raw grayscale frequently restores traditional codepoints 託/務 while earlier metadata uses simplified 托/务; current targets381561/404857 remain low/ambiguous OCR. No auto-edit/deletion or training-manifest changes. OCR output, stage provenance, CPU protocol and manual-only decision boundary: [07 audit](docs/122/07_POLARITY_AND_CLEANING_AUDIT_20261203.md).
+
+
+2026-12-03 22:58 CST（**source审计与fixed16诊断批次身份预检**）：固定28候选图与已保留的22张raw扫描目视核对；6行`new`原始输入缺失，当前full-clean生成journal及原作目录元数据未找到，因此source真实性和简繁标签合同仍未定。未改图片、标签、manifest或latent。冻结16行mechanism诊断批次，经3090 host CPU核实CSV→256PNG→latent shard ID/name索引→STD字面`(script_id,character)`→模型remap一致，且与eval200/fixed28零重叠。未读取latent values、不哈希图片/latent/权重。具体冻结身份与限定见`assets/posttrain_1203/decoder_gradient_fixed16/{spec,audit}.json`。
