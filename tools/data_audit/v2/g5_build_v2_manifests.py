@@ -214,10 +214,6 @@ def main():
         for i in group:
             if i != rep:
                 duplicate_of[i] = rows[rep]["img_id"]
-                if tier[i] != "Reject":
-                    tier[i] = "Bronze"
-                    reason[i] = f"near_duplicate_of:{rows[rep]['img_id']}"
-                flags[i] = ";".join(x for x in (flags[i], "NEAR_DUPLICATE").split(";") if x)
 
     out_manifests = args.audit_root / "manifests_v2"
     out_images = args.audit_root / "cleaned_images_v2"
@@ -282,7 +278,10 @@ def main():
         "trio_winner_counts": {str(k): int((trio_w == k).sum()) for k in range(1, 5)},
         "direct_vlm_rows": int(direct.sum()), "surrogate_only_rows": int((~direct).sum()),
         "eval200_holdout_rows": int((g1["eval_same_cos"] >= 0.94).sum()),
-        "near_duplicate_groups": len(duplicate_groups), "near_duplicate_exclusions": int((duplicate_of != "").sum()),
+        "near_duplicate_groups": len(duplicate_groups),
+        "near_duplicate_review_rows": int((duplicate_of != "").sum()),
+        "near_duplicate_exclusions": 0,
+        "near_duplicate_policy": "review candidates only; no automatic exclusion without exact-pixel or source-identity evidence",
         "source_work_unknown_rows": int(sum(r["dataset_group"] == "flux" for r in rows)),
         "gold_policy": f"direct Qwen3-VL only; grade>={args.gold_grade}; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
         "gold_grade_threshold": args.gold_grade, "silver_grade_threshold": args.silver_grade,

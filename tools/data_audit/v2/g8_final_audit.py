@@ -90,7 +90,7 @@ def write_report(path, summary, by_slot, top_flags):
     lines += ["", "## 质检与资产", "",
               f"- 直接 Qwen3-VL 判定 {summary['direct_vlm_rows']} 行；分组 surrogate 补充 {summary['surrogate_only_rows']} 行。",
               f"- Restoration v2 被选为最终图 {summary['selected_restoration_v2']} 行。",
-              f"- eval200 同字感知近似 holdout {summary['eval200_holdout_rows']} 行；近重复排除 {summary['near_duplicate_exclusions']} 行。",
+              f"- eval200 同字感知近似 holdout {summary['eval200_holdout_rows']} 行；近重复候选 {summary['near_duplicate_review_rows']} 行（不自动排除）。",
               f"- StrokeBank {summary['stroke_bank']['total_patches']} patches；DefectBank {summary['defect_bank']['rows']} 行，"
               f"其中成对 {summary['defect_bank']['paired_rows']} 行。",
               f"- Latent v2 {summary['latents']['shards']} shards / {summary['latents']['rows']} 行；"
