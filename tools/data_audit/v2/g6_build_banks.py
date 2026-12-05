@@ -41,12 +41,23 @@ def patch_centers(gray, scale, limit):
     dist = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
     k = max(3, (scale // 2) | 1)
     peak = cv2.dilate(dist, np.ones((k, k), np.uint8))
-    candidates = np.where((dist >= peak - 1e-6) & (dist >= 1.0))
-    order = np.argsort(dist[candidates])[::-1]
+    py, px = np.where((dist >= peak - 1e-6) & (dist >= 1.0))
+    candidates = [(int(x), int(y), float(dist[y, x])) for x, y in zip(px, py)]
+    if scale <= 16:
+        gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+        mag = np.hypot(gx, gy)
+        threshold = float(np.percentile(mag[mask > 0], 80))
+        ey, ex = np.where((mag >= threshold) & (mask > 0))
+        edge_candidates = [(int(x), int(y), float(mag[y, x])) for x, y in zip(ex, ey)]
+        if scale == 8:
+            candidates = edge_candidates
+        else:
+            candidates.extend((x, y, float(dist[y, x]) + 2.0 * edge_score / max(float(mag.max()), 1e-6)) for x, y, edge_score in edge_candidates)
+    candidates.sort(key=lambda item: item[2], reverse=True)
     centers = []
     min_gap = max(2, scale // 2)
-    for pos in order:
-        y, x = int(candidates[0][pos]), int(candidates[1][pos])
+    for x, y, _ in candidates:
         if all((x - px) ** 2 + (y - py) ** 2 >= min_gap ** 2 for px, py in centers):
             centers.append((x, y))
             if len(centers) >= limit:
@@ -144,7 +155,7 @@ def build_stroke_bank(args):
                 patch = crop_patch(gray, cx, cy, scale)
                 dist_patch = crop_patch((dist * 100).clip(0, 255).astype(np.uint8), cx, cy, scale).astype(np.float32) / 100.0
                 direction, width, structure, ink_ratio = describe_patch(patch, dist_patch)
-                if not 0.02 <= ink_ratio <= 0.98:
+                if not 0.02 <= ink_ratio <= (1.0 if scale <= 16 else 0.98):
                     continue
                 payload["patches"].append(patch)
                 payload["img_id"].append(row["img_id"])
