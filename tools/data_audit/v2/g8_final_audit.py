@@ -42,7 +42,7 @@ def validate_stroke_bank(audit_root, gold_ids):
     root = audit_root / "stroke_bank"
     summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
     total = 0
-    for scale_dir in sorted(root.glob("s*")):
+    for scale_dir in sorted(p for p in root.glob("s*") if p.is_dir()):
         scale = int(scale_dir.name[1:])
         rows = read_csv(scale_dir / "index.csv")
         assert len(rows) == summary["scales"][str(scale)]["patches"]
