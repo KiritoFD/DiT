@@ -1,6 +1,6 @@
 # 磁盘台账
 
-2026-12-05 19:35 +0800（**3090 数据清洗 v2 工作区**）：3090 `/root/Workspace` 可用约 **4.6 TiB**；`data_audit/deep_clean_v2/` 约 459 MiB，`data_audit/cleaned_images/` 约 592 MiB，`data_audit/latents/v1/` 约 674 MiB。后续 v2 图像使用同文件系统 hardlink，latent 仅对变更图重编码；未删除、移动或覆盖旧资产，未访问 4090。
+2026-12-05 21:40 +0800（**3090 数据清洗 v2 交付完成**）：3090 `/root/Workspace` 可用约 **4.6 TiB**；`data_audit/deep_clean_v2/` 483 MiB、`manifests_v2/` 480 MiB、`cleaned_images_v2/` 196 MiB（hardlink）、`stroke_bank/` 25 MiB、`defect_bank/` 132 MiB、`latents/v2/` 462 MiB。未删除、移动或覆盖旧资产，未访问 4090。
 
 2026-12-05 01:30 +0800（**4090 DiT 后训练工作区建立**）：4090 `/root/Workspace` 总量 3.5T、可用 **504 GiB**（建 `4090:/root/Workspace/DiT/` 前实测）。通过软链复用 `DiT_clean_v5_20261128/output/train256`（6.1 GB）与 `sd-vae-ft-ema`，原地重建 13 个 `latents` shards（~981 MB），迁入 `0100000.pt`（1.85 GB）及 53 MB 元数据；旧 `/root/Workspace/xy/DiT` 未改动。
 

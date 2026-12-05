@@ -66,4 +66,4 @@ G1b PP-OCRv5 在 40,192/124,486 后中断，未生成完整结果；它不是 v2
 - `g7_latents_v2.py`：冻结 clean manifest，仅对 Restoration v2 或 v1 已改图重编码，其余按 img_id 复用原 latent。
 - `g8_final_audit.py`：独立检查清单、图像身份、银行资产、latent 覆盖与有限性，生成 `FINAL_REPORT.md`。
 
-当前状态：G1a/G2a/G2b/G3a/G4a 已完成；G3 全量 VLM 与 G3c 尚在执行/待执行。v2 数据尚未验收，不得称为最终 clean 资产。
+最终状态：G1a/G2a/G2b/G3a/G3 pair/G3 trio/G3c/G4a/G5/G6/G7/G8 均已完成。Clean 48,573 行（Gold 1,199、Silver 47,374），StrokeBank 13,983 patches、DefectBank 16,431 行、latent v2 12 shards；独立验收通过。详见 [09_V2_FINAL_DELIVERY.md](09_V2_FINAL_DELIVERY.md)。

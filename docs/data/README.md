@@ -19,7 +19,8 @@
 | [05_P5_TIERING_DEDUP_COVERAGE.md](05_P5_TIERING_DEDUP_COVERAGE.md) | P5 | Gold/Silver/Bronze/Reject 分级、精确重复与覆盖 | 自动初筛完成，待人工复核 |
 | [06_P6_STROKE_AND_DEFECT_BANK.md](06_P6_STROKE_AND_DEFECT_BANK.md) | P6 | 多尺度 StrokeBank 与 DefectBank | 待人工确认 Gold 来源 |
 | [07_P7_VERIFICATION_AND_FINAL_REPORT.md](07_P7_VERIFICATION_AND_FINAL_REPORT.md) | P7 | 独立验收与 S4 VAE latent 导出 | 候选 latent 已导出；最终数据质检未完成 |
-| [08_G3_G4_VLM_V2_PIPELINE.md](08_G3_G4_VLM_V2_PIPELINE.md) | G3–G4 v2 | Qwen3-VL 视觉裁判、GPU 特征蒸馏与确定性恢复 | 全量 GPU 审计与 Restoration v2 已完成；VLM/surrogate 进行中 |
+| [08_G3_G4_VLM_V2_PIPELINE.md](08_G3_G4_VLM_V2_PIPELINE.md) | G3–G4 v2 | Qwen3-VL 视觉裁判、GPU 特征蒸馏与确定性恢复 | 已完成 |
+| [09_V2_FINAL_DELIVERY.md](09_V2_FINAL_DELIVERY.md) | v2 交付 | 最终分级、银行资产、latent 与独立验收 | 已完成：Clean 48,573 行 |
 
 ## 当前状态与人工验收门
 
@@ -29,7 +30,9 @@ P5 自动候选目前为 72,383 Silver、51,413 Bronze、690 Reject、Gold=0；S
 
 P5 特征计算由 3090 CUDA 批量处理最终图的墨量、边缘梯度、边界和 bbox；CPU 并发用于图像加载、连通域/孔洞特征、文件身份与清单操作。P7 使用 3090 CUDA VAE 批量重编码恢复图。
 
-v2 已改为视觉/美学优先：G1a 全量视觉 embedding、G2a 全量 LPIPS、G2b 全量 S4 FM/writer affinity 均完成；Qwen3-VL-8B 已在 690 行高风险校准集跑通，19,611 行直接 VLM 队列进行中。Restoration v2 已对同队列生成 19,609/19,611 个 raw 恢复候选。详细状态与验收门见 [08_G3_G4_VLM_V2_PIPELINE.md](08_G3_G4_VLM_V2_PIPELINE.md)。
+v2 已改为视觉/美学优先：G1a 全量视觉 embedding、G2a 全量 LPIPS、G2b 全量 S4 FM/writer affinity 均完成；Qwen3-VL-8B 已直接判定 19,611 行，Restoration v2 对同队列生成 19,609/19,611 个 raw 恢复候选，并由 trio 选定最终图像。详细方法与验收门见 [08_G3_G4_VLM_V2_PIPELINE.md](08_G3_G4_VLM_V2_PIPELINE.md)。
+
+v2 最终交付已完成：Gold 1,199、Silver 47,374、Clean 48,573；StrokeBank 13,983 patches、DefectBank 16,431 行、latent 12 shards。独立验收通过，详见 [09_V2_FINAL_DELIVERY.md](09_V2_FINAL_DELIVERY.md)。
 
 ## 质量声明边界
 

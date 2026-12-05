@@ -1,10 +1,10 @@
 # 数据资产与重建
 
-2026-12-05 19:35 +0800（**3090 书法数据 v2 深度清洗进行中，未触碰 4090**）：
-- 全量 124,486 行已完成 G1a 视觉 embedding、G2a VGG16 LPIPS、G2b S4@100k FM/writer-affinity 审计；产物在 3090 `data_audit/deep_clean_v2/`。
-- Qwen3-VL-8B 已在 690 行高风险校准集跑通，`D_logodds` 对人工 `restore_original` 建议 AUC=0.854；19,611 行直接 VLM 队列运行中。
-- Restoration v2 已对同队列生成 19,609/19,611 个 raw 恢复候选；后续按 trio 与 surrogate 构建 `manifests_v2/`、`cleaned_images_v2/`、StrokeBank/DefectBank 与 `latents/v2/`。
-- 现役 `assets/flux-full/`、v1 `data_audit/cleaned_images/` 和 `latents/v1/` 均未覆盖；v2 尚未验收，不能作为最终 clean 资产。细节见 [docs/data/08](docs/data/08_G3_G4_VLM_V2_PIPELINE.md)。
+2026-12-05 21:40 +0800（**3090 书法数据 v2 深度清洗完成并独立验收**）：
+- 全量 124,486 行已完成 G1a 视觉 embedding、G2a VGG16 LPIPS、G2b S4@100k FM/writer-affinity、Qwen3-VL pair/trio 与分组 surrogate 审计；产物在 3090 `data_audit/deep_clean_v2/`。
+- 最终 Gold 1,199、Silver 47,374、Clean 48,573；Bronze 75,912、Reject 1。Clean 覆盖 9,223 个字格、3,402 个单例格。
+- `manifests_v2/`、`cleaned_images_v2/`、`stroke_bank/`（13,983 patches）、`defect_bank/`（16,431 行）、`latents/v2/`（12 shards）已生成；48,573 行图像身份与 latent 覆盖检查通过，64 行 GPU 重编码/解码验证通过。
+- 11,214 行旧 flux 样本因作品 ID 缺失继续隔离；737 行 eval200 近似候选 holdout；29,792 行近重复仅登记、不自动排除。现役 `assets/flux-full/`、v1 图像与 latent 未覆盖。细节见 [docs/data/09](docs/data/09_V2_FINAL_DELIVERY.md)。
 
 2026-12-05 01:30 +0800（**4090 原地重建 `flux-full` 124,486 行 `latents` 完成；`0100000.pt` 迁移校验通过**）：
 - 复用 4090 本机已有的 `DiT_clean_v5_20261128/output/train256`（124,486 PNG，约 6.1 GB，软链至 `4090:/root/Workspace/DiT/assets/flux-full/train256`）与 `xy/DiT/pretrained_models/sd-vae-ft-ema`（软链至 `pretrained_models/sd-vae-ft-ema`），未跨机传 PNG。
