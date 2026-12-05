@@ -31,6 +31,7 @@ G1b PP-OCRv5 在 40,192/124,486 后中断，未生成完整结果；它不是 v2
 - 690 个 `unrecoverable_klein_corrupt` 校准集已跑完：98.26s，7.02 img/s。
 - 输出轴为 `D_logodds, B_logodds, P_logodds, U_logodds, Q_grade`。
 - 校准集 `Q_grade` p50=4.126，表明原始 log-odds 判定比直接生成文本更稳定；但校准集是高风险非随机样本，不能外推为全量缺陷率。
+- 与 690 行首轮人工建议对齐后，`D_logodds` 区分 `restore_original` 的 ROC AUC=0.854；恢复组均值 1.391，`keep_final`/`keep_klein` 分别为 -0.193/-0.459。这支持 VLM 失真轴作为恢复排序信号，但不把单轮人工意见当作最终签核。
 - 19,611 行直接 VLM 队列已启动，输出 `g3_vlm_pair_full.npz`；完成前不把校准分数当作最终标签。
 
 ## Restoration v2
