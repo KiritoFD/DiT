@@ -4,7 +4,6 @@ import csv
 import hashlib
 import json
 import os
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -23,9 +22,6 @@ def prepare(root: Path, run: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     normalized = out / 'std_white128'
     normalized.mkdir(exist_ok=True)
-    source_dir = root / 'assets/flux-full/train256/train'
-    local_images = out / 'images'
-    local_images.mkdir(exist_ok=True)
     needed = sorted({(r['script_id'], r['character']) for r in rows})
     for script, character in needed:
         relative = standards[script, character]
@@ -48,13 +44,7 @@ def prepare(root: Path, run: Path) -> None:
         works = json.loads(row['original_works']) if row['original_works'].strip() else []
         group = row['source'] + '|' + json.dumps(sorted(works), ensure_ascii=False)
         groups.setdefault(group, len(groups))
-        image_target = local_images / row['relative_path']
-        image_target.parent.mkdir(parents=True, exist_ok=True)
-        if not image_target.exists():
-            temporary_image = image_target.with_suffix('.tmp.png')
-            shutil.copyfile(source_dir / row['relative_path'], temporary_image)
-            os.replace(temporary_image, image_target)
-        prepared.append(dict(row_id=i, image_path=str(image_target),
+        prepared.append(dict(row_id=i, image_path=row['image_path'],
                              std_image_path=str(normalized / standards[row['script_id'], row['character']]),
                              writer_id=int(row['calligrapher_id']), script_id=int(row['script_id']),
                              character_id=int(row['character_id']), character=row['character'],
