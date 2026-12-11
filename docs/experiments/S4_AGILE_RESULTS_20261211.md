@@ -30,3 +30,10 @@
 - 主干提交包括 `f463990f`、`af0894e5`、`1fd63a47`、`affbb8af`、`3e379459`、`53a8cd7f`、`273fcb9c`、`0d5e0416`、`1884082f`、`87de50d9`、`246e0b83`、`cad35329`、`b855ee2d` 和结构张量方向修正提交。
 - 3090 当前旧 cache 位于 `/root/Workspace/DiT/runs/kg_s4_agile/cache/geometry/`；旧 Fsoft checkpoint 位于 `/root/Workspace/DiT/runs/kg_s4_agile/fsoft/latest.pt`。两者属于旧方向监督定义。
 - 新 cache/Fsoft run 尚未完成。所有训练状态以 3090 `status.json`、`train.log`、checkpoint 和 `monitor/latest.json` 为准。
+
+## 新方向场版本进度（2026-12-11 15:39 UTC+8）
+
+- 旧 Fsoft 已正常完成 5/5 全缓存 epoch，最终 step 15,055、loss 0.0534055。新结构张量方向定义改变目标标签，因此旧 checkpoint 保留作旧方案训练记录，未用于新版本恢复。
+- `geometry_structure_v2` 在隔离目录从 124,486 行同一输入重建。约 15:39:21 status 为 29,440/124,486 rows completed/valid，workers=24，manifest 与 bitmap 已先行发布。
+- 新 Fsoft `fsoft_structure_v2` 从头启动，配置 batch64/worker4/seed90/5 epochs；15:39:18 step100 loss 0.1519，约 669 samples/s，GPU 97%、344W、9.9GiB。该高损失是新标签初始状态，不能与旧版末轮 loss 直接比较；待缓存完成后看固定验证/视觉结果。
+- 修正 smoke 已覆盖 12 个方向（0–165°，15°间隔），要求骨架中位方向模长>0.5且双角角误差<15°；结构张量版本通过。完整缓存构建与真实方向面板尚未完成。
