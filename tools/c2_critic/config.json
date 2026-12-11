@@ -1,0 +1,14 @@
+{
+  "metadata": "runs/kg_s4_agile/cache/metadata.json",
+  "output": "runs/kg_s4_agile/critic",
+  "batch_size": 64,
+  "epochs": 25,
+  "patience": 5,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "num_workers": 4,
+  "seed": 90,
+  "log_every": 50,
+  "device": "cuda",
+  "resume": ""
+}

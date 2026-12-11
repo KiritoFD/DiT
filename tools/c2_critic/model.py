@@ -11,8 +11,6 @@ features cannot reach the head through a skip connection.
 """
 from __future__ import annotations
 
-import math
-
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -105,7 +103,8 @@ def _patch_centers(geom: torch.Tensor) -> torch.Tensor:
     """Return four direction and four high-curvature centers in [-1, 1]."""
     ink = geom[:, 1].float().clamp_min(0)
     theta = torch.atan2(geom[:, 3].float(), geom[:, 2].float())
-    angles = geom.new_tensor((0.0, math.pi / 4, math.pi / 2, 3 * math.pi / 4))
+    # U/V encode cos(2θ)/sin(2θ), so the four principal directions span 2π.
+    angles = geom.new_tensor((0.0, 1.5707963267948966, 3.141592653589793, 4.71238898038469))
     direction_score = ink[:, None] * (1 + torch.cos(theta[:, None] - angles[None, :, None, None]))
     coords = torch.linspace(-1, 1, geom.shape[-1], device=geom.device, dtype=geom.dtype)
     yy, xx = torch.meshgrid(coords, coords, indexing="ij")
@@ -132,7 +131,7 @@ def extract_brush_patches(
     """
     centers = _patch_centers(geom)
     axis = torch.linspace(-patch_size / 2, patch_size / 2, patch_size,
-                          device=image.device, dtype=image.dtype) / 127.5
+                          device=image.device, dtype=image.dtype) * (2 / (image.shape[-1] - 1))
     yy, xx = torch.meshgrid(axis, axis, indexing="ij")
     offsets = torch.stack((xx, yy), -1)
     grid = centers[:, :, None, None] + offsets[None, None]
@@ -182,9 +181,17 @@ class C2Critic(nn.Module):
         self.num_slots = num_slots
         self.num_scripts = num_scripts
         self.num_attrs = num_attrs
+        self.register_buffer("attr_mean", torch.zeros(num_attrs))
+        self.register_buffer("attr_scale", torch.ones(num_attrs))
         self.geometry = GeometryBranch(num_slots, num_attrs, dim)
         self.direction = DirectionBranch(num_slots, num_attrs, dim)
         self.brush = BrushBranch(num_slots, num_attrs, dim)
+
+    def set_attr_stats(self, mean: torch.Tensor, scale: torch.Tensor) -> None:
+        if mean.shape != (self.num_attrs,) or scale.shape != (self.num_attrs,):
+            raise ValueError("attribute statistics must match num_attrs")
+        self.attr_mean.copy_(mean)
+        self.attr_scale.copy_(scale.clamp_min(1e-4))
 
     def forward(self, geom: torch.Tensor, std_geom: torch.Tensor, image: torch.Tensor) -> dict[str, dict[str, torch.Tensor]]:
         if geom.ndim != 4 or geom.shape[1:] != (5, 128, 128):

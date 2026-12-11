@@ -1,127 +1,208 @@
-"""Train C2 from a real Sprint 1 payload.
-
-Example::
-
-    python -m tools.c2_critic.train --data runs/kg_s4_agile/c2_train.pt \
-        --output runs/kg_s4_agile/critic/c2.pt --steps 1000 --device cuda
-
-The payload is intentionally external to this package.  ``--smoke`` runs a
-small synthetic shape/gradient check only and never writes a checkpoint.
-"""
+"""CUDA-only C2 training directly from metadata v2 geometry caches."""
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 
+import numpy as np
 import torch
 from torch.nn.utils import clip_grad_norm_
 from torch.utils.data import DataLoader
 
-from .data import C2Dataset
+from .config import Config, load_config
+from .data import C2Dataset, SameGlyphPairBatchSampler, load_slot_mask
 from .losses import c2_loss
 from .model import C2Critic
 
 
-def _assert_finite_nonzero_gradients(model: C2Critic) -> None:
-    for branch_name in ("geometry", "direction", "brush"):
-        params = [p for p in getattr(model, branch_name).parameters() if p.requires_grad]
-        if not params or any(p.grad is None for p in params):
-            raise AssertionError(f"C2 branch {branch_name} has a missing gradient")
-        norm = torch.stack([p.grad.float().square().sum() for p in params]).sum().sqrt()
-        torch._assert(torch.isfinite(norm) & (norm > 0), f"C2 branch {branch_name} gradient invalid")
+def _seed(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
 
 
-def smoke(device: torch.device) -> dict[str, object]:
-    torch.manual_seed(0)
-    model = C2Critic(8, 3).to(device).train()
-    geom = torch.rand(2, 5, 128, 128, device=device)
-    std = torch.rand_like(geom)
-    image = torch.rand(2, 1, 256, 256, device=device)
-    target = torch.tensor([0, 1], device=device)
-    script = torch.tensor([0, 1], device=device)
-    attrs = torch.rand(2, 24, device=device)
-    slot_mask = torch.ones(3, 8, dtype=torch.bool, device=device)
-    output = model(geom, std, image)
-    loss, parts = c2_loss(output, target, script, attrs, slot_mask)
-    if not torch.isfinite(loss):
-        raise AssertionError("C2 smoke loss is not finite")
-    loss.backward()
-    _assert_finite_nonzero_gradients(model)
-    return {"loss": float(loss.detach()), "branches": list(output), "parts": sorted(parts)}
+def _batch(batch: dict[str, torch.Tensor | int], device: torch.device) -> dict[str, torch.Tensor]:
+    return {key: value.to(device, non_blocking=True) if isinstance(value, torch.Tensor)
+            else torch.as_tensor(value, device=device)
+            for key, value in batch.items()}
 
 
-def train(args: argparse.Namespace) -> dict[str, object]:
-    device = torch.device(args.device)
-    dataset = C2Dataset(args.data)
-    loader = DataLoader(dataset, batch_size=args.batch, shuffle=True,
-                        num_workers=args.workers, pin_memory=device.type == "cuda",
-                        drop_last=True)
-    model = C2Critic(dataset.slot_mask.shape[1], dataset.slot_mask.shape[0]).to(device).train()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay,
-                                  fused=device.type == "cuda")
-    slot_mask = dataset.slot_mask.to(device)
-    step = 0
-    for batch in loader:
-        if step >= args.steps:
+def _branch_pair_2afc(logits: torch.Tensor, target: torch.Tensor,
+                      script: torch.Tensor, character: torch.Tensor,
+                      slot_mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    allowed = slot_mask.index_select(0, script)
+    logp = logits.float().masked_fill(~allowed, -torch.inf)
+    same = character[:, None].eq(character[None, :])
+    same &= script[:, None].eq(script[None, :])
+    same &= target[:, None].ne(target[None, :])
+    row, col = torch.where(same)
+    if row.numel() == 0:
+        return torch.zeros((), device=logits.device), torch.zeros((), device=logits.device)
+    positive = logp[row, target[row]]
+    negative = logp[col, target[row]]
+    return (positive > negative).sum(), torch.as_tensor(row.numel(), device=logits.device)
+
+
+@torch.no_grad()
+def validate(model: C2Critic, loader: DataLoader, slot_mask: torch.Tensor,
+             device: torch.device) -> dict[str, float | int]:
+    model.eval()
+    sums = {"loss": 0.0, "G_ce": 0.0, "T_ce": 0.0, "B_ce": 0.0,
+            "G_attr": 0.0, "T_attr": 0.0, "B_attr": 0.0}
+    correct = {key: torch.zeros((), device=device) for key in ("G", "T", "B")}
+    total = torch.zeros((), device=device)
+    wins = {key: torch.zeros((), device=device) for key in ("G", "T", "B")}
+    pairs = {key: torch.zeros((), device=device) for key in ("G", "T", "B")}
+    for raw in loader:
+        batch = _batch(raw, device)
+        pair_count = torch.zeros((), device=device)
+        pair_wins = {key: torch.zeros((), device=device) for key in ("G", "T", "B")}
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+            output = model(batch["geom"].contiguous(memory_format=torch.channels_last),
+                           batch["std_geom"].contiguous(memory_format=torch.channels_last),
+                           batch["image"].contiguous(memory_format=torch.channels_last))
+            loss, parts = c2_loss(output, batch["writer_id"], batch["script_id"],
+                                  batch["attrs"], slot_mask,
+                                  model.attr_mean, model.attr_scale,
+                                  batch["character_id"])
+        n = batch["writer_id"].shape[0]
+        total += n
+        sums["loss"] += float(loss.float()) * n
+        for key in ("G", "T", "B"):
+            sums[f"{key}_ce"] += float(parts[f"{key}_ce"].float()) * n
+            sums[f"{key}_attr"] += float(parts[f"{key}_attr"].float()) * n
+            prediction = output[key]["slot_logits"].argmax(1)
+            correct[key] += (prediction == batch["writer_id"]).sum()
+            won, count = _branch_pair_2afc(output[key]["slot_logits"], batch["writer_id"],
+                                            batch["script_id"], batch["character_id"], slot_mask)
+            pair_wins[key] = won
+            pair_count = torch.maximum(pair_count, count)
+        for key in ("G", "T", "B"):
+            wins[key] += pair_wins[key]
+        pairs = {key: value + pair_count for key, value in pairs.items()}
+    if total.item() == 0:
+        raise RuntimeError("validation loader is empty")
+    total_value = int(total)
+    result: dict[str, float | int] = {key: value / total_value for key, value in sums.items()}
+    for key in ("G", "T", "B"):
+        result[f"{key}_slot_accuracy"] = float(correct[key] / total_value)
+        result[f"{key}_pair_2afc"] = float(wins[key] / pairs[key].clamp_min(1))
+        result[f"{key}_pair_count"] = int(pairs[key])
+    return result
+
+
+def _save(path: Path, model: C2Critic, optimizer: torch.optim.Optimizer,
+          epoch: int, step: int, best: float, stale: int,
+          history: list[dict[str, object]]) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                "epoch": epoch, "step": step, "best": best, "stale": stale,
+                "history": history}, tmp)
+    tmp.replace(path)
+
+
+def train(config: Config) -> dict[str, object]:
+    _seed(config.seed)
+    if not torch.cuda.is_available():
+        raise RuntimeError("C2 requires an NVIDIA CUDA device")
+    device = torch.device(config.device)
+    if device.type != "cuda":
+        raise RuntimeError("C2 requires CUDA")
+    train_set = C2Dataset(config.metadata, "train")
+    val_set = C2Dataset(config.metadata, "val")
+    slot_mask = load_slot_mask(train_set).to(device)
+    for row in val_set.rows:
+        script, writer = int(row["script_slot"]), int(row["writer_slot"])
+        if script >= slot_mask.shape[0] or writer >= slot_mask.shape[1] or not slot_mask[script, writer]:
+            raise ValueError("validation contains a writer/script slot absent from train")
+    sampler = SameGlyphPairBatchSampler(train_set, config.batch_size, config.seed)
+    train_loader = DataLoader(train_set, batch_sampler=sampler,
+                              num_workers=config.num_workers, pin_memory=True,
+                              persistent_workers=config.num_workers > 0)
+    val_loader = DataLoader(val_set, batch_size=config.batch_size, shuffle=False,
+                            num_workers=config.num_workers, pin_memory=True,
+                            persistent_workers=config.num_workers > 0)
+    model = C2Critic(slot_mask.shape[1], slot_mask.shape[0]).to(
+        device, memory_format=torch.channels_last).train()
+    attr_values = torch.from_numpy(np.asarray(train_set._attrs, dtype=np.float32)[
+        [int(row["row_id"]) for row in train_set.rows]].copy()).to(device)
+    attr_mean = attr_values.mean(0)
+    attr_scale = attr_values.std(0, unbiased=False).clamp_min(1e-4)
+    model.set_attr_stats(attr_mean, attr_scale)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=config.lr,
+                                  weight_decay=config.weight_decay, fused=True)
+    output_dir = Path(config.output)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    start_epoch, step, best, stale = 0, 0, float("inf"), 0
+    history: list[dict[str, object]] = []
+    if config.resume:
+        state = torch.load(config.resume, map_location=device, weights_only=False)
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        start_epoch, step = int(state["epoch"]) + 1, int(state["step"])
+        best, stale, history = float(state["best"]), int(state["stale"]), list(state["history"])
+    (output_dir / "config.json").write_text(json.dumps(config.__dict__, indent=2) + "\n", encoding="utf-8")
+    for epoch in range(start_epoch, config.epochs):
+        sampler.set_epoch(epoch)
+        model.train()
+        for raw in train_loader:
+            batch = _batch(raw, device)
+            geom = batch["geom"].contiguous(memory_format=torch.channels_last)
+            std_geom = batch["std_geom"].contiguous(memory_format=torch.channels_last)
+            image = batch["image"].contiguous(memory_format=torch.channels_last)
+            optimizer.zero_grad(set_to_none=True)
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                output = model(geom, std_geom, image)
+                loss, parts = c2_loss(output, batch["writer_id"], batch["script_id"],
+                                      batch["attrs"], slot_mask,
+                                      model.attr_mean, model.attr_scale,
+                                      batch["character_id"])
+            torch._assert(torch.isfinite(loss), "C2 loss is non-finite")
+            loss.backward()
+            if step == 0:
+                for name in ("geometry", "direction", "brush"):
+                    parameters = [p for p in getattr(model, name).parameters() if p.requires_grad]
+                    grad_norm = torch.stack([p.grad.float().square().sum() for p in parameters]).sum()
+                    torch._assert(torch.isfinite(grad_norm) & (grad_norm > 0),
+                                  f"C2 {name} gradient is missing or invalid")
+            clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            step += 1
+            if step % config.log_every == 0 or step == 1:
+                print(json.dumps({"epoch": epoch, "step": step, "loss": float(loss.detach()),
+                                  **{key: float(value.detach()) for key, value in parts.items()}},
+                                 ensure_ascii=False), flush=True)
+        metrics = validate(model, val_loader, slot_mask, device)
+        val_loss = float(metrics["loss"])
+        improved = val_loss < best
+        stale = stale + 1 if not improved else 0
+        best = min(best, val_loss)
+        row = {"epoch": epoch, "step": step, **metrics}
+        history.append(row)
+        _save(output_dir / "latest.pt", model, optimizer, epoch, step, best, stale, history)
+        if improved:
+            _save(output_dir / "best.pt", model, optimizer, epoch, step, best, stale, history)
+        print(json.dumps(row, ensure_ascii=False), flush=True)
+        if stale >= config.patience:
             break
-        step += 1
-        geom = batch["geom"].to(device, non_blocking=True)
-        std_geom = batch["std_geom"].to(device, non_blocking=True)
-        image = batch["image"].to(device, non_blocking=True)
-        target = batch["writer_id"].to(device, non_blocking=True)
-        script = batch["script_id"].to(device, non_blocking=True)
-        attrs = batch["attrs"].to(device, non_blocking=True)
-        character = batch["character_id"].to(device, non_blocking=True)
-        optimizer.zero_grad(set_to_none=True)
-        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
-            output = model(geom, std_geom, image)
-            loss, parts = c2_loss(output, target, script, attrs, slot_mask,
-                                  character=character)
-        if step == 1 and not torch.isfinite(loss):
-            raise AssertionError("C2 step 1 loss is not finite")
-        loss.backward()
-        if step == 1:
-            _assert_finite_nonzero_gradients(model)
-        clip_grad_norm_(model.parameters(), 1.0)
-        optimizer.step()
-        if step % args.log_every == 0 or step == 1:
-            row = {"step": step, "loss": float(loss.detach()),
-                   **{key: float(value.detach()) for key, value in parts.items()}}
-            print(json.dumps(row), flush=True)
-    if step < args.steps:
-        raise RuntimeError(f"data exhausted after {step} steps, requested {args.steps}")
-    output = {"model": model.state_dict(), "num_slots": model.num_slots,
-              "num_scripts": model.num_scripts, "num_attrs": model.num_attrs,
-              "steps": step}
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    temp = out.with_suffix(out.suffix + ".tmp")
-    torch.save(output, temp)
-    temp.replace(out)
-    return {"output": str(out), "steps": step}
+    result = {"epochs": len(history), "steps": step, "best_val_loss": best,
+              "history": history, "accepted_for_generator": False,
+              "missing_acceptance": ["怀素专属原型损失", "独立2AFC复核", "字符分类探针"]}
+    (output_dir / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
+                                                encoding="utf-8")
+    train_set.close()
+    val_set.close()
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("c2.pt"))
-    parser.add_argument("--steps", type=int, default=1000)
-    parser.add_argument("--batch", type=int, default=8)
-    parser.add_argument("--workers", type=int, default=0)
-    parser.add_argument("--lr", type=float, default=3e-4)
-    parser.add_argument("--weight-decay", type=float, default=1e-2)
-    parser.add_argument("--log-every", type=int, default=25)
-    parser.add_argument("--device", default="cuda")
-    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--config", required=True)
     args = parser.parse_args()
-    device = torch.device(args.device)
-    if args.smoke:
-        print(json.dumps(smoke(device), ensure_ascii=False), flush=True)
-        return
-    if args.data is None:
-        raise ValueError("--data is required unless --smoke is set")
-    print(json.dumps(train(args), ensure_ascii=False), flush=True)
+    print(json.dumps(train(load_config(args.config)), ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
