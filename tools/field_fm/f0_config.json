@@ -1,0 +1,9 @@
+{
+  "metadata": "runs/kg_s4_agile/cache/geometry_128x5/metadata.json",
+  "mode": "f0",
+  "output": "runs/kg_s4_agile/field_fm/f0",
+  "max_steps": 10000,
+  "batch_size": 64,
+  "base_channels": 64,
+  "consistency_weight": 0.0
+}
