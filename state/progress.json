@@ -2,9 +2,9 @@
   "task_id": "s4_agile_20261211",
   "status": "active",
   "iteration": 0,
-  "total_findings": 72,
+  "total_findings": 75,
   "stale_count": 0,
-  "updated_at": "2026-12-12T05:08:24+08:00",
+  "updated_at": "2026-12-12T05:08:54+08:00",
   "active_stage": "sprint4_field_fm",
   "last_event": "M_img/M_T/M_full single-trunk scaffold implemented and smoke-validated; equal parameter count 4,991,775 across arms, 20 epochs planned. GPU run is queued after F1, no results yet.",
   "stages": {
