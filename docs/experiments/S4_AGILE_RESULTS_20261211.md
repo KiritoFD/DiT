@@ -1,0 +1,32 @@
+# S4 agile 实施阶段记录，2026-12-11
+
+## 现场与隔离
+
+- 目标主机为 `3090`，GPU 为 RTX 3090 24 GiB，`/root/Workspace` 起始可用 4.1 TiB。现有 `dit_s4_serve` PID 664632 / port 7860 保持运行，本任务仅使用 `/root/Workspace/DiT/runs/kg_s4_agile/`。
+- 父点 `S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt` 可在服务仓库读取，step=110000，包含 `delta/ema/opt/scheduler`；本轮没有修改父 checkpoint 或服务树。
+- 原始训练表 `assets/flux-full/train.csv` 为 124,486 行，SHA256 `89819ae7ae51bbd80d57e5403a8986d5fab4d3f04393a620d08e6657e0a1ccbe`。STD key 覆盖 7,812 个 `(script_id, character)`，缺失 0。源 STD 是黑底白字，隔离目录中的 `std_white128/` 显式反色为白底黑字，原始 STD 未改。
+- 作品分组后 320 个 source group，其中 11,214 行没有作品标识，只能按来源级分组；按组稳定切分 90/10，未宣称拥有细粒度作品隔离。
+
+## Sprint 1 真实执行
+
+- 新的 metadata-v2 几何 builder 生成两份 `[124486,5,128,128]` int8 mmap、属性数组、Parquet 属性表、只读身份 manifest 和完成/有效位图。2026-12-11 15:16 UTC+8 记录 `124486/124486` completed、valid、0 rejected。高墨量/极性歧义按 `ambiguous_polarity_or_solid` 拒绝；本数据集实测当前 0 行命中此门。原清洗集历史高墨候选统计 56 行与本次几何拒绝不是同一统计，不能互换。
+- Fsoft 从 20,000 个有效行开始流式训练，然后在缓存完成后切换全缓存训练 5 epochs。真实 run `fsoft/latest.pt` 记录最终 `step=15055, epoch=5, loss=0.0534055`，约 579,505 次样本曝光；配置 batch=64、BF16、base_channels=32、seed=90。峰值阶段监控为 96–99% GPU 利用率、约 342–346 W、总显存约 9.9 GiB（含既有 serving 5.56 GiB）；持续功率目标满足。
+- 这些训练结果属于旧方向场定义：旧实现对水平/竖直场合理，但交叉审计发现 ±45° 细笔 `median hypot(U,V)=0`。这是出乎意料的关键科学问题，不能将该 Fsoft checkpoint 用于 C2/F1。
+- 已修正 U/V 为结构张量切线双角方向场，并加入 0–165° 每 15° 合成线段角度和模长 smoke；`python -m tools.geometry_memmap.smoke` 通过。修正改变了监督标签，旧 cache/Fsoft checkpoint 只作为旧定义结果保留。新训练需使用新 cache 路径、新 manifest hash 和从头初始化的 Fsoft 权重，不得 resume 旧权重。
+
+## Sprint 2 C2 预检
+
+- 原始九槽数据里怀素草书只有一位作者。C2 要求每个参与 CE 的书体至少两个作者；真实 reader 因此将书体 8 的 2,442 行排除于 C2 分类训练，保留其在源 cache 和原 manifest 中，并把理由写入 `slot_filter.json`。训练集/验证集在其余楷/行书体上分别 113,480 / 8,564 行，实际有效 writer-slot/script-slot mask 为 2×7。
+- 3090 真实 16 样本 CUDA BF16 G/T/B 前反向检查通过，49/49 参数梯度有限。C2 全量训练尚未启动；怀素专属原型、独立 2AFC、笔法特征字符探针仍未实现，`accepted_for_generator=false`。
+
+## 当前阻塞和恢复点
+
+- 恢复执行前先确认新 U/V smoke 与 source rows 极性字段，再在独立目录 `runs/kg_s4_agile/cache/geometry_structure_v2/` 用同一 124,486 行 CSV 生成新缓存，完成状态为 124,486 后检查 0/±45° 与 90°真实样本面板，再从头启动 Fsoft。
+- S4-G3 尚只有 route-bank 模块，仍未接入 `style_matrix` runner 的 parent checkpoint、冻结 C2/Fsoft、辅助 loss、高 t 回读和固定面板链路；不可启动 G3 30K。
+- Field-FM 只有 F0/F1 代码 smoke；其方向损失也依赖修正后的 U/V，故新 cache 完成前不可启动正式 10K。
+
+## 代码与检查点
+
+- 主干提交包括 `f463990f`、`af0894e5`、`1fd63a47`、`affbb8af`、`3e379459`、`53a8cd7f`、`273fcb9c`、`0d5e0416`、`1884082f`、`87de50d9`、`246e0b83`、`cad35329`、`b855ee2d` 和结构张量方向修正提交。
+- 3090 当前旧 cache 位于 `/root/Workspace/DiT/runs/kg_s4_agile/cache/geometry/`；旧 Fsoft checkpoint 位于 `/root/Workspace/DiT/runs/kg_s4_agile/fsoft/latest.pt`。两者属于旧方向监督定义。
+- 新 cache/Fsoft run 尚未完成。所有训练状态以 3090 `status.json`、`train.log`、checkpoint 和 `monitor/latest.json` 为准。
