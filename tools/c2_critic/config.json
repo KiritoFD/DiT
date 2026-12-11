@@ -1,6 +1,6 @@
 {
-  "metadata": "runs/kg_s4_agile/cache/metadata.json",
-  "output": "runs/kg_s4_agile/critic",
+  "metadata": "/root/Workspace/DiT/runs/kg_s4_agile/cache/metadata.json",
+  "output": "/root/Workspace/DiT/runs/kg_s4_agile/critic",
   "batch_size": 64,
   "epochs": 25,
   "patience": 5,

@@ -1,9 +1,9 @@
 """Direct Parquet, image and int8-memmap loader for C2 training."""
 from __future__ import annotations
 
+from collections import defaultdict
 import json
 from pathlib import Path
-from collections import defaultdict
 
 import numpy as np
 import pyarrow.parquet as pq
@@ -46,15 +46,22 @@ class C2Dataset(Dataset):
         if missing:
             raise KeyError(f"manifest missing columns: {sorted(missing)}")
         rows = table.to_pylist()
+        if sorted({int(row["writer_slot"]) for row in rows}) != list(
+                range(max(int(row["writer_slot"]) for row in rows) + 1)):
+            raise ValueError("manifest writer_slot values must be contiguous from zero")
+        if sorted({int(row["script_slot"]) for row in rows}) != list(
+                range(max(int(row["script_slot"]) for row in rows) + 1)):
+            raise ValueError("manifest script_slot values must be contiguous from zero")
         self.valid = np.load(self.bitmap_path, mmap_mode="r")
         self.completed = np.load(self.completed_path, mmap_mode="r")
         if self.valid.shape != (self.shape[0],) or self.completed.shape != (self.shape[0],):
             raise ValueError("valid/completed bitmap must have one entry per row_id")
-        self.rows = [r for r in rows if r["split"] == split and
+        self.all_rows = [r for r in rows if r["split"] == split]
+        self.rows = [r.copy() for r in self.all_rows if
                      self.valid[int(r["row_id"])] and self.completed[int(r["row_id"])]]
         if not self.rows:
             raise ValueError(f"manifest has no {split} rows")
-        row_ids = [int(row["row_id"]) for row in self.rows]
+        row_ids = [int(row["row_id"]) for row in self.all_rows]
         if len(set(row_ids)) != len(row_ids) or min(row_ids) < 0 or max(row_ids) >= self.shape[0]:
             raise ValueError(f"invalid row_id values in {split} manifest")
         groups: dict[str, set[str]] = {"train": set(), "val": set()}
@@ -62,14 +69,6 @@ class C2Dataset(Dataset):
             groups[row["split"]].add(str(row["source_group"]))
         if groups["train"] & groups["val"]:
             raise ValueError("source_group leakage between train and val")
-        if self.split == "train" and len({int(r["writer_id"]) for r in self.rows}) < 2:
-            raise ValueError("C2 train split must contain at least two writers")
-        if len({int(r["writer_slot"]) for r in rows}) < 2:
-            raise ValueError("manifest must provide at least two contiguous writer_slot classes")
-        if sorted({int(r["writer_slot"]) for r in rows}) != list(range(max(int(r["writer_slot"]) for r in rows) + 1)):
-            raise ValueError("writer_slot values must be contiguous from zero")
-        if sorted({int(r["script_slot"]) for r in rows}) != list(range(max(int(r["script_slot"]) for r in rows) + 1)):
-            raise ValueError("script_slot values must be contiguous from zero")
         self._geom = None
         self._std = None
         self._attrs = np.load(self.attrs_path, mmap_mode="r")
@@ -80,6 +79,69 @@ class C2Dataset(Dataset):
 
     def __len__(self) -> int:
         return len(self.rows)
+
+    @staticmethod
+    def configure_trainable_slots(train: "C2Dataset", val: "C2Dataset") -> dict[str, object]:
+        """Keep only scripts with >=2 train writers and remap active slots densely."""
+        train_writers: dict[int, set[int]] = defaultdict(set)
+        for row in train.rows:
+            train_writers[int(row["script_slot"])].add(int(row["writer_slot"]))
+        active_scripts = sorted(script for script, writers in train_writers.items()
+                                if len(writers) >= 2)
+        if not active_scripts:
+            raise ValueError("no train script has at least two writer slots")
+        active_set = set(active_scripts)
+        active_writers = sorted({writer for script in active_scripts
+                                 for writer in train_writers[script]})
+        writer_map = {raw: index for index, raw in enumerate(active_writers)}
+        script_map = {raw: index for index, raw in enumerate(active_scripts)}
+        excluded: list[dict[str, object]] = []
+        script_coverage = {}
+        all_scripts = sorted({int(row["script_slot"]) for row in train.all_rows + val.all_rows})
+        for script in all_scripts:
+            script_coverage[str(script)] = {
+                "raw_script_id": next(int(row["script_id"]) for row in train.all_rows + val.all_rows
+                                       if int(row["script_slot"]) == script),
+                "train_writer_slots": sorted(train_writers.get(script, set())),
+                "train_rows": sum(int(row["script_slot"]) == script for row in train.all_rows),
+                "val_rows": sum(int(row["script_slot"]) == script for row in val.all_rows),
+                "active_for_c2": script in active_set,
+            }
+
+        for dataset in (train, val):
+            kept = []
+            valid_rows = {int(row["row_id"]): row for row in dataset.rows}
+            for row in dataset.all_rows:
+                raw_script, raw_writer = int(row["script_slot"]), int(row["writer_slot"])
+                reason = ""
+                if raw_script not in active_set:
+                    reason = "script_has_fewer_than_two_train_writers"
+                elif raw_writer not in writer_map:
+                    reason = "writer_slot_unseen_in_train"
+                elif dataset.split == "val" and raw_writer not in train_writers[raw_script]:
+                    reason = "writer_script_slot_unseen_in_train"
+                elif int(row["row_id"]) not in valid_rows:
+                    reason = "geometry_invalid_or_incomplete"
+                if reason:
+                    excluded.append({"row_id": int(row["row_id"]), "split": dataset.split,
+                                     "writer_id": int(row["writer_id"]),
+                                     "script_id": int(row["script_id"]), "reason": reason})
+                    continue
+                active_row = valid_rows[int(row["row_id"])].copy()
+                active_row["c2_writer_slot"] = writer_map[raw_writer]
+                active_row["c2_script_slot"] = script_map[raw_script]
+                kept.append(active_row)
+            dataset.rows = kept
+
+        if not train.rows or not val.rows:
+            raise ValueError(f"C2 has an empty active split after slot filtering: train={len(train.rows)} val={len(val.rows)}")
+        return {"active_raw_script_slots": active_scripts, "active_raw_writer_slots": active_writers,
+                "script_slot_map": {str(key): value for key, value in script_map.items()},
+                "writer_slot_map": {str(key): value for key, value in writer_map.items()},
+                "script_coverage": script_coverage,
+                "train_rows_before_filter": len(train.all_rows), "val_rows_before_filter": len(val.all_rows),
+                "train_rows_after_filter": len(train.rows), "val_rows_after_filter": len(val.rows),
+                "excluded_rows": excluded}
 
     def _open(self) -> None:
         if self._geom is None:
@@ -108,8 +170,8 @@ class C2Dataset(Dataset):
             "geom": torch.from_numpy(target.copy()),
             "std_geom": torch.from_numpy(standard.copy()),
             "image": image_tensor,
-            "writer_id": int(row["writer_slot"]),
-            "script_id": int(row["script_slot"]),
+            "writer_id": int(row["c2_writer_slot"]),
+            "script_id": int(row["c2_script_slot"]),
             "character_id": int(row["character_id"]),
             "source_group_id": int(row["source_group_id"]),
             "attrs": torch.from_numpy(attrs),
@@ -119,7 +181,11 @@ class C2Dataset(Dataset):
         for mmap in (self._geom, self._std):
             if mmap is not None:
                 mmap._mmap.close()
+        for array in (self._attrs, self.valid, self.completed):
+            if isinstance(array, np.memmap):
+                array._mmap.close()
         self._geom = self._std = self._valid = self._completed = None
+        self._attrs = self.valid = self.completed = None
 
 
 class SameGlyphPairBatchSampler(Sampler[list[int]]):
@@ -134,8 +200,8 @@ class SameGlyphPairBatchSampler(Sampler[list[int]]):
             lambda: defaultdict(lambda: defaultdict(list)))
         writers: dict[int, list[int]] = defaultdict(list)
         for index, row in enumerate(dataset.rows):
-            key = (int(row["script_id"]), int(row["character_id"]))
-            writer = int(row["writer_slot"])
+            key = (int(row["c2_script_slot"]), int(row["character_id"]))
+            writer = int(row["c2_writer_slot"])
             groups[key][writer][str(row["source_group"])].append(index)
             writers[writer].append(index)
         self.groups = [(key, by_writer) for key, by_writer in groups.items() if len(by_writer) > 1]
@@ -172,11 +238,11 @@ class SameGlyphPairBatchSampler(Sampler[list[int]]):
 
 def load_slot_mask(train: C2Dataset) -> torch.Tensor:
     """Create the strict per-script observed-writer CE mask from train rows."""
-    slots = max(int(row["writer_slot"]) for row in train.rows) + 1
-    scripts = max(int(row["script_slot"]) for row in train.rows) + 1
+    slots = max(int(row["c2_writer_slot"]) for row in train.rows) + 1
+    scripts = max(int(row["c2_script_slot"]) for row in train.rows) + 1
     mask = torch.zeros(scripts, slots, dtype=torch.bool)
     for row in train.rows:
-        mask[int(row["script_slot"]), int(row["writer_slot"])] = True
+        mask[int(row["c2_script_slot"]), int(row["c2_writer_slot"])] = True
     if not torch.all(mask.sum(1) >= 2):
         raise ValueError("each trained script must have at least two writer slots")
     return mask

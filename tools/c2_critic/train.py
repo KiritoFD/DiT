@@ -113,9 +113,10 @@ def train(config: Config) -> dict[str, object]:
         raise RuntimeError("C2 requires CUDA")
     train_set = C2Dataset(config.metadata, "train")
     val_set = C2Dataset(config.metadata, "val")
+    filtering = C2Dataset.configure_trainable_slots(train_set, val_set)
     slot_mask = load_slot_mask(train_set).to(device)
     for row in val_set.rows:
-        script, writer = int(row["script_slot"]), int(row["writer_slot"])
+        script, writer = int(row["c2_script_slot"]), int(row["c2_writer_slot"])
         if script >= slot_mask.shape[0] or writer >= slot_mask.shape[1] or not slot_mask[script, writer]:
             raise ValueError("validation contains a writer/script slot absent from train")
     sampler = SameGlyphPairBatchSampler(train_set, config.batch_size, config.seed)
@@ -127,8 +128,9 @@ def train(config: Config) -> dict[str, object]:
                             persistent_workers=config.num_workers > 0)
     model = C2Critic(slot_mask.shape[1], slot_mask.shape[0]).to(
         device, memory_format=torch.channels_last).train()
-    attr_values = torch.from_numpy(np.asarray(train_set._attrs, dtype=np.float32)[
-        [int(row["row_id"]) for row in train_set.rows]].copy()).to(device)
+    attr_values = torch.from_numpy(np.stack([
+        np.asarray(train_set._attrs[int(row["row_id"])], dtype=np.float32)
+        for row in train_set.rows])).to(device)
     attr_mean = attr_values.mean(0)
     attr_scale = attr_values.std(0, unbiased=False).clamp_min(1e-4)
     model.set_attr_stats(attr_mean, attr_scale)
@@ -145,6 +147,8 @@ def train(config: Config) -> dict[str, object]:
         start_epoch, step = int(state["epoch"]) + 1, int(state["step"])
         best, stale, history = float(state["best"]), int(state["stale"]), list(state["history"])
     (output_dir / "config.json").write_text(json.dumps(config.__dict__, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "slot_filter.json").write_text(
+        json.dumps(filtering, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for epoch in range(start_epoch, config.epochs):
         sampler.set_epoch(epoch)
         model.train()
@@ -190,7 +194,9 @@ def train(config: Config) -> dict[str, object]:
             break
     result = {"epochs": len(history), "steps": step, "best_val_loss": best,
               "history": history, "accepted_for_generator": False,
+              "slot_filter": filtering,
               "missing_acceptance": ["怀素专属原型损失", "独立2AFC复核", "字符分类探针"]}
+    result["excluded_rows"] = filtering["excluded_rows"]
     (output_dir / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n",
                                                 encoding="utf-8")
     train_set.close()
