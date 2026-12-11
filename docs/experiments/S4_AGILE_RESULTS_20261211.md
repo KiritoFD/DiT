@@ -102,3 +102,9 @@
 - **撤回此前 74.53%/楷79.11%/行61.41%及作者矩阵。** 它们是同一张图上的目标 writer logit 与 rival logit 比较，不是两个样本间2AFC；旧计算脚本还对每作者/字只取代表行。不能用作2AFC或Wave2胜负证据，代码审计更正见 [S4_T_PAIR_MATRIX_20261212.md](S4_T_PAIR_MATRIX_20261212.md)。
 - 真正跨图2AFC对 C2 `best.pt` step1773 在全部8,564有效验证行上计算，1,354个 script/character group、46,444个有向判决。结果来自远端 `critic_structure_v2/pair_eval_full.json`：G `.69740`，T `.53206`，B `.52037`；楷T `.51988`/41,854决定，行T `.64314`/4,590决定。图像重复用于多组作者对，决策不独立，且书体判决量不平衡；这是开发诊断，不是准入结论。
 - 这项更正**改变Wave2解释**：当前已训练C2的T子分支没有展示有效跨图作者区分力。Wave2计划中的新M_T单主干仍未训练，因此T评测不能证明M_T必然失败，但也不能再作为现成赢家。M_img/M_T/M_full须用同一主干、source-group切分、正确跨样本pair公式重新比赛；达到稳定≥75%且赢过M_img以前，不放行Wave3或S4-G3。
+
+## Wave1 均衡 F0/F1/pair110 面板复核，2026-12-12
+
+- 使用v2 validation固定12个身份（9槽各1例，另加宋徽宗/黄庭坚/米芾额外例），噪声seed 9012–9023，50步Heun。F0/F1均由10K checkpoint采样；pair110来自EMA step110K；图、row/seed/checkpoint/STD-writer-script条件sidecar在 `runs/kg_s4_agile_review/balanced/`。
+- 视觉显示极性核对通过。此缩略面板中F0/F1的全局墨形很接近，但相对GT有增粗、局部锯齿/粘连；F1 skeleton覆盖主笔画结构，没有显出稳定超过F0或pair110的细笔优势。n=12且Field无writer/STD条件、pair110带条件，故这只是分布探测面板，不能做严格因果比较或Go决定。
+- 未完成的生成域探测：pair110真实生成图送入Fsoft v2，并检查输入梯度有限非零。它需要兼容serving checkpoint/decoder和isolated训练venv，暂未产出；记录为blocked，不伪称完成。
