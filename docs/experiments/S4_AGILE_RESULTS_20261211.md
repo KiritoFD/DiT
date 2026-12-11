@@ -37,3 +37,9 @@
 - `geometry_structure_v2` 在隔离目录从 124,486 行同一输入重建。约 15:39:21 status 为 29,440/124,486 rows completed/valid，workers=24，manifest 与 bitmap 已先行发布。
 - 新 Fsoft `fsoft_structure_v2` 从头启动，配置 batch64/worker4/seed90/5 epochs；15:39:18 step100 loss 0.1519，约 669 samples/s，GPU 97%、344W、9.9GiB。该高损失是新标签初始状态，不能与旧版末轮 loss 直接比较；待缓存完成后看固定验证/视觉结果。
 - 修正 smoke 已覆盖 12 个方向（0–165°，15°间隔），要求骨架中位方向模长>0.5且双角角误差<15°；结构张量版本通过。完整缓存构建与真实方向面板尚未完成。
+
+### 更新，2026-12-11 15:42 UTC+8
+
+- direction-v2 cache `geometry_structure_v2` 已到 76,672/124,486 行 completed/valid，0 rejected；manifest 与 cache metadata 记录的输入 CSV SHA 均为 `7435f2af9f9c726856f8bf4be811085cf04e1870df2be04485b4faf74f8a0cbb`。期间一次临时改写 rows.csv 补极性标记会更改 SHA，已用同一确定性 `prepare_rows.py` 恢复原始内容，重核 hash 与 metadata 完全一致；原清洗图为 canonical 白底黑墨，cache manifest 明确 `invert_polarity=false`。
+- 新 Fsoft 从头训练至 step 1,150，stream phase loss 最近 `.1017`，早期波动 `.067–.152`；随着 ETL供数出现等待，GPU 峰功率从 344W 降至约 205W。缓存完成后会改为全量 5 epoch 阶段再追求功率饱和。
+- Fsoft integration synthetic smoke、geometry 的断点续建及 12 方向结构张量 smoke 均再次通过。
