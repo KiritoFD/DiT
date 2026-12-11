@@ -30,7 +30,24 @@ ATTR_NAMES = (
 
 
 def load_gray(path: str, size: int) -> np.ndarray:
-    """Load an image as a square float32 grayscale array in [0, 1]."""
+    """Load a polarity-normalized square grayscale image, white background=1."""
+    array = load_gray_raw(path, size)
+    return 1.0 - array if _dark_corner_background(array) else array
+
+
+def polarity_inverted(path: str, size: int = 32) -> bool:
+    """Return whether corner background indicates a dark-background source."""
+    return _dark_corner_background(load_gray_raw(path, size))
+
+
+def _dark_corner_background(array: np.ndarray) -> bool:
+    corners = np.concatenate((array[:4, :4].ravel(), array[:4, -4:].ravel(),
+                              array[-4:, :4].ravel(), array[-4:, -4:].ravel()))
+    return float(np.median(corners)) < 0.5
+
+
+def load_gray_raw(path: str, size: int) -> np.ndarray:
+    """Load grayscale without polarity normalization for manifest provenance."""
     with Image.open(path) as image:
         gray = image.convert("L").resize((size, size), Image.Resampling.BILINEAR)
     return np.asarray(gray, dtype=np.float32) / 255.0
@@ -46,12 +63,6 @@ def _ink_geometry(gray: np.ndarray) -> tuple[np.ndarray, np.ndarray, float, str]
     border = np.concatenate((gray[0], gray[-1], gray[1:-1, 0], gray[1:-1, -1]))
     if float((border < 0.5).mean()) > 0.5:
         return ink, np.zeros_like(gray, dtype=bool), ratio, "dark_border_polarity"
-    ys, xs = np.where(ink)
-    height = int(ys.max() - ys.min() + 1)
-    width = int(xs.max() - xs.min() + 1)
-    aspect = width / height
-    if not 0.1 <= aspect <= 10.0:
-        return ink, np.zeros_like(gray, dtype=bool), ratio, "bbox_aspect"
     skel = skeletonize(ink)
     if not bool(skel.any()):
         return ink, skel, ratio, "empty_skeleton"
@@ -65,7 +76,8 @@ def build_fields(gray: np.ndarray) -> tuple[np.ndarray, str, float]:
         return np.zeros((5, *gray.shape), dtype=np.float32), reason, ink_ratio
 
     smoothed = gaussian_filter(ink.astype(np.float32), sigma=1.0)
-    gx, gy = np.gradient(smoothed)
+    # x points right and y points down; np.gradient yields row/y then col/x.
+    gy, gx = np.gradient(smoothed)
     jxx = gaussian_filter(gx * gx, sigma=1.5)
     jyy = gaussian_filter(gy * gy, sigma=1.5)
     jxy = gaussian_filter(gx * gy, sigma=1.5)
@@ -76,14 +88,15 @@ def build_fields(gray: np.ndarray) -> tuple[np.ndarray, str, float]:
     cos2 = (tx * tx - ty * ty) / norm
     sin2 = 2.0 * tx * ty / norm
 
-    soft_skel = gaussian_filter(skel.astype(np.float32), sigma=1.0)
+    hard_skel = skel.astype(np.float32)
+    soft_skel = gaussian_filter(hard_skel, sigma=1.0)
     soft_skel /= float(soft_skel.max())
     ink_field = np.clip(1.0 - gray, 0.0, 1.0)
     u_tilde = np.clip(soft_skel * coherence * cos2, -1.0, 1.0)
     v_tilde = np.clip(soft_skel * coherence * sin2, -1.0, 1.0)
     signed_distance = distance_transform_edt(~ink) - distance_transform_edt(ink)
     signed_distance = np.clip(signed_distance / float(gray.shape[0]), -1.0, 1.0)
-    fields = np.stack((ink_field, soft_skel, u_tilde, v_tilde, signed_distance), axis=0)
+    fields = np.stack((ink_field, hard_skel, u_tilde, v_tilde, signed_distance), axis=0)
     return fields.astype(np.float32, copy=False), "", ink_ratio
 
 
@@ -98,19 +111,18 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
     y0, y1 = int(ys.min()), int(ys.max())
     x0, x1 = int(xs.min()), int(xs.max())
     bw, bh = x1 - x0 + 1, y1 - y0 + 1
-    bbox = mask[y0:y1 + 1, x0:x1 + 1]
     weights = ink.astype(np.float64)
     total = float(weights.sum())
     cx = float((weights * np.arange(w)[None, :]).sum() / total / max(w - 1, 1))
     cy = float((weights * np.arange(h)[:, None]).sum() / total / max(h - 1, 1))
 
-    skeleton = soft_skel > 0.15
+    skeleton = soft_skel > 0.5
     neighbors = convolve(skeleton.astype(np.int16), np.ones((3, 3), np.int16), mode="constant") - skeleton
     inside_distance = np.maximum(-signed_distance, 0.0)
-    widths = 2.0 * inside_distance[skeleton]
+    widths = 2.0 * inside_distance[skeleton] * h
     if widths.size == 0:
         widths = np.zeros(1, dtype=np.float32)
-    components = label(skeleton)[1]
+    component_count = int(label(skeleton)[1])
     u_weight = u * soft_skel
     v_weight = v * soft_skel
     direction_concentration = float(np.hypot(u_weight.mean(), v_weight.mean()))
@@ -124,6 +136,6 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
         float(np.abs(u_weight).mean() + np.abs(v_weight).mean()),
         float(np.hypot(u_weight, v_weight).std()), float(skeleton.mean()), direction_concentration,
         float(widths.mean()), float(widths.std()), float(widths.max()), float(skeleton.sum()),
-        float((neighbors == 1).sum()), float((neighbors > 2).sum()), float(components), curvature,
+        float((neighbors == 1).sum()), float((neighbors > 2).sum()), float(component_count), curvature,
     )
     return np.asarray(values, dtype=np.float32)
