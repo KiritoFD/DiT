@@ -1,20 +1,22 @@
 {
-  "cache_dir": "runs/fsoft_distill/cache",
-  "out_dir": "runs/fsoft_distill/student",
+  "cache_dir": "runs/kg_s4_agile/cache",
+  "out_dir": "runs/kg_s4_agile/fsoft",
   "size": 128,
   "base_channels": 32,
   "batch_size": 16,
+  "warmup_rows": 20000,
   "epochs": 5,
   "lr": 0.0003,
   "weight_decay": 0.01,
   "num_workers": 0,
-  "log_every": 50,
-  "save_every": 1,
+  "save_every": 500,
   "seed": 0,
   "device": "cuda",
   "amp_dtype": "bfloat16",
   "compile_model": false,
   "resume": "",
-  "max_rows": 0
+  "max_rows": 0,
+  "poll_seconds": 30.0,
+  "progress_interval": 1
 }
 

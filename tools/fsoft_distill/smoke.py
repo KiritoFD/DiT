@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path:
 import torch
 
 from tools.fsoft_distill.model import FSoftUNet, decode_fields
-from tools.fsoft_distill.train import _loss
+from tools.fsoft_distill.train import loss_of
 
 
 def main() -> None:
@@ -29,7 +29,7 @@ def main() -> None:
     with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
         logits = model(image)
         decoded = decode_fields(logits)
-        loss = _loss(logits, target)
+        loss = loss_of(logits, target)
     torch._assert(logits.shape == target.shape, "Fsoft smoke shape mismatch")
     torch._assert(torch.isfinite(decoded).all() & torch.isfinite(loss), "Fsoft smoke non-finite")
     loss.backward()
