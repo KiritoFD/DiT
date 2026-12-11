@@ -43,3 +43,9 @@
 - direction-v2 cache `geometry_structure_v2` 已到 76,672/124,486 行 completed/valid，0 rejected；manifest 与 cache metadata 记录的输入 CSV SHA 均为 `7435f2af9f9c726856f8bf4be811085cf04e1870df2be04485b4faf74f8a0cbb`。期间一次临时改写 rows.csv 补极性标记会更改 SHA，已用同一确定性 `prepare_rows.py` 恢复原始内容，重核 hash 与 metadata 完全一致；原清洗图为 canonical 白底黑墨，cache manifest 明确 `invert_polarity=false`。
 - 新 Fsoft 从头训练至 step 1,150，stream phase loss 最近 `.1017`，早期波动 `.067–.152`；随着 ETL供数出现等待，GPU 峰功率从 344W 降至约 205W。缓存完成后会改为全量 5 epoch 阶段再追求功率饱和。
 - Fsoft integration synthetic smoke、geometry 的断点续建及 12 方向结构张量 smoke 均再次通过。
+
+### 更新，2026-12-11 15:48 UTC+8
+
+- `geometry_structure_v2` 已完成 124,486/124,486 行、有效 124,486、拒绝 0，独立目录与 source CSV hash 固定。
+- 新 Fsoft 已完成第 0 轮并进入全缓存 epoch 1，step 4,150、loss 0.060916，累计样本吞吐约465.7 samples/s。3090 监测 GPU 利用率 98%、功率约343W、总显存约9.9GiB。
+- 该 loss 只能与同一 v2 标签定义后续 checkpoint 比较；Fsoft 训练完成后仍需生成真实方向面板检查细笔、45°方向模长及错误极性候选，再进入 C2 训练。
