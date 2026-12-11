@@ -62,3 +62,9 @@
 - v2 Fsoft 完成 5/5 full-cache epochs：step 10,906，末轮 loss `0.0531901`，batch64、base32、BF16、seed90；运行高负载区间 GPU 利用率 97–99%、功率 343–345W、总显存约9.9GiB（含 S4 serving 约5.56GiB）。
 - 真实 val 诊断面板已保存为 `fsoft_structure_v2/val_panel12.png`，配套 `val_panel12.json` 记录12个 row_id/writer/script/character、方向中位模长和切线角。尚未人工逐格核查缺笔/伪影，故 Fsoft 状态为 validated candidate，不准入 C2生成器支路。
 - 下一步用 v2 metadata 启动 C2 实际训练。数据过滤排除怀素单作者草书2,442行；三分支已通过真实16样本 CUDA前反向。C2 `accepted_for_generator=false`，等待25 epoch/早停验证、独立2AFC复核、笔法字符探针和怀素原型项。
+
+## C2 与 Field-FM 阶段更新，2026-12-12
+
+- v2 C2 真实训练已完成：6 epochs / 10,638 steps，best validation total loss `1.1206277`。最后一轮验证总 loss `1.1249381`；G/T/B 槽准确率 `.4598/.4101/.3384`，批内同字同书体 2AFC `.5982/.7054/.4821`，每分支配对数112。验证数据按 source-group 固定切分；训练只覆盖楷/行两种多作者书体，排除怀素单作者草书2,442行。`accepted_for_generator=false`，待独立2AFC、字符分类探针、怀素原型损失及真实面板复核。
+- Field-FM 队列在 C2 结束后自动启动，F0 已实测 step1 loss `1.16808`、step50 `.14936`、step100 `.11343`；当时3090采样为 GPU100%、346.96W、22.93GiB/24GiB。此时F0仍在运行，无 checkpoint终点；F1仅排队，未见实测。
+- 随后3090 SSH连续超时，当前 F0/F1 进程、最终 checkpoint、完成状态无法复核。监控与日志保留在远端隔离 run root；不把这次启动快照写成10K完成或Go结论。
