@@ -55,3 +55,10 @@
 - 结构张量方向 v2 缓存完成 124,486/124,486 行，`valid=124486, rejected=0`，cache 路径与旧定义完全分开。
 - v2 Fsoft 已进入全缓存 epoch 3，step 8,450、最近 loss 0.05455、samples/s 585.9；GPU 约97%、344.9W、总显存9.9GiB。checkpoint `fsoft_structure_v2/latest.pt` 持续原子更新。
 - 目前完成的是几何角度合成扫描与模型训练过程证据；9槽真实方向面板尚未完成人工复核。C2正在用 v2 metadata 等待 Fsoft 结束后启动，C2准入仍 false。
+
+### 更新，2026-12-12 00:00 UTC+8
+
+- direction-v2 全量几何 cache 完成：124,486/124,486 行 completed/valid、0 rejected。缓存独立路径 `runs/kg_s4_agile/cache/geometry_structure_v2/`，完整 manifest/cache identity 与 source CSV SHA 一致。
+- v2 Fsoft 完成 5/5 full-cache epochs：step 10,906，末轮 loss `0.0531901`，batch64、base32、BF16、seed90；运行高负载区间 GPU 利用率 97–99%、功率 343–345W、总显存约9.9GiB（含 S4 serving 约5.56GiB）。
+- 真实 val 诊断面板已保存为 `fsoft_structure_v2/val_panel12.png`，配套 `val_panel12.json` 记录12个 row_id/writer/script/character、方向中位模长和切线角。尚未人工逐格核查缺笔/伪影，故 Fsoft 状态为 validated candidate，不准入 C2生成器支路。
+- 下一步用 v2 metadata 启动 C2 实际训练。数据过滤排除怀素单作者草书2,442行；三分支已通过真实16样本 CUDA前反向。C2 `accepted_for_generator=false`，等待25 epoch/早停验证、独立2AFC复核、笔法字符探针和怀素原型项。
