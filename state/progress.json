@@ -4,9 +4,9 @@
   "iteration": 0,
   "total_findings": 35,
   "stale_count": 0,
-  "updated_at": "2026-12-12T00:31:33+08:00",
+  "updated_at": "2026-12-12T00:32:08+08:00",
   "active_stage": "sprint4_field_fm",
-  "last_event": "F0 structure-v2 training is active at step750, last loss .07924 (base only); GPU100%,347W,22.93GiB total. Checkpoint cadence is 1000 steps, no F0 checkpoint yet; F1 awaits serial F0 completion.",
+  "last_event": "F0 is running on structure-v2 cache; F1 queued serially after F0.",
   "stages": {
     "day0": "validated",
     "sprint1_memmap_fsoft": "validated",
