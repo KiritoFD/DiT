@@ -75,3 +75,4 @@
 - 单作者怀素草书 2,442 行被 C2 槽内分类过滤，原cache/manifest保持完整；active split 113,480 train / 8,564 val，2个书体×7个writer槽。过滤映射与excluded rows存于远端 `critic_structure_v2/slot_filter.json`。
 - Field-FM F0 从 v2 cache 启动，step750 loss `.079239`（base only）。3090功率347W、显存22.93/24GiB、利用率100%；F0按1,000 steps保存，尚无首个checkpoint；F1待F0按串行队列完成后运行。
 - Field-FM F0 checkpoint gate已通过：step 1,000后在 `field_fm_structure_v2/f0/latest.pt` 保存原子 checkpoint，当前 step1,100、loss `.0673`。显存22.93GiB/24GiB、GPU100%、功率347.9W。F0继续到10K，F1仍串行等待。
+- F0 已推进到 step6,150，最近 loss `.06038`，step6,000 checkpoint 已原子替换；GPU100%、347.8W、22.93GiB。F1 仍等待 F0 10K 结束，未并发抢占显存。
