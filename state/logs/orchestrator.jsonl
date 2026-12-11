@@ -1,3 +1,9 @@
 
 {"ts":"2026-12-11T22:09:58+08:00","level":"info","event":"stage_status","detail":"day0: planned -> active; orchestration state smoke"}
 {"ts":"2026-12-11T22:09:58+08:00","level":"decision","event":"ledger_contract","detail":"training.md ckpts.md Data.md and Disk.md remain historical ledgers; stage evidence is kept under state"}
+{"ts":"2026-12-11T23:24:34+08:00","level":"info","event":"stage_status","detail":"day0: active -> validated; 3090 live preflight: isolated run root, 4.1TiB free, S4 serving preserved; parent 0110000.pt contains delta/ema/opt/scheduler at 110000"}
+{"ts":"2026-12-11T23:24:34+08:00","level":"info","event":"stage_status","detail":"sprint1_memmap_fsoft: planned -> active; metadata-v2 memmap complete for 124486 rows; Fsoft training from real cache active on 3090"}
+{"ts":"2026-12-11T23:33:09+08:00","level":"info","event":"stage_status","detail":"sprint1_memmap_fsoft: active -> active; Full 124486-row geometry cache complete; Fsoft real-data full-cache training active at batch64 on 3090; utilization/power targets met."}
+{"ts":"2026-12-11T23:33:09+08:00","level":"info","event":"stage_status","detail":"sprint2_c2: planned -> validated; C2 real-cache preflight passed after excluding single-writer cursive slot; one CUDA BF16 forward/backward batch passed with 49/49 parameter gradients finite; training queued until Fsoft relinquishes saturated GPU."}
+{"ts":"2026-12-11T23:37:53+08:00","level":"info","event":"stage_status","detail":"sprint1_memmap_fsoft: active -> active; Direction-v2 cache rebuilding in isolated geometry_structure_v2; old field cache/Fsoft retained as superseded exploration checkpoint."}
+{"ts":"2026-12-11T23:38:38+08:00","level":"decision","event":"supersede old geometry labels","detail":"Preserve old cache/Fsoft checkpoint as exploration evidence; use new cache path and initialize Fsoft from scratch because U/V label semantics changed."}
