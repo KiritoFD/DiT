@@ -74,3 +74,4 @@
 - C2 结构场 v2 run 完成 6 轮 / 10,638 steps，best val 总 loss `1.1206277`，last val `1.1249381`。末次 G/T/B 槽准确率 `.4598/.4101/.3384`，batch内同字异家2AFC `.5982/.7054/.4821`（每分支112对）。笔势 T 的批内点值最高，但它不是独立评测，所有分支均低于提案预期72%，且缺独立2AFC、字符探针和怀素prototype；生成器准入仍 false。
 - 单作者怀素草书 2,442 行被 C2 槽内分类过滤，原cache/manifest保持完整；active split 113,480 train / 8,564 val，2个书体×7个writer槽。过滤映射与excluded rows存于远端 `critic_structure_v2/slot_filter.json`。
 - Field-FM F0 从 v2 cache 启动，step750 loss `.079239`（base only）。3090功率347W、显存22.93/24GiB、利用率100%；F0按1,000 steps保存，尚无首个checkpoint；F1待F0按串行队列完成后运行。
+- Field-FM F0 checkpoint gate已通过：step 1,000后在 `field_fm_structure_v2/f0/latest.pt` 保存原子 checkpoint，当前 step1,100、loss `.0673`。显存22.93GiB/24GiB、GPU100%、功率347.9W。F0继续到10K，F1仍串行等待。
