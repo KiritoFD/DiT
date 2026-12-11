@@ -49,3 +49,9 @@
 - `geometry_structure_v2` 已完成 124,486/124,486 行、有效 124,486、拒绝 0，独立目录与 source CSV hash 固定。
 - 新 Fsoft 已完成第 0 轮并进入全缓存 epoch 1，step 4,150、loss 0.060916，累计样本吞吐约465.7 samples/s。3090 监测 GPU 利用率 98%、功率约343W、总显存约9.9GiB。
 - 该 loss 只能与同一 v2 标签定义后续 checkpoint 比较；Fsoft 训练完成后仍需生成真实方向面板检查细笔、45°方向模长及错误极性候选，再进入 C2 训练。
+
+### 更新，2026-12-11 15:54 UTC+8
+
+- 结构张量方向 v2 缓存完成 124,486/124,486 行，`valid=124486, rejected=0`，cache 路径与旧定义完全分开。
+- v2 Fsoft 已进入全缓存 epoch 3，step 8,450、最近 loss 0.05455、samples/s 585.9；GPU 约97%、344.9W、总显存9.9GiB。checkpoint `fsoft_structure_v2/latest.pt` 持续原子更新。
+- 目前完成的是几何角度合成扫描与模型训练过程证据；9槽真实方向面板尚未完成人工复核。C2正在用 v2 metadata 等待 Fsoft 结束后启动，C2准入仍 false。
