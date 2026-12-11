@@ -76,3 +76,9 @@
 - Field-FM F0 从 v2 cache 启动，step750 loss `.079239`（base only）。3090功率347W、显存22.93/24GiB、利用率100%；F0按1,000 steps保存，尚无首个checkpoint；F1待F0按串行队列完成后运行。
 - Field-FM F0 checkpoint gate已通过：step 1,000后在 `field_fm_structure_v2/f0/latest.pt` 保存原子 checkpoint，当前 step1,100、loss `.0673`。显存22.93GiB/24GiB、GPU100%、功率347.9W。F0继续到10K，F1仍串行等待。
 - F0 已推进到 step6,150，最近 loss `.06038`，step6,000 checkpoint 已原子替换；GPU100%、347.8W、22.93GiB。F1 仍等待 F0 10K 结束，未并发抢占显存。
+
+### F0/F1 loss探针，2026-12-12
+
+- F0 step100为`.1134`，step1000附近降至`.0673`，step10000末步`.06791`，全程 `consistency=0`。完整 F0 训练时间因跑在3090+现有serving且F0大模型占显存约17.4GiB、总占用22.93GiB，阶段实时 throughput取不同区间约需用保存日志复算；在线样本持续显示GPU100%、约347–349W。
+- F1初始step1总loss1.1302，其中base1.1209与consistency0.1861（系数0.05后贡献约0.0093）；step50总.3323/base.3257/raw consistency.1314；step150总.1299/base.1275/raw consistency.0487。正则分项在早期有实际梯度贡献，需观察训练是否稳定及最终指标/面板。
+- 当前F0/F1共用 v2数据协议但训练噪声/seed固定90；正式Go/No-Go仍需完成两臂10K、保存checkpoint，并生成同样本/噪声/采样步数的 F0/F1/Fsoft/父VAE对照面板。训练loss不能替代笔锋视觉比较。
