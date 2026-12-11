@@ -1,0 +1,3 @@
+
+{"ts":"2026-12-11T22:09:58+08:00","level":"info","event":"stage_status","detail":"day0: planned -> active; orchestration state smoke"}
+{"ts":"2026-12-11T22:09:58+08:00","level":"decision","event":"ledger_contract","detail":"training.md ckpts.md Data.md and Disk.md remain historical ledgers; stage evidence is kept under state"}

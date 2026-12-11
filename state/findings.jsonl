@@ -1,0 +1,2 @@
+
+{"ts":"2026-12-11T22:09:58+08:00","stage":"orchestration","kind":"validated","detail":"state helper wrote atomic progress and append-only audit","evidence":["state/progress.json","state/iteration_log.jsonl"]}
