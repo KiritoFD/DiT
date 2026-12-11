@@ -74,10 +74,11 @@ def build_fields(gray: np.ndarray) -> tuple[np.ndarray, str, float]:
     jxy = gaussian_filter(gx * gy, sigma=1.5)
     denom = jxx + jyy + 1e-6
     coherence = np.sqrt((jxx - jyy) ** 2 + 4.0 * jxy ** 2) / denom
-    tx, ty = -gy, gx
-    norm = tx * tx + ty * ty + 1e-6
-    cos2 = (tx * tx - ty * ty) / norm
-    sin2 = 2.0 * tx * ty / norm
+    structure_norm = np.sqrt((jxx - jyy) ** 2 + 4.0 * jxy ** 2) + 1e-6
+    # The dominant structure-tensor axis is the stroke normal, so rotate it
+    # by 90 degrees to get the tangent double-angle field.
+    cos2 = (jyy - jxx) / structure_norm
+    sin2 = -2.0 * jxy / structure_norm
 
     hard_skel = skel.astype(np.float32)
     soft_skel = gaussian_filter(hard_skel, sigma=1.0)

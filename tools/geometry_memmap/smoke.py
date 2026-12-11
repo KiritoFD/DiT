@@ -36,8 +36,33 @@ def _assert_topology_attributes() -> None:
         assert round(float(attrs[21])) == expected_junctions, (name, attrs[21])
 
 
+def _assert_direction_fields() -> None:
+    for angle_degrees in range(0, 180, 15):
+        image = Image.new("L", (192, 192), 255)
+        draw = ImageDraw.Draw(image)
+        angle = np.deg2rad(angle_degrees)
+        center = np.asarray((96.0, 96.0))
+        direction = np.asarray((np.cos(angle), np.sin(angle))) * 65
+        start = tuple(np.rint(center - direction).astype(int))
+        end = tuple(np.rint(center + direction).astype(int))
+        draw.line((*start, *end), fill=0, width=7)
+        gray = np.asarray(image, dtype=np.float32) / 255.0
+        fields, reason, _ = build_fields(gray)
+        assert not reason, f"{angle_degrees} degree direction fixture rejected: {reason}"
+        skeleton = fields[1] > 0.5
+        magnitude = np.hypot(fields[2], fields[3])
+        observed = float(np.median(magnitude[skeleton]))
+        expected = float(np.cos(2 * angle))
+        uv = fields[2:4, skeleton].mean(axis=1)
+        observed_angle = 0.5 * np.arctan2(float(uv[1]), float(uv[0]))
+        difference = abs((observed_angle - angle + np.pi / 2) % np.pi - np.pi / 2)
+        assert observed > 0.5, (angle_degrees, observed)
+        assert difference < np.deg2rad(15), (angle_degrees, observed_angle, difference)
+
+
 def main() -> None:
     _assert_topology_attributes()
+    _assert_direction_fields()
     with tempfile.TemporaryDirectory(prefix="geometry_memmap_smoke_") as temporary:
         root = Path(temporary)
         for name, offset in (("a.png", 0), ("b.png", 8)):
