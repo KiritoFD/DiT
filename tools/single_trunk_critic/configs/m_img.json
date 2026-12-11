@@ -1,0 +1,16 @@
+{
+  "metadata": "runs/kg_s4_agile/cache/geometry_structure_v2/metadata.json",
+  "arm": "M_img",
+  "output": "runs/kg_s4_agile/single_trunk/M_img",
+  "batch_size": 64,
+  "epochs": 20,
+  "patience": 5,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "num_workers": 4,
+  "seed": 90,
+  "log_every": 100,
+  "checkpoint_every": 500,
+  "device": "cuda",
+  "resume": ""
+}
