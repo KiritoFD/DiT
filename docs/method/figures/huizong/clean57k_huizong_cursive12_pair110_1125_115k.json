@@ -1,0 +1,322 @@
+{
+  "panel": "eval200fix",
+  "writer": "宋徽宗",
+  "script": "草",
+  "n": 12,
+  "indices": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    178,
+    179,
+    180,
+    181
+  ],
+  "protocol": "source 256x256 pixels; no resize, crop, registration, threshold or retouch",
+  "selection": "all rows for this writer and script in the fixed 200-row panel",
+  "training_data": "clean_v2_57k: 57074 rows, not v2 clean 48573",
+  "parent_checkpoint_sha256": "f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588",
+  "endpoint_evidence": "docs/125/assets/clean57k_eval/complete_115000.json",
+  "metric_sources": [
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_pair110.csv",
+      "sha256": "583eba9c749b99fbeac26fe349dbfdab455ad53cdc9cb04c3bb78983763efb9a"
+    },
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_112500.csv",
+      "sha256": "27beced982b51726c56e461ce400725d4b0cb66a17be974247ee41e94b443485"
+    },
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_115000.csv",
+      "sha256": "abc708a2fa224f7826fc945c2639797e1ebdf830d077af9d7abcee022554d39b"
+    }
+  ],
+  "rows": [
+    {
+      "idx": 104,
+      "img_id": "314597",
+      "character": "刑",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt104.png",
+          "sha256": "53c0886275a73ad2dedfdd4c811b9ce46c3c21b9646a7370fa7d46a36a548dea"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g104.png",
+          "sha256": "e62ea8011e12c68ccc59905ed01fd91ba9f9f6310f606ebf7d5180a2c159219d"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g104.png",
+          "sha256": "f5d67e626e6ad25d9fcaff1f59be57359de3080553a720670b56611a5af06abd"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g104.png",
+          "sha256": "8187d4a6ed75e4bd0166311f551be2ae3a19dbbf3d4d6911cfbd7459d907396c"
+        }
+      }
+    },
+    {
+      "idx": 105,
+      "img_id": "314626",
+      "character": "叔",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt105.png",
+          "sha256": "6f3e293162928f176a914cbbb4c4f6617cb556ca63a675d45bff65e2fea48ce4"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g105.png",
+          "sha256": "d120733c22f89b334529a42b2bb51e81d2576fc74f507efe1d5293ca4ab0be89"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g105.png",
+          "sha256": "00b219c99bb105268759b9e059400930b95b61f1ed7139562a342a8fa546c363"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g105.png",
+          "sha256": "e27891ea526cbc6e042da56b08c17255cf1dd75c9e1c8b806a2a0c150ff5d6a5"
+        }
+      }
+    },
+    {
+      "idx": 106,
+      "img_id": "314650",
+      "character": "囊",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt106.png",
+          "sha256": "56648be9ff34c4c4c8e43d5fe48dbe35314a155d81e36c3cabb27b3e2b1c25ba"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g106.png",
+          "sha256": "6e596d47b033f4738b652d434cdd85e52a90fea4619254bb2b1ecec27778142e"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g106.png",
+          "sha256": "3b6967d7304c6097fec4a0187933920a7a2e246776edee30a57c2ec411804803"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g106.png",
+          "sha256": "b5f6c2cf4a6d379965f1be77e22243c28976459a1768f47faf32af13b35cfd2e"
+        }
+      }
+    },
+    {
+      "idx": 107,
+      "img_id": "314748",
+      "character": "律",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt107.png",
+          "sha256": "3dd53fdfe3861e54374710cfa9df68c17d13fe7108489ad2359356d358f184f9"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g107.png",
+          "sha256": "b3e5533d0e7eee799bb73450f5bb257dda2a36c50308050e8af8e2a8b68efd6b"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g107.png",
+          "sha256": "9a1bbd33f5c1d771246053f2ddd39ae0cdf794fb61d4d3171bac7b0fa6d19e70"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g107.png",
+          "sha256": "4c123ab691a5e23a945b95d7123d260cd10affa5aadfa4cb540fd1fb794c1295"
+        }
+      }
+    },
+    {
+      "idx": 108,
+      "img_id": "314766",
+      "character": "惡",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt108.png",
+          "sha256": "fb3b233c71b4805066d076a19428831bbdafbb22499a51893aa922d0dd49b867"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g108.png",
+          "sha256": "f3660028fe6faf2f57e25ab5c66c906536f99f701cfb349af15bbab3ed9e24bb"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g108.png",
+          "sha256": "6e4e030f79c4a0ec0fb7248629c747478a8d60e728f05ed92897e50bc27c3767"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g108.png",
+          "sha256": "f6993b111c51b87778c253f10fbc57696137f158aac644f82753099eca8d504a"
+        }
+      }
+    },
+    {
+      "idx": 109,
+      "img_id": "314770",
+      "character": "愚",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt109.png",
+          "sha256": "e0bafe60cfdc5977b3f9d46da98818f875347601e6a8ee6f6ce55e9339d914c6"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g109.png",
+          "sha256": "7e485c002cba5644d32eff37ebd55a0a63793848f9097cba0708fe2ab4a3fd48"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g109.png",
+          "sha256": "89c3e8c115bfda04d022a7e7ab5aa599389bc81e962a068245e6ef076a200a9b"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g109.png",
+          "sha256": "f5bbf895807a86263ad6b7294a8527a789c279376a1eacdc4c82a5454b9b1f03"
+        }
+      }
+    },
+    {
+      "idx": 110,
+      "img_id": "314964",
+      "character": "羣",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt110.png",
+          "sha256": "25e51ed24db54f0bfe6ccee1d48239155650e5be2f987d9d19018146ba335f73"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g110.png",
+          "sha256": "afc1b8a69c72fbcb53695e76f5539f0d97a2454dd815363f070b45c6502c67b5"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g110.png",
+          "sha256": "801d00c2f1553706242c8fbe2076479ab6a91a4b8d2dfb3444f50a8c2734f35a"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g110.png",
+          "sha256": "09d102d2282079ccd3452788b43044512f93e7dfd51e62b9c9598f11eb56dfb0"
+        }
+      }
+    },
+    {
+      "idx": 111,
+      "img_id": "315009",
+      "character": "辭",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt111.png",
+          "sha256": "d4512bdd09a746a15f145af8172a7f0fd15fad49c08be4a9e5a031161a77bf14"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g111.png",
+          "sha256": "067544b23cccdec55cd54da4cbe72f44eeff34440a0391fa573d2dc431971feb"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g111.png",
+          "sha256": "f2b88fe70481cae6252b0f290dedc94b806b888b54f9afd289643eced85398e9"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g111.png",
+          "sha256": "29712bf58bddade709be9c220ff0f6b4fc87c4cd15a2871f16d391f638a05b76"
+        }
+      }
+    },
+    {
+      "idx": 178,
+      "img_id": "393498",
+      "character": "笋",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt178.png",
+          "sha256": "1cda24d569aa68fca8f431675d09063d05183ec5d7094e63ca2ca9c7bcb15439"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g178.png",
+          "sha256": "2a9c1d67567202b2d4ae2a4b8762eb3a8b18682ace51e97131b813545b36eb6a"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g178.png",
+          "sha256": "a8a886dfe4a6f5e2f5645d0c2736d8d3ad43368a94aeca3afae3c7952f70edaf"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g178.png",
+          "sha256": "b999b68f2771012159f6d5558c826fc930bb8cb3c376947e29dde169f298fe0a"
+        }
+      }
+    },
+    {
+      "idx": 179,
+      "img_id": "393628",
+      "character": "定",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt179.png",
+          "sha256": "a6678b7e284ff9729b62e4fb91142259c89a66fbf0aa4fe2ceed9e5b9f1ae5df"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g179.png",
+          "sha256": "a18457dd8a0ab2496ba57d9447422951042b1ed56c9e52a14d2eecb3dde182f2"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g179.png",
+          "sha256": "7df4d0386641cf4d6b95fc797a6f168ca82123497d48b1d3abd519b7a042e752"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g179.png",
+          "sha256": "edd9a148c0a5c2a28bc8f051d45421590a68400408ec2067a7105722f5134a3f"
+        }
+      }
+    },
+    {
+      "idx": 180,
+      "img_id": "393746",
+      "character": "听",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt180.png",
+          "sha256": "c6ee2fc60853853c7a3a3a68ef2e2cdb7f96dda2ff2b7c56b9c82c54ea4bcd76"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g180.png",
+          "sha256": "2fa251844fe6af300b50df013c4e2a8fcda7a2b5842db619008a064152d95589"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g180.png",
+          "sha256": "5563fe9aa6102a6ba6cf6907475e7fd5dd50a0bef90bee1617643006c0d3ca15"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g180.png",
+          "sha256": "3802e8186589115b6931bde5f1a2556f14bc142f644c8a0f9e8f6d473e072a0c"
+        }
+      }
+    },
+    {
+      "idx": 181,
+      "img_id": "393918",
+      "character": "组",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt181.png",
+          "sha256": "fb7be21c2ae4faac7a755abb3ba0aeba53f6bccea62e3feaeb35ebcae3dcaf1a"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g181.png",
+          "sha256": "1463df560fadc34caab4540f2bffc838538168fded5c882d18cc4d05517ac2a0"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g181.png",
+          "sha256": "06a548dc63f027dee78c1ab6c2e2f578ffacca3589a691d59868b83deefbfb96"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g181.png",
+          "sha256": "4a328f9262ba7a7baa9fea26e6a528c6a547afd25a78d2426e25c5c6dc0111da"
+        }
+      }
+    }
+  ],
+  "poster": {
+    "path": "docs/method/figures/huizong/clean57k_huizong_cursive12_pair110_1125_115k.png",
+    "sha256": "9b400fa8d2a541788e92f2d8ef1a9fe03db32fb3da84056e4af882746bb4e071",
+    "bytes": 2247933
+  }
+}

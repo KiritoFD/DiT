@@ -1,0 +1,235 @@
+{
+  "n": 23,
+  "candidates": [
+    {
+      "name": "flux_full_50k",
+      "group": "base",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full/checkpoints/0050000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full/checkpoints/0050000.pt.done",
+      "step": 50000,
+      "size": 1851285449,
+      "sha256": "ec720d41a4d532307a4bc444fa8d0b38879394b63dd9e641894f99cfe2850f4b",
+      "vae": null
+    },
+    {
+      "name": "flux_full_100k",
+      "group": "base",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt.done",
+      "step": 100000,
+      "size": 1851288137,
+      "sha256": "5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0",
+      "vae": null
+    },
+    {
+      "name": "std_envelope_103k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0103000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0103000.pt.done",
+      "step": 103000,
+      "size": 1851288700,
+      "sha256": "7dfb0d53c32ab1f65f19e22e50adcd46a722415f7ab5b7543b7536f910ec52e8",
+      "vae": null
+    },
+    {
+      "name": "std_envelope_110k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0110000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0110000.pt.done",
+      "step": 110000,
+      "size": 1851288700,
+      "sha256": "1d8d1530dcf2ca454d22aac73915d056f9f74d49d029f0710ed18db89fc05099",
+      "vae": null
+    },
+    {
+      "name": "pair_103k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0103000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0103000.pt.done",
+      "step": 103000,
+      "size": 1851288892,
+      "sha256": "e4f136e1866d911889dee9ded6df40ae850e46fe1bc3ab713849f86c4421ab98",
+      "vae": null
+    },
+    {
+      "name": "pair_110k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt.done",
+      "step": 110000,
+      "size": 1851288892,
+      "sha256": "f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588",
+      "vae": null
+    },
+    {
+      "name": "freq_1125k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282492,
+      "sha256": "7d1b62f3b674abde093dd529ff53080ca3dcb45990db3020e31465b69aed1ae9",
+      "vae": null
+    },
+    {
+      "name": "freq_115k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282492,
+      "sha256": "e0b352e9404c2bd16bcf3965325977655706779198ddcead4877bd67b7241261",
+      "vae": null
+    },
+    {
+      "name": "clean57_1125k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_clean57k_hz_cur/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_clean57k_hz_cur/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282364,
+      "sha256": "aa1958c6e759065f8dcbd02e0394895db4fd6120f843d6e5fb6fcd1291023fb0",
+      "vae": null
+    },
+    {
+      "name": "clean57_115k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_clean57k_hz_cur/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_clean57k_hz_cur/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282364,
+      "sha256": "479a360804dccd229f479bf7778f57874334e255bb5546223cb4fba9ff83ddac",
+      "vae": null
+    },
+    {
+      "name": "patchgan_1125k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282620,
+      "sha256": "8c3d39f48efd76d5a69c9727ee8c0069d5fec687c70a8bba2f341cb56c3eb596",
+      "vae": null
+    },
+    {
+      "name": "patchgan_115k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282620,
+      "sha256": "6a90bbcbeacfdbe01f306a13beacfb21048e3f3044853b17b403c410a9d76a40",
+      "vae": null
+    },
+    {
+      "name": "pixel_partial_1125k",
+      "group": "interrupted_partial",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_pixel_sharp_complete/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_pixel_sharp_complete/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282492,
+      "sha256": "16bd8763beee8ecc81c70e173b0666a927727b61e4f9e8b254bcca2fcf48e06f",
+      "vae": null
+    },
+    {
+      "name": "qwen_topology_1125k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282428,
+      "sha256": "c5480e28fa119f79d9b3452dc727e5ab99e3624df6c5a058f7086cabd54baecd",
+      "vae": null
+    },
+    {
+      "name": "qwen_topology_115k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282428,
+      "sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+      "vae": null
+    },
+    {
+      "name": "qwen_area_matched_1125k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0112500.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0112500.pt.done",
+      "step": 112500,
+      "size": 1851282428,
+      "sha256": "c9bfe53efbd916a05681e0f8c85664285544383283a2bdff5525be14e57a360a",
+      "vae": null
+    },
+    {
+      "name": "qwen_area_matched_115k",
+      "group": "posttrain",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282428,
+      "sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+      "vae": null
+    },
+    {
+      "name": "pair_110k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt.done",
+      "step": 110000,
+      "size": 1851288892,
+      "sha256": "f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    },
+    {
+      "name": "flux_full_100k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt.done",
+      "step": 100000,
+      "size": 1851288137,
+      "sha256": "5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    },
+    {
+      "name": "freq_115k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282492,
+      "sha256": "e0b352e9404c2bd16bcf3965325977655706779198ddcead4877bd67b7241261",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    },
+    {
+      "name": "patchgan_115k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282620,
+      "sha256": "6a90bbcbeacfdbe01f306a13beacfb21048e3f3044853b17b403c410a9d76a40",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    },
+    {
+      "name": "qwen_topology_115k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282428,
+      "sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    },
+    {
+      "name": "qwen_area_matched_115k_vae9k",
+      "group": "decoder_cross_vae",
+      "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+      "marker": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt.done",
+      "step": 115000,
+      "size": 1851282428,
+      "sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+      "vae": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+    }
+  ]
+}

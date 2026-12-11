@@ -1,0 +1,179 @@
+% Concise Full-History & Technical Methodology Chapters (Pre-S4 4090/48G -> S4 -> Post-training)
+\clearpage
+\sectionbar[\badge{rowalt}{ink}{Pre-S4 历史 I}]{8--10 月上旬 · 架构演进、SkelNet 纠偏与 STD-soft 底座确立}
+{\fontsize{8.2}{10.8}\selectfont 在锁定 Top8 \texttt{S4} 主线前，项目于 8 月至 10 月中旬在 4090 与 48G 节点上先后完成了扩散动力学、条件注入与 U-Net 主干的三次关键迭代，直接排除了两条弯路并确立 \texttt{STD-soft + Latent CNN U-Net} 基础。}
+
+\subhead{一、三阶段演进要点（2026-08 至 2026-10 上旬）}
+{\fontsize{7.8}{10.2}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}p{31mm}X@{}}\toprule
+\textbf{代表版本} & \textbf{核心改动} & \textbf{实测结果与决断}\\\midrule
+8月 \texttt{s2--s20} / MoYi & Pixel DDPM $\to$ Latent DDPM $\to$ Flow Matching & 8月已切换至 Latent FM；MoYi 4ch@80k（252M）在 107 面板双轴最高（E-G 85.58 / OCR 83.14），确定 4ch 优于 12ch 的微观笔触表现。\\
+\texttt{v10b@390k} / \texttt{v13@125k} & 纯标准字形条件 + 50k 清洗（去 char ID） & 验证无字符 ID 仍可开集泛化（v13 索引错位反向证内容/风格解耦），但直接描摹标准骨架缺乏名家间架变形。\\
+\texttt{v21 SkelNet} $\to$ \texttt{v23} & 两阶段显式骨架形变网络 + SplitLN & \textbf{关键排雷：}测得骨架方差是风格 38$\times$（吞噬风格），且 stage1 条件归零与 blend=0.5 掺入真值，10/03 果断放弃两阶段。\\
+\texttt{v68 C2OT@200k} & 3$\times$增广 + C2OT + 字表 2,4,5,6 层路由 & 闭集画质天花板（187 SSIM \textbf{.6169}），飞白枯笔极佳，但字表无法外推生僻字，明确需将红利带回开集 STD 路线。\\
+\texttt{v83-A} / \texttt{v84A} / \texttt{v88} & 数据增广消融 / 连续软字形 / 双线性调制 & v83-A 无增广胜出（.6098）；\textbf{v84A 确立 $\sigma=0.65$ 连续 STD-soft 开集底座}（.5846）；v88 否决复杂双线性调制。\\
+\texttt{Deep-Sym4@85k} / \texttt{U100} & 114M 卷积 latent U-Net + 124,894 行泛化语料 & 主干扩展至 \texttt{[192, 384, 576], 4 res blocks}，确立后期 S/J/K/Top8 共同 U-Net 底座与 \texttt{std\_bbox64} 契约。\\\bottomrule
+\end{tabularx}\par}
+
+\subhead{二、对 S4 配方确立的四大直接约束}
+\begin{itemize}
+  \item \textbf{放弃两阶段与字符词表：}单阶段 \texttt{Latent FM + STD-soft ($\sigma=0.65$)} 兼顾千级生僻字开集泛化，且不将 \texttt{character\_id} 送入 forward。
+  \item \textbf{放弃 DiT 转向深卷积 U-Net：}\texttt{latent\_cnn\_unet\_v1}（\texttt{115.68M}, 4 latent channels）在笔触连续性与局部几何响应上优于早期 DiT-2Cond。
+  \item \textbf{数据去盲目增广：}v83-A 与早期稀疏覆盖审计（93,738 三元组中 81.98\% 仅单图）证明，简单几何增广与堆重复次数不创造真实书法变化。
+  \item \textbf{剥离风格与解码职责：}MoYi 4ch 与 v72 Calli-VAE 促使后续系统拆开“生成器 latent 分布”与“VAE Decoder 像素渲染”两条评估轴。
+\end{itemize}
+
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{Pre-S4 历史 II · 4090}]{10 月下旬 Matrix64 · 为什么锁定 S4 (R2$\times$I1) 作为主线配方}
+{\fontsize{8.2}{10.8}\selectfont 10 月 26--29 日，\textbf{4090（S0/S4/S6/S8/S9）} 与 \textbf{48G（S1/S2/S3/S5/S7/J0--J7）} 在完全冻结的 Top10 数据（23,485 行、\texttt{strong} STD 形变、\texttt{SF=.18215/SHIFT=0}、B512）下完成结构与解码器双矩阵控制实验。}
+
+\subhead{一、S0--S9 风格表征 $\times$ 注入方式筛选矩阵（50k @ val100，EMA）}
+{\fontsize{7.5}{9.6}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{11mm}p{31mm}p{12mm}rrrrrrX@{}}\toprule
+\textbf{Arm} & \textbf{表征 $\times$ 注入} & \textbf{机器} & \textbf{SSIM$\uparrow$} & \textbf{LPIPS$\downarrow$} & \textbf{Ink-IoU$\uparrow$} & \textbf{Frag$\downarrow$} & \textbf{E-G AUC} & \textbf{OCR} & \textbf{核心判断}\\\midrule
+S0 & Vector $\times$ Global AdaGN & 4090 & \textbf{.6028} & \textbf{.3395} & .2859 & 2.63 & 82.1\% & 71.1\% & 全局内容最强基线（85k OCR 81.3\%）\\
+S1 & Vector $\times$ Spatial AdaGN & 48 & .5866 & .3494 & .2806 & \textbf{2.27} & 79.x & 77.8\% & 仅换空间注入退化；笔宽 1.234$\times$ 假低 Frag\\
+\textbf{S4} & \textbf{Local CNN $\times$ Spatial AdaGN} & \textbf{4090} & .5988 & .3405 & \textbf{.2951} & 2.30 & 84.9\% & \textbf{77.8\%} & \textbf{矩阵最均衡胜出：IoU 与 Skel-F1(.196)第一}\\
+S2 & Vector $\times$ CrossAttn & 48 & .5949 & .3455 & .2835 & 2.49 & — & — & 单 token 退化，效果弱于 S0\\
+S3 & MultiToken $\times$ CrossAttn & 48 & .5976 & .3426 & .2904 & 2.60 & — & — & 局部尾端微噪，未稳胜基础结构\\
+S5 & LocalAttn $\times$ CrossAttn & 48 & .5975 & .3425 & .2851 & 2.39 & \textbf{88.0\%} & 72--79 & 风格 Margin 最强，85k 三 seed E-G 86.0\%\\
+S6 & Vector $\times$ DynamicConv & 4090 & .5980 & .3428 & .2901 & 2.40 & — & 73.3\% & 低阶笔宽分布好，无内容/拓扑收益\\
+S7 & MultiToken $\times$ DynamicConv & 48 & .5972 & .3431 & .2857 & 2.48 & — & — & 否决 MultiToken+DynamicConv 叠加假设\\
+S8 & LocalCNN $\times$ DynamicConv & 4090 & .6001 & .3429 & .2837 & 2.68 & — & 75.6\% & 4090 补齐，仍未超越 S4 Ink-IoU\\
+S9 & 独立 Writer 速度分支 (127.6M) & 4090 & .5981 & .3454 & .2767 & 2.38 & — & — & 加 13.6M 参数反降 SSIM-.0046 / IoU-.0092\\\bottomrule
+\end{tabularx}\par}
+
+\subhead{二、J0--J7 可训练 Decoder 矩阵（48G, 5k @ heldout187，起点 Deep-Sym4@85k）}
+{\fontsize{7.5}{9.6}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}p{41mm}rrrrl@{}}\toprule
+\textbf{Arm} & \textbf{Decoder 训练设置} & \textbf{SSIM$\uparrow$} & \textbf{LPIPS$\downarrow$} & \textbf{Ink-IoU$\uparrow$} & \textbf{Frag$\downarrow$} & \textbf{关键发现}\\\midrule
+J0 / J1 & 冻结 Decoder（纯 FM / FM+图像） & .6149 & .3220 & .3437 & 2.40 & 冻结时图像辅助项几乎零作用\\
+J2 / J3 & 解冻 Decoder（有/无 GT 重建锚） & \textbf{.6198} & \textbf{.3147} & .3447 & \textbf{2.19} & 改善边缘锐度，但骨架 F1(.240) 与风格不升\\
+J4--J7 & 无条件 / 全局仿射 / Writer$\times$STD / 回传 & .6177--.6179 & .3152--.3154 & .3456--.3460 & 2.01--2.05 & 四臂差异仅 .0002，晋级选 \texttt{[]}\\\bottomrule
+\end{tabularx}\par}
+
+\goodbox[最终锁定 S4 为全线主架构的实证依据]{%
+  \textbf{(1) 局部耦合有效：}从 S1$\to$S4（\texttt{R2 LocalCNN $\times$ I1 Spatial AdaGN}）挽回全局内容并拿到全矩阵最高 Ink-IoU（.2951）与 Skel-F1（.196），E-G margin（.0850）远高于全局 S0（.0544）；%
+  \textbf{(2) 规避结构隐患：}后期审计发现 CrossAttn 的 \texttt{TokenPool} 仅 1 个 key 会坍缩（rank=1），且 S8/S9 证明 DynamicConv 与独立分支均无净收益；%
+  \textbf{(3) S4@85k 中断遗留：}4090 上 S4 续训 85k 因 24h 上限停于 51,024 步，未完结但 50k 配方验证充分，直接成为 11 月 96 与 Top8 从头训标准结构。%
+}
+
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{Pre-S4 历史 III · 4090}]{10/30--11/02 · 4090 预训练迁移链 (P75/K) 与断笔根因诊断}
+{\fontsize{8.2}{10.8}\selectfont 为检验“大规模通用预训练 + Top10 专项迁移”能否克服稀缺格过拟合，同时定位细笔断裂与 Decoder 瓶颈，4090 连续执行了 P125/P75 链与四组决定性诊断实验。}
+
+\subhead{一、P125 $\to$ P75 $\to$ K（C31-A@43429）47 Writer 迁移链（4090）}
+{\fontsize{7.6}{9.7}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{23mm}p{15mm}rrrrX@{}}\toprule
+\textbf{阶段} & \textbf{累计步} & \textbf{SSIM} & \textbf{LPIPS} & \textbf{Ink-IoU} & \textbf{E-G AUC} & \textbf{关键配置与核心机制发现}\\\midrule
+P0（通用基座） & 50k (51323停) & .5573 & .3841 & .2258 & 53.69 & 130,136 行（75\% null + 25\% 37 可信书家）；Top10 槽未训故 E-G 近似随机；val100 自 20k 起进入泛化平台。\\
+P1（70/30 混合） & 55k & .5636 & .3735 & .2440 & \textbf{72.22} & \textbf{混合迁移仅 5k 使 E-G 暴涨 +18.5pp}；修正 \texttt{num\_writers=47} 零梯度及 \texttt{transfer\_style} 丢失 bug。\\
+P2（Top10 专项） & 70k & .5857 & .3527 & .2723 & 77.77 & 50/50 槽均衡 + \texttt{pair=0.3}；OCR 升至 75.6\%（P0 仅 67.8\%）。\\
+P3A / P3B（分叉） & 75k & .5857 / \textbf{.5881} & .3528 / \textbf{.3505} & .2725 / \textbf{.2745} & — & P3B（FM + 2\% E-G）三项微胜 P3A，证伪“E-G 监督伤害内容”。\\
+\textbf{K = C31-A} & 43,429 & \textbf{.5914} (@25k) & .3478 & .2829 & 75.94 & P3A 延长终点（SHA \texttt{41e1f501}）；长期作在线推理服务默认权重，OCR 77.8\%。\\\bottomrule
+\end{tabularx}\par}
+\vspace{1pt}
+{\fontsize{7.8}{10}\selectfont\color{slate}\textbf{迁移路线局限与读光 OCR 校正：}K 全链在 Top10 仅获得约 19.1k 等效有条件曝光，val100 仍落后从头训 S0/S5 约 0.015 SSIM 且 E-G 低 4--10pp，直接促使 11 月中旬转向 \textbf{Top8 专精从头训}。同期 4090 完成读光 ConvNextViT 词表索引对齐，将 Real-Test OCR 从 0\% 修正至 \textbf{80.0\%}。}
+
+\subhead{二、4090 决定性根因诊断：P0 Latent Oracle、GAR 解码器微调与 ABC 拓扑反演}
+{\fontsize{7.6}{9.7}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}p{42mm}X@{}}\toprule
+\textbf{4090 诊断实验} & \textbf{实测读数（n=100 / n=40）} & \textbf{决定后续研究方向的硬结论}\\\midrule
+\textbf{P0 Latent Oracle}\newline（val100, K 模型） & GT 过 VAE 往返 \textbf{Frag = 1.029}（仅 1/100 $>$1.5）；K 输出 \textbf{2.657}，重编码再解码仍 \textbf{2.606}；GT/K 中点高达 \textbf{6.679}。 & \textbf{断笔生在生成 latent，不在 Decoder。}此外揭露平均 Frag 会被“37 碎裂与 24 粘连相互抵消”掩盖，后续必须分向报告。\\
+\textbf{D2 纠偏与 GAR}\newline（仅训 49.5M 解码器） & 查清 D1--D3 剥离了 \texttt{transfer\_style}（假阴性）；真锁主干（368 张量 \texttt{diff=0}）跑 672 步 GAR：SSIM +.00229, LPIPS -.00295, OCR 77.8\% 持平。 & 验证单改 Decoder 只带来极微弱表观平滑，无法修复生成器错位 latent（后续 VAE9k 再次印证）。\\
+\textbf{ABC Latent Inversion}\newline（worst20 / random20） & 纯重建 A（L1+LPIPS）使 worst20 从 9.088 $\to$ \textbf{1.688}（墨保留 .999）；B（+clDice）\textbf{1.612}（配对差 -.076$\pm$1.359，roundtrip 差 3.4$\times$）；C 墨量校正恶化至 6.286。 & \textbf{修正 P0.5 极性 bug 后证明：}纯重建信号已足够改善局部连通，clDice 无稳定独立增益，墨量强约束则直接伤字。\\\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+\sectionbar[\badge{emeraldbg}{emerald}{S4 主线落地 · 96 与 3090}]{11/15--12/03 · Top8 S4 主线建立、数据清洗演进与 3090 消融}
+{\fontsize{8.2}{10.8}\selectfont 11 月 15 日起，仓库沿用已验证的 \texttt{S4 (R2$\times$I1, [192,384,576], 4-block)} 架构转向 8 书家专精从头训练，历经 96 二值分支与 3090 三代清洗语料，最终构建出 \texttt{full-clean 100k} 推荐底座。}
+
+\subhead{一、数据契约演进与 100k 父点建立}
+{\fontsize{7.6}{9.7}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{26mm}p{22mm}p{26mm}X@{}}\toprule
+\textbf{路线 / 数据集} & \textbf{机器 / 规模} & \textbf{终点 / 指标} & \textbf{合同变化与核心发现}\\\midrule
+\texttt{96 binary}（new8） & 96 (48G) / 16,228 行 & \texttt{binary30k} (SHA \texttt{65858ef0}) + 怀素+750/+1000 & 15 实际观测槽（含 760 宋楷、1,139 宋草），二值阈值 128；浓墨草势简洁，但宋楷/行楷全局指标落后全灰主线。\\
+\texttt{V4 $\to$ V5} & 3090 / 60k--138k & V4@40k (.5092), V5@60.6k (.5211/.4304) & V5 同步改清单、70/30 抽样与 LR restart，不可拆成纯清洗消融；确立全灰白底黑字与 \texttt{SF=.173823/SHIFT=1.227033} 合同。\\
+\texttt{pure-clean} & 3090 / 68,384 行 & 50k（40k SSIM .5165, F1.71） & 57,170 张 4090 Klein 初批输出 + 11,214 旧图；验证少样本高纯净清洗迅速逼近 V5。\\
+\textbf{\texttt{flux-full 50k$\to$100k}} & 4090 清洗 $\to$ 3090 训 & \textbf{full 100k}（部署推荐；Held S .5179 / I .2901） & \textbf{4090 完成 124,486 张全量 Klein 清洗}，覆盖 9 槽（宋徽宗仅楷 1,980 行）；50k$\to$100k 按 9 槽重配比续训大幅提 S/I，但宋楷 Frag 反升 1.91$\to$2.91。\\\bottomrule
+\end{tabularx}\par}
+
+\subhead{二、3090 100k 父点分叉消融（2026-12-01 -- 12-03，统一 eval200 匹配对照）}
+{\fontsize{7.6}{9.7}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{29mm}p{36mm}X@{}}\toprule
+\textbf{3090 匹配实验} & \textbf{处理组 $\Delta$ vs 对照（95\% CI）} & \textbf{核心归因结论}\\\midrule
+\textbf{sqrt 支持度采样}\newline（100k$\to$103k, +3k） & 六项指标全跨零（Ink -.00076 [-.0055,+.0036]；Frag +.107 [-.108,+.342]） & 仅按 $n^{-1/2}$ 把单例曝光提高 1.4--4.6$\times$ 不创造新书写结构，停止扩算。\\
+\textbf{Foreground $\alpha2$}\newline（GT 墨权重 $W_\alpha(X)$） & Ink \textbf{+.0467}, Skel +.0012；但 SSIM \textbf{-.0398}, LPIPS \textbf{+.0171}, 墨量 \textbf{+.422} & 强 GT 前景加权造成严重过墨（SoftInk 1.321）与感知退化，不接受。\\
+\textbf{Foreground $\alpha.5$}\newline（弱剂量 $W_\alpha(X)$） & Ink \textbf{+.0209}, Tol4-F1 +.0074；但 SSIM -.0127, LPIPS \textbf{+.00523} & 减轻了过墨但 LPIPS 仍越预设 +.005 伤害门，停止同配方扫参，转向仅读可见条件的 STD 包络。\\\bottomrule
+\end{tabularx}\par}
+
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{1205--1206 · 4090 后训练}]{12 月 4090 后训练全栈实验 · 空间包络、配对速度差、像素/对抗与 Qwen}
+{\fontsize{8.2}{10.8}\selectfont 12 月 5 日将 \texttt{full 100k} 权重校验迁回 4090 后，在 4090 上连续执行了包络/配对续训、Sharp 四臂局部优化、clean57k/PatchGAN 数据清洗试验与两轮 Qwen 修复实验。}
+
+\subhead{一、100k$\to$110k 空间条件与跨书家配对（确立 pair110 开发主基线）}
+{\fontsize{7.6}{9.7}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}p{41mm}X@{}}\toprule
+\textbf{4090 后训练臂} & \textbf{关键超参与监督目标} & \textbf{实测表现（最终 Heldout 308 输出）与决定}\\\midrule
+\textbf{Arm 1A: \texttt{env110}} & 仅加 STD 包络 $W(G)=(1+1.5e)/\text{mean}$，全 U-Net 10k & SSIM .5164, Ink .2883（均逊于 100k .5179/.2901），证明仅对可见 STD 加空间权重无净收益。\\
+\textbf{Arm 1B: \texttt{pair110}} & $W(G)$ + 25\% 同字跨书家配对采样 + 纯噪声端点（$t=1$）RMS 归一 SmoothL1 $\Delta v$（梯度比例 0.25） & \textbf{全场最佳开发基线：}SSIM .5233, Ink .3074, Frag 1.380；王楷（+.063）与黄行（+.034）大涨，修补欧楷“大”麻点；宋楷因跨书家格仍不足未同步修完断笔。\\\bottomrule
+\end{tabularx}\par}
+
+\subhead{二、pair110@110k$\to$115k 五条专项强化臂（4090）}
+{\fontsize{7.5}{9.5}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{28mm}p{42mm}X@{}}\toprule
+\textbf{专项路线} & \textbf{核心干预配方} & \textbf{实测结果与决断}\\\midrule
+\textbf{FFT sharp 115k} & 潜空间半谱高频加权 $(1+2\|f\|/r_{\max})$ rFFT FM，全模型 5k & 宋楷（I .337）与米行（I .371）局优，但出现 1/308 near-blank 及“健”右部错笔、“二”闭环幻觉，\textbf{仅作专槽参考}。\\
+\textbf{Pixel partial 112.5k} & 仅解冻 \texttt{R2/I1+decoder.2/output}，低噪 $t\in[.02,.30]$ 中心差分+Laplacian+core/overink & 111740 缓存故障修复后停于 113890；112.5k 获全场最低 LPIPS (.4348) 与黄行最高 IoU (.428)，但整体优势跨零，\textbf{留作研究快照}。\\
+\textbf{clean57k 115k} & 57,074 行子类（12,393 重编码），宋楷 12.5\%/怀草 12.5\%，代理梯度 & 宋楷 IoU 跌至 .167 / 墨量 .595，怀草 Frag 4.43，连 Seen 源图也抽淡碎裂；\textbf{明确淘汰}。\\
+\textbf{PatchGAN+LPIPS} & clean57k 叠 AlexNet LPIPS(0.15)+Hinge D(0.03)+过墨上限(0.05) & 判别器把 \texttt{restoration\_v2} 目标中 \textbf{21\%--28\% 减墨与白孔麻点} 当真迹特征学走（宋楷/怀草 Frag 4.34/5.94），\textbf{明确淘汰}。\\
+\textbf{Qwen-topo / area}\newline（mix50 126,466 行） & 25\% 原 GT + 25\% Qwen（raw 或 0--12px 面积膨胀）+ 50\% 回放，局部像素监督 & Raw 版整字重绘减墨（宋楷 IoU .219）淘汰；\textbf{area+9k} 压低宋楷 Frag 至 1.41（墨量 .95），但字形偏粗且 IoU (.284) 落，\textbf{限完整度 A/B}。\\
+\textbf{Decoder polish 9k} & 固定 100k 生成器与 latent，仅微调 Decoder 约 5.93M 参数（L1+VGG+crisp+mass） & 实证日志到 9,150 步；交叉换装后稳定压低各模型 Frag（1.38$\to$1.16），稳定伴随 LPIPS (+.0029) 与严格骨架 (-.00085) 代价，\textbf{入 Track 1 盲评}。\\\bottomrule
+\end{tabularx}\par}
+
+\warning[核心教训：目标质量审计优先于复杂 Loss]{%
+  4090 上 Qwen 1980 全量筛查原墨保留仅 0.2458（结构保持 4.4\%），以及 clean57k 的 \texttt{restoration\_v2} 减墨白孔，共同证明\textbf{未经原图像素审计的伪修复目标会直接反噬任何 LPIPS / PatchGAN 监督}。Mass-Ortho（中噪有效、高低噪漂移）与 Flow-DPO 当前仅存预案无终态。%
+}
+
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{方法合同与核心机理}]{S4 架构接口、核心数学机制与下一轮可证伪方向}
+{\fontsize{8.1}{10.6}\selectfont 本页精简归纳当前模型生效所依赖的推理合同、实测成立的机制解释，以及下一阶段唯一值得投入预算的判别实验。}
+
+\begin{multicols}{2}
+\callout[一、S4 模型接口与不可变合同]{%
+  \begin{itemize}
+    \item \textbf{网络结构：}\texttt{latent\_cnn\_unet\_v1}（115.68M），\texttt{[192,384,576]} 4-block；\texttt{R2 LocalCNN} 融合 Writer 与 \texttt{STD-soft}（$\sigma=0.65$）形成空间 field，经 \texttt{I1 Spatial AdaGN} 注入。\texttt{Character ID} 仅索引 STD，不进入 forward。
+    \item \textbf{Top8 编码契约：}$z=(\operatorname{mode}q_\phi(X)-b)s$，其中 \texttt{s=0.17382337054525954, b=1.227033472576295}（\textbf{切勿与早期 Top10 的 0.18215 / 0 混用}）；统一白底黑字、256$\times$256、EMA、Heun50、CFG1。
+    \item \textbf{四阶段指标校准：}SSIM 受白底放大；Ink-IoU 对位移敏感；strict Skel-IoU 容忍 1px；\textbf{Frag（逐图组件比均值）会因断笔与粘连抵消而失真}，验收必须看真实图与分裂统计。
+  \end{itemize}
+}
+\columnbreak
+\goodbox[二、四条已验证的核心机理解释]{%
+  \begin{itemize}
+    \item \textbf{可见加权 vs GT 加权：}纯依可见条件 $W(G)$ 理论上保持条件最优速度 $v^*$，仅改优化轨迹；依真值 $W(X)$ 直接改变条件风险目标均值（造成增墨）。
+    \item \textbf{纯噪 $\Delta v$ 的容量上界：}在 $t=1$ 约束 $v_{w_1}-v_{w_2}$ 实际对齐书家均值差 $\mu_2-\mu_1$，提升常见格整体重合度，但难靠孤立样本覆盖稀缺细笔多模态。
+    \item \textbf{Latent 正交不保参数中性：}即使 latent 空间 $\langle g_m, g_a^\perp\rangle=0$，经 $J=\partial\hat z_0/\partial\theta$ 传回参数后 $-g_m^\top JJ^\top g_a^\perp \neq 0$，仍会引发墨量漂移。
+    \item \textbf{Decoder 上下界明确：}P0 Oracle（GT 过 VAE Frag 1.029）与 VAE9k（交叉降 Frag 伴 LPIPS 微伤）共同说明 Decoder 可调外观但不能凭空修错位拓扑。
+  \end{itemize}
+}
+\end{multicols}
+
+\subhead{三、下一轮高信噪比、低成本可证伪验证路线（停止重复已证伪配方）}
+{\fontsize{7.7}{10.0}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{29mm}p{52mm}X@{}}\toprule
+\textbf{优先验证问题} & \textbf{具体执行动作} & \textbf{可证伪判别标准}\\\midrule
+\textbf{1. 补全验收基石} & 建立独立作品留出面板（补齐王羲之/行）+ 第二训练 seed + 第 2 页 Track 1--4 盲评 & 确认 0.52 级像素提升与 VAE9k 降碎是否转为真实人工偏好，以及 seed 方差大小。\\
+\textbf{2. 拆解 pair110 归因} & 固定同配对采样器与暴露权重，仅开/关端点 $\Delta v$ 做短程对照 & 若关闭 $\Delta v$ 仍获同增幅，说明主收益来自跨书家配对暴露而非速度差项。\\
+\textbf{3. 干净目标单变量修复} & 彻底停止 clean57k/raw Qwen；仅对无减墨麻点的确信干净图做单变量替换 & 要求 seen-fit 不退化、独立同槽断笔显著减少且其余 8 槽无任何伤害。\\\bottomrule
+\end{tabularx}\par}
+\source{docs/TRAINING\_RECIPES\_S4\_S5\_K.md; docs/1028/README.md; docs/1031/P0\_LATENT\_ORACLE.md; docs/1031/ABC\_INVERSION.md; docs/125/05--07}

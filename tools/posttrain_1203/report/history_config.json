@@ -1,0 +1,14 @@
+[
+  {
+    "label": "V5 archived",
+    "directory": "../../../assets/posttrain_1203/history_bundle/v5",
+    "manifest": "../../../assets/posttrain_1203/history_bundle/v5/manifest.json",
+    "pattern": "v5_{idx}.png"
+  },
+  {
+    "label": "V4 40k",
+    "directory": "../../../assets/posttrain_1203/history_bundle/v4_40k",
+    "manifest": "../../../assets/posttrain_1203/history_bundle/v4_40k/manifest.json",
+    "pattern": "40000_{idx}.png"
+  }
+]

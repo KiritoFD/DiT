@@ -1,5 +1,50 @@
 # Checkpoint登记
 
+2026-12-07（**美学部署推荐修订：96 binary30k + full100**）：
+- 96首选`rescue_96_20261117/S4_binary_0030000.pt`，30000步、1,851,285,257 bytes，原atomic `.done`/SHA登记保持；按夕/來的简洁笔势与回环选为浓墨风格部署候选，不从指标选优。怀素+750/+1000继续完整保留于附录，实际20750/21000，父点binary20k EMA、新optimizer，未改身份。
+- `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt` + 原默认VAE明确列为部署推荐；100000步，marker SHA `5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0`、1,851,288,137 bytes，EMA推理/全状态恢复分开。持/樂/健/且的笔画层次与字内留白是视觉依据，不仅作为父点。
+- [部署报告](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)前部7份配置、其余19份附录，具体美学反例与范围同步；正式接受仍`accepted_model=false`，指标负结果不撤回。无权重读取/重hash/拷贝/改动，无GPU、SSH或重评；旧55页报告另存versions。
+- 最终56页部署交付报告中，full100与binary30k分别位于第8/9页，第10页为同请求真实美学并排解释；权重身份、恢复路径、A/B用途与QA记录同步，其他checkpoint定位及资产完整保留。
+
+2026-12-07 15:16 +0800（**旧96权重实物恢复登记及4090新评测完成**）：
+- 本机现存 `rescue_96_20261117/S4_binary_0030000.pt`（30000，1,851,285,257 bytes，原atomic `.done` step/size一致，既有SHA `65858ef089916439bc2bcd35f2cd34a9d7fabdf5daa92fa05b9c58daa34bbf5a`）；`assets/remote96_eval_20261121/checkpoints/flux_w6_0750.pt`、`flux_w6_1000.pt`（累计20750/21000，各1,851,307,497 bytes，binary20k EMA父点，新optimizer，非30k续训）。后两份没有原native原子marker/全文件SHA，只登记ZIP metadata与size/EMA结构CPU核查，不伪造发布标记。
+- 用户明确授权后，三份副本转存 `4090:/root/Workspace/DiT/assets/flux-full/legacy96_eval_20261207/checkpoints/`，总5,553,900,251 bytes；原权重不动。binary20k本机未找到，旧200PNG保留，样图不替代权重。
+- 新9组同GT/STD/噪声评测complete；总20唯一生成器+6 VAE组合。三份整体SSIM/LPIPS/Ink/Frag弱于pair110，严格骨架差值区间跨零，放在[报告](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)末尾附录，保持`accepted_model=false`。[完整identity/metrics/complete证据](docs/handover/assets/legacy96_same_grade/)保留；本轮包装未额外hash大权重/图片/latent，官方evaluator保留内置协议摘要。
+
+2026-12-07（**部署交付报告与接受边界校正；权重身份/资产未改**）：
+- 当前入口：[部署交付 PDF](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)、同目录 LaTeX 与 [包索引](docs/handover/README.md)；17 个唯一生成器权重、6 个 VAE9k 组合逐一登记并给出九槽判断、seen/heldout 真实对照。
+- pair110@110000（SHA `f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588`）+ VAE9k 为首轮 A/B 候选，原 VAE pair110 为对照/恢复版本；LPIPS 与严格骨架伤害有配对区间支持，不能登记为已接受生产默认，`accepted_model=false`。
+- pixel@112500 是有效原子快照、后续训练113890停止、无115k完成；VAE9k发布与末9150日志已核实，10k completion未核实。独立作品/第二训练seed/线上证据未补齐，全部旧checkpoint和负结果保留；本轮没有重hash、拷贝或操作权重。
+
+2026-12-07 03:10 +0800（**最终部署评估登记：推荐 pair110 + VAE9k；pixel partial 与 Qwen-area 仅作场景候选**）：
+- 默认部署：`S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt`（SHA256 `f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588`）+ `assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000`。最终双面板评测：Train SSIM `0.6640`（第一），heldout SSIM `0.5246`（第二），heldout Ink-IoU `0.3076`（第一），Frag `1.1606`，LPIPS `0.4395`。
+- 场景候选：`pixel_sharp_complete@112500`（SHA256 `16bd8763beee8ecc81c70e173b0666a927727b61e4f9e8b254bcca2fcf48e06f`）heldout SSIM/LPIPS 点估计略好，但训练中断、未完整跑完，`accepted_model=false`；`hz_qwen_area_matched_mix50@115000`（SHA256 `20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237`）+ VAE9k 的 Frag `1.0083` 最接近 1，但 SSIM/LPIPS/Ink-IoU 仍低于默认，仅作完整度优先备选。
+- 拒绝：clean57k、PatchGAN、Qwen-topology 系列；FFT 系列无稳定收益。完整证据、逐 checkpoint 方法/效果与视觉页见 `docs/handover/FINAL_CHECKPOINT_EVALUATION_20261207.pdf`。
+
+2026-12-06 13:49 +0800（**4090 `patchgan_lpips_clean57k` 训练与三档 `eval_test200` 登记；保留 `pair110` 为当前推荐开发权重**）：
+- `S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k`（`4090`，resume `pair110`，`clean_v2_57k`，`ema=0.995`）：
+  - `0112500.pt`：eval200 `SSIM 0.5282 / LPIPS 0.4308 / ink_iou 0.2474 / skel 0.01805 / frag 4.555 / soft_ink 0.8181`。
+  - `0115000.pt`：SHA256 `6a90bbcbeacfdbe01f306a13beacfb21048e3f3044853b17b403c410a9d76a40`，eval200 `SSIM 0.5303 / LPIPS 0.4298 / ink_iou 0.2445 / skel 0.01773 / frag 4.995 / soft_ink 0.7941`。
+  - `0115000.pt + vae_0009000`：eval200 `SSIM 0.5319 / MSE 0.6980 / LPIPS 0.4317 / ink_iou 0.2445 / frag 4.102 / soft_ink 0.7935`。
+  - 边界判断：`accepted_model=false`（受 `clean_v2_57k` 中 `restoration_v2` 目标减墨/孔洞点阵分布影响，导致 `Frag` 升高、`SoftInk` 降至 `0.794`；`pair110` 仍保持最优 `Ink-IoU 0.2633 / Frag 1.911`）。
+
+2026-12-06 00:52 +0800（**4090 clean57k 专项后训练 checkpoint 与评测登记**）：
+- `S4_top8_flux_full_posttrain_1205_clean57k_hz_cur@112500`：SHA256 `aa1958c6e759065f8dcbd02e0394895db4fd6120f843d6e5fb6fcd1291023fb0`；eval200 `SSIM .529356 / LPIPS .429645 / ink_iou .249177 / skel .017296 / frag 2.676342 / soft_ink .835623`。
+- `S4_top8_flux_full_posttrain_1205_clean57k_hz_cur@115000`：SHA256 `479a360804dccd229f479bf7778f57874334e255bb5546223cb4fba9ff83ddac`；eval200 `SSIM .530515 / LPIPS .429450 / ink_iou .245061 / skel .017450 / frag 4.018921 / soft_ink .801330`。
+- 两臂均从 pair110 正常续训完成，但评测退化，`accepted_model=false`；pair110 仍是当前整体最优开发 checkpoint。完整分析见 [docs/125/05](docs/125/05_CLEAN57K_RESULTS_20261206.md)。
+
+2026-12-05 18:32 +0800（**4090 `posttrain_1205` Arm 1A `std_envelope` 与 Arm 1B `std_envelope_pair` 终点及评测登记**）：
+- `S4_top8_flux_full_posttrain_1205_std_envelope`（`4090`，resume `0100000.pt`）：
+  - `0103000.pt` SHA256 `7dfb0d53c32ab1f65f19e22e50adcd46a722415f7ab5b7543b7536f910ec52e8`，eval200 `SSIM 0.5227 / LPIPS 0.4355 / ink_iou 0.2535 / frag 1.8785`。
+  - `0110000.pt` SHA256 `1d8d1530dcf2ca454d22aac73915d056f9f74d49d029f0710ed18db89fc05099`，eval200 `SSIM 0.5245 / LPIPS 0.4336 / ink_iou 0.2582 / frag 1.8791`。
+- `S4_top8_flux_full_posttrain_1205_std_envelope_pair`（`4090`，resume `0100000.pt`）：
+  - `0103000.pt` eval200 `SSIM 0.5278 / LPIPS 0.4321 / ink_iou 0.2601 / frag 2.1333`。
+  - `0110000.pt` SHA256 `f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588`，eval200 **`SSIM 0.5308 / LPIPS 0.4305 / ink_iou 0.2633 / frag 1.9113`**（当前最优 post-train checkpoint）。
+
+2026-12-05 01:22 +0800（**4090 接收 100k 父权重校验登记**）：`3090` 的 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt`（1,851,288,137 bytes，SHA256 `5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0`）经用户批准分片上传至 `4090:/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt`，大小与 SHA-256 均与 `.pt.done` 一致；用作 4090 `posttrain_1205` 四臂 10k 串行队列共同起点。
+
+2026-12-02 12:54 +0800（**3090 support-sampling pilot 两臂完成与评测登记**）：100k 父 checkpoint SHA256 `5473c2d5…c4e0`。control `slotcell_a1_control`@103000 正常完成，checkpoint `assets/flux-full/runs/S4_top8_flux_full_slotcell_a1_control/checkpoints/0103000.pt`，sha256 `775cb219c17e1607ca4f134ff63a689f6de2c00a180e4b4c028949773dd95e5f`；treatment `slotcell_a05_treat`@103000 正常完成，checkpoint `assets/flux-full/runs/S4_top8_flux_full_slotcell_a05_treat/checkpoints/0103000.pt`，sha256 `81b38c8a8006c9f5ac6fa8b1a7b08f02138828ed967add55d8eed80f9d857c17`。两者同面板 eval200 均 n=200，原始结果/评测在 3090 `assets/flux-full/support_ab/`，汇总 `results.json` SHA256 `9df60a56…8633e`。总体 sqrt−control 配对 CI 全跨 0；本 pilot 无证据支持平方根采样优越性。详见 [SUPPORT_SAMPLING_PILOT.md](docs/1201/SUPPORT_SAMPLING_PILOT.md)；不把 pilot checkpoint 标记为新基线或推广模型。
+
 2026-12-01 02:38 +0800（**flux-full 85k checkpoint 与评测已完成，训练继续**）：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0085000.pt` 的 `.pt.done` 存在；训练日志最新 86,920/100,000，约 0.8055 step/s，训练 PID 64485 存活。CPU EMA eval200fix n=200：SSIM 0.5263324 / LPIPS 0.4309270 / Ink-IoU 0.2517560 / skeleton-IoU 0.0170086 / frag 1.9883317 / soft ink 0.8955984。汇总 `code_rev=unknown`；对 82.5k 为小幅混合变化。只登记状态，未触碰训练或评测。
 
 2026-12-01 01:55 +0800（**flux-full 82.5k checkpoint 与评测已核实**）：3090 `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0082500.pt`（约 1.85 GB，`.pt.done` 存在）。CPU EMA eval200fix n=200：SSIM 0.5267719 / LPIPS 0.4303401 / Ink-IoU 0.2538599 / skeleton-IoU 0.0168293 / frag 2.0323366 / soft ink ratio 0.8965854。训练继续到 84,820/100,000，未中断。
@@ -319,3 +364,79 @@ J0@5k的评测随旧计划迁移：`complete.json`内仍保留旧`48_v2`目录�
 各自本机50k checkpoint通过软链接作为新run起点，完整恢复raw/Optimizer/EMA/RNG；原权重不覆盖、不互传。新权重将写入4090 `assets/style_focus_85k_20261029/4090/runs/{S0,S4}/checkpoints/`及48 `assets/style_focus_85k_20261029/48_v3/runs/S5/checkpoints/`，55k起每5k保存至85k。目前只确认已越过50k，未把未落盘步数当作checkpoint。
 
 48旧`48/`、`48_v2/`为保存/评测interval启动校验失败记录，均无optimizer更新；v3统一eval_every=ckpt_every=5000后已正常推进。[身份与计划](docs/1029/style_focus_85k/README.md)。
+2026-12-01 04:16 +0800：3090 `S4_top8_flux_full_100k` 实测 91,680/100,000，最新完整 checkpoint 90k（本次未触碰训练权重）；90k CPU EMA eval200fix n=200：SSIM .5270837 / LPIPS .4298430 / Ink-IoU .2543299 / skeleton-IoU .0167695 / frag 2.1758515 / soft ink .8995662。100k 尚未发布。排队器已换成新脚本，接续 3k matched pilot；试验尚未启动。
+2026-12-02 15:09 +0800：3090只读复核100k父run及两条103k pilot的 completion.json、`.pt.done` 与checkpoint文件一致；100k parent SHA256 `5473c2d5…c4e0`，control SHA256 `775cb219…95e5f`，sqrt treatment SHA256 `81b38c8a…57c17`。两个pilot终点均非停止中断，atomic标记存在。GPU当前0%、15 MiB；本次不下载大权重。详见[docs/122近期结果](docs/122/03_RECENT_RESULTS.md)。
+
+
+2026-12-03 13:37 CST: active foreground-FM control101110/103000; endpoint103k not yet published. Expected intermediate101k publication requires marker verification; no checkpoint completeness inferred from step alone. Parent100k and all prior assets retained.
+
+## 2026-12-03 13:46 CST · control continuation
+
+- Strict paired comparer and fixed poster source are ready locally and synced. Comparison also splits zero-support targets by whether their writer/script slot is present in training; existing panel has8/9 training slots and excludes 王羲之·行.
+
+2026-12-03 14:06 CST: safe interrupt of foreground-FM pilot. Control checkpoint `assets/flux-full/runs/S4_top8_flux_full_posttrain_1203_control/checkpoints/0102516.pt` step102516, stopped=true, atomic marker SHA `5092f59c152ba671188147188a3b66b138f44969820acdce3d8c02dd1e7b2270` (not a success/quality hash computation by this run; read from checkpoint publication marker). Prior 100k,101k,102k checkpoints retained. Treatment arm did not start.
+
+2026-12-03 14:06 CST: assistant-caused interruption checkpoint102516 saved with `stopped=true`; user did not request stop. Preserved as an intermediate recovery point at `assets/flux-full/runs/S4_top8_flux_full_posttrain_1203_control/checkpoints/0102516.pt`. The user explicitly resumed the complete goal at14:31; control later completed103000 and treatment resumed from parent100k. This historical partial checkpoint remains intact.
+
+2026-12-03 14:34CST: user explicitly resumed matched foreground-FM study. Queue84941/control85038 continue the preserved0102516.pt full state to103k; existing101k/102k/102516 remain intact. Actual trainer102590; no103k endpoint claimed before atomic marker +stopped=false.
+
+
+2026-12-03 14:44CST: foreground-FM control endpoint0103000.pt normal completion (`stopped=false`, atomic,size1,851,289,353bytes; markerSHA `6a6b03418bdf8a315a178c0f3ebc7ffee26a864b14425af5daa4c2298b12302c`). Treatment fromparent100k is nowactive, no treatment endpoint yet. Earlier interruption was assistant-caused, not user-requested; resume preserves all checkpoints.
+
+2026-12-03 15:45CST: foreground-alpha2 endpoint0103000.pt normally published (`stopped=false`), size1,851,289,481bytes; `.pt.done` markerSHA `66618c306ccd5e1dec14321ffeb791a4b12bae52ed28dcbc8cf6b7e3f1b2cfa6`. Evaluation is in progress; no quality claim.
+
+2026-12-03 16:09 CST: matched posttrain complete. Control endpoint0103000.pt and treatment endpoint0103000.pt both `stopped=false`, atomic `.pt.done`, retained; all earlier parent/intermediate checkpoints retained. Treatment publication markerSHA is `66618c306ccd5e1dec14321ffeb791a4b12bae52ed28dcbc8cf6b7e3f1b2cfa6`. No endpoint weights were moved locally.
+
+
+## 2026-12-03 · alpha=.5 exploratory continuation
+
+- Parent: `assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt`; full-state resume. Contract: `assets/flux-full/posttrain_1203/foreground_alpha05.json` and config JSON on3090. Run: `assets/flux-full/runs/S4_top8_flux_full_posttrain_1203_foreground_alpha05/`; status/log under `posttrain_1203/status_alpha05.json` and `log_alpha05.log`; endpoint103000.
+
+
+- Refreshed19:34 CST: alpha05 remains at100690/103000, no new `.pt.done` marker yet; parent and completed prior arm endpoints are unchanged.
+
+
+- 19:42:51 refresh: alpha05 atomic marker `0101000.pt.done` published (payload size160 bytes); training proceeds toward103000. Preserve this and future checkpoint files.
+
+
+- 19:52 refresh: alpha05 progressed to101710; only published checkpoint is0101000 marker so far; trainer remains active. 103000 endpoint not yet present.
+
+
+
+
+## 2026-12-03 · alpha=.5 endpoint
+
+- `assets/flux-full/runs/S4_top8_flux_full_posttrain_1203_foreground_alpha05/checkpoints/0103000.pt`; atomic `.pt.done`, size1,851,289,545 bytes, marker SHA `59ed20ca8906bf1f4790e054af6f8001293d2d8dac177f1eb9ed7dca73a93859`; `completion.json` says requested103000, stopped=false. Full-state parent is flux-full100k.
+- Evaluation `gpu_eval_103k/complete.json`; paired result `assets/flux-full/posttrain_1203/results_alpha05.json`; final audit `alpha05_final_audit.json`. Do not accept checkpoint based on one reused panel; LPIPS/SSIM guard regressed. Preserve all artifacts.
+
+
+## 2026-12-03 21:25 CST · endpoint inventory remains stable
+
+Alpha05 endpoint0103000 remains preserved at3090 as documented above. CPU OCR audit ran with GPU0%; no model checkpoint was altered or removed. The α0.5 candidate remains unaccepted; see [dose report](docs/122/08_FOREGROUND_ALPHA05_RESULTS_20261203.md).
+
+## Terminal inventory · 2026-12-03 21:25 CST
+
+Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca8906bf1f4790e054af6f8001293d2d8dac177f1eb9ed7dca73a93859`, stopped=false; preserve as nonaccepted experiment. Parent/control/alpha2 endpoints remain archived. No current GPU job.
+
+
+## 2026-12-03 22:58 CST · endpoint及身份核验
+
+- alpha05 checkpoint `assets/flux-full/runs/S4_top8_flux_full_posttrain_1203_foreground_alpha05/checkpoints/0103000.pt` 保持原位，1,851,289,545 bytes；marker SHA `59ed20ca8906bf1f4790e054af6f8001293d2d8dac177f1eb9ed7dca73a93859`，completion step/requested=103000、stopped=false。实时核验未读取/重哈希权重本体。三份官方GPU eval identity和已封存paired结果一致；候选不接受。
+- raw100k parent作为下一诊断只读来源：marker SHA `5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0`、size 1,851,288,137、step100000正常完成。fixed16 spec引用该完整身份；新诊断不写checkpoint。
+
+## 2026-12-06 · Sharp 4-arm partial checkpoint 状态
+
+- `freq_sharp_pair110` 已正常完成 115k，112.5k/115k checkpoint 与 eval200 均保留；115k 相对 pair110 未达整体接受，pair110 仍为当前最优点。
+- `pixel_sharp_complete` 在 111,740 因 `ReferenceBank` 缓存 `KeyError: 205277` 中断，仅保留实际已落盘内容；不得把 111,740 记为完成节点。LPIPS 与 from50k 臂未启动。
+- 未移动、覆盖或下载大权重；本次仅拉回固定 20 字竖排 Poster 与 provenance JSON。
+
+## 2026-12-07 · 在线推理选择
+
+- 默认：assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt（110k，EMA）+ assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000。
+- 对照：assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt（100k，EMA）+ 同一 VAE9k。
+- 完整度备选：assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt（115k，EMA）+ 同一 VAE9k。
+- 三份权重 .pt.done 均存在且文件大小核对；服务内三次真实汉字生成成功。只在 GPU 驻留当前一份模型；未改权重。
+
+2026-12-07 同日更正：在线服务已改为上述三份权重同时常驻 GPU，不再按切换卸载；默认 pair110+VAE9k。96binary 未加入本次服务。
+
+2026-12-07 STD 补齐后服务重启仍仅加载上列三份原权重，累计 resident 模型张量 1362 MiB，默认 pair110+VAE9k；新 `assets/serving/std_bbox64_8105_v1` 只改变在线字形条件读取路径，权重文件未改。

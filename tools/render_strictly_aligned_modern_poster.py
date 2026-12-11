@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = "assets/aligned_eval200_top10"
-OUT_PATH = "docs/04_experiments/imgs/modern_comparative_benchmark_poster.png"
+OUT_PATH = "docs/04_experiments/imgs/modern_comparative_benchmark_poster.webp"
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
 # 10 个测试字的详细元数据 (完全严格对应 00..09)

@@ -1,0 +1,158 @@
+{
+  "protocol": {
+    "model": "/root/Workspace/models/FLUX.2-klein-4B",
+    "steps": 4,
+    "guidance": 1.0,
+    "seed": 90,
+    "input": "original GT",
+    "n": 9,
+    "prompts": [
+      "generic",
+      "strict",
+      "minimal",
+      "huizong"
+    ]
+  },
+  "by_prompt": {
+    "generic": {
+      "n": 9,
+      "mean": {
+        "ssim": 0.935156401029325,
+        "mse": 0.024767422220773168,
+        "lpips": 0.11771597547663583,
+        "ink_ssim": 0.954372594208811,
+        "ink_iou": 0.87417179709383,
+        "skel_iou": 0.4756779088946662,
+        "frag_ratio": 0.9628679962013295,
+        "soft_ink_ratio": 1.1284163263108995,
+        "ink_retention": 0.9867016433689526,
+        "ink_precision": 0.8842193882296262,
+        "missing_components": 0.2222222222222222,
+        "merged_components": 0.5555555555555556
+      },
+      "median": {
+        "ssim": 0.9330274565735738,
+        "mse": 0.02494151145219803,
+        "lpips": 0.11532606184482574,
+        "ink_ssim": 0.9546917667413904,
+        "ink_iou": 0.881938775510204,
+        "skel_iou": 0.4699205448354143,
+        "frag_ratio": 1.0,
+        "soft_ink_ratio": 1.127536654472351,
+        "ink_retention": 0.9907553926875989,
+        "ink_precision": 0.8878274268104777,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "component_reduced_frac": 0.3333333333333333,
+      "component_increased_frac": 0.2222222222222222,
+      "structure_preserved_frac": 0.8888888888888888,
+      "repair_like_frac": 0.2222222222222222
+    },
+    "strict": {
+      "n": 9,
+      "mean": {
+        "ssim": 0.9806981424011629,
+        "mse": 0.0077840485610067844,
+        "lpips": 0.04695808897829718,
+        "ink_ssim": 0.9837356431947915,
+        "ink_iou": 0.8993646192552771,
+        "skel_iou": 0.5962197744909351,
+        "frag_ratio": 0.8311490978157645,
+        "soft_ink_ratio": 1.055857949786716,
+        "ink_retention": 0.9923219633568193,
+        "ink_precision": 0.9054443013097018,
+        "missing_components": 0.2222222222222222,
+        "merged_components": 1.2222222222222223
+      },
+      "median": {
+        "ssim": 0.9818241010573656,
+        "mse": 0.006530579179525375,
+        "lpips": 0.03390975296497345,
+        "ink_ssim": 0.9867985138185703,
+        "ink_iou": 0.9185690209897349,
+        "skel_iou": 0.5841660261337432,
+        "frag_ratio": 0.8333333333333334,
+        "soft_ink_ratio": 1.0502229928970337,
+        "ink_retention": 0.9986674439910053,
+        "ink_precision": 0.9196962724344224,
+        "missing_components": 0.0,
+        "merged_components": 1.0
+      },
+      "component_reduced_frac": 0.6666666666666666,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.7777777777777778,
+      "repair_like_frac": 0.4444444444444444
+    },
+    "minimal": {
+      "n": 9,
+      "mean": {
+        "ssim": 0.9324363072793737,
+        "mse": 0.023634860964698926,
+        "lpips": 0.08509933782948388,
+        "ink_ssim": 0.959810214263479,
+        "ink_iou": 0.8869063790017269,
+        "skel_iou": 0.568060248344596,
+        "frag_ratio": 0.8619183285849953,
+        "soft_ink_ratio": 1.1446924342049494,
+        "ink_retention": 0.9845528180730909,
+        "ink_precision": 0.8987175179278,
+        "missing_components": 0.3333333333333333,
+        "merged_components": 0.6666666666666666
+      },
+      "median": {
+        "ssim": 0.9348702026267129,
+        "mse": 0.014251372776925564,
+        "lpips": 0.05685249716043472,
+        "ink_ssim": 0.9715727407174107,
+        "ink_iou": 0.9189145005721759,
+        "skel_iou": 0.5925514174541412,
+        "frag_ratio": 1.0,
+        "soft_ink_ratio": 1.1123466491699219,
+        "ink_retention": 0.9948363454651453,
+        "ink_precision": 0.9199672667757774,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "component_reduced_frac": 0.4444444444444444,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.7777777777777778,
+      "repair_like_frac": 0.3333333333333333
+    },
+    "huizong": {
+      "n": 9,
+      "mean": {
+        "ssim": 0.9668165601105078,
+        "mse": 0.013684874555716911,
+        "lpips": 0.05927849943853087,
+        "ink_ssim": 0.9752092390259932,
+        "ink_iou": 0.8674782563228156,
+        "skel_iou": 0.5627801049989352,
+        "frag_ratio": 0.8748812915479582,
+        "soft_ink_ratio": 1.1294897397359211,
+        "ink_retention": 0.9967716015042032,
+        "ink_precision": 0.8694447048791919,
+        "missing_components": 0.1111111111111111,
+        "merged_components": 0.6666666666666666
+      },
+      "median": {
+        "ssim": 0.9717165758829,
+        "mse": 0.008373767137527466,
+        "lpips": 0.03872707486152649,
+        "ink_ssim": 0.9850459033992691,
+        "ink_iou": 0.8921784865965389,
+        "skel_iou": 0.5444670739986422,
+        "frag_ratio": 0.9166666666666666,
+        "soft_ink_ratio": 1.1104645729064941,
+        "ink_retention": 1.0,
+        "ink_precision": 0.8921784865965389,
+        "missing_components": 0.0,
+        "merged_components": 1.0
+      },
+      "component_reduced_frac": 0.5555555555555556,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.8888888888888888,
+      "repair_like_frac": 0.4444444444444444
+    }
+  }
+}

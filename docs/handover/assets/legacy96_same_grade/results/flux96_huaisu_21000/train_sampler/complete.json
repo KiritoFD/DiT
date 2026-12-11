@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "version": 1,
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/legacy96_eval_20261207/checkpoints/flux_w6_1000.pt",
+    "checkpoint_sha256": null,
+    "checkpoint_metadata_sha256": "5d22e67c68fd19a6a49fece466db66b4be1cccf7ad75323e6b67eec5e120d647",
+    "checkpoint_size": 1851307497,
+    "step": 21000,
+    "source_csv": "/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/train_sampler_400.csv",
+    "source_csv_sha256": "5d408cd26f682dbe7a9a30440e95962b7f0bce6acd5702c12ef7b694a8c17734",
+    "n": 400,
+    "device": "NVIDIA GeForce RTX 4090",
+    "ema": true,
+    "sampler": "heun",
+    "steps": 50,
+    "cfg": 1.0,
+    "eval_batch": 16,
+    "noise": "unchanged official fixed_eval_noise from source row order",
+    "set_name": "train_sampler",
+    "evaluation_overrides": {
+      "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+      "std_soft_root": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/std_bbox64",
+      "callig_remap_json": "/root/Workspace/DiT/assets/new8_20261115/callig_remap.json",
+      "font_remap_json": "/root/Workspace/DiT/assets/new8_20261115/font_remap.json",
+      "data_csv": "/root/Workspace/DiT/assets/flux-full/train_weighted_50k.csv",
+      "std_soft_eval_sigma": 0.65,
+      "seed": 90
+    },
+    "identity_boundary": "Null SHA means native archive has no published full-file SHA; small metadata digest and size are checked."
+  },
+  "metrics": {
+    "batch_sha256": "30d16c30326fd3cca216b6572bff149d4f12f70193050ffc457a0425a202e00a",
+    "summary_sha256": "35e4a53c1a91f10242049aacd0c7bd37ae6634c99443e05c550efd6fd41a8ce0"
+  },
+  "result": {
+    "train_sampler": {
+      "ssim": 0.5943706845478792,
+      "mse": 0.7273258154094219,
+      "lpips": 0.3435845482721925,
+      "ink_ssim": 0.4882060657606141,
+      "ink_iou": 0.32841021512986734,
+      "skel_iou": 0.023311575544203985,
+      "frag": 2.72359621004354,
+      "hole": 0.04796472669698595,
+      "hole_gt": 0.04403205507323845,
+      "soft_ink_ratio": 1.0007622954881092,
+      "near_blank_rate": 0.0,
+      "gt_soft_mass": 0.19990951847285032,
+      "n": 400,
+      "nn_ssim": null,
+      "nn_mean": null,
+      "tgt_spec": null,
+      "cal_enrich": null
+    }
+  },
+  "seconds": 94.00302800023928,
+  "outputs_per_second": 4.255182077740962
+}

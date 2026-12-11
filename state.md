@@ -565,7 +565,7 @@ Top20 → Top10 → Top5 → Top2；每组从零训练，**stop_at_step=30000，
 
 运行状态复核：2026-10-18 19:09 CST（Asia/Shanghai）；三臂历史结果沿用15:25登记，CFG审计见下。
 全部实验、详细设定、路径、历史对比与图表统一在 [exp.md](exp.md)。
-更早前原始状态请查阅 [历史state归档](docs/experiments/ledger/state_history_20261018.md)。
+更早的状态上下文见[2026-10-18历史state快照（非实时）](docs/experiments/ledger/state_history_20261018.md)。
 
 **19:03只读审计补充**：Writer CFG原始文件与用户给出的DiC数值相符；但采样脚本Base/Gate走raw、DiC专用分支走EMA，协议却均标ema=true，条件哈希为空。旧/新CFG1.0基线差异尚未消除，不把这些跨模型行当作统一EMA横评。详见[实验总账§9](exp.md#9-writer-cfg审计2026-10-18-1903只读)及[原始数值快照](docs/experiments/ledger/writer_cfg_snapshot_20261018.json)。本轮未启停训练、未重新采样、未排Style Loss。
 

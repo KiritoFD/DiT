@@ -43,4 +43,4 @@
 
 ## 4. 下一步（P2）
 
-已由 [p2_build_review_panels.py](file:///g:/GitHub/DiT/tools/data_audit/p2_build_review_panels.py) 在 3090 上渲染 20 张高分辨四联对照面板（11 张高风险缺陷面板 + 9 槽分层随机抽样面板，并建立 2,180 张分层审计索引），接下来逐张人工视觉核查并校准 P3/P5 判定规则。
+已在 3090 渲染 20 张四联图；实际展示 438 行。旧 2,180 只是抽样数量，没有逐 ID 文件或人工标签。当前维护 `p2_stratified_review_manifest.csv` 待审队列，尚未填入审核结论；自动检测计数不代表人工确诊率。

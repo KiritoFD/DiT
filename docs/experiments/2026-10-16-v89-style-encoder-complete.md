@@ -33,7 +33,7 @@
 
 最佳点训练集 CE Top1 为 **99.77%**，全量字符测试 CE Top1 为 **30.07%**，来源测试为 **13.64%**。这支持明显的训练与泛化差距，而不是“再训练更久就会好”。
 
-![训练和验证曲线](G:/GitHub/DiT/assets/style_encoder_v89/latest_20261016_01/summary.png)
+![训练和验证曲线](../../assets/style_encoder_v89/latest_20261016_01/summary.png)
 
 ## 输入与表示探针
 

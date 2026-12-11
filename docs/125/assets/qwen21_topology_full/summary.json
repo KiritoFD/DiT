@@ -1,0 +1,63 @@
+{
+  "protocol": {
+    "model": "/root/Workspace/xy/qwen-calli-20261023/model",
+    "pipeline": "QwenImage21Pipeline",
+    "steps": 8,
+    "true_cfg_scale": 1.0,
+    "seed": 90,
+    "resolution": 512,
+    "sample_sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568
+    ],
+    "input": "current training GT",
+    "rows": 1980,
+    "prompt_variant": "topology_close",
+    "prompt": "将输入图像中断裂、虚断的笔画拓扑强行闭合为同一个完整汉字。只修复连接关系，不改变字形结构、笔画位置、长短和书体。保持宋徽宗瘦金体极细、劲挺、硬锐的黑色线条，不得把笔画变粗、变圆、粘连成印刷体。保留飞白、顿折、尖锋和全部细节，黑墨白底。",
+    "text_vae_preencoded": true,
+    "diffusion_batch_size": 2,
+    "vae_slicing": true,
+    "accepted": 0
+  },
+  "metrics": {
+    "n": 1980,
+    "mean": {
+      "ssim": 0.7215983145100349,
+      "mse": 0.3859885376150193,
+      "lpips": 0.3114534668168147,
+      "ink_ssim": 0.6105431264826547,
+      "ink_iou": 0.21412932564360146,
+      "skel_iou": 0.065570093635425,
+      "frag_ratio": 1.3348267543343302,
+      "soft_ink_ratio": 0.5588438826690876,
+      "ink_retention": 0.245750623033369,
+      "ink_precision": 0.5342792490054246,
+      "missing_components": 3.4525252525252523,
+      "merged_components": 0.9762626262626263
+    },
+    "median": {
+      "ssim": 0.7189387433835226,
+      "mse": 0.37580564618110657,
+      "lpips": 0.3217432349920273,
+      "ink_ssim": 0.5974915827593499,
+      "ink_iou": 0.16044477577052058,
+      "skel_iou": 0.03107905205640605,
+      "frag_ratio": 1.0,
+      "soft_ink_ratio": 0.5096288253334503,
+      "ink_retention": 0.1948636418327686,
+      "ink_precision": 0.49452974798027993,
+      "missing_components": 3.0,
+      "merged_components": 1.0
+    },
+    "component_reduced_frac": 0.3237373737373737,
+    "component_increased_frac": 0.45606060606060606,
+    "structure_preserved_frac": 0.04393939393939394,
+    "repair_like_frac": 0.006060606060606061
+  }
+}

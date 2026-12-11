@@ -1,0 +1,55 @@
+{
+  "captured_at": "2026-12-06T12:23:02.356543+00:00",
+  "host_alias": "3090",
+  "mode": "read_only_existing_metadata",
+  "files": [
+    {
+      "file": "v2_final_audit.json",
+      "source": "/root/Workspace/DiT/data_audit/final_audit.json",
+      "bytes": 4554,
+      "sha256": "cbe404bcb243175f32c067c713171a86d16b80be57a47f564bfa269887b70282"
+    },
+    {
+      "file": "v2_summary.json",
+      "source": "/root/Workspace/DiT/data_audit/manifests_v2/v2_summary.json",
+      "bytes": 1726,
+      "sha256": "1d3c0062c875e50abf10f507ca93a55b22a4b6080b60ec7c4768b1db486450a4"
+    },
+    {
+      "file": "p0_summary.json",
+      "source": "/root/Workspace/DiT/data_audit/provenance/p0_summary.json",
+      "bytes": 2110,
+      "sha256": "42cbebfc52ab53c9705281e702dfdaa5c9dc602a0c39b55621e73fb6629fd56f"
+    },
+    {
+      "file": "full_clean_audit.json",
+      "source": "/root/Workspace/DiT/assets/flux-full/audit.json",
+      "bytes": 1003,
+      "sha256": "1884689bcd1c9726c1a75cc50b35e5ab0e50cb70b4c44488b89c9c44094c499a"
+    },
+    {
+      "file": "full_clean_cache_complete.json",
+      "source": "/root/Workspace/DiT/assets/flux-full/cache_complete.json",
+      "bytes": 2792,
+      "sha256": "02d31f82fc3a1c30cf8363a38d46c1f59e5fe03081dbef744b3b52ffad765707"
+    },
+    {
+      "file": "g3c_surrogate.json",
+      "source": "/root/Workspace/DiT/data_audit/deep_clean_v2/g3c_surrogate.json",
+      "bytes": 6634,
+      "sha256": "9e87b588cc60e75c5cc5cb71afc14d0d1d3d19c74d42e36d445f9d82bcefd94d"
+    },
+    {
+      "file": "g3_vlm_trio_full.json",
+      "source": "/root/Workspace/DiT/data_audit/deep_clean_v2/g3_vlm_trio_full.json",
+      "bytes": 450,
+      "sha256": "5e172ee8890d8bb1e9ac904e0781b10662143d60f9ddea7b492c4521419c7c4e"
+    },
+    {
+      "file": "g3_vlm_pair_full.json",
+      "source": "/root/Workspace/DiT/data_audit/deep_clean_v2/g3_vlm_pair_full.json",
+      "bytes": 595,
+      "sha256": "6e44271b20b076c3e016d532f6832920459331ba4f636948f9463dd2f9ea28ff"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "arm": "100k",
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt",
+    "sha256": "5473c2d582e1856d36ee7ba18b939d447f35214e201527ec9714053c8352c4e0",
+    "size": 1851288137,
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "batch_sha256": "01f8d61cb8da5229986db57c4b8965dc0574742e4de55ddce30961bab093623b",
+    "summary_sha256": "d05084ce8bd19e9e78cfc0feb623b0d12584b4338b8572b80f41d7f3adfa7182"
+  },
+  {
+    "arm": "env103",
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0103000.pt",
+    "sha256": "7dfb0d53c32ab1f65f19e22e50adcd46a722415f7ab5b7543b7536f910ec52e8",
+    "size": 1851288700,
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "batch_sha256": "4da282893daa01b554890a69ff1f150cb366c81d0fc0920ba04ff54b0b712125",
+    "summary_sha256": "384189f666e297c82e2aee1603f5fc7666ee19f8c4bdec5d57267ad8a1421c88"
+  },
+  {
+    "arm": "env110",
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope/checkpoints/0110000.pt",
+    "sha256": "1d8d1530dcf2ca454d22aac73915d056f9f74d49d029f0710ed18db89fc05099",
+    "size": 1851288700,
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "batch_sha256": "89b5274b1d2df93d49970577b4020268194edf499710b42d15d2aecf7b173983",
+    "summary_sha256": "b86e5d041d653e5ff7a1b867e02b8231e4b900de70b10ce452b643cb81b68c1b"
+  },
+  {
+    "arm": "pair103",
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0103000.pt",
+    "sha256": "e4f136e1866d911889dee9ded6df40ae850e46fe1bc3ab713849f86c4421ab98",
+    "size": 1851288892,
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "batch_sha256": "dc26c139705b871d5b29d07f43f208fabd936fa21a82fd441cd352c8b53cc004",
+    "summary_sha256": "fce2e6202af5753bfd4a55f0284aacc2e7c074edc2149615a2a207c1ca363901"
+  },
+  {
+    "arm": "pair110",
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+    "sha256": "f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588",
+    "size": 1851288892,
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "batch_sha256": "cde81003980bdec1f35942bb94f04a9b5d5652d51a318b04c494ccdc0b2e12c7",
+    "summary_sha256": "dcf7ad78c5cfc5a770dfd5596447f2b546f1ed94686f070dd7075bf71e51d1d3"
+  }
+]

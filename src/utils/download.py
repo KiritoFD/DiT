@@ -21,6 +21,8 @@ def find_model(model_name):
     """
     if model_name in pretrained_models:  # Find/download our pre-trained DiT checkpoints
         return download_model(model_name)
+    if model_name in {f'data/pretrained/{name}' for name in pretrained_models}:
+        return download_model(os.path.basename(model_name))
     else:  # Load a custom DiT checkpoint:
         assert os.path.isfile(model_name), f'Could not find DiT checkpoint at {model_name}'
         checkpoint = torch.load(model_name, map_location=lambda storage, loc: storage)
@@ -34,11 +36,10 @@ def download_model(model_name):
     Downloads a pre-trained DiT model from the web.
     """
     assert model_name in pretrained_models
-    local_path = f'data/pretrained/{model_name}'
+    local_path = f'data/pretrained/pretrained_models/{model_name}'
     if not os.path.isfile(local_path):
-        os.makedirs('pretrained_models', exist_ok=True)
         web_path = f'https://dl.fbaipublicfiles.com/DiT/models/{model_name}'
-        download_url(web_path, 'pretrained_models')
+        download_url(web_path, os.path.dirname(local_path))
     model = torch.load(local_path, map_location=lambda storage, loc: storage)
     return model
 

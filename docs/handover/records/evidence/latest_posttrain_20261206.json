@@ -1,0 +1,2838 @@
+{
+  "captured_at": "2026-12-06T21:57:33.583096+08:00",
+  "host": "7a9405e8fb76",
+  "evaluation_contract": {
+    "csv": "assets/remote96_eval_20261121/eval/eval_test200.csv",
+    "csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "n": 200,
+    "noise": "fixed source row order",
+    "device_field": "3090_gpu (known hard-coded metadata; training/queue host is RTX4090)",
+    "ema": true,
+    "sampler": "Heun",
+    "steps": 50,
+    "cfg": 1.0,
+    "eval_batch": 16
+  },
+  "runs": {
+    "topology_mix50": {
+      "run": "S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50",
+      "completion": {
+        "step": 115000,
+        "requested": 115000,
+        "stopped": false,
+        "checkpoint": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+        "checkpoint_sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+        "seconds": 3207.5075657400303
+      },
+      "checkpoint_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+      "checkpoint_size": 1851282428,
+      "checkpoint_marker": {
+        "sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+        "size": 1851282428,
+        "step": 115000,
+        "step_source": "train_steps",
+        "atomic": true
+      },
+      "resolved_config_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/resolved_config.json",
+      "resolved_config_sha256": "45d7208462b43c84f7cb2c8beab8cd466e7ea6cbed9c859740286d3f37d288f0",
+      "resolved_config": {
+        "architecture": "latent_cnn_unet_v1",
+        "objective": "flow",
+        "channels": [
+          192,
+          384,
+          576
+        ],
+        "num_res_blocks": 4,
+        "decoder_res_blocks": null,
+        "skip_gate_scales": [],
+        "std_gate_scales": [],
+        "writer_film_rank": 0,
+        "writer_film_layers": [],
+        "writer_film_spec": null,
+        "decouple_writer_condition": false,
+        "decoder_std_residual": false,
+        "decoder_std_scale": 0.2,
+        "residual_cond_gate": false,
+        "stage_specific_cond": false,
+        "stage_cond_mode": "adapter",
+        "act_fn": "silu",
+        "requires_warm_start": false,
+        "num_writers": 8,
+        "freeze_writer_table": false,
+        "writer_mode": "shared",
+        "reference_dim": 0,
+        "reference_cache": "",
+        "reference_max_refs": 2,
+        "reference_con_weight": 0.05,
+        "reference_temperature": 0.1,
+        "reference_hard_weight": 2.0,
+        "reference_injection": "add",
+        "reference_dropout": 0.0,
+        "reference_runtime": "default",
+        "reference_extra_cache": "",
+        "brush_dim": 0,
+        "brush_dropout": 0.1,
+        "brush_noise": 0.075,
+        "brush_cache": "",
+        "brush_generic_fraction": 0.75,
+        "drop_writer": 0.1,
+        "writer_cond_lr": 5e-05,
+        "pair_fraction": 0.0,
+        "null_writer_rows": false,
+        "initialize_from": "",
+        "initialize_state": "ema",
+        "adapter_only_steps": 0,
+        "finetune_backbone_patterns": [
+          "decoder.",
+          "middle",
+          "up.",
+          "output."
+        ],
+        "backbone_lr_scale": 0.2,
+        "finetune_condition_lr_scale": null,
+        "generic_replay_fraction": 0.0,
+        "writer_table_file": "",
+        "eval_before_training": false,
+        "drop_path_max": 0.0,
+        "drop_path_start": 2000,
+        "drop_path_end": 5000,
+        "grouped_weight_decay": false,
+        "num_scripts": 3,
+        "batch": 512,
+        "reference_batch": 192,
+        "memory_format": "channels_last",
+        "condition_tables_root": "/root/Workspace/DiT/assets/new8_20261115",
+        "max_steps": 115000,
+        "stop_at_step": 0,
+        "lr_decay_steps": 115000,
+        "checkpoint_steps": [],
+        "workers": 8,
+        "seed": 90,
+        "lr": 6e-05,
+        "weight_decay": 0.02,
+        "warmup": 1500,
+        "min_lr_ratio": 0.1,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "ema_interval": 1,
+        "ema_warmup": true,
+        "ema_start_step": 0,
+        "log_every": 25,
+        "eval_every": 1000,
+        "ckpt_every": 1000,
+        "output": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50",
+        "data_csv": "assets/flux-full/hz_qwen_topology_train_20261206/train.csv",
+        "latent_shards_dir": "assets/flux-full/hz_qwen_topology_train_20261206/latents",
+        "img_root": "",
+        "std_soft_root": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/std_bbox64",
+        "std_soft_sigma_min": 0.65,
+        "std_soft_sigma_max": 0.65,
+        "std_soft_eval_sigma": 0.65,
+        "std_shape_cache": "",
+        "std_shape_aug": "off",
+        "char_remap_json": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/char_remap.json",
+        "callig_remap_json": "/root/Workspace/DiT/assets/new8_20261115/callig_remap.json",
+        "font_remap_json": "/root/Workspace/DiT/assets/new8_20261115/font_remap.json",
+        "eval_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+        "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "eval_batch": 16,
+        "eval_steps": 50,
+        "compile": true,
+        "std_shape_step_offset": 0,
+        "style_matrix_repr": 2,
+        "style_matrix_injection": 1,
+        "style_matrix_vector_dim": 32,
+        "microbatch": 256
+      },
+      "identity_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/identity.json",
+      "identity_sha256": "1aa61bd19dc8d0b0d79c29ad6db07086bd095d42580ab72931c3762b7c381e43",
+      "identity": {
+        "study": "top8_flux_full_posttrain_4090_sharp4_20261206",
+        "arm": "pixel",
+        "resume_checkpoint": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+        "data_csv": "assets/flux-full/hz_qwen_topology_train_20261206/train.csv",
+        "latents_dir": "assets/flux-full/hz_qwen_topology_train_20261206/latents",
+        "stop": 115000,
+        "supervision": {
+          "arm": "pixel",
+          "spec": "assets/flux-full/posttrain_1205/std_envelope_pair_spec.json",
+          "resume": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+          "data_csv": "assets/flux-full/hz_qwen_topology_train_20261206/train.csv",
+          "latents_dir": "assets/flux-full/hz_qwen_topology_train_20261206/latents",
+          "run": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50",
+          "stop": 115000,
+          "horizon": 5000,
+          "warmup": 200,
+          "lr": 1e-05,
+          "unfreeze": "local",
+          "std_alpha": 1.5,
+          "std_sigma": 2.5,
+          "pair_fraction": 0.0,
+          "pair_target_share": 0.4,
+          "pair_grad_ratio": 0.25,
+          "fft_gamma": 2.0,
+          "fft_weight": 0.25,
+          "t_min": 0.02,
+          "t_max": 0.3,
+          "aux_count": 8,
+          "pixel_weight": 1.0,
+          "lpips_weight": 1.0,
+          "micro": 128,
+          "ckpt_every": 1000,
+          "milestones": [
+            112500
+          ],
+          "log_every": 10
+        }
+      },
+      "evaluations": {
+        "112500": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_112500/complete.json",
+          "complete_sha256": "eada49a8cded790bb82e55d8802979dbff9ce0b336a471de942a160a761b4066",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0112500.pt",
+              "checkpoint_sha256": "c5480e28fa119f79d9b3452dc727e5ab99e3624df6c5a058f7086cabd54baecd",
+              "checkpoint_size": 1851282428,
+              "step": 112500,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order"
+            },
+            "metrics": {
+              "batch_sha256": "d370800cd071192b9c22bb1a20c2b3c19e524accd7dee092df288e2387952169",
+              "summary_sha256": "a36cd5e2e74b35f4a168aaa095890aff5a68c8accf95ca0ccbd5d3ab01cdd2cf"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.5366713468552127,
+                "mse": 0.7097572122514247,
+                "lpips": 0.4294182412326336,
+                "ink_ssim": 0.4105237781044242,
+                "ink_iou": 0.24953665228785252,
+                "skel_iou": 0.016771300198450564,
+                "frag": 1.877661464361767,
+                "hole": 0.05010499935972005,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.8271409068347996,
+                "near_blank_rate": 0.01,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_112500/eval_stdskel_batch.csv",
+            "sha256": "d370800cd071192b9c22bb1a20c2b3c19e524accd7dee092df288e2387952169",
+            "bytes": 41678,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_112500/eval_stdskel_summary.csv",
+            "sha256": "a36cd5e2e74b35f4a168aaa095890aff5a68c8accf95ca0ccbd5d3ab01cdd2cf",
+            "bytes": 679
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6415000000000001,
+                "lpips": 0.2991533333333333,
+                "ink_iou": 0.2562411111111111,
+                "skel_iou": 0.028045555555555553,
+                "frag_ratio": 2.2681222222222224,
+                "soft_ink_ratio": 0.748531111111111
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7244",
+                  "lpips": "0.25660",
+                  "ink_iou": "0.36557",
+                  "skel_iou": "0.04870",
+                  "frag_ratio": "4.3333",
+                  "soft_ink_ratio": "0.89449"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7061",
+                  "lpips": "0.21816",
+                  "ink_iou": "0.37604",
+                  "skel_iou": "0.03658",
+                  "frag_ratio": "0.8667",
+                  "soft_ink_ratio": "0.81497"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5878",
+                  "lpips": "0.34995",
+                  "ink_iou": "0.14843",
+                  "skel_iou": "0.01972",
+                  "frag_ratio": "5.3333",
+                  "soft_ink_ratio": "0.54195"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6658",
+                  "lpips": "0.38451",
+                  "ink_iou": "0.05648",
+                  "skel_iou": "0.00717",
+                  "frag_ratio": "0.9231",
+                  "soft_ink_ratio": "0.54644"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7063",
+                  "lpips": "0.23597",
+                  "ink_iou": "0.27686",
+                  "skel_iou": "0.02519",
+                  "frag_ratio": "1.5000",
+                  "soft_ink_ratio": "0.88007"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6827",
+                  "lpips": "0.24032",
+                  "ink_iou": "0.37918",
+                  "skel_iou": "0.04358",
+                  "frag_ratio": "0.6471",
+                  "soft_ink_ratio": "0.87446"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6141",
+                  "lpips": "0.25049",
+                  "ink_iou": "0.39629",
+                  "skel_iou": "0.03478",
+                  "frag_ratio": "3.1429",
+                  "soft_ink_ratio": "1.04196"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5292",
+                  "lpips": "0.38584",
+                  "ink_iou": "0.12411",
+                  "skel_iou": "0.01770",
+                  "frag_ratio": "3.0000",
+                  "soft_ink_ratio": "0.48097"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5571",
+                  "lpips": "0.37054",
+                  "ink_iou": "0.18321",
+                  "skel_iou": "0.01899",
+                  "frag_ratio": "0.6667",
+                  "soft_ink_ratio": "0.66147"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.49454166666666666,
+                "lpips": 0.49529416666666665,
+                "ink_iou": 0.08576333333333334,
+                "skel_iou": 0.009378333333333334,
+                "frag_ratio": 3.308041666666666,
+                "soft_ink_ratio": 0.2643825000000001
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5755",
+                  "lpips": "0.40473",
+                  "ink_iou": "0.05074",
+                  "skel_iou": "0.00770",
+                  "frag_ratio": "3.5000",
+                  "soft_ink_ratio": "0.18265"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.8247",
+                  "lpips": "0.22359",
+                  "ink_iou": "0.08096",
+                  "skel_iou": "0.00607",
+                  "frag_ratio": "0.8000",
+                  "soft_ink_ratio": "0.25625"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.7049",
+                  "lpips": "0.32598",
+                  "ink_iou": "0.16556",
+                  "skel_iou": "0.02069",
+                  "frag_ratio": "1.8333",
+                  "soft_ink_ratio": "0.64383"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5511",
+                  "lpips": "0.42928",
+                  "ink_iou": "0.20491",
+                  "skel_iou": "0.01875",
+                  "frag_ratio": "3.0000",
+                  "soft_ink_ratio": "0.61415"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5330",
+                  "lpips": "0.45090",
+                  "ink_iou": "0.07881",
+                  "skel_iou": "0.00476",
+                  "frag_ratio": "4.0000",
+                  "soft_ink_ratio": "0.29160"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6231",
+                  "lpips": "0.37798",
+                  "ink_iou": "0.05523",
+                  "skel_iou": "0.00402",
+                  "frag_ratio": "7.0000",
+                  "soft_ink_ratio": "0.21232"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.5995",
+                  "lpips": "0.38090",
+                  "ink_iou": "0.05023",
+                  "skel_iou": "0.00390",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.22224"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.6214",
+                  "lpips": "0.38668",
+                  "ink_iou": "0.08251",
+                  "skel_iou": "0.00652",
+                  "frag_ratio": "14.0000",
+                  "soft_ink_ratio": "0.33612"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2533",
+                  "lpips": "0.74342",
+                  "ink_iou": "0.03675",
+                  "skel_iou": "0.00863",
+                  "frag_ratio": "0.4000",
+                  "soft_ink_ratio": "0.08082"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2252",
+                  "lpips": "0.72819",
+                  "ink_iou": "0.13709",
+                  "skel_iou": "0.01468",
+                  "frag_ratio": "0.0678",
+                  "soft_ink_ratio": "0.17789"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2060",
+                  "lpips": "0.75368",
+                  "ink_iou": "0.02082",
+                  "skel_iou": "0.00543",
+                  "frag_ratio": "0.0171",
+                  "soft_ink_ratio": "0.04366"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.2168",
+                  "lpips": "0.73820",
+                  "ink_iou": "0.06555",
+                  "skel_iou": "0.01139",
+                  "frag_ratio": "0.0783",
+                  "soft_ink_ratio": "0.11106"
+                }
+              ]
+            }
+          }
+        },
+        "115000": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/complete.json",
+          "complete_sha256": "4d5b46f7ed242f8c72d838c59226ec8de28f1a2f62c746050ec03864d7e46890",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+              "checkpoint_sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+              "checkpoint_size": 1851282428,
+              "step": 115000,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order"
+            },
+            "metrics": {
+              "batch_sha256": "1fdaf61c45c1a6f3d2ebfb7ee08f7fc823607b25824bb0361ec4d9e71903643d",
+              "summary_sha256": "273f24360a0196b649476566ab63a2384e853ffc7116e862a6fc7d828632331b"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.5349721895345381,
+                "mse": 0.7119585739076137,
+                "lpips": 0.430028730109334,
+                "ink_ssim": 0.408992657671607,
+                "ink_iou": 0.25182640506101256,
+                "skel_iou": 0.016836211895161036,
+                "frag": 1.9117621529899267,
+                "hole": 0.048090218857427994,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.8462135284333256,
+                "near_blank_rate": 0.01,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_stdskel_batch.csv",
+            "sha256": "1fdaf61c45c1a6f3d2ebfb7ee08f7fc823607b25824bb0361ec4d9e71903643d",
+            "bytes": 41678,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_stdskel_summary.csv",
+            "sha256": "273f24360a0196b649476566ab63a2384e853ffc7116e862a6fc7d828632331b",
+            "bytes": 679
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6434222222222222,
+                "lpips": 0.3027844444444444,
+                "ink_iou": 0.2507188888888889,
+                "skel_iou": 0.028241111111111113,
+                "frag_ratio": 2.5369666666666664,
+                "soft_ink_ratio": 0.7196922222222222
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7247",
+                  "lpips": "0.26014",
+                  "ink_iou": "0.36452",
+                  "skel_iou": "0.04948",
+                  "frag_ratio": "4.0000",
+                  "soft_ink_ratio": "0.89516"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7055",
+                  "lpips": "0.21850",
+                  "ink_iou": "0.37452",
+                  "skel_iou": "0.03651",
+                  "frag_ratio": "0.8000",
+                  "soft_ink_ratio": "0.80979"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5972",
+                  "lpips": "0.35086",
+                  "ink_iou": "0.12344",
+                  "skel_iou": "0.01713",
+                  "frag_ratio": "6.0000",
+                  "soft_ink_ratio": "0.43434"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6585",
+                  "lpips": "0.39952",
+                  "ink_iou": "0.05986",
+                  "skel_iou": "0.01240",
+                  "frag_ratio": "1.1538",
+                  "soft_ink_ratio": "0.52918"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7068",
+                  "lpips": "0.23230",
+                  "ink_iou": "0.27774",
+                  "skel_iou": "0.02519",
+                  "frag_ratio": "1.3333",
+                  "soft_ink_ratio": "0.88458"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6836",
+                  "lpips": "0.23929",
+                  "ink_iou": "0.37639",
+                  "skel_iou": "0.04097",
+                  "frag_ratio": "0.6471",
+                  "soft_ink_ratio": "0.85800"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6143",
+                  "lpips": "0.25061",
+                  "ink_iou": "0.39602",
+                  "skel_iou": "0.03411",
+                  "frag_ratio": "3.1429",
+                  "soft_ink_ratio": "1.04142"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5427",
+                  "lpips": "0.40379",
+                  "ink_iou": "0.10207",
+                  "skel_iou": "0.01878",
+                  "frag_ratio": "5.2000",
+                  "soft_ink_ratio": "0.37102"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5575",
+                  "lpips": "0.37005",
+                  "ink_iou": "0.18191",
+                  "skel_iou": "0.01960",
+                  "frag_ratio": "0.5556",
+                  "soft_ink_ratio": "0.65374"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.49699166666666666,
+                "lpips": 0.4980466666666667,
+                "ink_iou": 0.078165,
+                "skel_iou": 0.008636666666666666,
+                "frag_ratio": 3.171766666666666,
+                "soft_ink_ratio": 0.2420966666666667
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5919",
+                  "lpips": "0.40376",
+                  "ink_iou": "0.02909",
+                  "skel_iou": "0.00328",
+                  "frag_ratio": "2.5000",
+                  "soft_ink_ratio": "0.13929"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.8308",
+                  "lpips": "0.22827",
+                  "ink_iou": "0.07850",
+                  "skel_iou": "0.00166",
+                  "frag_ratio": "0.4000",
+                  "soft_ink_ratio": "0.22509"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.7045",
+                  "lpips": "0.33842",
+                  "ink_iou": "0.14354",
+                  "skel_iou": "0.01826",
+                  "frag_ratio": "1.6667",
+                  "soft_ink_ratio": "0.57981"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5554",
+                  "lpips": "0.42823",
+                  "ink_iou": "0.19217",
+                  "skel_iou": "0.01739",
+                  "frag_ratio": "3.5000",
+                  "soft_ink_ratio": "0.55388"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5426",
+                  "lpips": "0.45579",
+                  "ink_iou": "0.06336",
+                  "skel_iou": "0.00313",
+                  "frag_ratio": "4.0000",
+                  "soft_ink_ratio": "0.24156"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6249",
+                  "lpips": "0.37971",
+                  "ink_iou": "0.05128",
+                  "skel_iou": "0.00405",
+                  "frag_ratio": "7.0000",
+                  "soft_ink_ratio": "0.20035"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.6048",
+                  "lpips": "0.38541",
+                  "ink_iou": "0.03966",
+                  "skel_iou": "0.00330",
+                  "frag_ratio": "4.5000",
+                  "soft_ink_ratio": "0.20126"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.6148",
+                  "lpips": "0.39803",
+                  "ink_iou": "0.07579",
+                  "skel_iou": "0.00667",
+                  "frag_ratio": "14.0000",
+                  "soft_ink_ratio": "0.31996"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2530",
+                  "lpips": "0.74553",
+                  "ink_iou": "0.03196",
+                  "skel_iou": "0.00767",
+                  "frag_ratio": "0.3429",
+                  "soft_ink_ratio": "0.08388"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2253",
+                  "lpips": "0.72845",
+                  "ink_iou": "0.13404",
+                  "skel_iou": "0.01590",
+                  "frag_ratio": "0.0678",
+                  "soft_ink_ratio": "0.17541"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2004",
+                  "lpips": "0.74866",
+                  "ink_iou": "0.02845",
+                  "skel_iou": "0.00580",
+                  "frag_ratio": "0.0229",
+                  "soft_ink_ratio": "0.06658"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.2155",
+                  "lpips": "0.73630",
+                  "ink_iou": "0.07014",
+                  "skel_iou": "0.01653",
+                  "frag_ratio": "0.0609",
+                  "soft_ink_ratio": "0.11809"
+                }
+              ]
+            }
+          }
+        },
+        "115000_vae9k": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/complete.json",
+          "complete_sha256": "c5e55f316164ac6687092d972acf791ea42805f6b5179b42d0375deba4d5ec99",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/checkpoints/0115000.pt",
+              "checkpoint_sha256": "1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d",
+              "checkpoint_size": 1851282428,
+              "step": 115000,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order",
+              "vae_path": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+            },
+            "metrics": {
+              "batch_sha256": "795ecd5a82e6f6943d1d8ec2c808e9effc5705eea40ad814b175bb02e2d84dd9",
+              "summary_sha256": "40789c940c84dcd219771837d3ae1934f2995e3f6604bc990245e5db44c19cc6"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.5358933307575117,
+                "mse": 0.7117175086587667,
+                "lpips": 0.43457705684006215,
+                "ink_ssim": 0.40915665694289316,
+                "ink_iou": 0.25186722635385905,
+                "skel_iou": 0.016297423805256468,
+                "frag": 1.6709592044403365,
+                "hole": 0.04647602195952624,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.847465559263687,
+                "near_blank_rate": 0.01,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_stdskel_batch.csv",
+            "sha256": "795ecd5a82e6f6943d1d8ec2c808e9effc5705eea40ad814b175bb02e2d84dd9",
+            "bytes": 42877,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_stdskel_summary.csv",
+            "sha256": "40789c940c84dcd219771837d3ae1934f2995e3f6604bc990245e5db44c19cc6",
+            "bytes": 691
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6436333333333333,
+                "lpips": 0.3096077777777777,
+                "ink_iou": 0.2509822222222222,
+                "skel_iou": 0.027893333333333332,
+                "frag_ratio": 2.2366333333333333,
+                "soft_ink_ratio": 0.7214866666666666
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7247",
+                  "lpips": "0.26837",
+                  "ink_iou": "0.36547",
+                  "skel_iou": "0.05040",
+                  "frag_ratio": "2.3333",
+                  "soft_ink_ratio": "0.90785"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7057",
+                  "lpips": "0.22739",
+                  "ink_iou": "0.37432",
+                  "skel_iou": "0.03697",
+                  "frag_ratio": "0.6667",
+                  "soft_ink_ratio": "0.80563"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5972",
+                  "lpips": "0.36256",
+                  "ink_iou": "0.12349",
+                  "skel_iou": "0.01728",
+                  "frag_ratio": "6.6667",
+                  "soft_ink_ratio": "0.44001"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6586",
+                  "lpips": "0.40288",
+                  "ink_iou": "0.05982",
+                  "skel_iou": "0.01066",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "0.52319"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7067",
+                  "lpips": "0.24213",
+                  "ink_iou": "0.27757",
+                  "skel_iou": "0.02424",
+                  "frag_ratio": "1.6667",
+                  "soft_ink_ratio": "0.89980"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6835",
+                  "lpips": "0.24941",
+                  "ink_iou": "0.37718",
+                  "skel_iou": "0.04204",
+                  "frag_ratio": "0.6471",
+                  "soft_ink_ratio": "0.85652"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6155",
+                  "lpips": "0.25339",
+                  "ink_iou": "0.39670",
+                  "skel_iou": "0.03414",
+                  "frag_ratio": "1.5714",
+                  "soft_ink_ratio": "1.03583"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5431",
+                  "lpips": "0.40456",
+                  "ink_iou": "0.10129",
+                  "skel_iou": "0.01731",
+                  "frag_ratio": "4.8000",
+                  "soft_ink_ratio": "0.37271"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5577",
+                  "lpips": "0.37578",
+                  "ink_iou": "0.18300",
+                  "skel_iou": "0.01800",
+                  "frag_ratio": "0.7778",
+                  "soft_ink_ratio": "0.65184"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.4973916666666667,
+                "lpips": 0.4979624999999999,
+                "ink_iou": 0.07787083333333333,
+                "skel_iou": 0.008423333333333333,
+                "frag_ratio": 3.155758333333333,
+                "soft_ink_ratio": 0.24036333333333335
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5924",
+                  "lpips": "0.39215",
+                  "ink_iou": "0.02884",
+                  "skel_iou": "0.00329",
+                  "frag_ratio": "2.5000",
+                  "soft_ink_ratio": "0.13556"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.8310",
+                  "lpips": "0.21835",
+                  "ink_iou": "0.07690",
+                  "skel_iou": "0.00170",
+                  "frag_ratio": "0.4000",
+                  "soft_ink_ratio": "0.21447"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.7051",
+                  "lpips": "0.32924",
+                  "ink_iou": "0.14372",
+                  "skel_iou": "0.01807",
+                  "frag_ratio": "1.5000",
+                  "soft_ink_ratio": "0.56871"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5583",
+                  "lpips": "0.43464",
+                  "ink_iou": "0.19171",
+                  "skel_iou": "0.01695",
+                  "frag_ratio": "3.0000",
+                  "soft_ink_ratio": "0.55481"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5429",
+                  "lpips": "0.45911",
+                  "ink_iou": "0.06327",
+                  "skel_iou": "0.00377",
+                  "frag_ratio": "4.0000",
+                  "soft_ink_ratio": "0.24922"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6251",
+                  "lpips": "0.39030",
+                  "ink_iou": "0.05095",
+                  "skel_iou": "0.00489",
+                  "frag_ratio": "7.0000",
+                  "soft_ink_ratio": "0.20315"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.6049",
+                  "lpips": "0.39349",
+                  "ink_iou": "0.03963",
+                  "skel_iou": "0.00334",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.19950"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.6151",
+                  "lpips": "0.39937",
+                  "ink_iou": "0.07531",
+                  "skel_iou": "0.00785",
+                  "frag_ratio": "14.0000",
+                  "soft_ink_ratio": "0.31901"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2531",
+                  "lpips": "0.74268",
+                  "ink_iou": "0.03271",
+                  "skel_iou": "0.00439",
+                  "frag_ratio": "0.3429",
+                  "soft_ink_ratio": "0.08159"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2251",
+                  "lpips": "0.73030",
+                  "ink_iou": "0.13276",
+                  "skel_iou": "0.01558",
+                  "frag_ratio": "0.0424",
+                  "soft_ink_ratio": "0.17573"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2004",
+                  "lpips": "0.74836",
+                  "ink_iou": "0.02853",
+                  "skel_iou": "0.00546",
+                  "frag_ratio": "0.0229",
+                  "soft_ink_ratio": "0.06712"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.2153",
+                  "lpips": "0.73756",
+                  "ink_iou": "0.07012",
+                  "skel_iou": "0.01579",
+                  "frag_ratio": "0.0609",
+                  "soft_ink_ratio": "0.11549"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "visual_samples": [
+        {
+          "idx": 95,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 45446
+        },
+        {
+          "idx": 95,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 52872
+        },
+        {
+          "idx": 95,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 43437
+        },
+        {
+          "idx": 95,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 52920
+        },
+        {
+          "idx": 96,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 50529
+        },
+        {
+          "idx": 96,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 50928
+        },
+        {
+          "idx": 96,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 55770
+        },
+        {
+          "idx": 96,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 54400
+        },
+        {
+          "idx": 97,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 57004
+        },
+        {
+          "idx": 97,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 58465
+        },
+        {
+          "idx": 97,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 61353
+        },
+        {
+          "idx": 97,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 58907
+        },
+        {
+          "idx": 98,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 52302
+        },
+        {
+          "idx": 98,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 50585
+        },
+        {
+          "idx": 98,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 47650
+        },
+        {
+          "idx": 98,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 47387
+        },
+        {
+          "idx": 99,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 45667
+        },
+        {
+          "idx": 99,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 45990
+        },
+        {
+          "idx": 99,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 46182
+        },
+        {
+          "idx": 99,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 47982
+        },
+        {
+          "idx": 100,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 54393
+        },
+        {
+          "idx": 100,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 57209
+        },
+        {
+          "idx": 100,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 53619
+        },
+        {
+          "idx": 100,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 53306
+        },
+        {
+          "idx": 101,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 64349
+        },
+        {
+          "idx": 101,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 59101
+        },
+        {
+          "idx": 101,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 65325
+        },
+        {
+          "idx": 101,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 58487
+        },
+        {
+          "idx": 102,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 59916
+        },
+        {
+          "idx": 102,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 57244
+        },
+        {
+          "idx": 102,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 60177
+        },
+        {
+          "idx": 102,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 57497
+        },
+        {
+          "idx": 103,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51758
+        },
+        {
+          "idx": 103,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 52741
+        },
+        {
+          "idx": 103,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51572
+        },
+        {
+          "idx": 103,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51237
+        }
+      ]
+    },
+    "area_matched": {
+      "run": "S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50",
+      "completion": {
+        "step": 115000,
+        "requested": 115000,
+        "stopped": false,
+        "checkpoint": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+        "checkpoint_sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+        "seconds": 3206.1627091779374
+      },
+      "checkpoint_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+      "checkpoint_size": 1851282428,
+      "checkpoint_marker": {
+        "sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+        "size": 1851282428,
+        "step": 115000,
+        "step_source": "train_steps",
+        "atomic": true
+      },
+      "resolved_config_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/resolved_config.json",
+      "resolved_config_sha256": "078f6a1bd6676e8d288081b9a89588061159335453dd100a838a25760b52d5b9",
+      "resolved_config": {
+        "architecture": "latent_cnn_unet_v1",
+        "objective": "flow",
+        "channels": [
+          192,
+          384,
+          576
+        ],
+        "num_res_blocks": 4,
+        "decoder_res_blocks": null,
+        "skip_gate_scales": [],
+        "std_gate_scales": [],
+        "writer_film_rank": 0,
+        "writer_film_layers": [],
+        "writer_film_spec": null,
+        "decouple_writer_condition": false,
+        "decoder_std_residual": false,
+        "decoder_std_scale": 0.2,
+        "residual_cond_gate": false,
+        "stage_specific_cond": false,
+        "stage_cond_mode": "adapter",
+        "act_fn": "silu",
+        "requires_warm_start": false,
+        "num_writers": 8,
+        "freeze_writer_table": false,
+        "writer_mode": "shared",
+        "reference_dim": 0,
+        "reference_cache": "",
+        "reference_max_refs": 2,
+        "reference_con_weight": 0.05,
+        "reference_temperature": 0.1,
+        "reference_hard_weight": 2.0,
+        "reference_injection": "add",
+        "reference_dropout": 0.0,
+        "reference_runtime": "default",
+        "reference_extra_cache": "",
+        "brush_dim": 0,
+        "brush_dropout": 0.1,
+        "brush_noise": 0.075,
+        "brush_cache": "",
+        "brush_generic_fraction": 0.75,
+        "drop_writer": 0.1,
+        "writer_cond_lr": 5e-05,
+        "pair_fraction": 0.0,
+        "null_writer_rows": false,
+        "initialize_from": "",
+        "initialize_state": "ema",
+        "adapter_only_steps": 0,
+        "finetune_backbone_patterns": [
+          "decoder.",
+          "middle",
+          "up.",
+          "output."
+        ],
+        "backbone_lr_scale": 0.2,
+        "finetune_condition_lr_scale": null,
+        "generic_replay_fraction": 0.0,
+        "writer_table_file": "",
+        "eval_before_training": false,
+        "drop_path_max": 0.0,
+        "drop_path_start": 2000,
+        "drop_path_end": 5000,
+        "grouped_weight_decay": false,
+        "num_scripts": 3,
+        "batch": 512,
+        "reference_batch": 192,
+        "memory_format": "channels_last",
+        "condition_tables_root": "/root/Workspace/DiT/assets/new8_20261115",
+        "max_steps": 115000,
+        "stop_at_step": 0,
+        "lr_decay_steps": 115000,
+        "checkpoint_steps": [],
+        "workers": 8,
+        "seed": 90,
+        "lr": 6e-05,
+        "weight_decay": 0.02,
+        "warmup": 1500,
+        "min_lr_ratio": 0.1,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "ema_interval": 1,
+        "ema_warmup": true,
+        "ema_start_step": 0,
+        "log_every": 25,
+        "eval_every": 1000,
+        "ckpt_every": 1000,
+        "output": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50",
+        "data_csv": "assets/flux-full/hz_qwen_area_matched_train_20261206/train.csv",
+        "latent_shards_dir": "assets/flux-full/hz_qwen_area_matched_train_20261206/latents",
+        "img_root": "",
+        "std_soft_root": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/std_bbox64",
+        "std_soft_sigma_min": 0.65,
+        "std_soft_sigma_max": 0.65,
+        "std_soft_eval_sigma": 0.65,
+        "std_shape_cache": "",
+        "std_shape_aug": "off",
+        "char_remap_json": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/char_remap.json",
+        "callig_remap_json": "/root/Workspace/DiT/assets/new8_20261115/callig_remap.json",
+        "font_remap_json": "/root/Workspace/DiT/assets/new8_20261115/font_remap.json",
+        "eval_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+        "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "eval_batch": 16,
+        "eval_steps": 50,
+        "compile": true,
+        "std_shape_step_offset": 0,
+        "style_matrix_repr": 2,
+        "style_matrix_injection": 1,
+        "style_matrix_vector_dim": 32,
+        "microbatch": 256
+      },
+      "identity_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/identity.json",
+      "identity_sha256": "611047ae816f1c34cb455335c22bd449ac4c5cd5096bf6461732ed76be4e5a53",
+      "identity": {
+        "study": "top8_flux_full_posttrain_4090_sharp4_20261206",
+        "arm": "pixel",
+        "resume_checkpoint": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+        "data_csv": "assets/flux-full/hz_qwen_area_matched_train_20261206/train.csv",
+        "latents_dir": "assets/flux-full/hz_qwen_area_matched_train_20261206/latents",
+        "stop": 115000,
+        "supervision": {
+          "arm": "pixel",
+          "spec": "assets/flux-full/posttrain_1205/std_envelope_pair_spec.json",
+          "resume": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+          "data_csv": "assets/flux-full/hz_qwen_area_matched_train_20261206/train.csv",
+          "latents_dir": "assets/flux-full/hz_qwen_area_matched_train_20261206/latents",
+          "run": "assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50",
+          "stop": 115000,
+          "horizon": 5000,
+          "warmup": 200,
+          "lr": 1e-05,
+          "unfreeze": "local",
+          "std_alpha": 1.5,
+          "std_sigma": 2.5,
+          "pair_fraction": 0.0,
+          "pair_target_share": 0.4,
+          "pair_grad_ratio": 0.25,
+          "fft_gamma": 2.0,
+          "fft_weight": 0.25,
+          "t_min": 0.02,
+          "t_max": 0.3,
+          "aux_count": 8,
+          "pixel_weight": 1.0,
+          "lpips_weight": 1.0,
+          "micro": 128,
+          "ckpt_every": 1000,
+          "milestones": [
+            112500
+          ],
+          "log_every": 10
+        }
+      },
+      "evaluations": {
+        "112500": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_112500/complete.json",
+          "complete_sha256": "881728b3b590d2755810be0e078135369fbccb0eb95928f79dedbd3c05c1a6cd",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0112500.pt",
+              "checkpoint_sha256": "c9bfe53efbd916a05681e0f8c85664285544383283a2bdff5525be14e57a360a",
+              "checkpoint_size": 1851282428,
+              "step": 112500,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order"
+            },
+            "metrics": {
+              "batch_sha256": "d7b89640224c678931e955212ed00961c474d20f9db95928aa2c4f17e09a4b0e",
+              "summary_sha256": "656b262ffd4a9afa78d6e7173a1d4bfd2cc91e868d1c6bc1bce8d5327c49c5ad"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.531540013580799,
+                "mse": 0.7208148158341646,
+                "lpips": 0.43075276546180247,
+                "ink_ssim": 0.4066995693459818,
+                "ink_iou": 0.2601372488423936,
+                "skel_iou": 0.017433021548480226,
+                "frag": 1.7483141652720966,
+                "hole": 0.05621910170608438,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.8907258377707834,
+                "near_blank_rate": 0.005,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_112500/eval_stdskel_batch.csv",
+            "sha256": "d7b89640224c678931e955212ed00961c474d20f9db95928aa2c4f17e09a4b0e",
+            "bytes": 41678,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_112500/eval_stdskel_summary.csv",
+            "sha256": "656b262ffd4a9afa78d6e7173a1d4bfd2cc91e868d1c6bc1bce8d5327c49c5ad",
+            "bytes": 683
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6328777777777778,
+                "lpips": 0.3010566666666667,
+                "ink_iou": 0.27703888888888883,
+                "skel_iou": 0.03127222222222222,
+                "frag_ratio": 1.6339777777777778,
+                "soft_ink_ratio": 0.9148622222222222
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7247",
+                  "lpips": "0.25622",
+                  "ink_iou": "0.36482",
+                  "skel_iou": "0.04901",
+                  "frag_ratio": "3.3333",
+                  "soft_ink_ratio": "0.89244"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7038",
+                  "lpips": "0.21922",
+                  "ink_iou": "0.37561",
+                  "skel_iou": "0.03799",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "0.83082"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5438",
+                  "lpips": "0.37248",
+                  "ink_iou": "0.20321",
+                  "skel_iou": "0.02467",
+                  "frag_ratio": "2.3333",
+                  "soft_ink_ratio": "1.03836"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6405",
+                  "lpips": "0.38667",
+                  "ink_iou": "0.10236",
+                  "skel_iou": "0.01888",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "1.07293"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7034",
+                  "lpips": "0.23773",
+                  "ink_iou": "0.27155",
+                  "skel_iou": "0.02580",
+                  "frag_ratio": "1.5000",
+                  "soft_ink_ratio": "0.89233"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6828",
+                  "lpips": "0.24048",
+                  "ink_iou": "0.38359",
+                  "skel_iou": "0.04539",
+                  "frag_ratio": "0.6471",
+                  "soft_ink_ratio": "0.89437"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6116",
+                  "lpips": "0.25489",
+                  "ink_iou": "0.39957",
+                  "skel_iou": "0.03233",
+                  "frag_ratio": "2.7143",
+                  "soft_ink_ratio": "1.07485"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5274",
+                  "lpips": "0.37164",
+                  "ink_iou": "0.20535",
+                  "skel_iou": "0.02780",
+                  "frag_ratio": "1.4000",
+                  "soft_ink_ratio": "0.86611"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5579",
+                  "lpips": "0.37018",
+                  "ink_iou": "0.18729",
+                  "skel_iou": "0.01958",
+                  "frag_ratio": "0.7778",
+                  "soft_ink_ratio": "0.67155"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.47134166666666677,
+                "lpips": 0.4992908333333333,
+                "ink_iou": 0.15327500000000002,
+                "skel_iou": 0.012546666666666666,
+                "frag_ratio": 1.6606416666666666,
+                "soft_ink_ratio": 0.5457391666666666
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5740",
+                  "lpips": "0.39391",
+                  "ink_iou": "0.06883",
+                  "skel_iou": "0.01385",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "0.25368"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.7678",
+                  "lpips": "0.28204",
+                  "ink_iou": "0.27866",
+                  "skel_iou": "0.01587",
+                  "frag_ratio": "0.8000",
+                  "soft_ink_ratio": "1.02056"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.6694",
+                  "lpips": "0.33508",
+                  "ink_iou": "0.22440",
+                  "skel_iou": "0.02179",
+                  "frag_ratio": "0.6667",
+                  "soft_ink_ratio": "1.25946"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5473",
+                  "lpips": "0.42735",
+                  "ink_iou": "0.21384",
+                  "skel_iou": "0.01874",
+                  "frag_ratio": "2.0000",
+                  "soft_ink_ratio": "0.67503"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5007",
+                  "lpips": "0.45599",
+                  "ink_iou": "0.11377",
+                  "skel_iou": "0.00422",
+                  "frag_ratio": "1.6667",
+                  "soft_ink_ratio": "0.56557"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6017",
+                  "lpips": "0.37080",
+                  "ink_iou": "0.10492",
+                  "skel_iou": "0.00301",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.39953"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.5607",
+                  "lpips": "0.37522",
+                  "ink_iou": "0.13399",
+                  "skel_iou": "0.00843",
+                  "frag_ratio": "3.5000",
+                  "soft_ink_ratio": "0.57012"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.5706",
+                  "lpips": "0.38736",
+                  "ink_iou": "0.22245",
+                  "skel_iou": "0.01811",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.94623"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2464",
+                  "lpips": "0.74514",
+                  "ink_iou": "0.06375",
+                  "skel_iou": "0.00565",
+                  "frag_ratio": "0.1714",
+                  "soft_ink_ratio": "0.14208"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2195",
+                  "lpips": "0.72948",
+                  "ink_iou": "0.25774",
+                  "skel_iou": "0.02467",
+                  "frag_ratio": "0.0593",
+                  "soft_ink_ratio": "0.35894"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2023",
+                  "lpips": "0.75432",
+                  "ink_iou": "0.02626",
+                  "skel_iou": "0.00424",
+                  "frag_ratio": "0.0114",
+                  "soft_ink_ratio": "0.07806"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.1957",
+                  "lpips": "0.73480",
+                  "ink_iou": "0.13069",
+                  "skel_iou": "0.01198",
+                  "frag_ratio": "0.0522",
+                  "soft_ink_ratio": "0.27961"
+                }
+              ]
+            }
+          }
+        },
+        "115000": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/complete.json",
+          "complete_sha256": "bed972fca1ede3808521a382a06abd77688dac987a36e31b50dc869b76525eb3",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+              "checkpoint_sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+              "checkpoint_size": 1851282428,
+              "step": 115000,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order"
+            },
+            "metrics": {
+              "batch_sha256": "681480dbb5be68c7a62c0336a025f3837f77bb1a3fd1421725af7488a82eb0be",
+              "summary_sha256": "9f6d0e216b74fbb631a0fdcfbcc41d41616ebff5d34801fce42b68a26a2f6909"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.5315242343479782,
+                "mse": 0.7208764339983463,
+                "lpips": 0.4308546267449856,
+                "ink_ssim": 0.4061878264934306,
+                "ink_iou": 0.25940004173025394,
+                "skel_iou": 0.017043568661136533,
+                "frag": 1.652228491437851,
+                "hole": 0.05652735318664989,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.8912567491296403,
+                "near_blank_rate": 0.005,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_stdskel_batch.csv",
+            "sha256": "681480dbb5be68c7a62c0336a025f3837f77bb1a3fd1421725af7488a82eb0be",
+            "bytes": 41676,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_stdskel_summary.csv",
+            "sha256": "9f6d0e216b74fbb631a0fdcfbcc41d41616ebff5d34801fce42b68a26a2f6909",
+            "bytes": 683
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6333,
+                "lpips": 0.30173444444444447,
+                "ink_iou": 0.27593222222222225,
+                "skel_iou": 0.030121111111111112,
+                "frag_ratio": 1.5240333333333334,
+                "soft_ink_ratio": 0.9111800000000001
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7250",
+                  "lpips": "0.25685",
+                  "ink_iou": "0.36595",
+                  "skel_iou": "0.04742",
+                  "frag_ratio": "4.0000",
+                  "soft_ink_ratio": "0.89262"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7001",
+                  "lpips": "0.22088",
+                  "ink_iou": "0.37160",
+                  "skel_iou": "0.04176",
+                  "frag_ratio": "0.9333",
+                  "soft_ink_ratio": "0.84648"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5559",
+                  "lpips": "0.37395",
+                  "ink_iou": "0.20447",
+                  "skel_iou": "0.02245",
+                  "frag_ratio": "1.3333",
+                  "soft_ink_ratio": "0.98461"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6406",
+                  "lpips": "0.38843",
+                  "ink_iou": "0.09211",
+                  "skel_iou": "0.00993",
+                  "frag_ratio": "0.9231",
+                  "soft_ink_ratio": "1.03296"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7047",
+                  "lpips": "0.23348",
+                  "ink_iou": "0.27400",
+                  "skel_iou": "0.02644",
+                  "frag_ratio": "1.5000",
+                  "soft_ink_ratio": "0.89173"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6829",
+                  "lpips": "0.23908",
+                  "ink_iou": "0.38282",
+                  "skel_iou": "0.04350",
+                  "frag_ratio": "0.7059",
+                  "soft_ink_ratio": "0.88986"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6095",
+                  "lpips": "0.25733",
+                  "ink_iou": "0.39640",
+                  "skel_iou": "0.03263",
+                  "frag_ratio": "2.1429",
+                  "soft_ink_ratio": "1.08349"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5228",
+                  "lpips": "0.37736",
+                  "ink_iou": "0.20840",
+                  "skel_iou": "0.02408",
+                  "frag_ratio": "1.4000",
+                  "soft_ink_ratio": "0.91192"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5582",
+                  "lpips": "0.36825",
+                  "ink_iou": "0.18764",
+                  "skel_iou": "0.02288",
+                  "frag_ratio": "0.7778",
+                  "soft_ink_ratio": "0.66695"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.47400833333333336,
+                "lpips": 0.49921583333333336,
+                "ink_iou": 0.1397691666666667,
+                "skel_iou": 0.010536666666666666,
+                "frag_ratio": 1.6720750000000002,
+                "soft_ink_ratio": 0.4955491666666667
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5410",
+                  "lpips": "0.41671",
+                  "ink_iou": "0.06429",
+                  "skel_iou": "0.00776",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "0.32747"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.7977",
+                  "lpips": "0.27523",
+                  "ink_iou": "0.16367",
+                  "skel_iou": "0.00670",
+                  "frag_ratio": "1.4000",
+                  "soft_ink_ratio": "0.59724"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.6719",
+                  "lpips": "0.32915",
+                  "ink_iou": "0.21731",
+                  "skel_iou": "0.01810",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "1.22096"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5483",
+                  "lpips": "0.42607",
+                  "ink_iou": "0.21295",
+                  "skel_iou": "0.01814",
+                  "frag_ratio": "2.5000",
+                  "soft_ink_ratio": "0.67091"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5026",
+                  "lpips": "0.45072",
+                  "ink_iou": "0.11761",
+                  "skel_iou": "0.00412",
+                  "frag_ratio": "1.3333",
+                  "soft_ink_ratio": "0.56419"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6117",
+                  "lpips": "0.36686",
+                  "ink_iou": "0.10657",
+                  "skel_iou": "0.00464",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.37916"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.5647",
+                  "lpips": "0.37565",
+                  "ink_iou": "0.13342",
+                  "skel_iou": "0.01191",
+                  "frag_ratio": "2.5000",
+                  "soft_ink_ratio": "0.53993"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.5737",
+                  "lpips": "0.39129",
+                  "ink_iou": "0.21104",
+                  "skel_iou": "0.01672",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.86975"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2457",
+                  "lpips": "0.74458",
+                  "ink_iou": "0.05876",
+                  "skel_iou": "0.00473",
+                  "frag_ratio": "0.2286",
+                  "soft_ink_ratio": "0.14422"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2225",
+                  "lpips": "0.72913",
+                  "ink_iou": "0.25118",
+                  "skel_iou": "0.01926",
+                  "frag_ratio": "0.0424",
+                  "soft_ink_ratio": "0.33405"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2021",
+                  "lpips": "0.75447",
+                  "ink_iou": "0.02433",
+                  "skel_iou": "0.00423",
+                  "frag_ratio": "0.0171",
+                  "soft_ink_ratio": "0.07606"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.2062",
+                  "lpips": "0.73073",
+                  "ink_iou": "0.11610",
+                  "skel_iou": "0.01013",
+                  "frag_ratio": "0.0435",
+                  "soft_ink_ratio": "0.22265"
+                }
+              ]
+            }
+          }
+        },
+        "115000_vae9k": {
+          "complete_path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/complete.json",
+          "complete_sha256": "1670210668b6afb575bda5887ab406e33d4a4179386447bea5132c2e45644080",
+          "complete": {
+            "identity": {
+              "version": 1,
+              "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/checkpoints/0115000.pt",
+              "checkpoint_sha256": "20a35348db80e339b8b573676eb21e7c6ae2e7544a3d275ffd3c6d6b031b2237",
+              "checkpoint_size": 1851282428,
+              "step": 115000,
+              "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+              "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+              "n": 200,
+              "device": "3090_gpu",
+              "ema": true,
+              "sampler": "heun",
+              "steps": 50,
+              "cfg": 1.0,
+              "eval_batch": 16,
+              "noise": "unchanged official fixed_eval_noise from source row order",
+              "vae_path": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000"
+            },
+            "metrics": {
+              "batch_sha256": "d759fd6e54cc742d06ebe153d74703ccb604562c815e37ecb6e006c0cda5aab0",
+              "summary_sha256": "b1265e0013d377e9512914d56d47b67dbc5bfbd2a84f1d5df2df3b6d92090ab4"
+            },
+            "result": {
+              "eval200fix": {
+                "ssim": 0.532459848353746,
+                "mse": 0.7207371903210879,
+                "lpips": 0.43493399970233443,
+                "ink_ssim": 0.406446240908416,
+                "ink_iou": 0.2594951231687913,
+                "skel_iou": 0.016406799469081034,
+                "frag": 1.4697594925282627,
+                "hole": 0.055973330998616344,
+                "hole_gt": 0.05889988477448943,
+                "soft_ink_ratio": 0.8925793058869564,
+                "near_blank_rate": 0.005,
+                "gt_soft_mass": 0.2286422668583691,
+                "n": 200,
+                "nn_ssim": null,
+                "nn_mean": null,
+                "tgt_spec": null,
+                "cal_enrich": null
+              }
+            }
+          },
+          "batch_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_stdskel_batch.csv",
+            "sha256": "d759fd6e54cc742d06ebe153d74703ccb604562c815e37ecb6e006c0cda5aab0",
+            "bytes": 42875,
+            "rows": 200
+          },
+          "summary_csv": {
+            "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_stdskel_summary.csv",
+            "sha256": "b1265e0013d377e9512914d56d47b67dbc5bfbd2a84f1d5df2df3b6d92090ab4",
+            "bytes": 695
+          },
+          "slots": {
+            "huizong_kai9": {
+              "n": 9,
+              "means": {
+                "ssim": 0.6334222222222221,
+                "lpips": 0.3065377777777778,
+                "ink_iou": 0.2763166666666667,
+                "skel_iou": 0.02949888888888889,
+                "frag_ratio": 1.2455444444444441,
+                "soft_ink_ratio": 0.9112888888888888
+              },
+              "rows": [
+                {
+                  "idx": "95",
+                  "img_id": "313932",
+                  "char": "持",
+                  "ssim": "0.7249",
+                  "lpips": "0.26707",
+                  "ink_iou": "0.36647",
+                  "skel_iou": "0.04688",
+                  "frag_ratio": "2.0000",
+                  "soft_ink_ratio": "0.90205"
+                },
+                {
+                  "idx": "96",
+                  "img_id": "313990",
+                  "char": "樂",
+                  "ssim": "0.7000",
+                  "lpips": "0.22669",
+                  "ink_iou": "0.37125",
+                  "skel_iou": "0.03969",
+                  "frag_ratio": "0.8667",
+                  "soft_ink_ratio": "0.84205"
+                },
+                {
+                  "idx": "97",
+                  "img_id": "314141",
+                  "char": "穡",
+                  "ssim": "0.5559",
+                  "lpips": "0.37614",
+                  "ink_iou": "0.20584",
+                  "skel_iou": "0.02150",
+                  "frag_ratio": "1.3333",
+                  "soft_ink_ratio": "0.98226"
+                },
+                {
+                  "idx": "98",
+                  "img_id": "314172",
+                  "char": "紈",
+                  "ssim": "0.6406",
+                  "lpips": "0.39284",
+                  "ink_iou": "0.09204",
+                  "skel_iou": "0.01141",
+                  "frag_ratio": "0.9231",
+                  "soft_ink_ratio": "1.03232"
+                },
+                {
+                  "idx": "99",
+                  "img_id": "314261",
+                  "char": "荷",
+                  "ssim": "0.7045",
+                  "lpips": "0.24698",
+                  "ink_iou": "0.27502",
+                  "skel_iou": "0.02718",
+                  "frag_ratio": "1.8333",
+                  "soft_ink_ratio": "0.90623"
+                },
+                {
+                  "idx": "100",
+                  "img_id": "314275",
+                  "char": "藏",
+                  "ssim": "0.6832",
+                  "lpips": "0.24234",
+                  "ink_iou": "0.38433",
+                  "skel_iou": "0.04308",
+                  "frag_ratio": "0.6471",
+                  "soft_ink_ratio": "0.88727"
+                },
+                {
+                  "idx": "101",
+                  "img_id": "314317",
+                  "char": "調",
+                  "ssim": "0.6106",
+                  "lpips": "0.25775",
+                  "ink_iou": "0.39620",
+                  "skel_iou": "0.03132",
+                  "frag_ratio": "1.4286",
+                  "soft_ink_ratio": "1.07628"
+                },
+                {
+                  "idx": "102",
+                  "img_id": "314364",
+                  "char": "輶",
+                  "ssim": "0.5226",
+                  "lpips": "0.37692",
+                  "ink_iou": "0.20819",
+                  "skel_iou": "0.02550",
+                  "frag_ratio": "1.4000",
+                  "soft_ink_ratio": "0.90833"
+                },
+                {
+                  "idx": "103",
+                  "img_id": "314479",
+                  "char": "駭",
+                  "ssim": "0.5585",
+                  "lpips": "0.37211",
+                  "ink_iou": "0.18751",
+                  "skel_iou": "0.01893",
+                  "frag_ratio": "0.7778",
+                  "soft_ink_ratio": "0.66481"
+                }
+              ]
+            },
+            "huizong_cursive12": {
+              "n": 12,
+              "means": {
+                "ssim": 0.47433333333333333,
+                "lpips": 0.50439,
+                "ink_iou": 0.13995,
+                "skel_iou": 0.010315833333333335,
+                "frag_ratio": 1.5703916666666666,
+                "soft_ink_ratio": 0.4949575
+              },
+              "rows": [
+                {
+                  "idx": "104",
+                  "img_id": "314597",
+                  "char": "刑",
+                  "ssim": "0.5410",
+                  "lpips": "0.42570",
+                  "ink_iou": "0.06397",
+                  "skel_iou": "0.00851",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "0.32601"
+                },
+                {
+                  "idx": "105",
+                  "img_id": "314626",
+                  "char": "叔",
+                  "ssim": "0.7983",
+                  "lpips": "0.28511",
+                  "ink_iou": "0.16426",
+                  "skel_iou": "0.00421",
+                  "frag_ratio": "1.2000",
+                  "soft_ink_ratio": "0.59702"
+                },
+                {
+                  "idx": "106",
+                  "img_id": "314650",
+                  "char": "囊",
+                  "ssim": "0.6718",
+                  "lpips": "0.34082",
+                  "ink_iou": "0.21738",
+                  "skel_iou": "0.01762",
+                  "frag_ratio": "1.0000",
+                  "soft_ink_ratio": "1.21847"
+                },
+                {
+                  "idx": "107",
+                  "img_id": "314748",
+                  "char": "律",
+                  "ssim": "0.5506",
+                  "lpips": "0.42897",
+                  "ink_iou": "0.21360",
+                  "skel_iou": "0.01794",
+                  "frag_ratio": "2.0000",
+                  "soft_ink_ratio": "0.67091"
+                },
+                {
+                  "idx": "108",
+                  "img_id": "314766",
+                  "char": "惡",
+                  "ssim": "0.5027",
+                  "lpips": "0.45693",
+                  "ink_iou": "0.11797",
+                  "skel_iou": "0.00411",
+                  "frag_ratio": "1.3333",
+                  "soft_ink_ratio": "0.56352"
+                },
+                {
+                  "idx": "109",
+                  "img_id": "314770",
+                  "char": "愚",
+                  "ssim": "0.6118",
+                  "lpips": "0.37416",
+                  "ink_iou": "0.10631",
+                  "skel_iou": "0.00466",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.38111"
+                },
+                {
+                  "idx": "110",
+                  "img_id": "314964",
+                  "char": "羣",
+                  "ssim": "0.5651",
+                  "lpips": "0.37988",
+                  "ink_iou": "0.13349",
+                  "skel_iou": "0.01042",
+                  "frag_ratio": "2.0000",
+                  "soft_ink_ratio": "0.53916"
+                },
+                {
+                  "idx": "111",
+                  "img_id": "315009",
+                  "char": "辭",
+                  "ssim": "0.5739",
+                  "lpips": "0.39750",
+                  "ink_iou": "0.21128",
+                  "skel_iou": "0.01843",
+                  "frag_ratio": "5.0000",
+                  "soft_ink_ratio": "0.87236"
+                },
+                {
+                  "idx": "178",
+                  "img_id": "393498",
+                  "char": "笋",
+                  "ssim": "0.2459",
+                  "lpips": "0.74430",
+                  "ink_iou": "0.05931",
+                  "skel_iou": "0.00432",
+                  "frag_ratio": "0.2000",
+                  "soft_ink_ratio": "0.14212"
+                },
+                {
+                  "idx": "179",
+                  "img_id": "393628",
+                  "char": "定",
+                  "ssim": "0.2225",
+                  "lpips": "0.73005",
+                  "ink_iou": "0.25158",
+                  "skel_iou": "0.01960",
+                  "frag_ratio": "0.0508",
+                  "soft_ink_ratio": "0.33281"
+                },
+                {
+                  "idx": "180",
+                  "img_id": "393746",
+                  "char": "听",
+                  "ssim": "0.2022",
+                  "lpips": "0.75638",
+                  "ink_iou": "0.02442",
+                  "skel_iou": "0.00425",
+                  "frag_ratio": "0.0171",
+                  "soft_ink_ratio": "0.07470"
+                },
+                {
+                  "idx": "181",
+                  "img_id": "393918",
+                  "char": "组",
+                  "ssim": "0.2062",
+                  "lpips": "0.73288",
+                  "ink_iou": "0.11583",
+                  "skel_iou": "0.00972",
+                  "frag_ratio": "0.0435",
+                  "soft_ink_ratio": "0.22130"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "visual_samples": [
+        {
+          "idx": 95,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 45446
+        },
+        {
+          "idx": 95,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 52872
+        },
+        {
+          "idx": 95,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 43437
+        },
+        {
+          "idx": 95,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+          "bytes": 52920
+        },
+        {
+          "idx": 96,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 50529
+        },
+        {
+          "idx": 96,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 50928
+        },
+        {
+          "idx": 96,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 55770
+        },
+        {
+          "idx": 96,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+          "bytes": 54400
+        },
+        {
+          "idx": 97,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 57004
+        },
+        {
+          "idx": 97,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 58465
+        },
+        {
+          "idx": 97,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 61353
+        },
+        {
+          "idx": 97,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+          "bytes": 58907
+        },
+        {
+          "idx": 98,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 52302
+        },
+        {
+          "idx": 98,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 50585
+        },
+        {
+          "idx": 98,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 47650
+        },
+        {
+          "idx": 98,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+          "bytes": 47387
+        },
+        {
+          "idx": 99,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 45667
+        },
+        {
+          "idx": 99,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 45990
+        },
+        {
+          "idx": 99,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 46182
+        },
+        {
+          "idx": 99,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+          "bytes": 47982
+        },
+        {
+          "idx": 100,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 54393
+        },
+        {
+          "idx": 100,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 57209
+        },
+        {
+          "idx": 100,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 53619
+        },
+        {
+          "idx": 100,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+          "bytes": 53306
+        },
+        {
+          "idx": 101,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 64349
+        },
+        {
+          "idx": 101,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 59101
+        },
+        {
+          "idx": 101,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 65325
+        },
+        {
+          "idx": 101,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+          "bytes": 58487
+        },
+        {
+          "idx": 102,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 59916
+        },
+        {
+          "idx": 102,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 57244
+        },
+        {
+          "idx": 102,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 60177
+        },
+        {
+          "idx": 102,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+          "bytes": 57497
+        },
+        {
+          "idx": 103,
+          "variant": "topology",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51758
+        },
+        {
+          "idx": 103,
+          "variant": "topology_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 52741
+        },
+        {
+          "idx": 103,
+          "variant": "area",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51572
+        },
+        {
+          "idx": 103,
+          "variant": "area_vae9k",
+          "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+          "bytes": 51237
+        }
+      ]
+    }
+  },
+  "area_queue": {
+    "path": "/root/Workspace/DiT/assets/flux-full/posttrain_1206/hz_qwen_area_matched_queue.log",
+    "sha256": "15effc88f35e542cbfe54d2596b51ca216e5c41deff8b0ac1392a470748c7e81",
+    "tail": [
+      "[2026-12-06T20:45:18+08:00] train hz_qwen_area_matched_mix50",
+      "[2026-12-06T21:40:11+08:00] eval hz_qwen_area_matched_mix50 112500",
+      "[2026-12-06T21:41:35+08:00] eval hz_qwen_area_matched_mix50 115000",
+      "[2026-12-06T21:42:59+08:00] cross-vae hz_qwen_area_matched_mix50 115000",
+      "[2026-12-06T21:44:23+08:00] HZ_QWEN_AREA_MATCHED_QUEUE_COMPLETE"
+    ]
+  },
+  "topology_train_data": {
+    "path": "/root/Workspace/DiT/assets/flux-full/hz_qwen_topology_train_20261206/train.csv",
+    "exists": true,
+    "size": 88450076
+  },
+  "area_train_data": {
+    "path": "/root/Workspace/DiT/assets/flux-full/hz_qwen_area_matched_train_20261206/train.csv",
+    "exists": true,
+    "size": 88422204
+  },
+  "area_target_summary": {
+    "path": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_area_matched_full_20261206/metrics.csv",
+    "exists": false,
+    "size": null
+  },
+  "area_example_manifest": {
+    "path": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_area_matched_full_20261206/summary.json",
+    "exists": true,
+    "size": 795,
+    "data": {
+      "n": 1980,
+      "method": "per-image grayscale morphology; choose radius 0..12 minimizing binary ink-area difference to original GT",
+      "radii": {
+        "0": 141,
+        "1": 316,
+        "2": 728,
+        "3": 529,
+        "4": 173,
+        "5": 56,
+        "6": 16,
+        "7": 14,
+        "8": 1,
+        "9": 2,
+        "10": 0,
+        "11": 1,
+        "12": 3
+      },
+      "mean_absolute_ink_area_error": 0.00749047789910827,
+      "median_absolute_ink_area_error": 0.00705718994140625,
+      "p90_absolute_ink_area_error": 0.01416015625,
+      "max_absolute_ink_area_error": 0.024078369140625,
+      "mean_aligned_to_gt_ink_ratio": 0.9978238668502891,
+      "source_qwen_dir": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256",
+      "output_dir": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_area_matched_full_20261206/train256"
+    }
+  },
+  "other": {
+    "assets/flux-full/posttrain_1205/decoder_polish_10k/identity.json": {
+      "path": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/identity.json",
+      "exists": true,
+      "size": 653,
+      "sha256": "3ee9c9cd0326b3d141717da984903d3bd5ef625d6b48de599bcba9c439f0bb93",
+      "data": {
+        "arm": "decoder_polish_last2",
+        "parent_checkpoint": "assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0100000.pt",
+        "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "frozen_sha256": "24f090e8252455b5a74c568abbf87b45ae0cfcf5961bf014e7d4baa99346ee54",
+        "trainable_prefixes": [
+          "decoder.up_blocks.2.",
+          "decoder.up_blocks.3.",
+          "decoder.conv_norm_out.",
+          "decoder.conv_out."
+        ],
+        "trainable_params": 5926659,
+        "steps": 10000,
+        "batch": 8,
+        "accum": 4,
+        "lr": 1e-05,
+        "w_crisp": 0.05,
+        "w_ink": 0.5,
+        "seed": 90
+      }
+    },
+    "assets/flux-full/posttrain_1205/decoder_polish_10k/metrics.jsonl": {
+      "path": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/metrics.jsonl",
+      "exists": true,
+      "size": 84115,
+      "sha256": "53c4a22098e7a7a47b0e98e61d50c30f0ad7e20c010a5ebc4c201da4ac2904ad",
+      "first_last": [
+        "{\"step\": 1, \"seconds\": 1.95, \"grad_norm\": 2.4161763191223145, \"l1\": 0.017319549340754747, \"lpips\": 0.018497547134757042, \"l_crisp\": 0.028402183204889297, \"l_ink\": 0.0007098368369042873, \"soft_ink_ratio\": 0.9965440630912781}",
+        "{\"step\": 9150, \"seconds\": 11043.48, \"grad_norm\": 1.540392518043518, \"l1\": 0.013277406338602304, \"lpips\": 0.0137444285210222, \"l_crisp\": 0.030969939194619656, \"l_ink\": 0.00019062962383031845, \"soft_ink_ratio\": 0.9996244460344315}"
+      ]
+    },
+    "assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000": {
+      "path": "/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000",
+      "exists": true,
+      "entries": [
+        "diffusion_pytorch_model.safetensors",
+        "config.json"
+      ],
+      "files": [
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "size": 334643268
+        },
+        {
+          "name": "config.json",
+          "size": 838
+        }
+      ]
+    },
+    "assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_mass_ortho_mid": {
+      "path": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_mass_ortho_mid",
+      "exists": true,
+      "entries": []
+    }
+  }
+}

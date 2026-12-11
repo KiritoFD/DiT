@@ -6,7 +6,7 @@
 
 ## 实验结果与边界
 
-原生指标统一为 `eval200fix` 187张、EMA、Heun50、CFG1、SDEγ0；LPIPS为训练内VGG口径。完整原生CSV见 [数据快照](posttraining_20261015/metrics/)，实际run路径、horizon、batch和配置SHA256见 [运行来源](posttraining_20261015/run_provenance.json)。
+原生指标统一为 `eval200fix` 187张、EMA、Heun50、CFG1、SDEγ0；LPIPS为训练内VGG口径。完整原生CSV见 数据快照（原始文件当前不在checkout：`posttraining_20261015/metrics/`），实际run路径、horizon、batch和配置SHA256见 运行来源（原始文件当前不在checkout：`posttraining_20261015/run_provenance.json`）。
 
 | run与步点 | SSIM↑ | LPIPS↓ | Ink IoU↑ | 状态 |
 |---|---:|---:|---:|---|
@@ -25,9 +25,9 @@
 
 C 的10k原生内容指标略优于共同起点，值得保留作为对照；独立书家评分尚未补齐，不能据此宣布风格更好。停止后训练是资源分配决定，不是所有方案已被证伪。v88 训练至 170,000 步正常收官（收敛平台期，指标与 checkpoint 完整落盘），详见 [Infra Profile 实测报告](../infra-1015-measurements.md) §9。
 
-独立像素评测需分后端：A100 的GPU同进程基线52.41%，5k为59.36%，20k为53.48%；B25/B50的CPU同进程基线52.94%，B25 5k为57.75%、10k为54.55%，B50分别为57.22%、56.15%。CPU/GPU基线相差一张，不能混用作精确增益比较。原始结果见[GPU记录](posttraining_20261015/metrics/independent_A100_GPU.json)、[CPU记录](posttraining_20261015/metrics/independent_B25_B50_CPU.json)。
+独立像素评测需分后端：A100 的GPU同进程基线52.41%，5k为59.36%，20k为53.48%；B25/B50的CPU同进程基线52.94%，B25 5k为57.75%、10k为54.55%，B50分别为57.22%、56.15%。CPU/GPU基线相差一张，不能混用作精确增益比较。原始结果见GPU记录（原始文件当前不在checkout：`posttraining_20261015/metrics/independent_A100_GPU.json`）、CPU记录（原始文件当前不在checkout：`posttraining_20261015/metrics/independent_B25_B50_CPU.json`）。
 
-B25 5k→10k有15张对→错、9张错→对，配对精确检验p≈0.31；退步样本只有9/15墨量增加。逐字记录见[配对JSON](posttraining_20261015/metrics/B25_paired_CPU.json)，全部退步图：[第1页](posttraining_20261015/posters/regressions_01.png)、[第2页](posttraining_20261015/posters/regressions_02.png)、[第3页](posttraining_20261015/posters/regressions_03.png)。列依次为GT/STD/base/5k/10k；M和head分别为独立像素原型margin及像素分类器目标logit，不是训练Critic。海报为退步子集，不能代表总体。
+B25 5k→10k有15张对→错、9张错→对，配对精确检验p≈0.31；退步样本只有9/15墨量增加。逐字记录见配对JSON（原始文件当前不在checkout：`posttraining_20261015/metrics/B25_paired_CPU.json`），全部退步图：第1页（原始文件当前不在checkout：`posttraining_20261015/posters/regressions_01.png`）、第2页（原始文件当前不在checkout：`posttraining_20261015/posters/regressions_02.png`）、第3页（原始文件当前不在checkout：`posttraining_20261015/posters/regressions_03.png`）。列依次为GT/STD/base/5k/10k；M和head分别为独立像素原型margin及像素分类器目标logit，不是训练Critic。海报为退步子集，不能代表总体。
 
 训练latent margin排除STD，独立像素margin包含同书体STD，二者不是同一种分数。三seed、训练Critic与独立评分脱钩分析及梯度回放尚未执行，不能补造原因判断。
 
@@ -47,6 +47,6 @@ B25 5k→10k有15张对→错、9张错→对，配对精确检验p≈0.31；退
 
 ## 归档与复现
 
-[v86代码归档](../../archive/experiments/v86_20261015/README.md)保留36个文件的原位置和逐字节SHA256。checkpoint、原始图、日志仍在原处。低强度巩固两臂已取消，未启动；后训练专用准备/队列脚本退出活动目录，通用损失与诊断保留。
+[v86代码归档](../../archive/experiments/v86_20261015/README.md)保留36个文件的原位置和逐字节SHA256。checkpoint、原始图、日志仍在原处。低强度巩固两臂已取消，未启动；后训练专用准备/队列脚本退出活动目录，通用损失与诊断保留。本文不记录或验证另一条旧v84B glyph time-gate计划的运行结果；当时配置名称与预算不能视作已启动实验。
 
-活动入口和修改方式见 [代码维护说明](../development/recent-training-maintenance.md)。本次重构只落本地，未向正在运行的4090部署新代码。当前训练沿用启动时的源码版本；后续评测/续训应连同checkpoint来源清单核对。
+该维护说明是2026-10-16阶段性快照，现有流程和入口已迁移；操作当前服务请用[部署手册](../deployment/README.md)，实验身份与状态请用[统一实验账本](../method/experiments.md)。该轮重构只落本地，未向当时运行的4090部署新代码。

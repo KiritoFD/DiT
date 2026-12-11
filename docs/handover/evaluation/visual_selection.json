@@ -1,0 +1,153 @@
+{
+  "train_sampler": [
+    {
+      "index": 0,
+      "source_img_id": "1078195",
+      "slot": "宋徽宗/楷",
+      "character": "東",
+      "eval_noise_seed": "700000000000"
+    },
+    {
+      "index": 2,
+      "source_img_id": "313814",
+      "slot": "宋徽宗/楷",
+      "character": "可",
+      "eval_noise_seed": "700000001009"
+    },
+    {
+      "index": 4,
+      "source_img_id": "1097579",
+      "slot": "王羲之/行",
+      "character": "尋",
+      "eval_noise_seed": "700000002018"
+    },
+    {
+      "index": 6,
+      "source_img_id": "1087870",
+      "slot": "宋徽宗/楷",
+      "character": "伐",
+      "eval_noise_seed": "700000003027"
+    },
+    {
+      "index": 8,
+      "source_img_id": "1034697",
+      "slot": "王羲之/楷",
+      "character": "長",
+      "eval_noise_seed": "700000004036"
+    },
+    {
+      "index": 10,
+      "source_img_id": "1104048",
+      "slot": "欧阳询/楷",
+      "character": "大",
+      "eval_noise_seed": "700000005045"
+    },
+    {
+      "index": 12,
+      "source_img_id": "1114975",
+      "slot": "苏轼/行",
+      "character": "此",
+      "eval_noise_seed": "700000006054"
+    },
+    {
+      "index": 16,
+      "source_img_id": "1021652",
+      "slot": "黄庭坚/行",
+      "character": "湖",
+      "eval_noise_seed": "700000008072"
+    },
+    {
+      "index": 18,
+      "source_img_id": "1050175",
+      "slot": "颜真卿/楷",
+      "character": "曰",
+      "eval_noise_seed": "700000009081"
+    },
+    {
+      "index": 24,
+      "source_img_id": "1057269",
+      "slot": "米芾/行",
+      "character": "二",
+      "eval_noise_seed": "700000012108"
+    },
+    {
+      "index": 50,
+      "source_img_id": "1002944",
+      "slot": "怀素/草",
+      "character": "夕",
+      "eval_noise_seed": "700000025225"
+    }
+  ],
+  "heldout_supported": [
+    {
+      "index": 0,
+      "source_img_id": "313932",
+      "slot": "宋徽宗/楷",
+      "character": "持",
+      "eval_noise_seed": "700000000000"
+    },
+    {
+      "index": 2,
+      "source_img_id": "313990",
+      "slot": "宋徽宗/楷",
+      "character": "樂",
+      "eval_noise_seed": "700000001009"
+    },
+    {
+      "index": 4,
+      "source_img_id": "314141",
+      "slot": "宋徽宗/楷",
+      "character": "穡",
+      "eval_noise_seed": "700000002018"
+    },
+    {
+      "index": 18,
+      "source_img_id": "156055",
+      "slot": "怀素/草",
+      "character": "來",
+      "eval_noise_seed": "700000009081"
+    },
+    {
+      "index": 68,
+      "source_img_id": "204638",
+      "slot": "欧阳询/楷",
+      "character": "乘",
+      "eval_noise_seed": "700000034306"
+    },
+    {
+      "index": 100,
+      "source_img_id": "233790",
+      "slot": "王羲之/楷",
+      "character": "朗",
+      "eval_noise_seed": "700000050450"
+    },
+    {
+      "index": 118,
+      "source_img_id": "278342",
+      "slot": "米芾/行",
+      "character": "且",
+      "eval_noise_seed": "700000059531"
+    },
+    {
+      "index": 188,
+      "source_img_id": "285160",
+      "slot": "苏轼/行",
+      "character": "侯",
+      "eval_noise_seed": "700000094846"
+    },
+    {
+      "index": 238,
+      "source_img_id": "360987",
+      "slot": "颜真卿/楷",
+      "character": "仕",
+      "eval_noise_seed": "700000120071"
+    },
+    {
+      "index": 284,
+      "source_img_id": "367756",
+      "slot": "黄庭坚/行",
+      "character": "健",
+      "eval_noise_seed": "700000143278"
+    }
+  ]
+}

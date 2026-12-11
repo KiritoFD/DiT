@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-11-21T05:42:41.381039+00:00",
+  "source": "/root/Workspace/xy/DiT",
+  "variants": 15,
+  "images": 3000,
+  "gt_raw": 200,
+  "gt_binary": 200,
+  "files": [
+    {
+      "remote": "/root/Workspace/xy/DiT/assets/local_eval_export_20261121/eval_images_reports.tar.gz",
+      "local": "eval_images_reports.tar.gz",
+      "size": 142908726,
+      "kind": "archive"
+    },
+    {
+      "variant": "flux_w6_0750",
+      "remote": "/root/Workspace/xy/DiT/assets/flux_writer20k_20261117/runs/writer6/checkpoint_0750.pt",
+      "size": 1851307497,
+      "local": "checkpoints/flux_w6_0750.pt",
+      "kind": "native",
+      "dependency": null
+    },
+    {
+      "variant": "flux_w6_1000",
+      "remote": "/root/Workspace/xy/DiT/assets/flux_writer20k_20261117/runs/writer6/checkpoint_1000.pt",
+      "size": 1851307497,
+      "local": "checkpoints/flux_w6_1000.pt",
+      "kind": "native",
+      "dependency": null
+    }
+  ],
+  "selected_checkpoints": [
+    "flux_w6_0750",
+    "flux_w6_1000"
+  ]
+}

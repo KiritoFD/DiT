@@ -63,4 +63,4 @@ E 有轻微增粗/增墨，幅度远小于旧表暗示的灾难退化。海报�
 
 当前判断：E15 仍是值得继续验证的候选，margin 提升有独立证据；Top-1 只净增约五张，尚无配对显著性或人工风格偏好支持生产替换。默认模型继续保留 v84A。
 
-数据：[同源风格重评](../assets/style_eval_local/v85_verified_20261014/v85_compare.json)、[独立判别重评](../assets/style_eval_local/v85_verified_20261014/independent_disc.json)、[4090 审计](../assets/v85_diagnostics_20261014_audit.json)、[海报来源与逐图统计](../ANALYSIS/v85_verified_20261014/manifest.json)。
+数据：历史同源风格重评文件`../assets/style_eval_local/v85_verified_20261014/v85_compare.json`与独立判别重评`../assets/style_eval_local/v85_verified_20261014/independent_disc.json`当前不在checkout；[4090审计](../assets/v85_diagnostics_20261014_audit.json)和[海报来源与逐图统计](../ANALYSIS/v85_verified_20261014/manifest.json)仍可用。

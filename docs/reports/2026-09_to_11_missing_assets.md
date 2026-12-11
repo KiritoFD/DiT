@@ -1,5 +1,7 @@
 # 2026年9—11月书法生成全周期报告：仓库外图像与数据清单
 
+> **历史截面：2026-11-02。** 下列清单记录当时完整Git tree中缺失的原始海报和补测数据，不代表这些素材在当前共享工作树或远端仍缺失。复用本清单前请先核对其精确路径/身份；后续阶段新增资产不在本页范围内。
+
 **审计依据：** KiritoFD/DiT，main 分支截至 2026-11-02 的完整 Git tree（提交 155081ea16ff）。本清单只把仓库**确实没有的独立原图/必要配对数据**列为待取项；“有文字报告但没有真实PNG”与“已经有原始CSV、只需画图”严格区分。此处的“缺失”仅指当前 Git 跟踪文件缺失，不意味着服务器上也不存在。
 
 [返回全周期报告](./2026-09_to_11_full_cycle_review.md)
@@ -52,7 +54,7 @@
 ## D. 仓库已经有的素材：**不需要你再取**
 
 - **FIG01、FIG07、FIG12、FIG16：** 全部有可直接绘制的文字/结构化源数据；分别见 All.md、assets/ledger/points_all.csv、assets/metrics_index/lineage_summary.csv、docs/d_results.md；只需CPU作图/文案排版。
-- **FIG02和FIG06：** docs/04_experiments/imgs/historical_strict_common_poster.png、milestone_eval200_evolution_poster.png，assets/milestones_posters/01_v10b_390k.png、05_v66_150k.png、06_v68_200k.png，均已在仓库。
+- **FIG02和FIG06：** docs/04_experiments/imgs/historical_strict_common_poster.webp、milestone_eval200_evolution_poster.webp（原PNG已由逐像素无损WebP替换），assets/milestones_posters/01_v10b_390k.png、05_v66_150k.png、06_v68_200k.png，均已在仓库。
 - **FIG09：** docs/infra-1015-measurements.md 和 ANALYSIS/style_repr_injection_matrix_20261026/measurements/ 含4090/48GB计时及预算JSON，足够先绘出效率图。
 - **FIG10、FIG11：** docs/1028/posters/S_comparison.png、J_comparison.png，以及 docs/1028/raw/S*/J*、ANALYSIS/.../full_eval_20261028/ 结构化数据均在Git内。
 - **FIG13已有部分：** assets/d_20261101/review/ 含K+D1dec best/worst 20图；assets/metrics_index/fig_decoder_sweep.png 有Decoder步数曲线，无须再次索取。

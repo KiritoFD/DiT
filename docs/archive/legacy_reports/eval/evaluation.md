@@ -2,8 +2,8 @@
 
 This document covers the DiT calligraphy-generation evaluation pipeline: the two-process
 training/evaluation split, the CPU auto-evaluation daemon
-([`auto_eval_cpu.py`](../../auto_eval_cpu.py)), the in-memory evaluation core
-([`eval_auto.py`](../../eval_auto.py)), the MSE/SSIM metrics, early stopping, and the
+([`auto_eval_cpu.py`](../../../../src/eval/auto_eval_cpu.py)), the in-memory evaluation core
+([`eval_auto.py`](../../../../src/eval/eval_auto.py)), the MSE/SSIM metrics, early stopping, and the
 monitoring dashboards.
 
 The pipeline exists because evaluating diffusion checkpoints is slow and CPU-bound, while
@@ -407,15 +407,14 @@ improvement before training stops.
 
 ## Dashboard
 
-Two helper scripts in [`tools/`](../../tools/) turn the on-disk logs and eval JSONs into
+Two helper scripts in [`tools/`](../../../../tools/) turn the on-disk logs and eval JSONs into
 static HTML dashboards:
 
-- **[`tools/pull_monitor.py`](../../tools/pull_monitor.py)** — Pulls training logs
+- **[`tools/pull_monitor.py`](../../../../tools/pull_monitor.py)** — Pulls training logs
   (`log.txt`) and `eval_auto_*.json` files from the remote training box to a local mirror.
-- **[`tools/build_dashboards.py`](../../tools/build_dashboards.py)** — Generates static HTML
+- **[`tools/build_dashboards.py`](../../../../tools/dashboard/build_dashboards.py)** — Generates static HTML
   dashboards from the pulled logs.
-- **[`tools/dashboards/index.html`](../../tools/dashboards/index.html)** — Dashboard entry
-  point.
+- `tools/dashboards/index.html` — historical dashboard entry path is not present in the current checkout.
 
 The dashboards render: loss curves, learning rate, EMA decay, steps/sec throughput,
 MSE/SSIM over time, and the sample preview images (`eval_latest.png` and per-step

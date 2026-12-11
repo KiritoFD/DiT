@@ -224,7 +224,7 @@ def render_poster(poster_cfg):
 
 # 海报 1: Top 10 最高表现字 (Best)
 TOP10_CONFIG = {
-    "filename": "eval200_top10_best_poster.png",
+    "filename": "eval200_top10_best_poster.webp",
     "theme_color": "#10b981",  # 祖母绿 (高表现)
     "title": "Callig-DiT eval200 Top10 高分代表字演进海报 (Best Tier)",
     "subtitle": "基于 06_v68 旗舰模型在 eval200_fixed 上的最高 SSIM 样本 (SSIM: 0.7934 ~ 0.9108) 横向同字对比",
@@ -252,7 +252,7 @@ TOP10_CONFIG = {
 
 # 海报 2: Mid 10 中位数代表字 (Median)
 MID10_CONFIG = {
-    "filename": "eval200_mid10_median_poster.png",
+    "filename": "eval200_mid10_median_poster.webp",
     "theme_color": "#38bdf8",  # 天空蓝 (基准中位数)
     "title": "Callig-DiT eval200 Mid10 中位数代表字演进海报 (Median Tier)",
     "subtitle": "基于 06_v68 旗舰模型在 eval200_fixed 上的中位数样本 (SSIM: 0.6115 ~ 0.6228, 排名 89..98) 横向同字对比",
@@ -280,7 +280,7 @@ MID10_CONFIG = {
 
 # 海报 3: Worst 10 最难低分字 (Hardest)
 WORST10_CONFIG = {
-    "filename": "eval200_worst10_hardest_poster.png",
+    "filename": "eval200_worst10_hardest_poster.webp",
     "theme_color": "#f43f5e",  # 绯红玫瑰 (高难度攻坚)
     "title": "Callig-DiT eval200 Worst10 攻坚代表字演进海报 (Hardest Tier)",
     "subtitle": "基于 06_v68 旗舰模型在 eval200_fixed 上的最具挑战样本 (SSIM: 0.3463 ~ 0.4300, 排名 178..187) 横向同字对比",

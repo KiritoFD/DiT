@@ -1,0 +1,90 @@
+{
+  "seed": 20261206,
+  "train_draws": 200,
+  "noise_replicates_per_draw": 2,
+  "train_csv": "/root/Workspace/DiT/assets/flux-full/train.csv",
+  "train_csv_sha256": "89819ae7ae51bbd80d57e5403a8986d5fab4d3f04393a620d08e6657e0a1ccbe",
+  "weighted_train_csv": "/root/Workspace/DiT/assets/flux-full/train_weighted_50k.csv",
+  "weighted_train_csv_sha256": "8c239a6ee79fbea1dbdc11f5cdecfaa22d0144e783502c7825dcf57142f9b52d",
+  "heldout_source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+  "heldout_source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+  "train_heldout_img_id_overlap": 0,
+  "heldout_source_rows": 200,
+  "heldout_supported_rows": 154,
+  "heldout_unsupported_rows": 46,
+  "heldout_unsupported_slots": {
+    "欧阳询/草": 7,
+    "王羲之/草": 13,
+    "米芾/草": 7,
+    "宋徽宗/草": 12,
+    "黄庭坚/草": 7
+  },
+  "heldout_supported_slot_target_mass": {
+    "宋徽宗/楷": 0.1284246649256443,
+    "怀素/草": 0.09107763365203893,
+    "欧阳询/楷": 0.18288261066626588,
+    "王羲之/楷": 0.20961949366542348,
+    "米芾/行": 0.0822912395053202,
+    "苏轼/行": 0.08151425549824146,
+    "颜真卿/楷": 0.1522672824984357,
+    "黄庭坚/行": 0.07192281958863
+  },
+  "heldout_sampling": "all 154 supported heldout rows, two Gaussian noises per row, row weights match production slot distribution and uniform within slot",
+  "heldout_unsupported_sampling": "all 46 OOD/untrained-slot heldout rows, two noises, reported separately; no production claim",
+  "train_sampling": "200 draws with replacement using empirical distribution of WeightedPairEpochSampler(batch512, pair_fraction=.25, seed90) over a 200,000-index simulated epoch",
+  "noise": "Two deterministic Gaussian noise seeds per draw; identical across checkpoint candidates",
+  "panels": {
+    "train_sampler": {
+      "path": "/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/train_sampler_400.csv",
+      "sha256": "5d408cd26f682dbe7a9a30440e95962b7f0bce6acd5702c12ef7b694a8c17734",
+      "rows": 400,
+      "source_draws": 200,
+      "noise_replicates_per_draw": 2,
+      "unique_source_images": 200,
+      "slot_draw_counts": {
+        "宋徽宗/楷": 29,
+        "怀素/草": 17,
+        "欧阳询/楷": 25,
+        "王羲之/楷": 29,
+        "王羲之/行": 23,
+        "米芾/行": 15,
+        "苏轼/行": 23,
+        "颜真卿/楷": 29,
+        "黄庭坚/行": 10
+      }
+    },
+    "heldout_supported": {
+      "path": "/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/heldout_supported_308.csv",
+      "sha256": "af1979d47b8abbc735ec91a408412d0744bb58f9ce8d269ab66087e4025b9439",
+      "rows": 308,
+      "source_draws": 154,
+      "noise_replicates_per_draw": 2,
+      "unique_source_images": 154,
+      "slot_draw_counts": {
+        "宋徽宗/楷": 9,
+        "怀素/草": 25,
+        "欧阳询/楷": 16,
+        "王羲之/楷": 9,
+        "米芾/行": 35,
+        "苏轼/行": 25,
+        "颜真卿/楷": 23,
+        "黄庭坚/行": 12
+      }
+    },
+    "heldout_unsupported": {
+      "path": "/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/heldout_unsupported_92.csv",
+      "sha256": "ce240e8492c39e029ab3d986e8dfac4f30882e2394e3b2dc7d8fe834405f7b0e",
+      "rows": 92,
+      "source_draws": 46,
+      "noise_replicates_per_draw": 2,
+      "unique_source_images": 46,
+      "slot_draw_counts": {
+        "宋徽宗/草": 12,
+        "欧阳询/草": 7,
+        "王羲之/草": 13,
+        "米芾/草": 7,
+        "黄庭坚/草": 7
+      }
+    }
+  }
+}

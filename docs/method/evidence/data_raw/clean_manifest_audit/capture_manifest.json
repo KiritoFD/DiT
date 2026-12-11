@@ -1,0 +1,24 @@
+{
+  "captured_at_first": "2026-12-06T13:46:08.629254+00:00",
+  "host_alias": "3090",
+  "mode": "read_only_streaming_metadata; CSV bytes not downloaded or saved",
+  "source": "/root/Workspace/DiT/data_audit/manifests_v2/clean.csv",
+  "source_size_bytes": 82768248,
+  "source_sha256": "8846f56b4479310823584b8327bf3b9a813575f9cbc0923cdca4be67386f6231",
+  "script": "docs/method/evidence/data_raw/clean_manifest_audit/stream_clean_manifest.py",
+  "script_sha256": "90a0ba8c94de20e5bd0b1589742ecab249c4a6eeb885c44a84febf2189263624",
+  "stdout": "docs/method/evidence/data_raw/clean_manifest_audit/stream_clean_manifest.stdout.json",
+  "stdout_sha256": "a72d4ecd747328487caaa5bdf1b89aa7e5d0475be246a45e161821fc3e3c9607",
+  "counts": {
+    "rows": 48573,
+    "training_character_unique": 2563,
+    "character_literal_unique": 2563,
+    "writer_script_slots": 9,
+    "writer_script_character_cells": 9223,
+    "singleton_cells": 3402
+  },
+  "execution": "The script content was piped over SSH stdin to /root/miniconda3/envs/flux_klein_clean/bin/python; it streamed source bytes once for SHA256, then iterated csv.DictReader and retained only sets/counters. No model, image, latent or result changed.",
+  "captured_at_utc": "2026-12-06T14:19:27.681120+00:00",
+  "reconfirmed_at": "2026-12-06T14:19:27.681120+00:00",
+  "reconfirmation_method": "A second read-only SSH session re-streamed source SHA then repeated csv.DictReader aggregate; stdout bytes matched first capture."
+}

@@ -4,7 +4,7 @@
 
 > **文档目的**：把"为什么在我们的 Calli-VAE 上，SiT-SDE 采样器**不能提升 SSIM**"这一问题的**全部事实、数据、精确更新式、口径与已知混杂**打包，交给专家做数学解释与判断。
 > **撰写**：2026-10-11。**本文件只陈述事实与候选解释，不做结论性判断**（候选解释的取舍需要数学论证 + 下述可证伪实验）。
-> 相关文档：[`vae_latent_contract.md`](docs/vae_latent_contract.md)（latent 契约）、[`vae_training_recipe.md`](docs/vae_training_recipe.md)（VAE 配方）、`state.md`（实验总账）。
+> 相关文档：[VAE/latent 约定](method/models/vae.md)、[训练与恢复方法](method/training/training.md)、`state.md`（实验总账）。
 
 ---
 

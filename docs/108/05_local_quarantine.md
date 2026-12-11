@@ -6,7 +6,7 @@
 ## 1. 隔离区
 
 - 位置：`_quarantine_20261009/`（仓库根，已加入 `.gitignore`）
-- 清单：[`_quarantine_20261009/MANIFEST.csv`](../../_quarantine_20261009/MANIFEST.csv)
+- 清单的历史路径为`../../_quarantine_20261009/MANIFEST.csv`；该文件当前不在checkout。
 - 回滚：`Move-Item <quarantine_path> <original_path>`
 - 脚本：`scratch/local_quarantine.ps1`
 

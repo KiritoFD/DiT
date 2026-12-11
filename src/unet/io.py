@@ -281,19 +281,18 @@ def build(config,initialize_tables=False):
     return model
 
 
-def eval_args(config):
+def eval_args(config, in_mem_eval_poster=True, eval_set_name='eval200fix'):
     n_eval = 187
-    if getattr(config, 'eval_csv', None) and Path(config.eval_csv).exists():
-        try:
-            import csv
-            with open(config.eval_csv, encoding='utf-8') as f:
-                n_eval = len(list(csv.DictReader(f)))
-        except Exception:
-            pass
+    if config.eval_csv and Path(config.eval_csv).exists():
+        import csv
+        with open(config.eval_csv, encoding='utf-8-sig', newline='') as stream:
+            n_eval = len(list(csv.DictReader(stream)))
     return SimpleNamespace(**asdict(config),model=ARCHITECTURE,global_seed=config.seed,
         std_soft_cond=True,use_script_cond=True,latent_channels=4,image_size=256,
         diffusion_type=config.objective,eval_cfg=1.,flow_sampler='heun',sde_gamma=0.,shift=1.,
-        in_mem_eval_sets=f'eval200fix:{config.eval_csv}:{n_eval}',in_mem_eval_save=True,
+        in_mem_eval_sets=f'{eval_set_name}:{config.eval_csv}:{n_eval}',in_mem_eval_save=True,
+        in_mem_eval_poster=bool(in_mem_eval_poster),
+        in_mem_eval_save_samples=True,
         in_mem_eval_batch=config.eval_batch,in_mem_eval_vae_batch=4,
         results_dir=config.output,eval_dir=config.output,w_repa=0.,
         eval_vae_path=config.vae_path,
@@ -364,9 +363,9 @@ def load_model_from_ckpt(path,device='cpu',use_ema=True):
     return model,args
 
 
-def evaluate(model,config,step,directory,*,use_ema=True):
+def evaluate(model,config,step,directory,*,use_ema=True,in_mem_eval_poster=True,eval_set_name='eval200fix'):
     from src.eval.in_mem_eval import run_in_mem_eval
-    args=eval_args(config)
+    args=eval_args(config,in_mem_eval_poster=in_mem_eval_poster,eval_set_name=eval_set_name)
     args.eval_use_ema=use_ema
     return run_in_mem_eval(model,args,step,next(model.parameters()).device,
         results_dir=str(directory))

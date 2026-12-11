@@ -1,0 +1,16 @@
+\subhead{交付包文件索引与离线一键复现命令}
+{\fontsize{7.5}{9.8}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{36mm}X@{}}\toprule
+\textbf{目录 / 文件} & \textbf{交付资产与边界说明}\\\midrule
+主交付报告 & \path{DEPLOYMENT_HANDOVER_20261207.pdf} / \path{.tex}；三个旧版LaTeX源保留于 \path{versions/}，重复编译PDF已删除以减少体积。\\
+源码与 QA 工具 & \path{source/} 排版模块；\path{build/deployment_assets.py}、\path{deployment_report.py}、\path{deployment_qa.py}。\\
+指标与重评数据 & \path{assets/final_ckpt_eval/}（51 组基线）与 \path{assets/legacy96_same_grade/}（60 组汇总、26 配置 manifest 与 96 spec）。\\
+真实样例与审计 & \path{assets/deployment/sheets/}、\path{sheets_2up/}、\path{comparisons/}、\path{provenance.json} 与逐页 \path{qa.json}。\\
+实验文档与台账快照 & \path{records/}（含根台账、7 篇 125 文档、全项目 \path{experiment_ledger.csv} 与方法研究文档）。\\\bottomrule
+\end{tabularx}\par}
+
+\vspace{3pt}
+\callout[本地完全离线重建命令（零 GPU / 零权重哈希 / SHA 强校验）]{%
+  在仓库根目录依次执行：\texttt{python docs/handover/build/deployment\_assets.py} $\to$ \texttt{python docs/handover/build/deployment\_report.py} $\to$ \texttt{python docs/handover/build/deployment\_qa.py}。所有统计直接读自冻结 \texttt{metrics\_summary.json} 与校验过 SHA 的 panel CSV；远端 4090 全量逐图输出留存于 \path{4090:/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/} 与 \path{legacy96_eval_20261207/}。%
+}

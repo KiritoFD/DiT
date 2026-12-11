@@ -1,0 +1,266 @@
+{
+  "title": "Sharp 4-arm partial · fixed 20-character panel",
+  "n": 20,
+  "samples": [
+    {
+      "idx": 0,
+      "img_id": "156055",
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "來",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt0.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g0.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g0.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g0.png"
+      }
+    },
+    {
+      "idx": 1,
+      "img_id": "156065",
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "倫",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt1.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g1.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g1.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g1.png"
+      }
+    },
+    {
+      "idx": 2,
+      "img_id": "156243",
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "嚴",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt2.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g2.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g2.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g2.png"
+      }
+    },
+    {
+      "idx": 77,
+      "img_id": "285160",
+      "calligrapher": "苏轼",
+      "script": "行",
+      "character": "侯",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt77.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g77.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g77.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g77.png"
+      }
+    },
+    {
+      "idx": 78,
+      "img_id": "285213",
+      "calligrapher": "苏轼",
+      "script": "行",
+      "character": "刷",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt78.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g78.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g78.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g78.png"
+      }
+    },
+    {
+      "idx": 79,
+      "img_id": "285258",
+      "calligrapher": "苏轼",
+      "script": "行",
+      "character": "去",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt79.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g79.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g79.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g79.png"
+      }
+    },
+    {
+      "idx": 141,
+      "img_id": "367756",
+      "calligrapher": "黄庭坚",
+      "script": "行",
+      "character": "健",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt141.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g141.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g141.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g141.png"
+      }
+    },
+    {
+      "idx": 142,
+      "img_id": "367786",
+      "calligrapher": "黄庭坚",
+      "script": "行",
+      "character": "劒",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt142.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g142.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g142.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g142.png"
+      }
+    },
+    {
+      "idx": 95,
+      "img_id": "313932",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "持",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt95.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g95.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g95.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png"
+      }
+    },
+    {
+      "idx": 96,
+      "img_id": "313990",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "樂",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt96.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g96.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g96.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png"
+      }
+    },
+    {
+      "idx": 112,
+      "img_id": "360987",
+      "calligrapher": "颜真卿",
+      "script": "楷",
+      "character": "仕",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt112.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g112.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g112.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g112.png"
+      }
+    },
+    {
+      "idx": 113,
+      "img_id": "360993",
+      "calligrapher": "颜真卿",
+      "script": "楷",
+      "character": "以",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt113.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g113.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g113.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g113.png"
+      }
+    },
+    {
+      "idx": 52,
+      "img_id": "278342",
+      "calligrapher": "米芾",
+      "script": "行",
+      "character": "且",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt52.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g52.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g52.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g52.png"
+      }
+    },
+    {
+      "idx": 53,
+      "img_id": "278407",
+      "calligrapher": "米芾",
+      "script": "行",
+      "character": "仙",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt53.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g53.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g53.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g53.png"
+      }
+    },
+    {
+      "idx": 54,
+      "img_id": "278447",
+      "calligrapher": "米芾",
+      "script": "行",
+      "character": "保",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt54.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g54.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g54.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g54.png"
+      }
+    },
+    {
+      "idx": 19,
+      "img_id": "204638",
+      "calligrapher": "欧阳询",
+      "script": "楷",
+      "character": "乘",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt19.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g19.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g19.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g19.png"
+      }
+    },
+    {
+      "idx": 20,
+      "img_id": "204672",
+      "calligrapher": "欧阳询",
+      "script": "楷",
+      "character": "位",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt20.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g20.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g20.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g20.png"
+      }
+    },
+    {
+      "idx": 191,
+      "img_id": "404903",
+      "calligrapher": "欧阳询",
+      "script": "楷",
+      "character": "冠",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt191.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g191.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g191.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g191.png"
+      }
+    },
+    {
+      "idx": 37,
+      "img_id": "233790",
+      "calligrapher": "王羲之",
+      "script": "楷",
+      "character": "朗",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt37.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g37.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g37.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g37.png"
+      }
+    },
+    {
+      "idx": 151,
+      "img_id": "381353",
+      "calligrapher": "王羲之",
+      "script": "楷",
+      "character": "及",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt151.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g151.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g151.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g151.png"
+      }
+    }
+  ]
+}

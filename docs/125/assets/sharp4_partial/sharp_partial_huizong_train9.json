@@ -1,0 +1,141 @@
+{
+  "title": "Sharp 4-arm partial · 宋徽宗训练集 9 例",
+  "n": 9,
+  "samples": [
+    {
+      "img_id": 313748,
+      "character": "䟽",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313748.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313748.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313748.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313748.png"
+      }
+    },
+    {
+      "img_id": 313749,
+      "character": "上",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313749.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313749.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313749.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313749.png"
+      }
+    },
+    {
+      "img_id": 313750,
+      "character": "且",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313750.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313750.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313750.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313750.png"
+      }
+    },
+    {
+      "img_id": 313751,
+      "character": "世",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313751.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313751.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313751.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313751.png"
+      }
+    },
+    {
+      "img_id": 313752,
+      "character": "中",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313752.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313752.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313752.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313752.png"
+      }
+    },
+    {
+      "img_id": 313753,
+      "character": "主",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313753.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313753.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313753.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313753.png"
+      }
+    },
+    {
+      "img_id": 313754,
+      "character": "之",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313754.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313754.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313754.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313754.png"
+      }
+    },
+    {
+      "img_id": 313755,
+      "character": "乎",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313755.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313755.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313755.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313755.png"
+      }
+    },
+    {
+      "img_id": 313756,
+      "character": "事",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "cohort": "flux",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "原图 Source": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:source/313756.png",
+        "早期 Klein": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:early_klein/313756.png",
+        "当前训练目标": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:target/313756.png",
+        "恢复候选 v2": "/root/Workspace/DiT/docs/125/assets/huizong_train_panel.zip:restored_v2/313756.png"
+      }
+    }
+  ]
+}

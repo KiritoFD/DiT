@@ -1,0 +1,26 @@
+% Page 1: Hero Banner + Executive Recommendation + Headline Table + Front Visual
+\begin{tcolorbox}[enhanced,colback=ink,colframe=ink,arc=3pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt,before skip=0pt,after skip=5pt]
+  {\fontsize{16}{20}\selectfont\bfseries\color{white}S4 书法生成模型 · 部署交付、A/B 指南与实验档案}\\[2pt]
+  {\fontsize{9.2}{12}\selectfont\color{rulegray}核心推荐与真实字样前置 $\cdot$ 分书家横评与 A/B 赛道紧随 $\cdot$ 全流程实验历史与 26 配置身份完整留档}\\[4pt]
+  {\fontsize{7.8}{10}\selectfont\color{white}\badge{accent}{white}{26 候选配置（20 生成器 + 6 VAE9k）}\;\badge{emerald}{white}{60 组同协议评测 / 19,144 输出}\;\badge{amber}{white}{固定 21 源图全覆盖（11 Seen + 10 Heldout）}}
+\end{tcolorbox}
+
+\goodbox[四条核心交付结论（先看字再选赛道）]{%
+  \textbf{(1) 通用基线与结构推荐：}保留 \textbf{full 100k}（原 VAE，笔画层次清楚、原生墨色与留白最稳）与 \textbf{pair 110k}（原 VAE，同字跨书家配对续训起点，Heldout Ink-IoU 领先）；%
+  \textbf{(2) 首轮降碎裂 A/B 候选：}\textbf{pair 110k + VAE9k}（Frag 1.380$\to$1.161，LPIPS/严格骨架有微小配对代价）；%
+  \textbf{(3) 浓墨/简洁草势审美备选：}\textbf{96 binary 30k}（原 VAE，怀素“夕/來”流畅简洁，不覆盖王行、不作宋楷首选）；%
+  \textbf{(4) 定向专项对比项：}\textbf{Qwen-area 115k + VAE9k} 仅测“完整度优先”请求，\textbf{freq 115k + VAE9k} 仅作宋楷/米行局部参考；\textbf{clean57k / PatchGAN / raw Qwen-topo} 明确拒绝上线。%
+}
+
+\subhead{前置核心候选指标速览（同协议 400 Seen + 308 Heldout，S=SSIM$\uparrow$、L=LPIPS$\downarrow$、I=Ink-IoU$\uparrow$）}
+{\fontsize{7.8}{9.6}\selectfont\renewcommand{\arraystretch}{1.04} @@HEADLINE@@}
+
+\begin{center}
+  \includegraphics[width=.89\linewidth]{assets/deployment/comparisons/front_seen_heldout.png}
+\end{center}
+\vspace{-3pt}
+{\fontsize{7.5}{9.6}\selectfont\color{slate}\textbf{读图要点：}上两行展示训练集 \textbf{Seen}（宋徽宗“東”、怀素“夕”），下两行展示测试集 \textbf{Heldout}（宋徽宗“持”、怀素“來”），六列同固定噪声。可见主线 50k$\to$100k$\to$pair110$\to$+9k 对细笔连贯与结构稳定持续收敛；96 binary 30k 在“夕/來”笔势干练、墨色浓重，但在“持”出现明显字形错乱与斜偏。}
+
+\warning[统一验收边界（accepted\_model=false）]{%
+  @@EVIDENCE_SCOPE@@ 当前仍缺：\textbf{独立新作品面板}（含王羲之行书 Heldout）、\textbf{第二训练 seed}、以及\textbf{真实服务延迟与人工配对盲评数据}。因此本交付包中所有候选均保持 \texttt{accepted\_model=false}，按第 2 页 A/B 矩阵完成 pilot 与盲评后再决定晋级。%
+}

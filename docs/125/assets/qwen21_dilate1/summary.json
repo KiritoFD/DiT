@@ -1,0 +1,122 @@
+{
+  "protocol": {
+    "source": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_repair_20261206",
+    "source_variant": "topology_close",
+    "operation": "cv2.erode(gray, 3x3 ellipse, iterations=1)",
+    "equivalent": "dilate black ink by 1 pixel at 256x256",
+    "rows": 10,
+    "accepted": 0
+  },
+  "by_variant": {
+    "topology_close": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7288233449265384,
+        "mse": 0.3246629610657692,
+        "lpips": 0.29307029843330384,
+        "ink_ssim": 0.6295989458602326,
+        "ink_iou": 0.310002635333006,
+        "skel_iou": 0.09176639267766125,
+        "frag_ratio": 0.7826923076923078,
+        "soft_ink_ratio": 0.6643098514381647,
+        "ink_retention": 0.34765953801883837,
+        "ink_precision": 0.5440181966623207,
+        "missing_components": 6.6,
+        "merged_components": 1.8
+      },
+      "median": {
+        "ssim": 0.6937329223872508,
+        "mse": 0.36891381442546844,
+        "lpips": 0.35779353976249695,
+        "ink_ssim": 0.5598025789464778,
+        "ink_iou": 0.17277998434722017,
+        "skel_iou": 0.027647745679246494,
+        "frag_ratio": 0.7596153846153846,
+        "soft_ink_ratio": 0.6255183829066475,
+        "ink_retention": 0.21684438438679954,
+        "ink_precision": 0.467579133976571,
+        "missing_components": 7.5,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 0.6,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.0
+    },
+    "topology_close_dilate1": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7251716021453504,
+        "mse": 0.3462611142545938,
+        "lpips": 0.27231251560151576,
+        "ink_ssim": 0.6313588114874032,
+        "ink_iou": 0.3515125077769597,
+        "skel_iou": 0.08887279027473982,
+        "frag_ratio": 0.7262820512820513,
+        "soft_ink_ratio": 0.9684782845872826,
+        "ink_retention": 0.45306447479264583,
+        "ink_precision": 0.4997957762607605,
+        "missing_components": 5.1,
+        "merged_components": 2.1
+      },
+      "median": {
+        "ssim": 0.6891363005595511,
+        "mse": 0.3815865218639374,
+        "lpips": 0.31947222352027893,
+        "ink_ssim": 0.5628520255466412,
+        "ink_iou": 0.2204944218911687,
+        "skel_iou": 0.02659091734127128,
+        "frag_ratio": 0.7307692307692308,
+        "soft_ink_ratio": 0.9606415844193836,
+        "ink_retention": 0.32669061629667023,
+        "ink_precision": 0.44697346407658706,
+        "missing_components": 5.0,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 1.0,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.2,
+      "repair_like_frac": 0.2
+    },
+    "topology_close_dilate1_union": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.8709857025194498,
+        "mse": 0.13983600921928882,
+        "lpips": 0.12944268845021725,
+        "ink_ssim": 0.8379430452628329,
+        "ink_iou": 0.7348221724579348,
+        "skel_iou": 0.36712560794671373,
+        "frag_ratio": 0.7634615384615384,
+        "soft_ink_ratio": 1.4954818003858046,
+        "ink_retention": 1.0,
+        "ink_precision": 0.7348221724579348,
+        "missing_components": 0.0,
+        "merged_components": 1.7
+      },
+      "median": {
+        "ssim": 0.854937198209631,
+        "mse": 0.15327372401952744,
+        "lpips": 0.13407857716083527,
+        "ink_ssim": 0.8101839817782428,
+        "ink_iou": 0.7262489947788486,
+        "skel_iou": 0.3853249549328641,
+        "frag_ratio": 0.8397435897435898,
+        "soft_ink_ratio": 1.4651093688741945,
+        "ink_retention": 1.0,
+        "ink_precision": 0.7262489947788486,
+        "missing_components": 0.0,
+        "merged_components": 1.5
+      },
+      "component_reduced_frac": 0.9,
+      "component_increased_frac": 0.1,
+      "structure_preserved_frac": 0.7,
+      "repair_like_frac": 0.7
+    }
+  },
+  "union": {
+    "only_darkened_all": true,
+    "mean_changed_frac": 0.8865692138671875,
+    "max_changed_frac": 0.9544219970703125
+  }
+}

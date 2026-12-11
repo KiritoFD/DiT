@@ -1,5 +1,7 @@
 # 磁盘台账
 
+2026-12-07（**用户授权旧96权重4090重评的新增资产**）：三份现存本机权重复制至 `4090:/root/Workspace/DiT/assets/flux-full/legacy96_eval_20261207/checkpoints/`，合计5,553,900,251 bytes（约5.17GiB）；先检索同源副本、未找到后才上传，模型不可从PNG重建。新增2400评测PNG及小CSV/JSON/log在独立目录，本机取回review bundle 3,439,034 bytes与63张样例；报告PDF/LaTeX和旧36/38页版本保留。此条登记新增量，不冒称全盘当前余量；未删除、移动或覆盖旧权重/训练数据/其他资产。
+
 2026-12-05 21:40 +0800（**3090 数据清洗 v2 交付完成**）：3090 `/root/Workspace` 可用约 **4.6 TiB**；`data_audit/deep_clean_v2/` 483 MiB、`manifests_v2/` 480 MiB、`cleaned_images_v2/` 196 MiB（hardlink）、`stroke_bank/` 25 MiB、`defect_bank/` 132 MiB、`latents/v2/` 462 MiB。未删除、移动或覆盖旧资产，未访问 4090。
 
 2026-12-05 01:30 +0800（**4090 DiT 后训练工作区建立**）：4090 `/root/Workspace` 总量 3.5T、可用 **504 GiB**（建 `4090:/root/Workspace/DiT/` 前实测）。通过软链复用 `DiT_clean_v5_20261128/output/train256`（6.1 GB）与 `sd-vae-ft-ema`，原地重建 13 个 `latents` shards（~981 MB），迁入 `0100000.pt`（1.85 GB）及 53 MB 元数据；旧 `/root/Workspace/xy/DiT` 未改动。
@@ -180,3 +182,7 @@
 3090新增前景occupancy缓存128,470,070bytes，control101k/102k/102516/103k各约1.851GB；用途分别为进度/中断恢复/正式端点。原parent和其他meaningfulcheckpoint均保留，没有清理删除。训练处理臂将继续新增checkpoint；仅源文件和小型JSON/CSV证据传输，未传GB权重或训练图片。
 
 2026-12-03 16:09 CST终态核查：foreground-FM研究结束，control/treatment各原子发布103k endpoint（约1.851GB）；parent与中间101/102/102516 checkpoint保留。occupancy缓存0.128GB保留供复现。本地新增真实poster约3.49MB及报告/逐样本轻量JSON，未下载200张原始图；未删除数据或模型资产。
+
+2026-12-07 4090 推理部署：复用服务器原有三份约 1.85GB 权重及 VAE9k，仅传输约 27KB 的 Gradio 脚本；未传 GB 资产、未清理磁盘。
+
+2026-12-07 4090 新增推理专用 STD `assets/serving/std_bbox64_8105_v1/`：`du -sb` 44,320,986 bytes，28,244 PNG；在服务器 CPU 本地复制旧库并增量渲染，没有跨机传输 GB 数据，没有删除旧资产或权重。复现脚本 `tools/gradio_ui/build_full_std.py`，来源账本为同目录 `provenance.json`。

@@ -2,7 +2,7 @@
 
 ### [Paper](http://arxiv.org/abs/2212.09748) | [Project Page](https://www.wpeebles.com/DiT) | Run DiT-XL/2 [![Run in ModelScope](https://modelscope.oss-cn-beijing.aliyuncs.com/resource/%E5%8D%95%E5%9B%BE%E5%BD%A2-%E5%BD%A9%E7%A8%BF%E7%9A%84%E5%89%AF%E6%9C%AC%20%281%29.png)](https://github.com/modelscope/modelscope/blob/master/examples/pytorch/DiT_ImageNet_Demo.ipynb) <a href="https://replicate.com/arielreplicate/scalable_diffusion_with_transformers"><img src="https://replicate.com/arielreplicate/scalable_diffusion_with_transformers/badge"></a>
 
-![DiT samples](sample_grid_0.png)
+DiT sample image `sample_grid_0.png` is not included in this retained rescue snapshot.
 
 This repo contains PyTorch model definitions, pre-trained weights and training/sampling code for our paper exploring 
 diffusion models with transformers (DiTs). You can find more visualizations on our [project page](https://www.wpeebles.com/DiT).
@@ -20,10 +20,10 @@ achieving a state-of-the-art FID of 2.27 on the latter.
 
 This repository contains:
 
-* 🪐 A simple PyTorch [implementation](models.py) of DiT
+* 🪐 A simple PyTorch implementation (`models.py`; not included in this retained rescue snapshot)
 * ⚡️ Pre-trained class-conditional DiT models trained on ImageNet (512x512 and 256x256)
 * 💥 A self-contained [Hugging Face Space](https://huggingface.co/spaces/wpeebles/DiT) and [Colab notebook](http://colab.research.google.com/github/facebookresearch/DiT/blob/main/run_DiT.ipynb) for running pre-trained DiT-XL/2 models
-* 🛸 A DiT [training script](train.py) using PyTorch DDP
+* 🛸 A DiT training script (`train.py`; not included in this retained rescue snapshot) using PyTorch DDP
 
 An implementation of DiT directly in Hugging Face `diffusers` can also be found [here](https://github.com/huggingface/diffusers/blob/main/docs/source/en/api/pipelines/dit.mdx).
 
@@ -37,7 +37,7 @@ git clone https://github.com/facebookresearch/DiT.git
 cd DiT
 ```
 
-We provide an [`environment.yml`](environment.yml) file that can be used to create a Conda environment. If you only want 
+The original `environment.yml` (not included in this retained rescue snapshot) could be used to create a Conda environment. If you only want
 to run pre-trained models locally on CPU, you can remove the `cudatoolkit` and `pytorch-cuda` requirements from the file.
 
 ```bash
@@ -47,9 +47,9 @@ conda activate DiT
 
 
 ## Sampling [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/wpeebles/DiT) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](http://colab.research.google.com/github/facebookresearch/DiT/blob/main/run_DiT.ipynb)
-![More DiT samples](sample_grid_1.png)
+Additional sample image `sample_grid_1.png` is not included in this retained rescue snapshot.
 
-**Pre-trained DiT checkpoints.** You can sample from our pre-trained DiT models with [`sample.py`](sample.py). Weights for our pre-trained DiT model will be 
+**Pre-trained DiT checkpoints.** The original project sampled with `sample.py` (not included in this retained rescue snapshot). Weights for the pre-trained DiT model will be
 automatically downloaded depending on the model you use. The script has various arguments to switch between the 256x256
 and 512x512 models, adjust sampling steps, change the classifier-free guidance scale, etc. For example, to sample from
 our 512x512 DiT-XL/2 model, you can use:
@@ -66,7 +66,7 @@ For convenience, our pre-trained DiT models can be downloaded directly here as w
 | [XL/2](https://dl.fbaipublicfiles.com/DiT/models/DiT-XL-2-512x512.pt) | 512x512          | 3.04    | 240.82          | 525    |
 
 
-**Custom DiT checkpoints.** If you've trained a new DiT model with [`train.py`](train.py) (see [below](#training-dit)), you can add the `--ckpt`
+**Custom DiT checkpoints.** If you've trained a new DiT model with `train.py` (not included in this retained rescue snapshot; see [below](#training-dit)), you can add the `--ckpt`
 argument to use your own checkpoint instead. For example, to sample from the EMA weights of a custom 
 256x256 DiT-L/4 model, run:
 
@@ -77,7 +77,7 @@ python sample.py --model DiT-L/4 --image-size 256 --ckpt /path/to/model.pt
 
 ## Training DiT
 
-We provide a training script for DiT in [`train.py`](train.py). This script can be used to train class-conditional 
+The original project provided a `train.py` script (not included in this retained rescue snapshot) for class-conditional
 DiT models, but it can be easily modified to support other types of conditioning. To launch DiT-XL/2 (256x256) training with `N` GPUs on 
 one node:
 
@@ -120,7 +120,7 @@ Basic features that would be nice to add:
 
 ## Evaluation (FID, Inception Score, etc.)
 
-We include a [`sample_ddp.py`](sample_ddp.py) script which samples a large number of images from a DiT model in parallel. This script 
+The original project included a `sample_ddp.py` script (not included in this retained rescue snapshot) which samples a large number of images from a DiT model in parallel. This script
 generates a folder of samples as well as a `.npz` file which can be directly used with [ADM's TensorFlow
 evaluation suite](https://github.com/openai/guided-diffusion/tree/main/evaluations) to compute FID, Inception Score and
 other metrics. For example, to sample 50K images from our pre-trained DiT-XL/2 model over `N` GPUs, run:
@@ -129,7 +129,7 @@ other metrics. For example, to sample 50K images from our pre-trained DiT-XL/2 m
 torchrun --nnodes=1 --nproc_per_node=N sample_ddp.py --model DiT-XL/2 --num-fid-samples 50000
 ```
 
-There are several additional options; see [`sample_ddp.py`](sample_ddp.py) for details. 
+There were several additional options; see the upstream repository for the original `sample_ddp.py` details.
 
 
 ## Differences from JAX
@@ -160,4 +160,4 @@ This codebase borrows from OpenAI's diffusion repos, most notably [ADM](https://
 
 
 ## License
-The code and model weights are licensed under CC-BY-NC. See [`LICENSE.txt`](LICENSE.txt) for details.
+The code and model weights are licensed under CC-BY-NC. The original `LICENSE.txt` is not included in this retained rescue snapshot.

@@ -1,0 +1,137 @@
+[
+  {
+    "file": "huizong/area_match_screen10.png",
+    "bytes": 1354083,
+    "width": 1674,
+    "height": 2305,
+    "sha256": "5849b6173a4e640777e2bbeb7b1dda67230ccbf97d92e209c1c8d559b6621716",
+    "kind": "byte-identical copy",
+    "source": "docs/125/assets/hz_qwen_stroke_align_screen/poster.png"
+  },
+  {
+    "file": "huizong/clean57k_huizong_cursive12_pair110_1125_115k.png",
+    "bytes": 2247933,
+    "width": 1024,
+    "height": 3934,
+    "sha256": "9b400fa8d2a541788e92f2d8ef1a9fe03db32fb3da84056e4af882746bb4e071",
+    "kind": "contact sheet",
+    "source": "docs/method/figures/huizong/clean57k_huizong_cursive12_pair110_1125_115k.json"
+  },
+  {
+    "file": "huizong/clean57k_huizong_kai9_pair110_1125_115k.png",
+    "bytes": 1646183,
+    "width": 1024,
+    "height": 2980,
+    "sha256": "068317f9d2ba96231923fed1b362724b7ae6e1f40a83ddd88ca77418502d2ff2",
+    "kind": "contact sheet",
+    "source": "docs/method/figures/huizong/clean57k_huizong_kai9_pair110_1125_115k.json"
+  },
+  {
+    "file": "huizong/eval_9.png",
+    "bytes": 1509030,
+    "width": 1209,
+    "height": 2352,
+    "sha256": "b40b98c89e0836d74e5f7672d8dc478c3541ade39a6902f0f476b1842be4fb0d",
+    "kind": "byte-identical copy",
+    "source": "docs/125/assets/sharp4_partial/sharp_partial_huizong_kai9.png"
+  },
+  {
+    "file": "huizong/Qwen_topology_close_top30.png",
+    "bytes": 1391179,
+    "width": 1640,
+    "height": 1446,
+    "sha256": "3143a38c71edb98be1f9a783ef68c82dd92aa5271cbf5bab5b5c5e4d3574d39e",
+    "kind": "byte-identical copy",
+    "source": "docs/125/assets/qwen21_topology_full/poster_top30.png"
+  },
+  {
+    "file": "huizong/training_9.png",
+    "bytes": 963175,
+    "width": 1209,
+    "height": 2352,
+    "sha256": "2cf41e86115f6abdcc7b2ca3f98d8e345f3680ad732a4303ba984208c3fa8789",
+    "kind": "byte-identical copy",
+    "source": "docs/125/assets/sharp4_partial/sharp_partial_huizong_train9.png"
+  },
+  {
+    "file": "matrix64/J0_poster.png",
+    "bytes": 3211765,
+    "width": 11980,
+    "height": 758,
+    "sha256": "3e1c1ad42bcb8dd4ed01904384972deaa715f0e5cf912150298cb14429d21769",
+    "kind": "byte-identical copy",
+    "source": "ANALYSIS/style_repr_injection_matrix_20261026/progress_posters_20261028/J0.png"
+  },
+  {
+    "file": "matrix64/J2_poster.png",
+    "bytes": 2993949,
+    "width": 11980,
+    "height": 758,
+    "sha256": "7a451fecf5f63514bddfbcab0b7c240d2e339ee1744dc5380eb8ced83d01408e",
+    "kind": "byte-identical copy",
+    "source": "ANALYSIS/style_repr_injection_matrix_20261026/progress_posters_20261028/J2.png"
+  },
+  {
+    "file": "matrix64/S0_poster.png",
+    "bytes": 1840758,
+    "width": 6412,
+    "height": 758,
+    "sha256": "0a9f8d76ca56c56c0f1249d41c4e9c1aece7397d00c0ec497c38adf5d97c5369",
+    "kind": "byte-identical copy",
+    "source": "ANALYSIS/style_repr_injection_matrix_20261026/progress_posters_20261028/S0.png"
+  },
+  {
+    "file": "matrix64/S4_poster.png",
+    "bytes": 1846686,
+    "width": 6412,
+    "height": 758,
+    "sha256": "cdca0035443da84be4ec57d358dd49dee648c727290a77a0996e8e38847f8534",
+    "kind": "byte-identical copy",
+    "source": "ANALYSIS/style_repr_injection_matrix_20261026/progress_posters_20261028/S4.png"
+  },
+  {
+    "file": "top8/binary_test200.png",
+    "bytes": 1675243,
+    "width": 1223,
+    "height": 2550,
+    "sha256": "66f7731850c4235cced249f4af17a4aa8fef65c67a65be3b9b3bf235cdbbf030",
+    "kind": "byte-identical copy",
+    "source": "docs/method/figures/top8/binary_test200.png"
+  },
+  {
+    "file": "top8/historical_test200.png",
+    "bytes": 2523317,
+    "width": 1120,
+    "height": 3592,
+    "sha256": "3504586448620b67930bdf99374cb9156f46d1fb54897c0c2fc12f324429eb5a",
+    "kind": "byte-identical copy",
+    "source": "docs/method/figures/top8/historical_test200.png"
+  },
+  {
+    "file": "top8/sharp_partial_common_20.png",
+    "bytes": 3285966,
+    "width": 1209,
+    "height": 4970,
+    "sha256": "f12540e7298e246695d85e2ca9a0217ce60d9f46cf0a36897366c7f8aa07054d",
+    "kind": "byte-identical copy",
+    "source": "docs/125/assets/sharp4_partial/sharp_partial_common_20.png"
+  },
+  {
+    "file": "top8/support_sampling_tradeoff.png",
+    "bytes": 165271,
+    "width": 2520,
+    "height": 1260,
+    "sha256": "19c9a3a66ecb8d3bc5a52cc14a3a683ac6c13cdb66f32bd28d3319b1e378bfa4",
+    "kind": "byte-identical copy",
+    "source": "docs/1201/coverage_and_tradeoffs.png"
+  },
+  {
+    "file": "top8/training_samples.png",
+    "bytes": 715354,
+    "width": 619,
+    "height": 2550,
+    "sha256": "01364e0d9ab23ca27be60461d59b3f02c5208b739a22c689b37b6e49542d923c",
+    "kind": "byte-identical copy",
+    "source": "docs/method/figures/top8/training_samples.png"
+  }
+]

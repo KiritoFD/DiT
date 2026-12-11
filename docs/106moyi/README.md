@@ -1,121 +1,24 @@
-# 墨韵 (Moyi) 实验全系历史资产与容量增强基准总览
+# Moyi、容量阶梯与v66路由历史索引
 
-> **归档位置**：`docs/106moyi/`  
-> **数据来源**：从机器 48 (`10.222.120.101`) 的 `/home/ds/Workspace/moyi/` 与 `/home/ds/Workspace/DiT/experiments/` 完整回传整理  
-> **同步内容**：全部 733 个实验历史文件（包含所有 JSON 配置、阶段性评估指标、训练日志、全景评测海报及代表性样本，已剔除大权重与 Shards）  
+本目录保留Moyi早期Flow Matching基线、DiT容量阶梯、v66表格路由和SkelNet局部研究的原始配置、日志、评测与图像。此页只给出经协议约束的结论导航，机器可读指标以 [`moyi_experiments_summary.csv`](moyi_experiments_summary.csv) 为准，运行身份见 [规范experiment ledger](../method/experiment_ledger.csv) 中指向本目录的行。
 
----
+## 可支持的历史观察
 
-## 一、 核心基准总天梯榜 (Benchmark Matrix)
+- **12通道联合潜空间没有显示出优于4通道的收益。** 本目录summary在自身旧 `eval200_fixed` 摘要中记录Moyi 12ch@50k SSIM `.5935`、LPIPS `.3724`、Skel-IoU `.0177`；Moyi 4ch@50k为`.5949/.3678/.0161`，4ch@80k为`.6085/.3489/.0235`。这些是各自原生checkpoint/评测记录，不代表严格同训练合同的现代复现。
+- **数值身份存在来源冲突。** `docs/107/02_model_benchmarks.md`记录另一张原生N=187协议表中12ch@50k SSIM `.5764`。协议/源指标文件未完成逐样本身份闭合，因此`.5935`与`.5764`并列保留，不合并为一个确定值。这里的4ch对比也只能适用于各自来源记录。
+- **容量阶梯记录了更大的S/2、Sp/2和B/2运行。** summary记有S/2@10k SSIM`.5408`、Sp/2@20k`.5606`、B/2增强@40k`.6039`/LPIPS`.3292`/Skel-IoU`.0294`及v66路由@150k`.5955`/`.3367`/`.0257`。其数据、训练时长、增强、模型容量和评测身份不同，不能据此声称单因素容量因果。
+- **旧SDE采样报告的“默认/免费午餐”结论已撤回。** 原始报告和扫描CSV保留在[`../experiments/2026-10-08-sit-sde-sampler-investigation-and-sweep.md`](../experiments/2026-10-08-sit-sde-sampler-investigation-and-sweep.md)。该报告已说明早期漂移实现有错误，CFG联合扫描并非各指标一致最优，v68所用C2OT也不能证明更正SDE适用；不要据旧编年文案修改现行4090/3090服务采样配置。
 
-本表格严格以 **Row 1: Moyi 12ch 官方基线** 为第一参考锚点，完整收录了墨韵（Moyi）系列与 DiT 容量增强阶梯在黄金测试集 `eval200_fixed.csv`（包含 187 个严格字符与 20 个已见字符）上的标准化评测指标（完整数据见结构化表格 [`moyi_experiments_summary.csv`](./moyi_experiments_summary.csv)）：
+## 原始证据入口
 
-| 行号与模型代号 | 架构与容量特征 | 通道 / 潜在空间 | 评测步数 | **Strict SSIM** ↑ | **Strict LPIPS** ↓ | **Skel IoU** ↑ | **Strict MSE** ↓ | 状态与历史定位 |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Row 1: Moyi 12ch** | **Moyun-12channel-B (252M)** | **12ch (4图+4Canny+4骨架)** | 50,000 | **`0.5935`** | **`0.3724`** | **`0.0177`** | **`0.7983`** | ★ **官方核心基线**：多模态联合12通道输入，已被 4ch 证伪 |
-| **Row 2: Moyi 4ch** | Moyun-4channel-B (252M) | 4ch (纯真迹去噪) | 50,000 | **`0.5949`** | **`0.3678`** | **`0.0161`** | **`0.8106`** | 同频强基线：纯真迹4通道同频反超 12ch (+0.0014) |
-| **Row 3: Moyi 4ch (终局)** | Moyun-4channel-B (252M) | 4ch (纯真迹去噪) | 80,000 | **`0.6085`** | **`0.3489`** | **`0.0235`** | **`0.7604`** | ★ **历史工业纪录最高峰**，突破 0.60 绝对大关 |
-| **Row 4: Phase_A Exp1** | DiT-2Cond-S/2 (33.8M) | 4ch (SD-VAE) | 10,000 | **`0.5408`** | 0.3926 | 0.0140 | 0.9790 | 微观消融证伪：33M 参数容量硬瓶颈锁定 |
-| **Row 5: Capacity Sp/2** | DiT-2Cond-Sp/2 (59.2M) | 4ch (SD-VAE) | 10,000 | **`0.5494`** | 0.3848 | 0.0150 | 0.9530 | 容量单调提升：较 S/2 @ 10k 同步直接提高 +0.0086 |
-| **Row 6: Capacity Sp/2** | DiT-2Cond-Sp/2 (59.2M) | 4ch (SD-VAE) | 20,000 | **`0.5606`** | 0.3747 | 0.0158 | 0.9052 | ★ Sp/2 终测完训，拉开与 33M 容量差距 |
-| **Row 7: Capacity B/2 Aug** | DiT-2Cond-B/2 (131.0M) | 4ch (SD-VAE) | 5,000 | **`0.5359`** | 0.3950 | 0.0133 | 1.0098 | B/2 增强版初级爬坡点，笔画先验构建起步 |
-| **Row 8: Capacity B/2 Aug** | DiT-2Cond-B/2 (131.0M) | 4ch (SD-VAE) | 10,000 | **`0.5484`** | 0.3816 | 0.0150 | 0.9705 | 10k 步平稳加速，感知锐度 LPIPS 优于 S/2 与 Sp/2 |
-| **Row 9: Capacity B/2 Aug** | DiT-2Cond-B/2 (131.0M) | 4ch (SD-VAE) | 20,000 | **`0.5694`** | 0.3595 | 0.0163 | 0.8934 | ★ 较 Sp/2 @ 20k (0.5606) 飞跃 +0.0088！LPIPS 跌破 0.36 |
-| **Row 10: Capacity B/2 Aug**| DiT-2Cond-B/2 (131.0M) | 4ch (SD-VAE) | 30,000 | **`0.5891`** | 0.3409 | 0.0218 | 0.8216 | ★ 跨过 0.5815 阈值！LPIPS (0.3409) 击败 Moyi 4ch 80k 终局 |
-| **Row 11: Capacity B/2 Aug**| **DiT-2Cond-B/2 (131.0M)** | **4ch (SD-VAE)** | **40,000** | **`0.6039`** | **`0.3292`** | **`0.0294`** | **`0.7730`** | ★ **重大突破：跨越 0.60 绝对大关！全面击溃 Moyi 12ch (0.5935)！LPIPS与Skel刷新历史巅峰** |
-| **Row 12: v66 CondRoute (150k)** | DiT-2Cond-S/2 (33.8M) | 4ch (SD-VAE) | 150,000 | **`0.5955`** | **`0.3367`** | **`0.0257`** | **`0.7849`** | ★ **结构路由突破：33M小模型在 blocks 2,4,5,6 动态路由注入下，以 1/7 参数量超越 Moyi 12ch (0.5935)，LPIPS (0.3367) 碾压 Moyi 官方** |
+- [`moyi_experiments_summary.csv`](moyi_experiments_summary.csv)：12行标准化基准摘要，包含每行原始指标来源路径。它是报告索引，不替代CSV指向的指标JSON/评测批次。
+- `moyi/results/`：Moyi 12ch与4ch运行的配置、日志、指标和step图。80k阶段Poster见[4ch终点海报](moyi/results/moyi_top10_rf_4ch/posters/eval_step_0080000.webp)。
+- `DiT/experiments/ablation_phase_a/`与`DiT/experiments/capacity_ladder/`：RMSNorm与容量阶梯的原始运行。B/2@40k指标来自`capacity_ladder/results/tier3_b_aug/20261006-025311-cap_tier3_b_aug_10h/evaluations/eval_40000/metrics_40k.json`。
+- `v66_tables_condroute2456/`与相关`v63*`目录：路由及time-gate运行的配置、日志、poster CSV和评测文件；未带终态证据的运行仍属partial。
+- `recurrent_skel_refine/`：局部细化样例的poster/metrics，不能外推为全局部署收益。
 
----
+## 阅读定位
 
-## 二、 核心实测突破分析 (Key Scientific Breakthroughs)
+历史问题演进与旧结论边界见[方法库研究历史](../method/research/history.md)和[DiT章节](../method/models/dit.md)。全部旧运行身份与状态应查规范ledger及其来源证据，不以此目录旧README的排行榜措辞替代原始协议。
 
-### 1. 全面击溃官方核心基线 Moyi 12ch (0.5935)
-- 在 Step 40,000 时，**我们的 Tier 3 B/2 (Augmented) Strict SSIM 达到 `0.6039`**，比官方 Moyi 12ch 基线（0.5935）**高出整整 +0.0104（+1.04 个百分点）**！
-- **Strict LPIPS 刷出全场最低纪录 `0.3292`**：
-  相较于 Moyi 12ch 的 0.3724，感知失真度剧烈下降；甚至超越了跑满 80,000 步的 Moyi 4ch 终局纪录（0.3489）！
-- **骨架对齐度 Skel IoU 达到 `0.0294`**：
-  相较于 Moyi 12ch 的 0.0177，笔锋骨架拓扑重合度**暴增 +66.1%**！
-
-### 2. 容量扩展与数据增强的单调收敛阶梯 (Scaling Trajectory)
-观察 B/2 增强模型在 `eval200_fixed` 黄金测试集上的全生命周期指标轨迹：
-
-```text
-Step 5,000  : Strict SSIM = 0.5359 | LPIPS = 0.3950 | Skel IoU = 0.0133 (爬坡期)
-Step 10,000 : Strict SSIM = 0.5484 | LPIPS = 0.3816 | Skel IoU = 0.0150 (骨架稳固)
-Step 20,000 : Strict SSIM = 0.5694 | LPIPS = 0.3595 | Skel IoU = 0.0163 (突破 Sp/2 上限 0.5606)
-Step 30,000 : Strict SSIM = 0.5891 | LPIPS = 0.3409 | Skel IoU = 0.0218 (突破 0.5815 阈值)
-Step 40,000 : Strict SSIM = 0.6039 | LPIPS = 0.3292 | Skel IoU = 0.0294 (★ 跨入 0.60 殿堂级SOTA)
-```
-
-- **数据结论**：
-  1. **模型容量（1.31 亿参数）赋予了网络极高的表征天花板**，彻底打破了 33M（0.5408）与 59M（0.5606）的容量硬锁；
-  2. **v4 对称笔画粗细增强（7.8万样本）彻底解耦了字形拓扑与墨迹厚度**，使得模型无论面对何种书家风格，均能稳定输出清澈、锐利的真实运笔。
-
----
-
-## 三、 历史核心战役复盘：为什么 Moyi 12ch 是第一基准但被 4ch 证伪？
-
-在墨韵（Moyi）的早期探索中，作者团队与我们曾将极大希望寄托于 **12 通道联合潜在空间（Joint Multi-modal Latent Space）**：
-
-### 1. 12ch 的初衷设计
-- 将 4 通道真迹图像 latent、4 通道 Canny 边缘 latent、4 通道骨架 latent 在通道维度拼接为 12 通道（$x_t \in \mathbb{R}^{12 \times 32 \times 32}$）；
-- 期望网络在一个统一的去噪空间内同时完成边缘保持、骨架导向与真迹渲染的多任务联合学习。
-
-### 2. 为什么 Moyi 12ch 最终被判定失败并被 4ch 全面超越？
-1. **边缘噪声倒灌与灰白散斑**：
-   - 骨架与 Canny 属于高频二值稀疏几何，而书法真迹是连续灰度空间；
-   - 12 通道强制联合扩散时，Canny 和骨架的高频去噪残差在逆向采样时不可避免地倒灌进真迹的前 4 通道，导致生成的字迹边缘布满微小毛刺，空白宣纸背景上散落着无法清除的**灰白色浮噪斑**。
-2. **同频指标直接输给纯 4ch**：
-   - 在 50,000 步严格同频下，**纯 4ch 模型达到 0.5949**，直接超越了 **12ch 的 0.5935**；
-   - 跑至 80,000 步时，纯 4ch 模型更是冲上了历史最高的 **0.6085**（LPIPS 达 0.3489，Skel IoU 达 0.0235）。
-   - **裁定结论**：**“12 通道联合扩散从头训练是负面的”**。结构信息从条件侧（如 AdaLN、三表或独立通道投影）注入才是正确通路，强行扩充去噪目标通道反而引入不可控的跨模态互扰。
-
----
-
-## 四、 推理期免费午餐：SiT SDE 随机自纠偏（2026-10-08）
-
-> 在**不改动任何训练权重**的前提下，为线性插值流匹配采样器引入 **SiT (Scalable Interpolant Transformers, ECCV 2024) 的 SDE 随机插值采样器**（布朗扩散 + 兰芝文得分自纠偏），并在黄金测试集 `eval200_fixed`（N=187）上完成 `CFG × γ` 6×4=24 点二维联合扫描与采样步数扫描。完整报告见 [`docs/experiments/2026-10-08-sit-sde-sampler-investigation-and-sweep.md`](../experiments/2026-10-08-sit-sde-sampler-investigation-and-sweep.md)。
-
-### 1. 旗舰模型 SDE 增益（γ=0.50）
-
-| 模型 | 评测模式 | Strict SSIM ↑ | Strict LPIPS ↓ | Skel IoU ↑ | 破碎度 Frag ↓ |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| Tier 3 B/2 @40k（Row 11） | ODE 基线 | 0.6098 | 0.3247 | 0.0296 | — |
-| Tier 3 B/2 @40k（Row 11） | **+ SiT SDE γ=0.50** | **`0.6218`** | **`0.3196`** | 0.0302 | — |
-| v68_aug_sp_c2ot Sp/2 @200k | ODE 基线 | 0.6089 | 0.3374 | 0.0278 | 4.964 |
-| v68_aug_sp_c2ot Sp/2 @200k | **+ SiT SDE γ=0.50** | **`0.6289`** | **`0.3287`** | 0.0266 | **2.384** |
-
-- **零重训成本**：Tier 3 B/2 的 LPIPS **历史首次跌破 `0.320`**；v68 的 SSIM 升至 **`0.6289`（本仓库历史最高）**，破碎度拦腰砍半（**−52.0%**）。
-
-### 2. CFG × γ 二维联合扫描结论（v68 @200k，24 点）
-- **`γ=0.50` 对任意 CFG 全面胜出**（每行 SSIM 最高、LPIPS 最低、破碎度最低）；
-- **CFG 对 SSIM 存在内点最优**（峰值在 `CFG≈0.7`），对 LPIPS / 破碎度则单调增强至 `CFG≈1.0` 后饱和；
-- **帕累托拐点 = `CFG=0.80 + γ=0.50`**（SSIM `0.6281` / LPIPS `0.3258` / Frag `2.112`）。
-
-### 3. 采样步数扫描结论（v68 @200k）
-- 质量在 **~30 步即到顶、50 步后完全饱和**；50→200 步耗时 **2.8×** 但 SSIM 仅 **+0.0006**；
-- **10 步已达 200 步 SSIM 的 98.5%**，印证 SDE 自纠偏对少步数截断误差的补偿。
-
-### 4. 已固化为仓库默认（commit `b28e393`）
-`sampler=heun + steps=50 + cfg=0.8 + sde_gamma=0.5` 现已是 eval / train 生产链路默认，开箱即得上述 SDE 增益。
-
----
-
-## 五、 本地回传文件目录索引
-
-```text
-docs/106moyi/
-├── README.md                           # 本白皮书总报告 (以 Moyi 12ch 为 Row 1 基线)
-├── moyi_experiments_summary.csv        # 结构化全量基准对照表 (Row 1 ~ Row 11)
-├── DiT/
-│   └── experiments/
-│       ├── ablation_phase_a/           # Phase A 消融实验 (RMSNorm 等配置、日志、10k评测)
-│       └── capacity_ladder/            # 容量阶梯 (Tier 2 Sp/2, Tier 3 B/2 配置、日志、评测)
-│           └── results/
-│               └── tier3_b_aug/        # ★ B/2 增强模型 5k ~ 40k 全周期落盘与评测指标 (metrics_40k.json)
-└── moyi/
-    └── results/
-        ├── moyi_top10_rf/              # ★ Row 1: Moyi 12ch 联合流匹配官方复现资产与 68 张海报
-        ├── moyi_top10_rf_4ch/          # ★ Row 2/3: Moyi 4ch 纯真迹流匹配 50k 与 80k 峰值资产
-        └── eval_full_metrics/          # 骨架 IoU 历史多模型对比评测
-```
+展示海报保留0k、每5k节点及12ch 68k／4ch 80k终点，共32张无损WebP；转换逐图验证尺寸、色彩模式和解码像素完全一致。118张其余1k中间展示海报已删除，原PNG均可由Git恢复，逐图SHA及替代关系见[清理台账](../maintenance/cleanup_manifest.csv)。原始`eval_ours200fix`样本、GT、CSV/JSON、配置、生成脚本和运行日志保持原样；日志中的旧PNG路径记录的是当时产物。

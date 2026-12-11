@@ -1,0 +1,250 @@
+{
+  "panel": "eval200fix",
+  "writer": "宋徽宗",
+  "script": "楷",
+  "n": 9,
+  "indices": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103
+  ],
+  "protocol": "source 256x256 pixels; no resize, crop, registration, threshold or retouch",
+  "selection": "all rows for this writer and script in the fixed 200-row panel",
+  "training_data": "clean_v2_57k: 57074 rows, not v2 clean 48573",
+  "parent_checkpoint_sha256": "f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588",
+  "endpoint_evidence": "docs/125/assets/clean57k_eval/complete_115000.json",
+  "metric_sources": [
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_pair110.csv",
+      "sha256": "583eba9c749b99fbeac26fe349dbfdab455ad53cdc9cb04c3bb78983763efb9a"
+    },
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_112500.csv",
+      "sha256": "27beced982b51726c56e461ce400725d4b0cb66a17be974247ee41e94b443485"
+    },
+    {
+      "path": "docs/125/assets/clean57k_eval/eval_115000.csv",
+      "sha256": "abc708a2fa224f7826fc945c2639797e1ebdf830d077af9d7abcee022554d39b"
+    }
+  ],
+  "rows": [
+    {
+      "idx": 95,
+      "img_id": "313932",
+      "character": "持",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt95.png",
+          "sha256": "9ba9591cee3ae0019d953004fae2dce309fd6e7a35d29aaf560c3f8a3e53a39c"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g95.png",
+          "sha256": "b04ea2872d10b38e6037b0ec57a5224b93867b007c34e79a44056bfeca6d48a0"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g95.png",
+          "sha256": "cec9d3e64b78d98b5e3ff5473d1cbb386c4fed49fc5269ed2b73ac06d6bee711"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g95.png",
+          "sha256": "129b83ffb32e062417bdbbe8dcd8e9c1c28f2c595754ad5ed25d575c9460a96d"
+        }
+      }
+    },
+    {
+      "idx": 96,
+      "img_id": "313990",
+      "character": "樂",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt96.png",
+          "sha256": "acc28a54877a45d348d37bccb5dac1d58200fe6fefc126ab2aeb3cf2915990d8"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g96.png",
+          "sha256": "d67aacdf6f2897cef2d6f17147da75c586addd987b4cd42fece3573d5c573f4a"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g96.png",
+          "sha256": "f1906bffad3fe0c17f2a7ec56cb3c74b9c59643e62fb52e04a1413e473dbf068"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g96.png",
+          "sha256": "d0416c89a0c5084eada18dcd8034301349bab3acbd7478e10a0ec15ab8b457ac"
+        }
+      }
+    },
+    {
+      "idx": 97,
+      "img_id": "314141",
+      "character": "穡",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt97.png",
+          "sha256": "af9f54443d78407449665665ca5c67aa027cad8d57a574210aa762c60954ebf3"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g97.png",
+          "sha256": "41ba77df16d31e01abf9b2c209b6ef139059b72723808aea7eff6516c8e6961f"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g97.png",
+          "sha256": "7c626814af552b018cc1149f9b3d4ed09a7fb0625ad60e9bafc29603f8c2d4f2"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g97.png",
+          "sha256": "1d6b08d5927df58c6f9d6f3dd37d18a07908d0252607bcd74ac97a2680564028"
+        }
+      }
+    },
+    {
+      "idx": 98,
+      "img_id": "314172",
+      "character": "紈",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt98.png",
+          "sha256": "984dbc1192af34c50c2b4f2270b19548a5d6438ea06dbb2c5d2f919c4418e40c"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g98.png",
+          "sha256": "adc6c3d230b72eb93a14e6a4f5b9608b65703de96661dc7337b6a8789aacb1aa"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g98.png",
+          "sha256": "5f343bb45faeda884d01b2b61e35fcac1521a06af786d6c8dabb9a46e93c3e8e"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g98.png",
+          "sha256": "cfdee7428dfe0451764b0e8b2b8d8081e7b7c5483bfdd5bf666515a4cb0c4688"
+        }
+      }
+    },
+    {
+      "idx": 99,
+      "img_id": "314261",
+      "character": "荷",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt99.png",
+          "sha256": "714c482a85a93029493db1209a2d13c8bd726c2c6cbd29032ee54e0bdcca453f"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g99.png",
+          "sha256": "b2dd77a000d3e2c65c23a6dd23df241c1da249d1cf4daf3f46dd663c501b9a40"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g99.png",
+          "sha256": "ad86c672d20d473166c0da472fc230e37ca54448319766945ac66a4046d1c1ed"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g99.png",
+          "sha256": "edca969b65cab73e328e572c70ac75e8d3ed8696ea6f10672845a7919c070e7e"
+        }
+      }
+    },
+    {
+      "idx": 100,
+      "img_id": "314275",
+      "character": "藏",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt100.png",
+          "sha256": "00cdd50fab1594bf7eb3bdae0ce27430f865da764521a79b203967ff971de67a"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g100.png",
+          "sha256": "23ffd149530b194c9ea531faeb5da692df9f22df3df462a533f1fec4f1bf9549"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g100.png",
+          "sha256": "72c1ccef9286afff5ff0a095879f28b5482dd0efc8dd66063151985ebeee0ae0"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g100.png",
+          "sha256": "b8d74fc5aaab9858fd6d9537d45cb3473f5a69ff17555be37969a94bb8fb0352"
+        }
+      }
+    },
+    {
+      "idx": 101,
+      "img_id": "314317",
+      "character": "調",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt101.png",
+          "sha256": "2d05806a6c5a34ef28c819f5c64fa24c6dcfc2acbd5af968f9129c3b6fe96ba3"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g101.png",
+          "sha256": "dd86c41da8fbe8cecfe8b7d1732e19ec28022c4f67f1e22cf8902f00084a2dc9"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g101.png",
+          "sha256": "f0e6893339703594cd8ec759d722d1623677a49be5fd78332fe8a39904b92dd5"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g101.png",
+          "sha256": "17ef2b3820b7a421358832021bb2ec513d5965a41d1f7962321432179ac95779"
+        }
+      }
+    },
+    {
+      "idx": 102,
+      "img_id": "314364",
+      "character": "輶",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt102.png",
+          "sha256": "c36260d48b1dd704118104d16df55f56f7091e2ae3967a6729dd49bdd0729416"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g102.png",
+          "sha256": "841594dfb842ff15ad2d7a5dc6d7ce5188db497920831ec16994f3525c242372"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g102.png",
+          "sha256": "91c666e0c449d01859dd5cf856ce3975e9a64d89f644ebdbc9ada85f56e96aa3"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g102.png",
+          "sha256": "02c4265f7894424e7ae1bbdaf04fecfc4859cf672bfbd71abc655c17ec115846"
+        }
+      }
+    },
+    {
+      "idx": 103,
+      "img_id": "314479",
+      "character": "駭",
+      "images": {
+        "GT": {
+          "path": "docs/125/assets/clean57k_poster/pair110/gt103.png",
+          "sha256": "c1e7194bc3e9d822f180201db904e81773856dca5aa7237ff144500851110ffc"
+        },
+        "pair110@110k": {
+          "path": "docs/125/assets/clean57k_poster/pair110/g103.png",
+          "sha256": "2329d17e1613c8f9425596ac115af07b9ef564de233847abec9f57651f6826ae"
+        },
+        "clean57k@112.5k": {
+          "path": "docs/125/assets/clean57k_poster/clean112500/g103.png",
+          "sha256": "be5feae239a2cda164b4b4190da1fbbac5f0dc98bf780d76f7c437f86968e83f"
+        },
+        "clean57k@115k": {
+          "path": "docs/125/assets/clean57k_poster/clean115000/g103.png",
+          "sha256": "aae1e22e17c30f94618a386561bee64b05392f91b6b2a4aaa5e0a70e4dbe718b"
+        }
+      }
+    }
+  ],
+  "poster": {
+    "path": "docs/method/figures/huizong/clean57k_huizong_kai9_pair110_1125_115k.png",
+    "sha256": "068317f9d2ba96231923fed1b362724b7ae6e1f40a83ddd88ca77418502d2ff2",
+    "bytes": 1646183
+  }
+}

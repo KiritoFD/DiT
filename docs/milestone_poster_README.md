@@ -1,23 +1,9 @@
-# Milestone poster pipeline
+# 历史里程碑Poster脚本
 
-`tools/milestone_poster.py` stitches **20 exact sample IDs** from a manifest. Example manifest: [milestone_poster.example.json](milestone_poster.example.json). It **does not generate images or recalculate metrics**, and fails on any missing PNG, duplicate idx, or incompatible protocol ID.
+`tools/milestone_poster.py`按manifest拼接已有图片，不生成图像或重算指标。脚本与此处JSON是历史展示工具，不构成当前评测合同。
 
-## Run (on the machine containing PNGs)
+复用前检查[`tools/milestone_poster.example.json`](../tools/milestone_poster.example.json)字段、每张图的样本身份、Writer/Script、GT来源和评测协议。不同数据/模型协议应分开成图；禁止按文件名字典序配对、静默跳过缺图或套用错误的Writer映射。
 
-```bash
-python tools/milestone_poster.py \
-  --manifest tools/milestone_poster.example.json \
-  --out assets/milestone_gallery/posters/historical_20.png \
-  --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
-```
+使用`tools/milestone_poster.py`前先查看其当前参数说明；图片应在执行机器本地，避免为展示整模型或整批数据传输。输出poster应保留selection manifest，以便追溯确切输入路径和样本ID。旧的里程碑评测helper含宽松权重加载逻辑，不应用于科学复测。
 
-**Important:** This JSON is a **layout example**, not a ready-made unified benchmark. The supplied STD pattern may not match the actual file naming; adapt it after checking the local asset. The historical v68 score is from `docs/107`; its evaluation implementation has to be checked before adding other rows to the same comparison. Change `protocol_id` to the actual, verified protocol and use a dedicated panel for every different evaluation contract. The sample IDs 0–19 are only a placeholder; replace with 20 frozen indices covering writers, scripts, complexity and failures.
-
-Expected layout: **one checkpoint per row** (left: large checkpoint name, method and metrics); 20 columns (one indexed character per column); optionally add STD and GT rows. The poster writes `*.selection.json` containing the exact file mapping and sample identities. Run on local copies of just 20 PNGs per checkpoint; do not transfer GB checkpoints.
-
-## Reuse / safety
-
-- Historical inputs: `tools/setup_milestones_dir.py`, `tools/gather_eval_for_download.py`, `tools/make_poster.py`, `docs/1028/posters/*.indices.json`.
-- **Do not** use filenames' lexical order, auto-pair a foreign CSV, hide missing images, or treat a mismatched Writer remap as valid.
-- `tools/infer_milestones_eval200.py` is a historical helper; its `strict=False` model loading is **not safe for scientific reruns**. For GPU backfill, load checkpoint/model/decoder/VAE with exact contracts and verify generated image provenance before reporting metrics.
-- Until current OCR and E-G are backfilled and compared under matching panels, write `pending` in Milestones.md instead of filling in guessed numbers.
+当前评测定义见[评测方法](method/research/evaluation.md)，实验身份见[规范账本](method/experiments.md)，展示素材来源见[图录](archive/README.md)。

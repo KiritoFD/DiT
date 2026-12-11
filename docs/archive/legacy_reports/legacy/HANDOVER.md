@@ -123,7 +123,7 @@ image_path, canny_path, skeleton_path, calligrapher, script, character, calligra
 - **train**：官方 train(234255) + 官方 test 剩余(94460-10000=84460) = **318715 张**
 - （val 并入 train，不单独留）
 
-**字段映射**：character←parts[0](7765)、script←parts[1](12)、calligrapher←parts[3]（清洗后 1873 类含 `others` 兜底）。
+**字段映射**：character←parts[0]（7765）、script←parts[1]（12）、calligrapher←parts[3]（清洗后 1873 类含 `others` 兜底）。
 
 **已落地产物**：
 1. `final_manifest_split.json`：329715 行，每行带 `final_split` 字段（train 318715 / test 10000 / eval 1000）。

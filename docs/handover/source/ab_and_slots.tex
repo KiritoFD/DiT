@@ -1,0 +1,64 @@
+% Page 2: Comprehensive A/B Test Tracks & Operational Rollout Rules
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{上线决策必读}]{上线 A/B Test 实验设计 · 哪些 CKPT 适合做什么测试}
+{\fontsize{8.5}{11.5}\selectfont 以下六个 A/B 赛道各自回答单一明确问题。严格固定生成器权重、VAE 版本、\texttt{Heun50 / CFG1} 与同源请求噪声，禁止在同一组 A/B 中同时改动模型、数据后处理或推理步数。}
+
+\vspace{1pt}
+{\fontsize{7.4}{9.4}\selectfont\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{23mm}p{44mm}p{33mm}X@{}}\toprule
+\textbf{A/B 赛道} & \textbf{对照臂配置（Arm A vs Arm B）} & \textbf{适用书家与请求范围} & \textbf{主验收指标与伤害止损门}\\\midrule
+\textbf{Track 1}\newline Decoder 渲染收益 & \textbf{A：}pair 110k（原 VAE）\newline\textbf{B：}pair 110k + VAE9k & 全 9 槽通用请求；\newline 宋楷/怀草重点分层统计 & \textbf{主指标：}单臂采纳率与同噪盲评偏好。\newline\textbf{门槛：}核查 Frag 下降（1.38$\to$1.16）是否转化为真实观感，监控 LPIPS（+.0029）及细笔缺笔/粘连。\\
+\textbf{Track 2}\newline 原生结体 vs 浓墨审美 & \textbf{A：}full 100k（原 VAE）\newline\textbf{B：}96 binary 30k（原 VAE） & 颜楷/苏行/欧楷/怀草等；\newline\textbf{排除王行、不作宋楷首选} & \textbf{主指标：}结体、留白、墨色与笔势审美偏好。\newline\textbf{门槛：}审“且/健”粘连与“仕”噪点；如 B 错字率或宋楷劣势超阈值则仅保留怀草风格开关。\\
+\textbf{Track 3}\newline 主线配对续训收益 & \textbf{A：}full 100k（原 VAE）\newline\textbf{B：}pair 110k（原 VAE） & 全 9 槽通用对比；\newline 验证跨书家 $\Delta v$ 泛化 & \textbf{主指标：}整体结构准确度与王楷/黄行长笔。\newline\textbf{门槛：}验证 Heldout Ink-IoU（.290$\to$.307）与欧楷“大”补实是否稳健高于父点。\\
+\textbf{Track 4}\newline 细笔完整度定向 & \textbf{A：}pair 110k + VAE9k\newline\textbf{B：}Qwen-area 115k + VAE9k & \textbf{仅限“完整度优先”}\newline 宋徽宗楷/细笔高危请求 & \textbf{主指标：}正确连笔保留与断笔减少率。\newline\textbf{门槛：}严防 Qwen-area 引起笔画过粗、局部错连（王楷/欧楷 Frag$\approx$0.33/0.58）或字形重绘。\\
+\textbf{Track 5}\newline 局部高频专槽参考 & \textbf{A：}pair 110k + VAE9k\newline\textbf{B：}freq 115k + VAE9k & 仅 Shadow / 离线盲评：\newline 宋楷（I .337）与米行（I .371） & \textbf{主指标：}宋楷/米行锐度与局部细节偏好。\newline\textbf{门槛：}监控“健”类结构畸变及颜楷/欧楷下降；不作为全槽替换，只探分槽路由价值。\\
+\textbf{Track 6}\newline 采样步数与耗时 & 冻结已选模型：\newline \textbf{A：}Heun 50 步 vs \textbf{B：}低步数 & 完成 Track 1--3 后单独执行 & \textbf{主指标：}p50/p95 延迟、吞吐、OOM/超时率。\newline\textbf{门槛：}低步数尚无实测保真证据，需同噪声逐字核对宋楷细笔不断裂。\\\bottomrule
+\end{tabularx}\par}
+
+\vspace{3pt}
+\begin{multicols}{2}
+\callout[双轨试验收集规范（不混用统计对象）]{%
+  \begin{itemize}
+    \item \textbf{在线单臂曝光：}按用户/会话 50/50 稳定分流，按书法家分层校验流量均衡。主指标为生成采纳率、保存率与重生成率；按用户簇估计 $B-A$。
+    \item \textbf{独立同噪配对盲评：}相同字/书家/噪声同时生成 A 与 B，随机左右盲测，设“无偏好/双失败”选项。草书由熟悉草法评审判别，不以 OCR 成功率作草书验收。
+    \item \textbf{必备日志字段：}匿名 \texttt{request/session\_id}、目标 Unicode、书家/书体、精确支持分层（0/1/2+）、生成器 SHA、VAE 版本、推理超参、噪声 seed、时延与失败码。
+  \end{itemize}
+}
+\columnbreak
+\warning[冻结验收门与灰度回滚路径]{%
+  \begin{itemize}
+    \item \textbf{晋级门（pilot 后冻结）：}盲评 B 胜率 95\% 簇下界 $>50\%$ 或采纳率差下界 $>0$；关键槽错字/缺笔/错连上升上界 $\le +1\text{pp}$；p95 延迟增幅 $\le 10\%$，OOM 不上升。
+    \item \textbf{试点节奏：}先以约 200 请求 pilot 估基线、平局率与簇内相关，再定正式窗口（800 有效对仅作 55\% vs 50\%、80\% 功效量级参考，非固定停表规则）。
+    \item \textbf{四阶段灰度：}\textbf{离线独立验证}（含王行与第 2 seed）$\to$ \textbf{Shadow 镜像观测}（核对日志与失败例）$\to$ \textbf{5\% 小流量}（保留瞬间路由回 A 能力）$\to$ \textbf{全量或保留对等回滚}。
+  \end{itemize}
+}
+\end{multicols}
+
+% Page 3: 9-Calligrapher Cross-Model Scorecard + Heatmap
+\clearpage
+\sectionbar[\badge{emeraldbg}{emerald}{逐书家能力矩阵}]{九大书法家$\times$书体横评总览 · 具体到每位书家的表现与路由}
+{\fontsize{8.5}{11.5}\selectfont 下表汇总 9 个正式训练槽在固定 \textbf{Seen (400)} 与 \textbf{Heldout (308)} 面板上的核心模型表现与真图观察结论。选型必须分书家看：全局均值高不代表宋徽宗不碎笔或怀素草法正确。}
+
+\vspace{1pt}
+{\fontsize{7.1}{9.1}\selectfont\renewcommand{\arraystretch}{1.03}
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{17mm}p{26mm}p{38mm}X@{}}\toprule
+\textbf{书家 / 书体} & \textbf{主推 / 备选配置} & \textbf{Heldout (SSIM/InkIoU/Frag)} & \textbf{真迹与模型对比观察（含 Seen / Heldout 典型风险与路由建议）}\\\midrule
+\textbf{宋徽宗/楷}\newline（瘦金体） & \textbf{首选：}pair+9k / pair110\newline\textbf{完整度：}Qwen-area+9k\newline\textbf{专参：}freq115+9k & pair+9k: .660 / .324 / F1.89\newline freq+9k: .665 / .337 / F2.08\newline area+9k: .636 / .284 / F1.41\newline 96bin30k: I .146（严重劣势） & \textbf{全线首要难槽。}Seen“東/可/伐”稳（S$\approx$.83），Heldout“持/樂/穡”细笔易断；VAE9k 与 Qwen-area 显著降碎，area 略偏粗。\textbf{禁路由 96 binary}（字形崩坏）。\\
+\textbf{王羲之/行}\newline（行书槽） & \textbf{首选：}pair110 / full100\newline\textbf{禁配：}96 binary30k & Seen S: pair+9k .625 vs 96 .552\newline（\textbf{缺 Heldout 评测面板}） & Seen“尋”中 full100/pair110/pixel 保持内环清透；96 因未训练而笔画粘连。\textbf{上线前必补独立王行作品盲评。}\\
+\textbf{王羲之/楷}\newline（规整楷书） & \textbf{首选：}pair110 / pair+9k\newline\textbf{备选：}pixel112.5 / full100 & pair+9k: .448 / .342 / F0.33\newline full100: .432 / .279 / F0.42\newline 96bin30k: .433 / .261 / F1.15 & 配对训练带来最大 Ink-IoU 跃升（.279$\to$.342）；Heldout“朗”齐整，Seen“長”舒展。FLUX 在此槽 Frag 偏低，查粘连；96“朗”内竖微断。\\
+\textbf{欧阳询/楷}\newline（险劲楷法） & \textbf{主线：}pair110 / pair+9k\newline\textbf{对比：}96 binary30k & pair+9k: .467 / .229 / F0.59\newline 96bin30k: .486 / .248 / F1.09 & Seen“大”中 \textbf{pair110 修复了 full100 右捺麻点}；Heldout“乘”原图反极性，模型均正常生成。96“乘”利落但“大”偏硬；主线略欠墨（M.79）。\\
+\textbf{苏轼/行}\newline（丰腴行笔） & \textbf{首选：}pair+9k / pair110\newline\textbf{稳健：}full100 / area+9k & pair+9k: .499 / .335 / F1.17\newline pair110: .496 / .334 / F1.40\newline 96bin30k: .474 / .299 / F7.88 & Seen“此”与 Heldout“侯”在 pair+9k 下粗细自然、组件最稳（F1.17）；96 碎片暴增至 7.88，起倒墨块杂点多。\\
+\textbf{黄庭坚/行}\newline（长枪大戟） & \textbf{首选：}pixel112.5 / pair+9k\newline\textbf{禁选：}freq / 96 binary & pixel: \textbf{.610 / .428} / F1.60\newline pair+9k: .603 / .406 / F1.55\newline freq+9k“健”错笔；96 F12.2 & FLUX 最稳高分槽：Seen“湖”与 Held“健”长撇舒展、留白胜 96。\textbf{严防 freq+9k 在“健”右部错笔}，96 在“健”崩碎。\\
+\textbf{颜真卿/楷}\newline（厚重雄浑） & \textbf{首选：}full100 / pair+9k\newline\textbf{完整度：}Qwen-area+9k & full100: .507 / \textbf{.342} / F1.62\newline area+9k: .508 / .334 / F1.12\newline 96bin30k: .492 / .272 / F5.87 & full100 在“曰/仕”保留厚重颜体笔意；pair+9k 与 area+9k 压低碎点（1.12--1.42）。96“曰”浓墨但“仕”边缘噪点重（F5.87）。\\
+\textbf{米芾/行}\newline（八面出锋） & \textbf{首选：}full100 / pair+9k\newline\textbf{专参：}freq115+9k & pair+9k: .562 / .354 / F1.89\newline freq+9k: .561 / \textbf{.371} / F1.76\newline 96bin30k: I .347 / M\textbf{1.27} & \textbf{美学分水岭“且”：}full100/pair110 保内腔留白；96 过墨粘连成黑块（M1.27）。Seen“二”中 freq115 偶现闭环幻觉。\\
+\textbf{怀素/草}\newline（连绵狂草） & \textbf{审美备选：}96 binary30k\newline\textbf{主线对照：}full100 / pair+9k & full100: .578 / .175 / F2.47\newline pair+9k: .584 / .168 / F1.77\newline 96bin30k: .560 / \textbf{.202} / F2.60 & \textbf{风格权衡核心槽：}Seen 拟合高（S$\approx$.84），Heldout 墨重合 .17--.20。96 在“夕/來”更简洁；FLUX 飞白丰富但偶增细叉，须草书盲评。\\\bottomrule
+\end{tabularx}\par}
+
+\vspace{2pt}
+\begin{center}
+  \includegraphics[width=.88\linewidth]{assets/deployment/charts/slot_matrix_heatmap.png}
+\end{center}
+\vspace{-4pt}
+{\fontsize{7.4}{9.3}\selectfont\color{slate}\textbf{图：七大核心候选在八个 Heldout 支持槽上的 Ink-IoU 与 FragRatio 热力分布。}直观可见：pair110+9k 全槽最均衡；pixel112.5 在黄行突出；Qwen-area+9k 在宋楷/颜楷压低 Frag 最强但宋楷 IoU 滑落；96 binary30k 在怀草、欧楷重合度亮眼，却在宋楷与四行/颜楷槽呈现断崖劣势。}

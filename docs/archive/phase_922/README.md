@@ -5,8 +5,8 @@
 > 2. **风格编码的表怎么做 —— 要不要三层分级，具体怎么分级**
 > 3. **注入要不要把 adaLN 换成 cross-attn —— 具体怎么做**
 >
-> 上游快照：[`docs/919/`](../919/)（09-19）、[`docs/HISTORY_REVIEW_2026-09-22.md`](../HISTORY_REVIEW_2026-09-22.md)、
-> [`docs/system/74_fewshot_handover_20260921.md`](../system/74_fewshot_handover_20260921.md)。
+> 上游快照：[`phase_919/`](../phase_919/)（09-19）、[`HISTORY_REVIEW_2026-09-22.md`](../legacy_reports/HISTORY_REVIEW_2026-09-22.md)、
+> [`74_fewshot_handover_20260921.md`](../system_notes/74_fewshot_handover_20260921.md)。
 > 本目录**不接续** `docs/system/00-74` 编号，是独立自包含的一轮。
 
 ---

@@ -1,0 +1,40 @@
+{
+  "n": 280,
+  "mean": {
+    "ssim": 0.9785530232058389,
+    "mse": 0.009651984034904412,
+    "lpips": 0.022882611603875246,
+    "ink_ssim": 0.9823232615279613,
+    "ink_iou": 0.9495365278326623,
+    "skel_iou": 0.7287157391485439,
+    "frag_ratio": 0.9491068455354169,
+    "soft_ink_ratio": 0.9631410928709166,
+    "ink_retention": 0.9624319535669372,
+    "ink_precision": 0.9861539802478146,
+    "missing_components": 0.34285714285714286,
+    "merged_components": 0.15714285714285714
+  },
+  "median": {
+    "ssim": 0.9846369484969507,
+    "mse": 0.0038742400938645005,
+    "lpips": 0.011147883255034685,
+    "ink_ssim": 0.9885342103608403,
+    "ink_iou": 0.9594655922998205,
+    "skel_iou": 0.7433910430242442,
+    "frag_ratio": 1.0,
+    "soft_ink_ratio": 0.9797611236572266,
+    "ink_retention": 0.9718791295512137,
+    "ink_precision": 0.989490393108392,
+    "missing_components": 0.0,
+    "merged_components": 0.0
+  },
+  "component_reduced_frac": 0.35,
+  "component_increased_frac": 0.03214285714285714,
+  "structure_preserved_frac": 0.7428571428571429,
+  "repair_like_frac": 0.0,
+  "completed": 280,
+  "repair_like": 0,
+  "unsafe": 103,
+  "unsafe_frac": 0.3678571428571429,
+  "raw_available": 0
+}

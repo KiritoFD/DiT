@@ -1,7 +1,6 @@
-# 系统实现文档 — 总览
+# 系统实现文档 — 2026-08历史快照
 
-> 本目录是**当前代码的权威说明**（2026-08-28 重构后）。`docs/legacy/` 与旧文档为历史资料，仅存档参考。
-> 文档与代码一一对应：`docs/system/01_code_layout.md` 列出完整文件树，每个模块的文档都标注了对应源文件。
+> 本目录记录早期DiT/ControlNet实现与实验架构，**不是当前Top8 U-Net生成主线或现役部署服务的权威说明**。文件路径、数据量、GPU状态和运行命令均需按源码与对应时间戳复核。
 
 ## 1. 这是什么
 
@@ -63,7 +62,7 @@
 > 代码注释里提到的 `docs/system/70`、`25`、`12`、`62` 等属于更早批次，在 `docs/archive/system_notes/`。
 > 总索引见 [`docs/README.md`](../README.md)。
 
-## 4. 核心事实速查（2026-08-28）
+## 4. 核心事实速查（2026-08-28历史记录）
 
 | 项 | 值 |
 |---|---|
@@ -74,4 +73,6 @@
 | 数据 | mid-clean：118,776 行 / 5461 字符 / 67 书家 / 25 latent shards |
 | 评测 | eval_strict_top6.csv（271 行），flow 默认 cfg=1.7，50 步 |
 | 基线 | ddpm s6@195k：MSE 0.7872 / SSIM 0.5276 / skelIoU 0.0376；flow s18@43k：0.7246 / 0.5476 / 0.0395 |
-| 当前运行 | s19 mid-clean 预训练（flow，cond_drop_which_glyph_prob=0.75） |
+| 当时运行 | s19 mid-clean 预训练（flow，cond_drop_which_glyph_prob=0.75）；不代表当前进程或权重 |
+
+当前模型、条件、VAE和结论边界见[方法库](../method/README.md)；实验身份见[实验账本](../method/experiments.md)；当前服务、入口和恢复命令见[部署文档](../deployment/README.md)。

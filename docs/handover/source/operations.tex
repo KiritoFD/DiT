@@ -1,0 +1,48 @@
+% Operations, Service Contract & Go-Live Checklist
+\clearpage
+\sectionbar[\badge{emeraldbg}{emerald}{交付核查清单}]{上线交接合同 · 模型身份、推理参数、灰度与回滚路径}
+{\fontsize{8.5}{11.5}\selectfont 本页整理部署与工程对接所需全部固定参数与上线前核查条目。任何线上 A/B 必须把生成器权重、VAE 目录与推理预处理合同绑定为不可分割的原子版本单元。}
+
+\vspace{2pt}
+\begin{multicols}{2}
+\callout[一、部署前尚须补齐的实证]{%
+  \begin{itemize}
+    \item \textbf{独立作品测试集：}补齐王羲之/行书 Heldout 与未入过选参面板的新扫描作品，严禁再用当前开发面板调参。
+    \item \textbf{第二训练 seed 验证：}主推候选仅基于 seed 90 单次训练；两次评估噪声不可替代训练随机性方差。
+    \item \textbf{真实在线耗时与盲评：}补齐目标服务并发下的 p50/p95 延迟、显存峰值、OOM 率及人工配对偏好表。
+    \item \textbf{VAE9k 终态说明：}VAE9k 发布与末 9,150 步日志已核实，10k completion 未核实；生产登记按 \texttt{vae\_0009000} 冻结。
+  \end{itemize}
+}
+\columnbreak
+\goodbox[二、推荐候选部署路径与权重锚点]{%
+  \begin{itemize}
+    \item \textbf{pair110 原 VAE / +VAE9k：}主线核心基线与首轮 Decoder A/B 对照组；权重：\path{S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt}。
+    \item \textbf{full 100k 原 VAE：}通用结构与原生墨色推荐部署对照；权重：\path{S4_top8_flux_full_100k/checkpoints/0100000.pt}。
+    \item \textbf{96 binary 30k 原 VAE：}浓墨简洁草势备选（排除王行/宋楷首选）；权重：\path{rescue_96_20261117/S4_binary_0030000.pt}。
+    \item \textbf{EMA 强制约定：}严格加载 EMA 推理权重，勿混用 raw续跑优化器状态或 alpha2/clean57k 资产。
+  \end{itemize}
+}
+\end{multicols}
+
+\subhead{三、四阶段灰度推进与回滚门槛}
+{\fontsize{7.9}{10.4}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}p{54mm}X@{}}\toprule
+\textbf{发布阶段} & \textbf{准入检查} & \textbf{退出 / 回滚触发条件}\\\midrule
+1. 离线固定核验 & 确认生成器 SHA、VAE 目录、remap、STD-soft、SF/SHIFT 与极性；固定 21 源图回归零像素漂移。 & 任何 SHA、极性或推理输出偏差立即拦截发布。\\
+2. Shadow 内部镜像 & 同请求后台镜像推理（不返回用户）；核实匿名请求日志、标签分布与异常失败码。 & 日志缺失、OOM、超时或异常空白率抬升即中止。\\
+3. 5\% 小流量 A/B & 完成 200 请求 pilot 并冻结分析窗口与指标门槛；双臂并行保留瞬间切回 A 路由开关。 & 错字/缺笔/错连上升超 +1pp 或 p95 延迟增幅 $>10\%$。\\
+4. 扩量 / 晋级评审 & 完整分析窗口结束，主盲评胜率 95\% 下界 $>50\%$（或采纳下界 $>0$）且各关键书家伤害门全过。 & 回滚至对照版本（full100 或 pair110 原 VAE），保留 B 端全量日志与权重用于复盘。\\\bottomrule
+\end{tabularx}\par}
+
+\subhead{四、发布前工程登记表与像素指标使用守则}
+{\fontsize{7.8}{10.2}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+\textbf{版本登记必填项} & \textbf{核对内容与工程边界}\\\midrule
+模型身份组合 & 生成器完整路径、step、文件字节、SHA 前 12 位 + 绑定 VAE 目录（原默认 VAE 或 \texttt{vae\_0009000}），明确标注 EMA 权重。\\
+冻结推理合同 & Top8 主线（含旧 96 重评）均冻结 \texttt{SF=0.17382337054525954, SHIFT=1.227033472576295}，严禁混入 Top10 的 \texttt{0.18215 / 0}；固定 \texttt{Heun50 / CFG1 / 256$\times$256} 灰度白底黑字极性。\\
+指标协同解读 & SSIM 易受大面积白底拉高；Ink-IoU 对位移敏感；严格 Skel-IoU 容忍度仅为 1px；\textbf{Frag 与 SoftInk 越近 1 越佳，但均值可掩盖局部缺笔与错误粘连}，必须配合真图抽检。\\
+运维回滚记录 & 真实并发 p50/p95 延迟、显存峰值、超时/失败码及回滚演练工单号（当前交付版未含线上压测结果）。\\\bottomrule
+\end{tabularx}\par}
+\source{docs/handover/assets/legacy96_same_grade/checkpoints_manifest.json; docs/handover/evaluation/spec.json}

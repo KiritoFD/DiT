@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "checkpoint": "/root/Workspace/DiT/assets/flux-full/legacy96_eval_20261207/checkpoints/flux_w6_1000.pt",
+  "checkpoint_sha256": null,
+  "checkpoint_metadata_sha256": "5d22e67c68fd19a6a49fece466db66b4be1cccf7ad75323e6b67eec5e120d647",
+  "checkpoint_size": 1851307497,
+  "step": 21000,
+  "source_csv": "/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/heldout_unsupported_92.csv",
+  "source_csv_sha256": "ce240e8492c39e029ab3d986e8dfac4f30882e2394e3b2dc7d8fe834405f7b0e",
+  "n": 92,
+  "device": "NVIDIA GeForce RTX 4090",
+  "ema": true,
+  "sampler": "heun",
+  "steps": 50,
+  "cfg": 1.0,
+  "eval_batch": 16,
+  "noise": "unchanged official fixed_eval_noise from source row order",
+  "set_name": "heldout_unsupported",
+  "evaluation_overrides": {
+    "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+    "std_soft_root": "/root/Workspace/DiT/assets/top8_merged_v4_20261127/std_bbox64",
+    "callig_remap_json": "/root/Workspace/DiT/assets/new8_20261115/callig_remap.json",
+    "font_remap_json": "/root/Workspace/DiT/assets/new8_20261115/font_remap.json",
+    "data_csv": "/root/Workspace/DiT/assets/flux-full/train_weighted_50k.csv",
+    "std_soft_eval_sigma": 0.65,
+    "seed": 90
+  },
+  "identity_boundary": "Null SHA means native archive has no published full-file SHA; small metadata digest and size are checked."
+}

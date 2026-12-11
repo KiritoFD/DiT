@@ -1,7 +1,7 @@
 # Calli-VAE 训练配方（Recipe）与两轮实验结论
 
 > 2026-10-11 立。本文档说明 **VAE 该用什么 loss、为什么、怎么训、怎么验收**。
-> 与 [`vae_latent_contract.md`](docs/vae_latent_contract.md) 配套：**那份管"接口/尺度约定"（latent 契约），本文管"训练配方"**。
+> 与[当前VAE/latent方法页](method/models/vae.md)配套：该页记录接口与尺度约定，本文保留本历史训练配方及实验记录。
 >
 > 一句话结论：**VAE 必须是纯物理压缩器 —— 用 L1 + LPIPS + PatchGAN + 极小 KL + 像素域高频项；
 > 绝不能挂 DINO（或任何语义特征）**。REPA/DINO 的位置在 **DiT 主干**（REPA / REPA-E）。
@@ -213,7 +213,7 @@ GT  : 0.9091  0.0471  0.0198  0.0147  0.0076  0.0015
 
 ---
 
-> 📐 SDE 增益翻转问题的完整技术简报见 [`docs/sde_analysis_brief.md`](docs/sde_analysis_brief.md)。
+> 📐 SDE 增益翻转问题的完整技术简报见 [SDE 分析简报](sde_analysis_brief.md)。
 
 ## 7. 不要做的事（血泪清单）
 

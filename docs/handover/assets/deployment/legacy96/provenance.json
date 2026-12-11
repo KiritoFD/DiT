@@ -1,0 +1,500 @@
+{
+  "source_csv": "assets\\remote96_eval_20261121\\eval\\eval_test200.csv",
+  "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+  "historical_protocol": {
+    "n": 200,
+    "writer_counts": {
+      "6": 25,
+      "2": 23,
+      "1": 22,
+      "7": 42,
+      "4": 25,
+      "3": 21,
+      "0": 23,
+      "5": 19
+    },
+    "weights": "EMA",
+    "noise": "seed90+img_id",
+    "sampling": "Heun50/NFE100/CFG1, BF16 UNet, FP16 original S4 decoder",
+    "batch": 8,
+    "memory_format": "channels_last, identical for all variants",
+    "ssim": "CPU float64; gray256; original binary GT; Gaussian11/sigma1.5/population covariance",
+    "gpu": 1,
+    "allocator_fraction": 0.1,
+    "created_utc": "2026-11-21T01:37:04.200346+00:00"
+  },
+  "selection": "first minimum-ID non-cursive row per writer (Huaisu has only cursive); then next minimum ID for Huizong/Huaisu and first Huang Tingjian cursive row; fixed 11 IDs; no quality ranking",
+  "display": "full 256px PNG displayed as RGB at 220px with Lanczos; borders outside tiles; no crop/registration/threshold/repair/inference/image hash",
+  "weights": [
+    {
+      "path": "rescue_96_20261117\\S4_binary_0030000.pt",
+      "size": 1851285257,
+      "metadata": {
+        "num_writers": 8,
+        "num_scripts": 3,
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "train_steps": 30000
+      },
+      "zip_members": 1812,
+      "data_pickle_bytes": 198312,
+      "data_pickle_sha256": "8ea677045b9e6671f477f1352df82e25b564f3571cb3d57c122f01517df352f5",
+      "validation": "ZIP directory and static pickle opcode inspection; no tensor load or checkpoint hash",
+      "publication_marker": {
+        "sha256": "65858ef089916439bc2bcd35f2cd34a9d7fabdf5daa92fa05b9c58daa34bbf5a",
+        "size": 1851285257,
+        "step": 30000,
+        "step_source": "train_steps",
+        "atomic": true
+      }
+    },
+    {
+      "path": "assets\\remote96_eval_20261121\\checkpoints\\flux_w6_0750.pt",
+      "size": 1851307497,
+      "metadata": {
+        "num_writers": 8,
+        "num_scripts": 3,
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "train_steps": 20750,
+        "source": "assets/new8_20261115/runs/S4_binary_scratch/checkpoints/0020000.pt",
+        "writer": 6,
+        "update": 750
+      },
+      "zip_members": 1812,
+      "data_pickle_bytes": 205433,
+      "data_pickle_sha256": "ae98644505aaca19eb53c03367d8308a9385c62b47adfd4c4da6dcf6e987d99d",
+      "validation": "ZIP directory and static pickle opcode inspection; no tensor load or checkpoint hash",
+      "historical_source_path": "/root/Workspace/xy/DiT/assets/flux_writer20k_20261117/runs/writer6/checkpoint_0750.pt",
+      "publication_marker": null
+    },
+    {
+      "path": "assets\\remote96_eval_20261121\\checkpoints\\flux_w6_1000.pt",
+      "size": 1851307497,
+      "metadata": {
+        "num_writers": 8,
+        "num_scripts": 3,
+        "vae_scaling_factor": 0.17382337054525954,
+        "vae_shift_factor": 1.227033472576295,
+        "train_steps": 21000,
+        "source": "assets/new8_20261115/runs/S4_binary_scratch/checkpoints/0020000.pt",
+        "writer": 6,
+        "update": 1000
+      },
+      "zip_members": 1812,
+      "data_pickle_bytes": 205433,
+      "data_pickle_sha256": "5d22e67c68fd19a6a49fece466db66b4be1cccf7ad75323e6b67eec5e120d647",
+      "validation": "ZIP directory and static pickle opcode inspection; no tensor load or checkpoint hash",
+      "historical_source_path": "/root/Workspace/xy/DiT/assets/flux_writer20k_20261117/runs/writer6/checkpoint_1000.pt",
+      "publication_marker": null
+    }
+  ],
+  "base20k": "200 archived predictions exist; original checkpoint not found in current workspace; images do not reconstruct weights",
+  "base30k": "200 archived same historical-protocol predictions exist; local 30k checkpoint inspected but not rerendered this run",
+  "comparison_boundary": "historical test200 only; separate from new final panels and from forthcoming same-grade 4090 evaluation",
+  "samples": [
+    {
+      "img_id": "360987",
+      "writer": "颜真卿",
+      "script": "楷",
+      "character": "仕",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\360987.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\360987.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\360987.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\360987.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\360987.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\360987.png"
+        }
+      ]
+    },
+    {
+      "img_id": "233790",
+      "writer": "王羲之",
+      "script": "楷",
+      "character": "朗",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\233790.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\233790.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\233790.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\233790.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\233790.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\233790.png"
+        }
+      ]
+    },
+    {
+      "img_id": "204638",
+      "writer": "欧阳询",
+      "script": "楷",
+      "character": "乘",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\204638.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\204638.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\204638.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\204638.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\204638.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\204638.png"
+        }
+      ]
+    },
+    {
+      "img_id": "313932",
+      "writer": "宋徽宗",
+      "script": "楷",
+      "character": "持",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\313932.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\313932.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\313932.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\313932.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\313932.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\313932.png"
+        }
+      ]
+    },
+    {
+      "img_id": "285160",
+      "writer": "苏轼",
+      "script": "行",
+      "character": "侯",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\285160.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\285160.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\285160.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\285160.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\285160.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\285160.png"
+        }
+      ]
+    },
+    {
+      "img_id": "367756",
+      "writer": "黄庭坚",
+      "script": "行",
+      "character": "健",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\367756.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\367756.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\367756.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\367756.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\367756.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\367756.png"
+        }
+      ]
+    },
+    {
+      "img_id": "156055",
+      "writer": "怀素",
+      "script": "草",
+      "character": "來",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\156055.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\156055.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\156055.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\156055.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\156055.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\156055.png"
+        }
+      ]
+    },
+    {
+      "img_id": "278342",
+      "writer": "米芾",
+      "script": "行",
+      "character": "且",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\278342.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\278342.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\278342.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\278342.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\278342.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\278342.png"
+        }
+      ]
+    },
+    {
+      "img_id": "313990",
+      "writer": "宋徽宗",
+      "script": "楷",
+      "character": "樂",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\313990.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\313990.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\313990.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\313990.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\313990.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\313990.png"
+        }
+      ]
+    },
+    {
+      "img_id": "156065",
+      "writer": "怀素",
+      "script": "草",
+      "character": "倫",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\156065.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\156065.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\156065.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\156065.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\156065.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\156065.png"
+        }
+      ]
+    },
+    {
+      "img_id": "367090",
+      "writer": "黄庭坚",
+      "script": "草",
+      "character": "仙",
+      "columns": [
+        {
+          "label": "原灰度 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_raw\\367090.png"
+        },
+        {
+          "label": "二值 GT",
+          "path": "assets\\remote96_eval_20261121\\eval\\gt_binary\\367090.png"
+        },
+        {
+          "label": "S4 binary20k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base20k\\367090.png"
+        },
+        {
+          "label": "S4 binary30k",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\base30k\\367090.png"
+        },
+        {
+          "label": "怀素 FLUX +750",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_0750\\367090.png"
+        },
+        {
+          "label": "怀素 FLUX +1000",
+          "path": "assets\\remote96_eval_20261121\\eval\\samples\\flux_w6_1000\\367090.png"
+        }
+      ]
+    }
+  ],
+  "posters": [
+    {
+      "path": "docs\\handover\\assets\\deployment\\legacy96\\history.png",
+      "size": [
+        1688,
+        2872
+      ],
+      "sample_ids": [
+        "360987",
+        "233790",
+        "204638",
+        "313932",
+        "285160",
+        "367756",
+        "156055",
+        "278342",
+        "313990",
+        "156065",
+        "367090"
+      ]
+    },
+    {
+      "path": "docs\\handover\\assets\\deployment\\legacy96\\history_1.png",
+      "size": [
+        1688,
+        1652
+      ],
+      "sample_ids": [
+        "360987",
+        "233790",
+        "204638",
+        "313932",
+        "285160",
+        "367756"
+      ]
+    },
+    {
+      "path": "docs\\handover\\assets\\deployment\\legacy96\\history_2.png",
+      "size": [
+        1688,
+        1408
+      ],
+      "sample_ids": [
+        "156055",
+        "278342",
+        "313990",
+        "156065",
+        "367090"
+      ]
+    }
+  ]
+}

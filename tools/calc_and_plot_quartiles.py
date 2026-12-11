@@ -135,7 +135,7 @@ ax2.set_ylim(0.0, 1.65)
 ax2.legend(facecolor='#0f172a', edgecolor='#334155', fontsize=10, labelcolor='#f1f5f9', loc='upper left')
 
 plt.tight_layout()
-chart_path = "docs/04_experiments/imgs/eval200_quartiles_distribution_chart.png"
+chart_path = "docs/04_experiments/imgs/eval200_quartiles_distribution_chart.webp"
 plt.savefig(chart_path, dpi=300, facecolor=fig.get_facecolor(), edgecolor='none')
 plt.close()
 

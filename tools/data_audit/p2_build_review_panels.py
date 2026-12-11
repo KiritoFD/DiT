@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """P2: Render side-by-side visual review panels [raw | proc | klein | std] on 3090."""
 import csv
+import csv
 import json
 import random
 from collections import defaultdict
@@ -145,8 +146,20 @@ def main():
         k = max(120, int(round(2000 * len(idxs) / len(rows))))
         strat_2000.extend(pool[:k])
 
+    with open(OUT_DIR / "p2_stratified_review_manifest.csv", "w", encoding="utf-8", newline="") as f:
+        fields = ["img_id", "slot_name", "character_literal", "review_status", "reviewer_label", "review_notes"]
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for idx in strat_2000:
+            row = rows[idx]
+            writer.writerow({"img_id": row["img_id"], "slot_name": row["slot_name"],
+                             "character_literal": row["character_literal"],
+                             "review_status": "not_reviewed", "reviewer_label": "", "review_notes": ""})
+
     with open(OUT_DIR / "p2_panel_manifest.json", "w", encoding="utf-8") as f:
-        json.dump({"panels": manifest, "stratified_audit_count": len(strat_2000)}, f, ensure_ascii=False, indent=2)
+        json.dump({"panels": manifest, "stratified_audit_count": len(strat_2000),
+                   "stratified_manifest": "p2_stratified_review_manifest.csv",
+                   "reviewed_labels": 0}, f, ensure_ascii=False, indent=2)
     print(json.dumps({"panels_rendered": len(manifest), "stratified_audit_count": len(strat_2000)}, ensure_ascii=False, indent=2))
 
 

@@ -7,7 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 BASE_DIR = "assets/historical_strict_common"
 MANIFEST_PATH = os.path.join(BASE_DIR, "manifest.json")
-OUT_PATH = "docs/04_experiments/imgs/historical_strict_common_poster.png"
+OUT_PATH = "docs/04_experiments/imgs/historical_strict_common_poster.webp"
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
 with open(MANIFEST_PATH, "r", encoding="utf-8") as f:

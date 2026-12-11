@@ -1,0 +1,1301 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=12mm,right=12mm,top=15mm,bottom=14mm,headheight=13pt,headsep=4mm]{geometry}
+\usepackage{ctex,fontspec,graphicx,xcolor,booktabs,tabularx,array,fancyhdr,enumitem,hyperref,titlesec,amsmath,amssymb}
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{Consolas}
+\definecolor{ink}{HTML}{19374D}
+\definecolor{muted}{HTML}{526777}
+\definecolor{accent}{HTML}{24658A}
+\definecolor{amber}{HTML}{9A5825}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={S4 书法模型部署与完整实验报告},pdfauthor={DiT Research}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize S4 书法模型 / 部署与实验报告}
+\fancyhead[R]{\footnotesize 2026-12-07}
+\fancyfoot[L]{\scriptsize 开发候选；独立验证与线上 A/B 待完成}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\setlist[itemize]{leftmargin=14pt,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=17pt,itemsep=2pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\callout}[1]{\par\colorbox{accent!7}{\parbox{.96\linewidth}{\small #1}}\par}
+\newcommand{\warning}[1]{\par\colorbox{amber!8}{\parbox{.96\linewidth}{\small #1}}\par}
+\newcommand{\source}[1]{{\scriptsize\color{muted}\nolinkurl{#1}}\par}
+\begin{document}
+\section*{S4 书法模型 · 部署与完整实验报告}
+{\large 候选与真实样例在前 · 实验记录与科学发现居中 · 其余候选附录留档}
+
+\callout{\textbf{首轮 A/B 配置建议：pair110 + VAE9k；对照为原 VAE pair110。}当前建议用于部署评审与小流量试验，尚未完成上线接受；\texttt{accepted\_model=false}。pixel112.5k 是不完整训练候选，Qwen-area115k+9k 只进入完整度偏好比较。}
+
+{\small \par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+pair 110k+VAE9k & 0.6640 & 0.5246 & 0.4395 & 0.3076 & 1.161 & 首轮 A/B \\
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+pixel\_partial 112.5k & 0.6605 & 0.5247 & 0.4348 & 0.3064 & 1.279 & 部分候选 \\
+Qwen-area 115k+VAE9k & 0.6614 & 0.5213 & 0.4433 & 0.2987 & 1.008 & 完整度 A/B \\
+\bottomrule\end{tabularx}\par}
+
+\textbf{推荐的收益与代价。}pair110+9k 的 seen SSIM 0.6640 为本组第一，历史 heldout SSIM 0.5246 第二、Ink-IoU 0.3076 第一。相对原 VAE pair110，Frag 1.3796→1.1606；但 LPIPS 0.4366→0.4395、严格 Skel-IoU 0.0243→0.0235，配对区间支持这两项伤害。不能把平均碎裂率下降写成全面修复。
+
+\textbf{按书家看：}宋徽宗细笔断裂、怀素草书结构偏离仍是主要风险；王羲之楷/欧阳询楷看内部安排与缺笔，米芾行/颜真卿楷看连带与笔画厚度，黄庭坚行相对稳定。王羲之行缺 heldout。各前置候选随后给出九槽指标与固定 seen/heldout 样例。
+
+\begin{center}\includegraphics[width=.98\linewidth]{assets/deployment/comparisons/front_seen.png}\end{center}
+{\small 图：两个固定 seen 源图，左为 GT；从 50k、100k 到 pair110、VAE9k。训练源图拟合改善不能替代新作品验收。所有图仅显示缩放。}
+
+\subsection*{阅读路径}
+前部保留 6 份配置的具体样例；中段逐路线展开设定、结果、机制和未验证归因；全量指标与其余配置在末尾。96旧权重已找回，身份与新评测另列。
+
+\warning{本报告 60 组同等级评测，共 19,144 输出；展示采用固定21张源图，不按质量挑选。 heldout 已用于选参，VAE9k 没有 OOD；当前没有独立第二训练 seed、作品留出或线上偏好/延迟证据。保持\texttt{accepted\_model=false}。}
+
+\clearpage\section*{全部 checkpoint / VAE · 部署目录}
+{\small 点击配置跳至样例页；较好的配置前置，中间点和负结果在末尾。26 配置；原23项是17份权重+6个VAE组合，另加96的3份旧权重。 S=SSIM，I=Ink-IoU。}
+
+{\fontsize{8.4}{11.5}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}p{43mm}X p{20mm}p{30mm}r@{}}\toprule
+Checkpoint / VAE & 方法与身份 & 定位 & Held S / I & 页 \\\midrule
+\hyperref[ckpt:pair_110k_vae9k]{pair 110k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 首轮 A/B & 0.5246/0.3076 & \pageref{ckpt:pair_110k_vae9k} \\
+\hyperref[ckpt:pair_110k]{pair 110k} & 同一 pair 路线续训 10k 的完整生成器终点 & A/B 对照 & 0.5233/0.3074 & \pageref{ckpt:pair_110k} \\
+\hyperref[ckpt:pixel_partial_1125k]{pixel\_partial 112.5k} & pair110 在原 full-clean 上局部解冻 & 部分候选 & 0.5247/0.3064 & \pageref{ckpt:pixel_partial_1125k} \\
+\hyperref[ckpt:qwen_area_matched_115k_vae9k]{Qwen-area 115k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 完整度 A/B & 0.5213/0.2987 & \pageref{ckpt:qwen_area_matched_115k_vae9k} \\
+\hyperref[ckpt:flux_full_50k]{full 50k} & 124,486 行 full-clean 从头训练的 50k 快照 & 早期参照 & 0.5046/0.2672 & \pageref{ckpt:flux_full_50k} \\
+\hyperref[ckpt:flux_full_100k]{full 100k} & 同一 full-clean 主线到 100k 的共同父点 & 共同父点 & 0.5179/0.2901 & \pageref{ckpt:flux_full_100k} \\
+\hyperref[ckpt:std_envelope_103k]{env 103k} & 从 100k 续训 3k & 保留比较 & 0.5126/0.2820 & \pageref{ckpt:std_envelope_103k} \\
+\hyperref[ckpt:std_envelope_110k]{env 110k} & STD 包络臂续训 10k 的完整生成器终点 & 保留比较 & 0.5164/0.2883 & \pageref{ckpt:std_envelope_110k} \\
+\hyperref[ckpt:pair_103k]{pair 103k} & 100k 父点加 W(G)、25\% 同字跨书家配对采样与 velocity-pair Δv 监督，续训 3k & 保留比较 & 0.5201/0.3016 & \pageref{ckpt:pair_103k} \\
+\hyperref[ckpt:freq_1125k]{freq 112.5k} & pair110 在原 full-clean 上全模型续训 2.5k & 保留比较 & 0.5203/0.3035 & \pageref{ckpt:freq_1125k} \\
+\hyperref[ckpt:freq_115k]{freq 115k} & pair110 的 FFT 高频 FM 臂完整 5k 终点 & 保留比较 & 0.5213/0.3041 & \pageref{ckpt:freq_115k} \\
+\hyperref[ckpt:clean57_1125k]{clean57 112.5k} & pair110 在 57,074 行 clean 子集全模型续训 2.5k & 拒绝替换 & 0.5171/0.2696 & \pageref{ckpt:clean57_1125k} \\
+\hyperref[ckpt:clean57_115k]{clean57 115k} & clean57k 专项臂完整 5k 终点 & 拒绝替换 & 0.5162/0.2646 & \pageref{ckpt:clean57_115k} \\
+\hyperref[ckpt:patchgan_1125k]{patchgan 112.5k} & pair110 在 clean57k 上续训 2.5k & 拒绝替换 & 0.5149/0.2643 & \pageref{ckpt:patchgan_1125k} \\
+\hyperref[ckpt:patchgan_115k]{patchgan 115k} & 同一 PatchGAN 臂完整 5k 终点 & 拒绝替换 & 0.5155/0.2637 & \pageref{ckpt:patchgan_115k} \\
+\hyperref[ckpt:qwen_topology_1125k]{Qwen-topo 112.5k} & pair110 的宋徽宗 mix50 臂续训 2.5k：25\% 原 GT 锚点、25\% Qwen 拓扑目标、50\% 其他槽回放 & 拒绝替换 & 0.5236/0.2848 & \pageref{ckpt:qwen_topology_1125k} \\
+\hyperref[ckpt:qwen_topology_115k]{Qwen-topo 115k} & raw Qwen 拓扑目标 mix50 臂完整 5k 终点 & 拒绝替换 & 0.5225/0.2853 & \pageref{ckpt:qwen_topology_115k} \\
+\hyperref[ckpt:qwen_area_matched_1125k]{Qwen-area 112.5k} & 同一 mix50 配比，Qwen 图先按原 GT 二值墨面积做 0--12px 自适应膨胀 & 保留比较 & 0.5206/0.2986 & \pageref{ckpt:qwen_area_matched_1125k} \\
+\hyperref[ckpt:qwen_area_matched_115k]{Qwen-area 115k} & 面积匹配 Qwen mix50 臂完整 5k 终点 & 保留比较 & 0.5204/0.2986 & \pageref{ckpt:qwen_area_matched_115k} \\
+\hyperref[ckpt:flux_full_100k_vae9k]{full 100k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 保留比较 & 0.5190/0.2903 & \pageref{ckpt:flux_full_100k_vae9k} \\
+\hyperref[ckpt:freq_115k_vae9k]{freq 115k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 保留比较 & 0.5224/0.3043 & \pageref{ckpt:freq_115k_vae9k} \\
+\hyperref[ckpt:patchgan_115k_vae9k]{patchgan 115k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 拒绝替换 & 0.5167/0.2639 & \pageref{ckpt:patchgan_115k_vae9k} \\
+\hyperref[ckpt:qwen_topology_115k_vae9k]{Qwen-topo 115k+VAE9k} & 同名生成器 + 已发布 VAE9k；生成器 SHA 不变 & 拒绝替换 & 0.5233/0.2853 & \pageref{ckpt:qwen_topology_115k_vae9k} \\
+\hyperref[ckpt:binary96_30k]{96 binary 30k} & 96 旧 Top8 binary 线 30k 原子权重 & 96 旧线比较 & 0.5006/0.2490 & \pageref{ckpt:binary96_30k} \\
+\hyperref[ckpt:flux96_huaisu_20750]{96 怀素 +750} & 96 怀素 FLUX +750 & 96 旧线比较 & 0.5035/0.2470 & \pageref{ckpt:flux96_huaisu_20750} \\
+\hyperref[ckpt:flux96_huaisu_21000]{96 怀素 +1000} & 96 怀素 FLUX +1000 & 96 旧线比较 & 0.5050/0.2463 & \pageref{ckpt:flux96_huaisu_21000} \\
+\bottomrule\end{tabularx}\par}
+
+\subsection*{选择路径}
+通用体验先比较原 VAE pair110 与 pair110+9k；若用户特别在意笔画完整，另开 Qwen-area115k+9k 偏好试验，逐字检查错连和重绘。clean57k、PatchGAN、raw Qwen-topology 的目标槽伤害已足够停止该配方；FFT 只保留专项对照。
+
+\clearpage\normalsize\section*{pair 110k+VAE9k\hfill{\normalsize 首轮 A/B}}
+\label{ckpt:pair_110k_vae9k}
+{
+{\small\textbf{方法：}同一 pair 路线续训 10k 的完整生成器终点；后续 FFT、clean57k、pixel 与 Qwen 臂的共同起点。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}首轮 A/B 候选。seen 拟合强、Frag 普遍下降；heldout LPIPS 和严格骨架存在显著伤害，仍是 development candidate，accepted\_model=false。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA f3a27082dad8；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.834 & 0.660/0.324 & 1.89/0.84 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.625 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.628 & 0.448/0.342 & 0.33/0.73 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.647 & 0.467/0.229 & 0.59/0.79 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.609 & 0.499/0.335 & 1.17/0.85 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.604 & 0.603/0.406 & 1.55/0.94 & -0.000 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.579 & 0.506/0.337 & 1.42/0.95 & +0.000 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.583 & 0.562/0.354 & 1.89/0.96 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.839 & 0.584/0.168 & 1.77/0.97 & -0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_110k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_110k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{pair 110k\hfill{\normalsize A/B 对照}}
+\label{ckpt:pair_110k}
+{
+{\small\textbf{方法：}同一 pair 路线续训 10k 的完整生成器终点；后续 FFT、clean57k、pixel 与 Qwen 臂的共同起点。\par\textbf{表现与用途：}完整生成器开发基线与 A/B 对照。王楷/黄行墨 IoU 相对父点改善，但宋楷仍碎；怀草 heldout 墨 IoU 只有 0.168，连笔结构仍弱。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA f3a27082dad8；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.833 & 0.659/0.324 & 2.47/0.84 & +0.004 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.624 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.626 & 0.447/0.342 & 0.33/0.73 & +0.063 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.645 & 0.466/0.229 & 0.66/0.79 & +0.007 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.607 & 0.496/0.334 & 1.40/0.85 & +0.007 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.602 & 0.601/0.406 & 1.79/0.94 & +0.034 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.576 & 0.505/0.337 & 1.81/0.95 & -0.005 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.582 & 0.560/0.354 & 2.15/0.95 & +0.009 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.836 & 0.583/0.168 & 1.94/0.97 & -0.007 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_110k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_110k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{pixel\_partial 112.5k\hfill{\normalsize 部分候选}}
+\label{ckpt:pixel_partial_1125k}
+{
+{\small\textbf{方法：}pair110 在原 full-clean 上局部解冻；低噪 sharp/complete 像素监督。仅使用已发布 112.5k 原子快照。\par\textbf{表现与用途：}未完成训练候选。heldout SSIM 0.5247、LPIPS 0.4348，但相对 pair110 的两项差值区间跨零；宋楷 seen 墨 IoU 下降，需重新确认。\par}{\scriptsize 状态：生成器部分训练，112.5k 原子快照；模型 SHA 16bd8763beee；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.811 & 0.664/0.336 & 2.35/0.86 & +0.013 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.626 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.632 & 0.443/0.336 & 0.30/0.75 & -0.005 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.642 & 0.467/0.223 & 0.64/0.76 & -0.007 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.607 & 0.498/0.327 & 1.22/0.83 & -0.008 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.601 & 0.610/0.428 & 1.60/0.95 & +0.022 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.583 & 0.509/0.328 & 1.72/0.93 & -0.009 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.582 & 0.556/0.360 & 1.69/0.99 & +0.006 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.837 & 0.585/0.165 & 1.98/0.96 & -0.003 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pixel_partial_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pixel_partial_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{Qwen-area 115k+VAE9k\hfill{\normalsize 完整度 A/B}}
+\label{ckpt:qwen_area_matched_115k_vae9k}
+{
+{\small\textbf{方法：}面积匹配 Qwen mix50 臂完整 5k 终点；总墨量校准不保证正确笔画连接。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}仅进入完整度偏好 A/B。宋楷/颜楷 Frag 较接近 1，但王楷/欧楷只有 0.33/0.58；全局 1.008 是平均数，不能称全面完整。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 20a35348db80；逐槽 I 差值参考 Qwen-area 115k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.804 & 0.636/0.284 & 1.41/0.95 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.627 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.633 & 0.446/0.335 & 0.33/0.74 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.648 & 0.467/0.227 & 0.58/0.79 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.610 & 0.497/0.331 & 1.20/0.85 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.604 & 0.605/0.406 & 1.41/0.95 & -0.000 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.582 & 0.508/0.334 & 1.12/0.95 & +0.000 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.584 & 0.562/0.349 & 1.48/0.94 & +0.000 & 此槽较稳；仍需风格与笔画盲评 \\
+怀素/草 & 0.840 & 0.581/0.162 & 1.78/0.98 & -0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_115k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_115k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{freq 115k+VAE9k\hfill{\normalsize 保留比较}}
+\label{ckpt:freq_115k_vae9k}
+{
+{\small\textbf{方法：}pair110 的 FFT 高频 FM 臂完整 5k 终点；数据保持原 full-clean。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}宋楷/米行专项比较项。墨 IoU 0.337/0.371，但颜楷/欧楷弱于首选；不能推广为全槽收益。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA e0b352e9404c；逐槽 I 差值参考 freq 115k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.801 & 0.665/0.337 & 2.08/0.85 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.626 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.639 & 0.442/0.334 & 0.33/0.75 & +0.001 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.641 & 0.461/0.218 & 0.66/0.83 & +0.000 & heldout 形似偏弱，查内部安排 \\
+苏轼/行 & 0.612 & 0.498/0.336 & 1.34/0.84 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.612 & 0.598/0.394 & 1.73/0.95 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.592 & 0.506/0.322 & 1.80/0.93 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.561 & 0.561/0.371 & 1.76/1.01 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.862 & 0.583/0.174 & 1.80/0.98 & -0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_115k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_115k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{full 100k\hfill{\normalsize 共同父点}}
+\label{ckpt:flux_full_100k}
+{
+{\small\textbf{方法：}同一 full-clean 主线到 100k 的共同父点；生成器、EMA 与全状态训练资产保留。\par\textbf{表现与用途：}共同父点与回滚参照。宋楷 SSIM/墨 IoU 随训练提高，Frag 却由 1.91 升到 2.91；整体训练进步没有消除细笔断裂。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 5473c2d582e1；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.840 & 0.661/0.320 & 2.91/0.81 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.610 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.604 & 0.432/0.279 & 0.42/0.72 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.638 & 0.461/0.223 & 0.71/0.80 & +0.000 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.595 & 0.492/0.327 & 1.53/0.85 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.583 & 0.594/0.372 & 2.20/0.91 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.563 & 0.507/0.342 & 1.62/0.95 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.563 & 0.553/0.345 & 1.95/0.98 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.864 & 0.578/0.175 & 2.47/1.01 & +0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_100k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_100k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\section*{上线 A/B 维度 · 每轮只回答一个问题}
+{\small 以下均为待执行方案；本轮没有部署或改线上配置。固定生成器/VAE身份，A/B不同时改变数据、采样步数和后处理。}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{27mm}p{53mm}X@{}}\toprule
+维度 / 假设 & A / B 精确配置 & 主指标、分层与副作用\\\midrule
+Decoder收益 & A：pair110默认VAE；B：pair110+VAE9k。EMA/Heun50/CFG1相同。 & 在线采纳/保存/重生成率；独立配对盲评偏好。逐槽断笔/错连、LPIPS/骨架、p95延迟，宋楷/怀草单列。\\
+完整度偏好 & A：pair110+VAE9k；B：Qwen-area115k+VAE9k。 & 只在明确“完整度优先”请求比较；主指标正确笔画保留与盲选偏好，错字/重绘/粘连为伤害门。\\
+Pixel候选 & A：pair110原VAE；B：已发布pixel112.5k原VAE。 & 先离线验证完整身份及第二seed；不完整候选只做研究shadow比较，尚不作自动默认。\\
+书家与书体 & 九个已训练writer/script槽独立报告；未训练草书槽另列。 & 主结果为槽内偏好/缺陷率；整体均值按真实请求权重汇总，不能靠高量槽掩盖宋楷/怀草伤害。\\
+熟悉度与难度 & 精确(书家,书体,字)支持0/1/2+；全局seen另列。复杂/细笔与低墨尾部分层。 & 检查低支持复杂字是否受益；王羲之行补独立作品，新作品与历史开发面板分开。\\
+随机稳健性 & 同请求配对噪声；至少两次生成seed；重复请求按用户/会话聚类。 & 主偏好和缺陷率对生成随机性是否稳定；不是第二训练seed的替代。\\
+推理成本 & 在完成模型/VAE比较后，单独测试Heun50与较少步数；配置明确冻结。 & p50/p95延迟、吞吐、显存、OOM/超时与视觉缺陷。较少步数当前没有实测收益。\\\bottomrule
+\end{tabularx}\par
+
+\subsection*{两种试验分别收集，分别分析}
+\textbf{在线曝光 A/B：}按用户/会话稳定随机50/50分配，每次只展示一个版本；按书家槽检查平衡。主指标为结果采纳率，保存率、重生成率、失败率和延迟为辅助指标；按用户聚类估计B−A，不从单臂日志推断配对偏好。
+
+\textbf{独立配对盲评：}相同请求/噪声生成A和B，随机左右，不显示模型名；允许“无偏好/两者均失败”。主指标为有效偏好中B胜率，另报平局和双失败率。评审记录正确字形、书家风格、断笔、缺笔、错连、过粗/过淡；草书由了解草书的评审判断，不设OCR成功为主指标。
+
+日志必须含request/session匿名ID、目标Unicode、writer/script、精确支持分层、模型SHA、VAE版本、推理参数、噪声seed、服务版本、时延/失败码、盲评与展示顺序。保留用户同意范围内的请求与结果；当前没有这类实测日志，不能用训练采样权重代替。
+
+\subsection*{接受门先冻结，当前方案不自动晋级}
+配对盲评建议要求B胜率95\%用户簇区间下界>50\%；在线曝光建议要求采纳率B−A的95\%下界>0。每个关键槽错字/缺笔/错连率上升的95\%上界不超过+1个百分点；p95延迟上升不超过10\%，OOM/超时不上升。以上阈值须在pilot后、确认试验前固定，不按结果放宽。
+
+独立面板的LPIPS、Ink-IoU、严格骨架与Frag/墨量距1的误差分别设门，按槽冻结基准、允许伤害幅度和例外审批人，尚无已批准幅度。保守零伤害门要求LPIPS与几何误差差值区间上界≤0，Ink/骨架差值区间下界≥0；当前VAE9k的LPIPS/严格骨架伤害会阻止晋级。若接受“完整度换感知”的权衡，须在确认前书面规定适用槽和幅度，不能事后豁免。
+
+\warning{先做约200请求pilot估计基线、平局率和用户内相关，再冻结样本量/分析窗口。约800个独立有效配对仅是盲评55\%对50\%、双侧5\%/80\%功效的量级参考，需按平局/聚类增大；在线曝光按采纳率基线和最小效应另算样本量。逐槽缺陷门常需更多；不按每天显著性反复停。}
+
+\clearpage\section*{上线交接 · 固定身份、验证、灰度与回滚}
+\subsection*{部署前必须拿到的验证结果}
+独立作品/扫描来源留出，包含王羲之行；至少第二训练seed确认所选配方。冻结独立面板，不再用它挑超参；低支持、细笔、复杂字与怀素草书占比预先规定。用同STD、remap、极性、生成噪声对照检查输出；LPIPS/Ink/geometry伤害门与人工字形/风格评审一起决定是否接受。
+
+\subsection*{服务配置与恢复路径}
+生成器与VAE作为一个不可拆的版本登记，权重路径/SHA/size见身份页与manifest；不要把raw训练续跑状态与EMA推理权重混同。启动服务前验证remap、STD条件、VAE SF/SHIFT、图像值域、输出256×256和目标字标签。以固定非草书、草书、细筆、缺失槽请求做回归，不重建或覆盖在途数据。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+阶段（建议） & 进入/退出条件与产物\\\midrule
+离线对照 & 首轮A/B两配置固定；独立面板、第二seed与字形/风格盲评通过；发布可复现配置与完整结论。\\
+Shadow / 内部 & 同请求镜像只做观察，不替换用户结果；核验标签/版本/噪声日志、延迟与错误码；保留全部失败例。\\
+小流量5\% & 人工评审和预先固定伤害门通过后进入；原VAE pair110与pair110+9k并存，版本可立即路由回A。\\
+扩量 / 默认 & 完整分析窗口结束、整体偏好和每个关键槽伤害门通过后再扩量；单次点估计/低loss/启动成功不算晋级。\\
+回滚 & 错字、缺笔、错误粘连、OOM或服务延迟门失败时路由回对照版本；保留B资产/日志，不删除checkpoint。\\\bottomrule
+\end{tabularx}\par
+
+\subsection*{像素指标如何支持验收}
+SSIM容易受白底影响；Ink-IoU衡量墨重合且对位移敏感；严格Skel-IoU对1px偏差敏感。Frag与SoftInk是相对GT比值，接近1仍可能错拓扑，均值还可能抵消。Hole应结合GT孔洞与视觉看内腔；near-blank率是模型失败诊断，不能与正常少笔画字混淆。
+
+\subsection*{当前仍缺的部署证据}
+本次评测确认了已有checkpoint之间的固定协议差异，但没有真实服务耗时、用户偏好、独立作品泛化、训练seed方差与模型风格识别指标。VAE的9k发布与末9150日志已验证，10k completion未核实；pixel训练部分完成；默认候选尚未有OOD评测。交接状态为\texttt{accepted\_model=false}，并保留明确候选与后续验收步骤。
+
+\subsection*{发布时必须补齐的版本记录}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{30mm}X@{}}\toprule
+记录项 & 上线前填写与验收内容\\\midrule
+模型组合 & 生成器路径/step/SHA/size与VAE目录；注明EMA推理权重，保存可恢复的对照组合。\\
+推理合同 & remap与STD版本、SF/SHIFT、Heun步数、CFG、输出值域/尺寸；固定请求回归结果。\\
+试验协议 & 在线与盲评各自主指标、分槽权重、确认窗口、样本量、数值伤害幅度及例外审批人。\\
+运维证据 & 服务版本、真实负载下的p50/p95、OOM/超时、路由回A的操作记录；当前尚未实测。\\\bottomrule
+\end{tabularx}\par
+
+\callout{质量比较的第一步是保护原始身份。恢复时回到manifest指定生成器/decoder组合，不能改用alpha2、同名旧S4、其他数据父点或临时修图目标；任何新训练属于独立实验，不是本报告生成的一部分。}
+\clearpage\section*{实验方法 1 · 模型接口与证据层级}
+{\small
+\textbf{研究问题。}本报告研究的是给定标准字形、书家和书体后，如何生成内容正确、笔画完整且有书家特征的书法图像。早期版本使用 DiT，近期 S4 实际是约 115.68M 参数的卷积 latent U-Net；同一项目名称不代表架构始终相同。生成器、训练目标图、VAE 与采样器共同决定最终输出，因此本报告为每个配置分别登记生成器权重与 VAE，按真实协议比较。
+
+\subsection*{S4 如何使用条件}
+256$\times$256 图像先由冻结的 SD AutoencoderKL 编码为 $4\times32\times32$ latent。标准字形 STD 形成多尺度空间金字塔并进入 encoder；R2 LocalCNN 将 Writer ID 与局部 STD 几何组合成空间 fields；I1 Spatial AdaGN 在 middle/decoder 中产生逐位置 scale/shift。时间和 Script 通过全局条件路径进入主干。Character ID 用来索引 STD 与数据，\textbf{不作为单独的字符 embedding 输入 S4 forward}；推理时不读取该字的目标真迹图。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{28mm}p{45mm}X@{}}\toprule
+对象 & 本次近期模型合同 & 对结果解释的影响\\\midrule
+Generator & latent CNN U-Net，R2/I1，4 latent channels & 不能用 Transformer DiT 容量或 token 机制解释近期结果。\\
+STD & 多尺度空间条件；近期固定字形/soft STD & 是内容先验，不能保证合法连笔、书家结体或部件完整。\\
+Writer / Script & 8 Writer / 3 Script 的标签映射 & 表中存在标签不代表该 writer$\times$script 槽被训练。\\
+VAE & posterior mode；固定 Encoder；版本化 Decoder & 新 Decoder 可改变像素与阈值结构，不能等同 Generator 变好。\\
+推理 & EMA、Heun50、CFG1；候选间同源噪声 & 本报告图像差异绑定这些参数，不推广到其他 CFG/步数。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{Latent、极性与模型身份}
+Top8 的训练合同为
+\[
+ z=(\operatorname{mode}q_\phi(X)-b)s,\qquad
+ s=0.17382337054525954,\quad b=1.227033472576295,
+ \qquad X\approx D_\psi(z/s+b).
+\]
+它不能与 Top10 的 $s=.18215,b=0$ 混用。图像值域、灰度极性、STD literal、Writer/Script remap 与 latent 行必须同时正确；单个低墨指标不能证明生成近空。固定“乘”反极性 sidecar 只用于敏感性，不修改 official GT，也不把校正后单字分数并入官方均值。
+
+\subsection*{怎样把记录变成实验结论}
+先核对 resolved config、父点完整状态、原子 checkpoint marker 与 completion；再核对官方 eval complete、源 CSV/噪声身份与逐图指标；最后结合固定样例。计划、烟测、训练完成、评测完成和模型接受是五种不同状态。文件名中的 115k、配置 max\_steps 或 queue 退出不替代真实终点。本包保留失败、部分完成与未启动臂：这使研究路径可以复查，也避免把没有执行的配方误写成负结果。
+
+\textbf{归因边界。}历史 Top10 的 Strong STD、30\% 配对采样与近期 full-clean 的固定 STD、pair=0 是不同合同；模型短名 S4 的历史 R/I 别名也曾改变。只有 config 中的实际结构与同协议指标支持比较。约 921 行旧文档台账混合登记、配置和评测轨迹，不能当作 921 个独立实验。
+
+\subsection*{三条作用路径必须分别验证}
+目标清洗/替换会改变Encoder输入与训练latent；Generator后训练改变噪声到latent的场；Decoder polish改变latent到像素的映射。固定Generator换Decoder是渲染对照，换目标再训练是数据与风险对照，两者不能用同一个“后训练强度”解释。模型条件支路虽有零初始化/校准设计，权重训练后仍需实际Writer/STD反事实检验。接口能读取条件不等于它在每个字上学到可靠书风；来源纹理、墨色、结体和真实笔法都可能共同编码在Writer响应里。
+\source{docs/122/02_DATA_AND_PROTOCOL.md:78--80; docs/1201/RESEARCH_REPORT.md:54--97; docs/method/research/history.md}
+}
+
+\clearpage\section*{实验方法 2 · 数据、槽位与真实支持}
+{\small
+\textbf{图像数量不是独立书写变化的数量。}数据版本改变了目标像素、来源组成、条件支持与抽样曝光。比较清洗前后成绩时，应先明确哪一些行、哪些作品和哪些处理发生了变化，再讨论质量；不能把增加 PNG 数量直接解释为增加真实书法多样性。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{27mm}p{35mm}X@{}}\toprule
+版本 & 实际规模 / 槽 & 构成与与相邻版本的区别\\\midrule
+Top8 binary & 16,228 行；15 个 observed 槽 & 原选择目录16,437张，正式阈值128二值训练表16,228行；宋徽宗楷760、草1,139。\\
+V4 / V5 & V4停40,672；V5至60,672 & V5同时更换清单、难度槽配比、70/30源抽样和LR restart；不能当纯清洗消融。\\
+pure-clean & 68,384 行；9 槽 & 57,170个Klein输出+11,214个旧FLUX目标；3,693字、12,582精确格。\\
+flux-full & 124,486 行；9 槽 & 全部行指向Klein-clean输出；4,067字、15,499精确格，5,179单例格。\\
+clean57k & 57,074 行；9 槽 & 12,393行变目标并重编码，44,681行复用；来源与目标分布均改变。\\
+Qwen mix50 & 126,466 行；9 槽 & 原124,486行+1,980独立ID目标；原GT锚点、新Qwen目标和其他槽按25/25/50抽样。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{九槽与全局字符出现必须分开}
+Full-clean 的九槽是怀素/草、欧阳询/楷、王羲之/楷、王羲之/行、米芾/行、苏轼/行、宋徽宗/楷、颜真卿/楷、黄庭坚/行。宋徽宗草书是 binary 历史中的训练槽，却不在近期 full-clean 内；近期宋徽宗仅楷书1,980行、1,071字。黄庭坚近期槽是行书，不能借其姓名把结果写成已训练草书。
+
+固定旧 eval200 中，full-clean 精确 $(Writer,Script,Character)$ 支持是 zero80、1--4为61、5+为59。zero80又包含34个已训练槽内的未支持字格和46个完全未训练槽；前者14个Unicode全局未见、后者5个全局未见。\textbf{未见图、未见精确字格、Unicode全局未见、未见作品和未训练槽是不同任务}，需要分别报告。王羲之/行虽有12,596训练行，旧面板没有样本，最终 supported heldout 仍缺这一槽。
+
+\textbf{ID隔离的局限。}binary训练与test200的img\_id交集为0，但181/200测试Unicode在训练中出现，作品/扫描来源也未由ID互斥证明独立。后续清洗过滤增加了源行支持，不能逆向把原binary面板称成独立留字测试。训练格支持应随每个数据版本重算；同一个“穡”在一个Writer/Script有图，在另一个槽没有图，是组合支持差异而非数据缺失矛盾。
+
+\subsection*{曝光期望与可辨认信息}
+每步batch512，50k均匀训练总抽样25.6M次；full-clean平均约205.6次/行。后50k改九槽质量后，“乘”的12个欧阳询楷样本前期约2,468次、后期约2,703次，合计期望5,171次。它仍是反复看同一批12张，而不是5,171种独立写法。支持分层与质量相关，但同时混合字复杂度、书体、来源和标签可靠度；不能由相关性推出稀有格过采样的因果收益。
+
+\subsection*{清洗来源的解释边界}
+CSV的 new/flux 是输入 cohort，不能据此称 full-clean 只处理11,214行。当前 full-clean“0 blank、56 high-ink”是工程筛查，不是人工坏图率；全量剩余差图数未知。V4的381561/404857输入已极淡，后来显笔可能是 restoration；1000026早期“一横到多笔”仍需扫描/作品元数据。单PP-OCRv5的144行/720视图pilot不等于完成双独立OCR，草书不以OCR验收，所有分歧保留人工核验入口。
+\source{docs/122/02_DATA_AND_PROTOCOL.md:7--17,43,58--72,88--112; docs/122/07_POLARITY_AND_CLEANING_AUDIT_20261203.md; docs/122/09_DATA_QUALITY_AND_CLEANING_20261204.md}
+}
+
+\clearpage\section*{实验方法 3 · 面板、配对统计与决策}
+{\small
+\textbf{主判断是同协议候选间的配对差。}旧 eval200 支撑实验演进；原最终面板比较23配置（17份Generator+6个VAE组合）；本轮再将96的3份权重按同面板重评，共26配置。两套协议的均值不能连成质量时间线，历史分数不同也不表示权重被修改。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{30mm}p{42mm}X@{}}\toprule
+面板 & 样本 / 评测范围 & 解释范围\\\midrule
+旧 eval200 & 200图、192汉字；历次固定噪声 & 混合训练槽内与槽外，曾参与配比/选参；实验诊断。\\
+Train sampler & 200 draws$\times$2 noises；全部26配置 & 400输出/配置，来自生产加权经验分布；seen拟合。\\
+Supported heldout & 154源图$\times$2 noises；全部26配置 & 308输出/配置，8/9训练槽；仍是开发面板。\\
+OOD & 46源图$\times$2 noises；8个原VAE配置 & 92输出/配置；5个未训练槽，不能混入支持槽排名。\\
+当前图像子集 & 21个唯一源图；固定选择 & 对照展示同样的成功/失败位置，不代表全量视觉胜率。\\\bottomrule
+\end{tabularx}\end{center}
+
+原51组评测共16,744个输出；新增96三份权重的9组评测、2,400输出，总计60组/19,144输出，使用 EMA、Heun50、CFG1。候选间逐源图噪声固定，以减少生成随机性对模型差值的干扰；两次生成噪声不构成两个独立训练seed。最终统计按writer/script分层、source\_img\_id聚类，两噪声同簇，3000次bootstrap；旧eval200通常按192个汉字簇、5000次bootstrap。\textbf{不能把最终source聚类误写成character聚类}，两者分别回答其抽样设计下的不确定性。
+
+\subsection*{配对区间究竟估计什么}
+令同一源图/噪声的指标差为 $d_{ij}=m(B_{ij})-m(A_{ij})$，两噪声先保留在源图簇内；bootstrap重采样源簇，并保持槽分层/既有汇总权重。报告均值与95\%区间，同时列逐槽和失败例。区间只反映这个冻结面板的源图抽样变化，\textbf{不含训练seed、训练过程、未知作品来源或后续线上用户的变化}。区间跨零是未证明优势，不是统计等效；多指标或多槽事后选择会增加乐观偏差。
+
+\subsection*{指标与人工判断互补}
+SSIM / LPIPS主要测单GT像素/感知相似；Ink-IoU测二值墨迹重叠；strict skeleton对像素位移敏感；容差骨架/Chamfer减轻小错位，却仍不是识字或书家风格真值。Frag为预测/GT组件数比，参考约1；小于1可能少笔或错合，大于1可能断裂或合法分笔。soft-ink ratio反映灰度墨量，接近1也不能保证墨分布正确。每个改善都要检查缺笔、错字、错连、过墨、合法异体与飞白。
+
+\subsection*{从开发候选到接受模型}
+本次 supported heldout 已参与历史选参，缺王羲之/行；没有第二训练seed、独立作品面板和线上偏好/延迟证据。因此保留 \texttt{accepted\_model=false}。首轮pair110+VAE9k应与原VAE pair110比较，不能仅因Frag更近1晋级；LPIPS和严格骨架已有伤害区间。独立确认前冻结主要paired character/人工部件指标、LPIPS/Ink/geometry伤害门、关键槽与效应幅度；确认面板不再用来挑参数。
+
+\subsection*{汇总权重与统计对象}
+整体值按面板既定槽权重汇总，不能先挑对候选有利的书家再重加权。训练sampler的draw是生产曝光样本，重复源图不代表新独立样本；heldout两噪声同簇也避免把重复生成当双倍证据。逐槽均值用于发现伤害，少量槽内源图的点估计需谨慎；“最好均值”与“CI支持胜过对照”分列。平均Frag是逐图组件比值再平均，平均softink也是逐图目标归一的读数，不应替换为全图墨量相除。反极性、近空或合法分笔会改变比值，完整样例与原始逐图CSV是必要证据。
+\source{docs/handover/assets/final_ckpt_eval/panels_manifest.json; docs/handover/assets/final_ckpt_eval/metrics_summary.json; tools/posttrain_1205_special/summarize_final_random_eval.py; docs/1201/SUPPORT_SAMPLING_PILOT.md:41}
+}
+\clearpage\section*{实验记录 1 · full-clean 从50k到100k}
+{\small
+\textbf{问题。}清洗与扩图已经提高条件覆盖，模型是否还只是训练不足？本路线保留同一124,486行full-clean目标/latent，从scratch50k继续到100k；但续训同时重启LR和更换九槽采样概率，因而回答的是\textbf{延训配方整体是否有收益}，不是纯更新数的单变量实验。
+
+\subsection*{训练身份与实际变化}
+S4 R2/I1、pair\_fraction=0，seed90、batch512；前50k均匀逐图。后50k使用峰值0.5倍的LR restart、500步warmup，并按下表分配槽总质量，槽内逐行抽样。目标图、latent与STD/remap沿用；100k checkpoint作为支持采样、foreground和1205后训练的共同完整状态父点。50k与100k有已发布权重，所有后续arm应绑定父点marker，不能由中间错误父点或alpha2继续。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{31mm}p{16mm}p{31mm}p{16mm}X@{}}\toprule
+训练槽 & 后50k质量 & 训练槽 & 后50k质量 & 采样含义\\\midrule
+怀素/草 & 11\% & 欧阳询/楷 & 16\% & 各槽质量总和100\%；不是逐字质量。\\
+王羲之/楷 & 20\% & 王羲之/行 & 10\% & 小槽获得更多重复曝光，不增加作品数。\\
+米芾/行 & 7\% & 苏轼/行 & 7\% & 槽内仍按图像行抽样，大字格曝光多。\\
+宋徽宗/楷 & 11\% & 颜真卿/楷 & 12\% & 宋徽宗仅楷书；草书保持槽外评测。\\
+黄庭坚/行 & 6\% & 总计 & 100\% & 固定配比不保证每字或来源同等支持。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{历史诊断与最终面板一致到什么程度}
+旧eval200比较full50→80k：SSIM+.00760 [+.00272,+.01262]、LPIPS−.00729，区间支持感知改善；Ink+.00421、strictSkel+.00100、Frag−.26619均跨零。pure50与full50的SSIM/LPIPS/Ink差区间跨零，组件比差+.49366且远离1，但数据来源/选择与CPU/GPU评测均变化，不能据此裁定“数据越多越差”。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+full 50k & 0.6189 & 0.5046 & 0.4525 & 0.2672 & 1.481 & 早期参照 \\
+full 100k & 0.6543 & 0.5179 & 0.4403 & 0.2901 & 1.505 & 共同父点 \\
+env 110k & 0.6578 & 0.5164 & 0.4415 & 0.2883 & 1.458 & 保留比较 \\
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+\bottomrule\end{tabularx}\par
+
+最终supported heldout中，50k→100k的SSIM约.5046→.5179、LPIPS约.4525→.4403、Ink约.2672→.2901，平均拟合改善；同一Generator后续pair110进一步提升。与此同时宋徽宗细笔的Frag没有随整体分数单调变好；训练seen与heldout的差距，以及固定细笔例中的断口，说明平均感知提升没有消除全部结构错误。白底占比、笔画粗细和目标来源也影响指标。
+
+\subsection*{结论与归因}
+\textbf{支持：}更长的重配比续训配方让部分平均感知/墨迹重叠更好，并产生可恢复的100k父点。\textbf{不支持：}仅update数解释增益、full-clean所有书家同步受益、低支持字可靠补全、图像总量足以解决开放字问题。反复看同一稀有字可以降低经验损失，却不能补充缺失的真实异体和作品变化。下一步应由配对的单变量实验区分采样、风险重加权与decoder作用；本报告保留这条主线，也保留它未解决的宋楷/草书失败。
+
+\textbf{成本与终态。}历史3090续训实测约.805步/秒，50k额外预算为25.6M抽样行；这只说明当前配方训练成本，不是未来候选的推理延迟。报告只使用已发布50k/100k权重与最终评测，不从早期86,920日志/ETA推出终点。保存、评测、数据生成另有耗时，不能把训练steps/s代称端到端效率。完成100k是父点身份和执行完成证据，模型是否接受仍由结构/感知/独立验证决定。
+\source{docs/122/02_DATA_AND_PROTOCOL.md:15--17,90--92; docs/1201/RESEARCH_REPORT.md:178--200; docs/handover/assets/final_ckpt_eval/metrics_summary.json}
+}
+
+\clearpage\section*{实验记录 2 · 字格支持度采样的3k对照}
+{\small
+\textbf{问题。}低支持格的生成质量差，是否可以只改槽内抽样而不增加数据来改善？本pilot从同一full-state100k父点分叉两臂，数据/latent/模型/seed/batch/FM与LR restart匹配，各3k至103k。Control保留原CSV加权逐图采样；Treatment保持九槽总质量，在槽内按字格支持的平方根选择，再均匀选格内图像。
+
+\[
+P_T(j\mid s)=\frac{n_{s,j}^{1/2}}{\sum_k n_{s,k}^{1/2}},\qquad
+P_T(i\mid s,j)=1/n_{s,j},\qquad P_T(s)=P_C(s).
+\]
+相对逐图采样，低支持格获得更大概率，每图权重约与$n^{-1/2}$成比例。singleton期望总share由9.0\%升至18.3\%，单例图曝光约提高1.4--4.6倍。这形成了足够大的干预，也带来重复看同一图的风险；它改变经验条件分布，不是仅加速原目标的无偏估计。
+
+\subsection*{执行、故障与评测}
+两臂串行运行3090，batch512，总1.536M draws/臂，同完整optimizer/RNG/EMA状态和3kLR restart。首次启动因身份误标scratch及错误的\path{.pt.pt.done}路径被拒绝，未产生有效pilot权重；修复后两臂正常103k、stopped=false。评测最初缺torchvision，换用已安装的s4\_cpu\_eval环境，三组在同一CPU evaluator/eval200完成，ID集合完全一致。故障属于身份/环境，不算算法效果。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{30mm}p{30mm}X@{}}\toprule
+指标 & Treatment$-$Control & 95\%汉字簇配对区间\\\midrule
+SSIM & +.00052 & [−.00126,+.00234]\\
+LPIPS & +.00021 & [−.00133,+.00182]\\
+Ink-IoU & −.00076 & [−.00550,+.00360]\\
+Strict skeleton-IoU & −.00005 & [−.00072,+.00059]\\
+组件数比 & +.10714 & [−.10799,+.34195]\\
+Soft ink ratio & −.00120 & [−.01398,+.01082]\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{观察、解释与停止决定}
+5000次、192汉字簇bootstrap的六项总体区间全跨零，没有总体优势证据。zero80组描述性Ink+.00237、Skel+.00074，同时组件比+.107；1--4和5+组Ink略降。分组没有独立区间与多重比较控制，且zero混合槽内留字和整槽外推，不能从一组小增量称泛化成功。短程单seed结果也不能证明两种采样等效或所有温度无效。
+
+\textbf{理论解释。}增加低支持格权重可以降低稀有格经验风险，却不能创造独立书写变化；若稀有图的标签、极性、来源或结构不可靠，重复曝光可能放大它。当前结果与“曝光有改变，但可迁移信息仍有限”相容；没有直接证据证明该假说。维持槽质量也不维持每字难度或每来源概率，因此需要源/字格支持与质量共同审查。
+
+\textbf{结论。}不扩大这次sqrt配方预算，不登记新基线。若重启该方向，应先冻结更大独立作品/字格面板、第二训练seed和结构伤害门；只有可复现的低支持收益且整体无伤害，才支持继续。保留两端权重、失败配置和完整结果，避免日后将“启动成功”误写为“采样有效”。
+
+\textbf{反事实含义。}平方根采样没有改变同一精确格内部目标图的均匀分布，改变的是跨格风险质量；理想无限容量模型可为每格分别拟合，有限共享模型则会交换梯度预算。若改善只发生在已见图、未见作品无变化，解释应是经验拟合；若同槽zero格或新作品也改善且其他槽不伤，才有迁移信号。当前试验没有这些独立确认结果，因此不从zero组的描述性增量反推“稀有字欠曝光已被修复”。
+\source{docs/1201/SUPPORT_SAMPLING_PILOT.md:10--52; docs/122/03_RECENT_RESULTS.md:16--56; docs/122/02_DATA_AND_PROTOCOL.md:105--112}
+}
+
+\clearpage\section*{实验记录 3 · target-foreground剂量与墨量权衡}
+{\small
+\textbf{问题。}普通FM在大量白底像素上分配梯度，目标墨迹加权能否提高细笔/结构？Control、alpha2和alpha.5都从同一个100k完整父点分叉到103k；两处理仅改GT墨迹派生空间权重。它们没有改STD、数据、sampler或VAE，alpha.5并非从alpha2续出。全部训练/官方评测串行在3090完成，保持seed90、batch512/micro256、EMA与固定noise。
+
+\[
+L_\alpha=\mathbb E\!\left[\frac1{CHW}\sum_{c,x,y}
+W_\alpha(X)_{xy}(\hat v_{cxy}-u_{cxy})^2\right],\qquad
+W_\alpha(X)=\frac{1+\alpha\,\operatorname{pool}_{32}\operatorname{ink}(X)}
+{\operatorname{mean}[1+\alpha\,\operatorname{pool}_{32}\operatorname{ink}(X)]}.
+\]
+GT派生权重在同条件不同目标之间也不同，因此改变条件平方风险内各mode/位置贡献。FM loss下降不代表最终图像质量提高；与输入STD权重相比，它是不同数学干预。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{28mm}p{43mm}X@{}}\toprule
+配对指标 & alpha2$-$Control & alpha.5$-$Control\\\midrule
+SSIM & −.03979 [−.04601,−.03378] & −.01269 [−.01525,−.01024]\\
+LPIPS & +.01709 [+.01275,+.02141] & +.00523 [+.00320,+.00728]\\
+Ink-IoU & +.04665 [+.03700,+.05638] & +.02092 [+.01605,+.02616]\\
+Strict skeleton-IoU & +.00124 [+.00032,+.00215] & +.000716 [+.000038,+.001400]\\
+Soft ink ratio & +.42245 [+.37112,+.47577] & +.14498 [+.12511,+.16552]\\
+判读 & regressed；不接受 & inconclusive；不接受\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{实测发现：更多重叠与更多墨同时发生}
+旧eval200、5000次汉字簇区间显示两剂量Ink/strictSkel提高，同时SSIM/LPIPS伤害。alpha2平均soft ink从Control .8982升至1.3207，明显过墨；alpha.5为1.0432，过墨较轻，LPIPS差均值仍超过预设+.005伤害幅度。容差骨架补充测量：alpha2 tol2F1+.00860、tol4+.01752、Chamfer−1.224px；alpha.5 tol4+.00740、Chamfer−.518px。这支持骨架重叠/召回提高，不能证明正确部件或书家笔法恢复。
+
+\subsection*{支持分层与难字没有消除副作用}
+alpha.5的zero、1--4、5+组都增加墨/Ink-IoU且SSIM下降；zero组混合槽内34和槽外46，不能称纯留字泛化。固定“乘”官方图有反极性，低raw IoU/softink不能确认为近空；固定sidecar只改敏感性读数。冠在alpha.5下Ink .1638→.1551、softink .450→.481，无修复。两字的单noise结果是机制例，不是显著性检验。
+
+\textbf{归因。}本设计提供较干净的target-weight干预证据：空间加权改变了墨量/感知/结构的折中，较弱剂量减轻过墨却没达到联合伤害门。它不证明背景梯度是原断笔的唯一原因，也不证明所有前景方法必败。alpha2固定极性审计、Klein来源审查与训练结果分别保留；不靠修改GT让损害消失。
+
+\textbf{决定。}两剂量均保留checkpoint但不接受，不重复相同强度或继续无证据扫参。Control的102516短暂中断曾完整恢复最后484步至103000；原子marker/completion/eval已一致，不能拿旧PID或SSH暂时失败解释终态。下一条路线先做固定batch梯度诊断，并将输入条件权重与target权重分开。
+
+\textbf{伤害门与视觉证据。}alpha2预登记LPIPS+.005、ink绝对误差及组件误差门失败；alpha.5虽Ink primary正向，LPIPS均值超门、组件误差保护未建立，判inconclusive并拒绝接受。near-blank由.5\%到0只对应极少数样本，不能推断全量稳健性提升。固定20图poster保留GT/parent/control/treatment与可取得历史列，缺历史图明确标记未存档；没有用合成布局或新GT制造改进。视觉增粗与指标增墨一致，但准确修复仍需要缺笔/错连人工标注。
+\source{docs/122/06_FOREGROUND_FM_RESULTS_20261203.md:5--98; docs/122/08_FOREGROUND_ALPHA05_RESULTS_20261203.md:5--75; tools/posttrain_1203/foreground.py}
+}
+
+\clearpage\section*{实验记录 4 · STD包络与跨书家速度差}
+{\small
+\textbf{问题。}能否把结构关注放在推理可见STD上，并增加同字同书体的跨书家关系监督？1205的1A/1B都从full-clean100k完整state分叉，全U-Net续10k至110k，保留103k/110k评测点。1A是STD envelope；1B在其上同时加入25\% paired batch与速度差辅助，因此1B只能解释为\textbf{组合干预}。
+
+\subsection*{输入包络的实际计算}
+STD先pool到32²，再以sigma2.5高斯模糊并按每图peak归一，形成$e(G)$；空间权重$W(G)=(1+1.5e)/\operatorname{mean}(1+1.5e)$。FM按该权重计算latent速度残差。它不读取训练GT的墨区，理论上给定同一可见条件可保留条件平方风险最优场，却可改变有限模型/优化预算内的梯度轨迹。STD不含目标真迹中缺失的书家笔势信息，包络本身不增加拓扑真值。
+
+\subsection*{实际pair110是纯噪声端点速度差}
+实际运行调用\path{tools/style_matrix/velocity_pair.py}，固定$t=1$、timestamp1000；两个Writer分支共享同一纯噪声、STD和Script。令$d=z_2-z_1$，
+\[
+L_\Delta=\operatorname{SmoothL1}\!\left(
+\frac{v_\theta(\epsilon,1000,w_1,G,s)-v_\theta(\epsilon,1000,w_2,G,s)}{a},\frac{d}{a}\right),
+\qquad a=\max(\operatorname{RMS}(d),.05).
+\]
+同字/同书体/异书家端点验证后，两分支反传；PairBudget每500步校准辅助参数梯度范数约为FM的.25。这不是源码另一个general-$t$ MSE helper，也不是Top10历史上仅给真实端点配对采样的合同。新增采样改变条件曝光，$L_\Delta$新增Writer关系风险，不能把二者拆为已证的单项效果。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{29mm}p{47mm}X@{}}\toprule
+旧eval200对比 & 有配对支持的差值 & 没有确定改善的指标\\\midrule
+env110$-$parent100k & 无；SSIM−.000556，LPIPS−.000897，Ink+.004598均跨零 & StrictSkel+.000134、Frag−.221171均跨零。\\
+pair110$-$parent100k & SSIM+.005728；LPIPS−.003933；Ink+.009659 & StrictSkel+.000408、Frag−.188910跨零。\\
+pair110$-$env110 & SSIM+.006284；LPIPS−.003036 & Ink/Skel/Frag差区间跨零。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{整体收益不能代替宋徽宗专项收益}
+最终supported heldout仍显示pair110优于env110，env110的SSIM/LPIPS/Ink不及100k。宋徽宗Kai9全部支持≤2，8/9≤1；穡/紈在同script跨Writer配对中支持不足，輶全表缺失，速度差监督不能覆盖所有难例。Kai9/全21的旧配对结果没有显示整体同步收益；12草书属于full-clean未训练槽。作品来源、书家差异与字符支持共线是可能混杂，尚未有配对单项消融证明哪部分负责。
+
+\textbf{结论。}pair110作为完整Generator开发基线保留，不能称断笔已解决。1A首次eval曾因直接脚本import路径失败，修复后完成；paired loader清理参数的2步烟测只证明可执行。真正收益来自官方同协议指标与样例，独立作品/第二seed仍未补齐。
+
+\textbf{尚缺的单项验证。}要判定速度差本身，应保持同一paired sampler、曝光、seed和预算，只开/关$L_\Delta$；要判定paired采样，则同样使用普通FM并匹配每槽/字格权重。现有1A与1B没有这个完整因子分解，不能由一个pair110正结果给每个设计单独归功。参数梯度ratio控制只限制辅助步量级，不能证明与FM无冲突；条件支路的梯度、跨来源泛化和逐书家质量仍需观测。当前pair110的用途是统一开发对照，使后续VAE/目标路线有固定恢复版本。
+\source{tools/posttrain_1203/supervision/losses.py:22--44; tools/style_matrix/velocity_pair.py:6--56; docs/125/01_STATUS_AND_RESULTS.md:5--61; docs/method/research/results.md:37}
+}
+
+\clearpage\section*{实验记录 5 · 高频FM与低噪像素完整度}
+{\small
+\textbf{问题。}回到原124,486行full-clean，直接强调高频或像素笔画能否避免clean57k的欠墨/碎裂？Sharp4预设四臂：pair110→115k FFT全模型、pair110→115k Pixel local、同起点LPIPS/EdgeGram/Radon local，以及50k→60k FFT。只有FFT完成115k，Pixel保留112500有效原子快照、后续113890停止；后两臂未启动，不能列为算法负结果。
+
+\subsection*{两种风险作用在不同空间}
+FFT对latent速度残差$r=\hat v-u$的rFFT半谱求和，辅助系数.25、gamma2：
+\[
+L_{FFT}=\frac1{CHW}\sum_{f\in\mathcal F_{half}}
+\left(1+2\frac{\lVert f\rVert}{r_{max}}\right)
+\left|\operatorname{rFFT}_{ortho}(r)_f\right|^2.
+\]
+实际实现未给非DC列乘2，\textbf{不能称gamma0精确等于空间MSE的Parseval归一}。它强调latent频率，而非识别正确笔画端点的RGB风险；高频也包含噪声与目标纹理。Pixel在低噪$t\in[.02,.30]$解码预测$\hat z_0$，以中心有限差分和四邻域Laplacian为固定算子；不是文档简称的Sobel：
+\[
+\begin{aligned}
+L_{pix}={}&\operatorname{mean}(|\partial_xp-\partial_xr|+|\partial_yp-\partial_yr|)
+ +.5\operatorname{mean}|\Delta p-\Delta r|\\
+&+.5\operatorname{mean}_{r>.5}\operatorname{ReLU}(.82-p)^2
+ +.1\operatorname{mean}[16p^2(1-p)^2]
+ +.25\operatorname{ReLU}(\bar p-1.05\bar r)^2.
+\end{aligned}
+\]
+VAE参数冻结；只更新U-Net的R2/I1、decoder.2和output，主干其他参数冻结。Core项鼓励GT核心有足够墨，crisp项鼓励接近0/1；二者不保证拓扑合法。首microbatch选定的少量低噪行接受辅助监督，不代表全数据无偏图像风险。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+freq 115k & 0.6615 & 0.5213 & 0.4376 & 0.3041 & 1.466 & 保留比较 \\
+freq 115k+VAE9k & 0.6633 & 0.5224 & 0.4408 & 0.3043 & 1.272 & 保留比较 \\
+pixel\_partial 112.5k & 0.6605 & 0.5247 & 0.4348 & 0.3064 & 1.279 & 部分候选 \\
+\bottomrule\end{tabularx}\par
+
+\subsection*{执行与结果}
+共同batch512/micro128、EMA.999、warmup200；FFT峰值LR2e−5，约1.234step/s完成5k。Pixel先在111740因ReferenceBank缓存KeyError205277退出，修复续跑后113890停止；112500权重有效，无115k完成。最终heldout Pixel相pair110 SSIM+.001361 [−.000457,+.003260]、LPIPS−.001829 [−.004386,+.000103]，优势跨零；Frag−.100968 [−.181392,−.017377]较确定，Ink/strictSkel未证明改善。FFT115k的整体SSIM/LPIPS/Ink仍低于pair110。
+
+\textbf{结论。}频域臂没有稳定通用部署收益；Pixel是未完成训练的可研究候选，不以最佳点估计晋级。缓存故障不证明Pixel目标无效，局部更新也不证明其他槽完全不变；需要冻结同身份恢复路径、第二seed和独立面板后再区分目标与预算。保留112500及所有失败记录，不能以未启动LPIPS/50k臂填补完整扫参。
+
+\subsection*{高频、补实与错误拓扑的替代解释}
+中心梯度和Laplacian强调局部边缘对齐，core补实使已有GT墨区更黑，却没有显式区分正确桥接与错误粘连。单侧overink只惩罚总墨超过GT约5\%，无法保护每条细笔的局部宽度；crisp趋向0/1也可能把灰色牵丝抹去。FFT同样可加强扫描纹理或latent噪声，而非笔法。若某字Frag降低但Ink/正确部件未改善，应报告阈值结构变化；若正常seen字先受伤，应停止扩大强度。当前partial点只提供值得独立核验的方向，低loss与可反传烟测不能补齐这些判断。
+\source{tools/posttrain_1205_special/sharp_losses.py:16--58; tools/posttrain_1205_special/train_sharp_arms.py:114--124,245--263,317--352; docs/125/06_SHARP_4ARM_QUEUE_20261206.md; docs/handover/assets/final_ckpt_eval/metrics_summary.json}
+}
+\clearpage\section*{实验记录 6 · clean57k与PatchGAN的负结果}
+{\small
+\textbf{问题。}用更可信来源和修复目标集中训练宋徽宗楷/怀素草，是否改善细笔完整度？clean57k从pair110出发，在57,074行v2 Clean+ProvOnly上全模型续5k；12,393行变目标并重新编码、44,681行复用latent。宋楷12.5\%、怀草12.5\%、其他七槽75\%；W(G)+25\%pair/速度差，以及低中噪专项像素监督的mass-neutral/PCGrad proxy共同作用。数据、采样、目标与监督同时变了，\textbf{它不是单因素清洗实验}。
+
+\subsection*{正常执行与明确伤害}
+clean57k终点115000、stopped=false，用时8511.96s，112500/115000原子checkpoint留档。旧eval200配对表显示目标训练损失下降，同时Ink、Frag、墨量退化；最终supported heldout也有同向伤害，不能以短期loss下降解释为有效补笔。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{29mm}p{37mm}X@{}}\toprule
+旧eval200 & clean115k$-$pair110 & 95\%汉字簇配对区间\\\midrule
+SSIM & −.000286 & [−.005062,+.004450]\\
+LPIPS & −.001094 & [−.005261,+.003145]\\
+Ink-IoU & −.018238 & [−.027634,−.009245]\\
+Frag / 组件比 & +2.107596 & [+1.076309,+3.469298]\\
+Soft ink ratio & −.088252 & [−.119274,−.059247]\\\bottomrule
+\end{tabularx}\end{center}
+
+宋楷Kai9的Ink .3016→.1831、softink .8116→.5988，明显抽淡/碎裂；怀素草Frag2.551→5.437、softink1.008→.891，其他七槽也有Ink/墨量伤害。宋徽宗草12项仍是未训练槽外推，不能写“宋徽宗草书专项监督失败”。这些切片为固定开发诊断，小样本不估计全量坏图率，但方向与负例一致。
+
+\subsection*{PatchGAN试图增加局部纹理，仍未挽救}
+独立PatchGAN+LPIPS臂仍从pair110→115k、仍clean57k，全模型FM/pair加低噪$t\in[.02,.35]$图像监督；batch512/micro128、EMA.995，aux最多8行，D学习率1e−4。D是约38²感受野的灰度墨迹Patch discriminator。Generator辅助与hinge D目标为
+\[
+\begin{aligned}
+L_{G,aux}&=.15L_{LPIPS\text{-}Alex}-.03\rho(k)\,\mathbb E D(p)
+ +.05\operatorname{ReLU}(\bar p-1.05\bar r)^2,\\
+L_D&=.5\,\mathbb E[\operatorname{ReLU}(1-D(r))+
+\operatorname{ReLU}(1+D(p))],
+\end{aligned}
+\]
+其中$\rho$在200步ramp到1。最终heldout Patch115k SSIM.5155、LPIPS.4447、Ink.2637、Frag2.225、softink.7713，弱于pair110；交叉VAE9k只能减组件，未恢复墨/形。
+
+\subsection*{归因与决定}
+proxy符号、黑白极性、SF/SHIFT已有检查，不能无证据归因反梯度。重编码latent均值/std约.1766/1.1064，复用约.0729/1.0453，提示目标分布改变；来源重绘、专项配比和全模型更新也混杂。mass-neutral只约束总量梯度的一个方向，不保证局部宽度/阈值连通。\textbf{当前能否定两条具体联合配方的部署价值，不能否定所有清洗、GAN或结构loss。}保留完整负结果，不继续增加相同目标配比；后续先单独核验目标分布，再对已确认干净目标做受限单变量实验。
+\textbf{可以区分解释的下一步。}先将重编码与复用目标按槽/来源/字格匹配比较，查墨量、孔洞和笔宽，不训练也能确认目标是否偏移；然后才从同pair110分叉，仅换确认目标或仅加辅助loss。若只换目标已伤害seen-fit，先修来源合同；若固定目标下辅助步伤害，定位风险/更新范围。GAN判别器学习的是真实参考目标纹理，目标本身若带孔洞/减墨，逼近其patch分布不保证内容正确。当前没有这些拆分臂，所以保留联合配方负结果，不能给出单一根因结论。
+\source{docs/125/05_CLEAN57K_RESULTS_20261206.md:9--95; docs/125/06_SHARP_4ARM_QUEUE_20261206.md:14--19; tools/posttrain_1205_special/train_patchgan_lpips.py:34--51,88--109,305--346}
+}
+
+\clearpage\section*{实验记录 7 · Qwen整字目标与面积校准}
+{\small
+\textbf{问题。}宋徽宗细笔断口能否由离线图像模型修复，再作为独立辅助目标？Qwen-Image-2.1 Turbo用8步、CFG1、seed90处理当前Kai训练GT。四prompt十例显示最小干预几乎不改，强拓扑闭合会整字重绘；300与1980全量筛查确认减组件不等于保留原字形。\textbf{筛查未通过无损GT替换；后续训练是独立hard-target实验}，原GT保留为锚点。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{31mm}p{35mm}X@{}}\toprule
+筛查 & 关键观测 & 解释与用途\\\midrule
+四prompt十例 & 最小干预retention约.93--.96，repair-like0/10 & 大多保留原图，未证明断口修复；强prompt改字。\\
+拓扑闭合300 & retention.2727；结构保持7.0\%；repair-like2.3\% & 富集候选筛查，不能外推总体比例。\\
+拓扑闭合1980 & retention.2458；结构保持4.4\%；repair-like.6\% & 整字重绘/减墨，不作为无损原图替换。\\
+面积匹配1980 & mean二值面积误差.00749；墨比.9978 & 总面积匹配，不恢复局部宽度、端点与字形。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{两条训练臂的身份}
+Raw与area各建独立126,466行清单/latent：原124,486行+1,980新增目标，newID为900000000+原img\_id。抽样50\%宋楷，其中25\%原GT、25\%新Qwen；其他八槽50\%。两臂均从pair110@110k分叉至115k，local R2/I1+U-Net decoder tail/output，pixel sharp/complete，低噪.02--.30，LR1e−5、micro128、关闭pair loss，VAE冻结。Raw用3207.51s，area约3206s，均stopped=false；各有112500/115000及115000+VAE9k三档评测。
+
+Area对每个Qwen图用0--12px椭圆核灰度墨膨胀，选择最接近原GT二值ink fraction的半径；最多的r2/r3占728/529图。该操作可能把错笔一起增粗或误连；GT union版本有重影，没有用于训练。面积校准改变目标分布，不能被描述为训练后处理。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+Qwen-topo 115k & 0.6591 & 0.5225 & 0.4404 & 0.2853 & 1.301 & 拒绝替换 \\
+Qwen-area 115k & 0.6600 & 0.5204 & 0.4392 & 0.2986 & 1.152 & 保留比较 \\
+Qwen-area 115k+VAE9k & 0.6614 & 0.5213 & 0.4433 & 0.2987 & 1.008 & 完整度 A/B \\
+\bottomrule\end{tabularx}\par
+
+\subsection*{实测收益局限在缓解欠墨}
+最终supported heldout Raw115k Ink.2853、softink.8116；Area115k Ink.2986、softink.8709，较raw恢复，但仍低于pair110 Ink.3074。Area SSIM.5204、LPIPS.4392，也不及pair110 .5233/.4366。Area+VAE9k Frag1.0083最接近1，不能由此说正确拓扑已修复；VAE同时使LPIPS更差。
+
+旧Kai9诊断中，raw相pair110 Ink .3016→.2507、softink .8116→.7197；area缓解成Ink .2759、softink .9112，但SSIM .6333/LPIPS .3017仍差于pair .6524/.2850。固定例的细笔与部件形态仍需人工判断。最后二轮并无第二训练seed或新的独立作品验证，不能把单seed目标校准提升写成普适机制。
+
+\textbf{结论与归因。}原目标重绘造成的信息损失不能靠面积膨胀逆转；area路线提供“墨量可以控制、字形仍可能错误”的证据。Raw当前配方不采用；area仅可列完整度偏好开发比较项，需正确字形/错连和LPIPS/geometry伤害门。保留目标、旧GT、两条独立权重与负例，不自动改/删数据，也不把目标筛查图冒充训练终点。
+\source{docs/125/07_QWEN21_REPAIR_SCREEN_20261206.md:5--107; docs/method/evidence/latest_posttrain_20261206.json; tools/posttrain_1205_special/align_hz_qwen_topology_full.py; docs/handover/assets/final_ckpt_eval/metrics_summary.json}
+}
+
+\clearpage\section*{实验记录 8 · Decoder polish与未运行路线}
+{\small
+\textbf{问题。}固定Generator和Encoder，只改Decoder是否改善细笔边缘与墨迹完整度？Decoder polish固定100k Generator、SD VAE Encoder与训练latent，更新Decoder最后两级up\_blocks、norm/out，共5,926,659参数。它改变像素映射，不改变生成器学到的latent分布；因此与全U-Net后训练分列，跨权重VAE组合也分别登记。
+
+\subsection*{目标、预算与已核实终态}
+batch8、accum4、LR1e−5、seed90，沿用Top8 SF=.1738233705、SHIFT=1.22703347。以RGB $[-1,1]$的L1、VGG LPIPS，以及墨迹$p=(1-\operatorname{gray}(D(z/s+b)))/2$计算
+\[
+L_{dec}=L1(D(z/s+b),X)+L_{LPIPS\text{-}VGG}
+ +.05\operatorname{mean}[16p^2(1-p)^2]
+ +.5\operatorname{mean}|\bar p-\bar p_{GT}|.
+\]
+计划10k，已核实VAE3k/6k/9k发布，末metrics日志9150、11043.48s；\textbf{10k completion未核实}。9k是可用真实资产，不能由目录中的10k名称称训练完成。最新报告采用VAE9k，六个交叉Generator配置均保持独立身份。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+pair 110k+VAE9k & 0.6640 & 0.5246 & 0.4395 & 0.3076 & 1.161 & 首轮 A/B \\
+full 100k & 0.6543 & 0.5179 & 0.4403 & 0.2901 & 1.505 & 共同父点 \\
+full 100k+VAE9k & 0.6560 & 0.5190 & 0.4433 & 0.2903 & 1.314 & 保留比较 \\
+\bottomrule\end{tabularx}\par
+
+\subsection*{观察与结论}
+相原VAE pair110，VAE9k最终heldout SSIM+.001262，Ink+.000153，Frag−.2190；同时LPIPS+.002934、strictSkel−.000853，两项CI均支持伤害。它可以改变灰边、墨迹阈值和组件计数，但像素更接近、组件更少与感知/骨架更好不是同一件事。Frag1.3796→1.1606不能独立证明真实缺笔修复。当前保守零伤害门不允许晋级；接受完整度/感知权衡必须在独立确认前明确适用槽和幅度。
+
+\subsection*{Mass-Ortho：机制诊断不等于训练结果}
+固定16训练图诊断观察Radon-CDF、tangent coherence、crispness经冻结VAE对$\hat z_0$的梯度。latent空间投影$|\cos(g_{aes},g_{mass})|\le1.2\times10^{-7}$达标，但经U-Net参数更新后只有$t\in[.3,.7]$墨量漂移压低超过10倍；低/高噪窗仍有残余。这限制了“总量中性必然传到参数”的解释。Mass训练spec有$t\in[.25,.65]$、每步最多32个辅助样本和norm ratio .25，但捕获目录空、无completion/eval；列未有已核实训练终点，\textbf{不能列为已测失败}。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{29mm}p{36mm}X@{}}\toprule
+路线 & 当前证据状态 & 能写入的结论\\\midrule
+Decoder polish & 9k已发布；10k终态未核实 & 真实跨VAE权衡，不能补称完整10k或latent拓扑修复。\\
+Mass-Ortho & fixed16机制实测；无训练终评 & 正交投影有限，不能用虚拟一步代替生成质量。\\
+Flow-DPO & loss/spec存在；不在1205 queue & 未核实偏好清单/训练/eval，不计负结果或收益。\\
+LPIPS local / 50k FFT & Sharp4后续臂未启动 & 保留预算/配方记录，不把烟测当完成实验。\\\bottomrule
+\end{tabularx}\end{center}
+
+Flow-DPO拟从同条件winner/loser相对reference的FM误差优化偏好，并保留winner SFT；没有真实偏好数据和终评时只记录提案。新结构算子、adapter或采样路线也须独立身份和伤害门；本轮报告整理不会自动启动它们。所有部分完成权重、旧模型与不相关工作保留。
+\source{tools/posttrain_1203/supervision/losses.py:165--192,253--285,319--349; docs/method/evidence/latest_posttrain_20261206.json:other; docs/122/03_RECENT_RESULTS.md:123--141; docs/handover/assets/final_ckpt_eval/metrics_summary.json}
+}
+\clearpage\section*{科学解释 1 · 条件FM、加权风险与速度差}
+{\small
+\textbf{以下数学解释用于限定结论，不替代实验。}令$Q=(Z_t,t,G,S,W)$，独立噪声$\epsilon$与目标latent $Z_0$形成直线路径：
+\[
+Z_t=(1-t)Z_0+t\epsilon,\qquad U=\epsilon-Z_0,\qquad
+L_{FM}=\mathbb E\|v_\theta(Q)-U\|^2,
+\quad t=0\text{为数据端，}t=1\text{为噪声端}.
+\]
+采样从1向0数值积分。平方风险的最优速度是$v^*(Q)=\mathbb E[U\mid Q]$，且
+\[
+\mathbb E\|U-f(Q)\|^2=
+\mathbb E\|U-v^*(Q)\|^2+\mathbb E\|v^*(Q)-f(Q)\|^2.
+\]
+这个恒等式分开目标随机性与有限模型误差；它不表示最终ODE输出必须是“平均字图”。条件平均速度随时间/位置改变，完整连续流可运输多模态分布；实际模糊、缺笔还受目标信息、有限容量、优化、数值采样和Decoder影响，不能由一个条件均值公式单独裁定病因。
+
+\subsection*{Writer信息有价值，不保证每个样本正确Writer都赢}
+若$Q_0=(Z_t,t,G,S)$、$Q_1=(Q_0,W)$，同联合分布/同度量下的Bayes风险满足
+\[
+R_0^*-R_1^*=\mathbb E\|\mathbb E[U\mid Q_1]-\mathbb E[U\mid Q_0]\|^2\ge0.
+\]
+这是总体期望恒等式，不是逐样本逐$t$的排序保证；有限网络、错误映射和低支持条件也不受它保证。Writer与作品扫描/墨色共线同样可提供信息，因此降低FM risk不是独立书风真实性证据。正确/错误/null Writer固定输入反事实应按来源/字格分层，并结合最终生成与人工部件/笔势判断。
+
+\subsection*{空间加权为何有两种理论效果}
+逐坐标正权重$A$的条件最优解为
+\[
+v_A^*(Q)=\frac{\mathbb E[A\odot U\mid Q]}{\mathbb E[A\mid Q]}.
+\]
+若$A=A(Q)$只依实际可见条件，权重可约掉，最优速度仍为$v^*$；STD envelope满足这个理想前提。若$A$依GT，通常与$U$相关，就改变条件目标均值；foreground属于后者。有限模型共享参数，不同空间/时间风险改变梯度分配，即使理想最优不变，实际轨迹也可变。dropout使可见条件缺失、采样改变条件概率、辅助loss改变风险，都应单独列出。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{27mm}p{45mm}X@{}}\toprule
+干预 & 理想风险含义 & 本次实测限制\\\midrule
+STD $W(G)$ & 给定可见条件的正权重可保留平方风险最优场 & env110未证明净收益；不增加真迹拓扑信息。\\
+GT $W(X)$ & 改变同条件目标/像素贡献 & 增墨/重叠伴SSIM、LPIPS损害。\\
+Pair sampling & 改变训练条件与端点抽样分布 & 与速度差同变，不能单项归因。\\
+Pixel / GAN / DPO & 新增非FM风险或偏好目标 & 必须看训练参数路径与独立伤害门。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{纯噪声pair约束的容量边界}
+独立噪声下$t=1$，理想FM有$v_w^*(z,1)=z-\mu_w$，同噪声Writer差为$\mu_2-\mu_1$；只能直接约束条件均值差，不能独立确定协方差/多峰概率。实际pair110使用target-RMS归一SmoothL1，额外风险并非这一平方风险恒等式本身。噪声抵消给出正确符号$U_1-U_2=Z_2-Z_1$；pair110有总体收益，但并未证明完整Writer分布或每个低支持难字恢复。
+\textbf{经验限制。}若有限模型把某个条件的多种作品压缩成相似输出，应通过多noise生成、独立来源与速度反事实观察，不能把低train FM或单GTSSIM当模式覆盖。时间采样分布只在理想逐$t$风险中保留最优场，有限预算下会重新分配误差；低噪像素辅助也对特定$t$和选定行有偏。所有关于“早期Writer/晚期结构”的解释，需要沿时间的真实干预测量，而不是按$t$端点公式直接推断训练策略。
+\source{docs/math/01_CONDITIONAL_FLOW_AND_TIME.md:1--3; src/loss/flow_matching.py; tools/style_matrix/velocity_pair.py:6--27; tools/posttrain_1203/supervision/losses.py:22--44}
+}
+
+\clearpage\section*{科学解释 2 · 梯度正交、Decoder与拓扑读数}
+{\small
+\textbf{总墨量约束是一个标量约束，字形完整度是空间关系。}面积、墨量或组件比都可能改善而字仍错误。clean57k、Qwen-area与VAE9k提供了不同路径的实测例子；因此理论解释必须把latent变量、模型参数与解码像素三个空间分开。
+
+\subsection*{为什么latent正交不保证真实参数步中性}
+记$m(z)=\operatorname{mean}\operatorname{ink}D(z)$，$g_m=\nabla_zm$，结构辅助梯度$g_a$投影为
+\[
+g_a^\perp=g_a-\frac{\langle g_a,g_m\rangle}{\|g_m\|^2}g_m,
+\qquad \langle g_m,g_a^\perp\rangle=0.
+\]
+直接latent虚拟步$z'=z-\eta g_a^\perp$仅在一阶近似下$\Delta m\approx0$；非线性与有限步长仍有二阶变化。训练中$z=\hat z_0(\theta)$，proxy把梯度传到参数，$J=\partial\hat z_0/\partial\theta$，则
+\[
+\Delta z\approx-\eta JJ^\top g_a^\perp,\qquad
+\Delta m\approx-\eta\,g_m^\top JJ^\top g_a^\perp,
+\]
+最后一项通常不为零。Adam预条件、gradient clipping、EMA和与FM合并的步进一步改变方向；PCGrad只处理所定义空间的梯度冲突，范数上限也不保证最终感知风险下降。
+
+固定16图诊断确证latent余弦接近零，却只在中噪窗显著压低参数步墨漂移；clean57k最终欠墨/碎裂与这个理论限制相容，但数据目标变化也是混杂。不能由投影函数存在宣布“结构监督零伤害”，也不能由一条混杂训练否定所有投影方法。
+
+\subsection*{Decoder可以改外观，不等于生成latent信息被修复}
+Generator固定时，新Decoder是映射$X=D_\psi(z)$的变化：它可以增实灰边、移过阈值或合并近邻细线。真实GT往返好只证明某些真实latent可被该VAE渲染，不能证明生成latent也正确。历史K/val100 oracle：GT往返Frag1.029，生成2.657，生成图重编码再解码2.606；支持优先检查生成latent，\textbf{不证明Decoder对所有新模型都非瓶颈}。本次VAE9k正提供Decoder有可测影响、且有感知/严格骨架损害的证据。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{34mm}p{48mm}X@{}}\toprule
+读数 / 操作 & 可以说明 & 不能单独说明\\\midrule
+Ink / soft mass接近GT & 总墨面积或灰度墨量接近 & 部件位置、连接、风格、合法飞白正确。\\
+Frag接近1或下降 & 阈值组件数量比接近或减少 & 没有缺笔、错合或合法分笔变化。\\
+VAE roundtrip好 & 真实输入经压缩/解码可重建 & 所有生成latent落在同样可解码区域。\\
+latent inversion能修 & 优化单图latent可改善该目标 & U-Net训练能泛化学会同一操作。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{历史拓扑inversion为何需要保留勘误}
+P0.5首版极性错误的收益撤回；收敛ABC对照中worst20纯重建A Frag9.088→1.688，B加clDice到1.612；B−A为−.076±1.359，随机组反为+.144±1.141。B roundtrip误差.0209，A .0061；没有稳定独立拓扑收益，且这是40张latent inversion，不是Generator训练。随机A的有效读数1.090→1.199，旧1.567作废。
+
+Frag是逐图比值再平均，不是均值组件相除；两者甚至可反向。应同时列断裂/误连、缺笔/多笔、阈值稳定与墨量，保留GT和完整输出，不靠裁剪、配准或一指标改善替代真实字形判断。
+\subsection*{为什么保留失败归因而不扩大结论}
+历史K oracle、ABC inversion与当前Top8后训练有不同Generator/数据/协议，只能作为机制对照，不能把它们的Frag连成一条排行榜。GT往返可画真字提示生成器信息值得检查；VAE9k在固定Generator上改变组件说明渲染也有影响，两者并不矛盾。成像管线是复合映射，一个阶段有能力不排除其他阶段在不同输入区间失效。固定算子与结构目标应先检查极性、梯度符号、真实参考和虚拟步，再用独立生成面板判收益；符号bug制造的旧正结果必须撤回，但正确实现的未启动臂不能写成负结果。
+\source{tools/posttrain_1203/supervision/losses.py:165--192; docs/122/03_RECENT_RESULTS.md:123--141; docs/1031/P0_LATENT_ORACLE.md; docs/1031/ABC_INVERSION.md; docs/handover/assets/final_ckpt_eval/metrics_summary.json}
+}
+
+\clearpage\section*{科学发现与下一轮可证伪问题}
+{\small
+\textbf{本轮收获是明确哪些操作有效改变输出，以及哪些改变仍有伤害。}完整模型与负结果共同支持一个多因素结论：数据来源/支持、条件使用、风险分配、生成latent和Decoder外观都有作用；没有证据把宋徽宗细笔或草书失败归为唯一原因。近期较优开发配置可以进入具体验证，但尚不能称模型突破或已接受生产默认。
+
+\begin{center}\begin{tabularx}{\linewidth}{@{}p{27mm}p{58mm}X@{}}\toprule
+科学发现 & 实测证据 & 仍缺的判别实验\\\midrule
+平均拟合可继续改善 & Full50→100与pair110提升平均SSIM/Ink；细笔未同步单调改善 & 固定其他变量的预算重复，独立作品/第二seed。\\
+多曝光不等于多信息 & sqrt低支持曝光翻倍仍无总体优势；难字支持有限 & 多作品真实目标对照，区分重复与独立变化。\\
+增墨可换来重叠 & foreground两剂量Ink/骨架升、LPIPS/SSIM伤害 & 局部正确部件/断口判断与墨量保护同时通过。\\
+组合pair有开发信号 & pair110整体优于env/parent，Kai9未同步 & 同paired sampler下开/关速度差；同预算第二seed。\\
+目标重绘可制造伤害 & clean57k、raw Qwen欠墨/碎裂；area恢复墨但仍偏形 & 对确认可靠目标做单变量替换，保留原图对照。\\
+Decoder改变组件计数 & VAE9k各Generator交叉Frag下降，也有LPIPS/骨架伤害 & 固定latent非GT盲评、逐槽缺笔/误连和延迟。\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection*{先确认，后增加复杂机制}
+最优先是建立按作品/扫描来源分组的独立确认面板，补王羲之/行，明确seen-cell、训练槽内zero-cell、Unicode OOV和整槽OOD。每个关键槽含细笔/密集/长牵丝、低支持与正常例；不只挑困难样本，也不只挑成功样本。冻结源图身份、STD/remap/极性、噪声和分析规则，主paired character指标宜为人工正确部件/缺笔判断，辅以单GT感知/墨迹/geometry；非草书双独立OCR只辅助来源literal核验，草书依懂草书的评审。
+
+对pair110原VAE与VAE9k先固定Generator、同请求/噪声、左右随机盲评，单独统计偏好、平局和双失败。整体与宋楷/怀草均需无显著缺笔/错连伤害；LPIPS、Ink、strict/tolerant geometry各设独立保护幅度。当前LPIPS/strictSkel伤害不能靠主观喜欢几张图自动豁免；若选择完整度优先权衡，确认前明确槽与容许幅度。第二训练seed估计配方稳健性，两次生成noise不能替代它。
+
+\subsection*{下一条实验应如何区分解释}
+\textbf{数据假说：}若目标来源/标签问题主导，则同模型不训练的输入审计已能定位；只替换人工确认目标应在seen-fit和独立同槽都改善，且其他槽不伤。\textbf{条件假说：}固定真实latent/噪声/$t$，正确、错误、null Writer或STD反事实应呈可解释风险/速度差；来源共线需分层，不能凭单样本正确Writer赢证明因果。\textbf{参数更新假说：}冻结主干仅目标Writer/local残差的短程臂若保住其他槽并改善目标，才支持限制更新范围。\textbf{Decoder假说：}同一生成latent只换Decoder，若只是阈值组件下降而部件错位不变，就停止称补笔路线。
+
+每条新实验先独立CPU/身份协议核验，固定primary paired metric、LPIPS/Ink/geometry伤害门与不可变spec、完整恢复路径；只改变一项，按官方completion/评测判读。失败时保留旧资产与负例，不重复同强度。当前报告不触发新训练/数据修改；证据不足的方向停止扩大，将资源转向尚未测试、能够区分解释的路线。
+
+\textbf{完整报告的结论边界。}已交付的是真实资产、统一对照、负结果与可复查科学解释；独立面板、训练seed和线上证据缺口仍明示。保持\texttt{accepted\_model=false}，不把烟测、低loss、单eval200点估计或视觉挑样称突破。
+\source{docs/handover/assets/final_ckpt_eval/metrics_summary.json; docs/125/03_ATTRIBUTION_AND_NEXT.md; docs/122/04_ANALYSIS_AND_NEXT.md:171--186; docs/method/research/future_directions.md}
+}
+\clearpage\section*{96旧模型重评 · 资产、身份与同等级协议}
+{\small
+\textbf{三份主要权重仍在，已按用户要求转存4090并重评。}binary30k的救援副本位于当前仓库\path{rescue_96_20261117/}，两份怀素专项权重位于\path{assets/remote96_eval_20261121/checkpoints/}。旧M盘当时未挂载不代表权重丢失；继续检索找到了现存副本。binary20k未在当前本机找到，200张冻结评测图可以展示历史，但不能代替权重或用于重建模型。
+
+\begin{tabularx}{\linewidth}{@{}p{33mm}p{21mm}p{36mm}X@{}}\toprule
+权重 & 实际累计step & 文件字节 & 父点、发布与完整性边界\\\midrule
+96 binary30k & 30000 & 1,851,285,257 & Scratch binary线；原.done为atomic=true、step/size一致；已有SHA前12位65858ef08991。\\
+96 怀素FLUX+750 & 20750 & 1,851,307,497 & binary20k EMA初始化+750，新optimizer；native archive没有原atomic marker或全文件SHA登记。\\
+96 怀素FLUX+1000 & 21000 & 1,851,307,497 & 同binary20k EMA初始化+1000；不是30k之后的续训，不能拼成30k→+750的链。\\\bottomrule
+\end{tabularx}
+
+三份checkpoint内部均为8 Writer、3 Script、R2/I1、channels192/384/576、4 residual blocks；旧SF=.17382337054525954、SHIFT=1.227033472576295与当前Top8一致。独立CPU核验ZIP metadata、实际train\_steps、EMA tensor keys/shape与数据路径；核验脚本只计算约200KB的\path{data.pkl}摘要及文件尺寸，不额外hash大权重或图片/latent，不伪造native权重的原子发布标记。官方评测器沿用其内置协议摘要与完成校验。原权重保持不动，4090使用独立评测目录。
+
+\subsection*{共同评测面板与模型实际训练支持分开}
+4090重评沿用当前final面板的原CSV行序、GT、eval\_noise\_seed、标准字形soft STD、Writer/Script remap与原默认VAE，EMA、Heun50、CFG1、batch16。只重绑定失效的旧资产路径及共同评测的字符索引；生成器权重严格加载。每模型400 train-panel、308 supported-panel、92 OOD-panel，共800输出；三模型新增9组/2400输出。原51组完整评测只读复用，总计60组/19,144输出；没有重算原模型推理。
+
+这里的train/supported/OOD名称以\textbf{full-clean评测面板}定义：旧binary有15个observed writer/script槽，王羲之/行却未训练，因此共同train面板的王行是它的槽外任务。反之，当前full-clean的五个OOD草书槽对旧binary不一定槽外；怀素专项还改变了目标分布。应逐模型报告支持，不能把共同面板分数称旧模型的完全seen拟合或独立OOD泛化。新旧模型比较回答\textbf{完整已有配方在同请求上的行为差异}，不隔离数据清洗、预算或专项训练的单项因果效果。
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrl@{}}\toprule
+配置 & Train S & Held S & Held L & Held I & Frag & 用途 \\\midrule
+96 binary 30k & 0.5882 & 0.5006 & 0.4749 & 0.2490 & 3.840 & 96 旧线比较 \\
+96 怀素 +750 & 0.5933 & 0.5035 & 0.4641 & 0.2470 & 2.705 & 96 旧线比较 \\
+96 怀素 +1000 & 0.5944 & 0.5050 & 0.4623 & 0.2463 & 2.833 & 96 旧线比较 \\
+pair 110k & 0.6621 & 0.5233 & 0.4366 & 0.3074 & 1.380 & A/B 对照 \\
+pair 110k+VAE9k & 0.6640 & 0.5246 & 0.4395 & 0.3076 & 1.161 & 首轮 A/B \\
+\bottomrule\end{tabularx}\par
+{\fontsize{8}{10}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}p{30mm}XXX@{}}\toprule
+相对pair110 & ΔInk-IoU [95\% CI] & ΔLPIPS [95\% CI] & ΔFrag [95\% CI] \\\midrule
+96 binary 30k & -0.0584 [-0.0892,-0.0244] & +0.0383 [+0.0277,+0.0486] & +2.4605 [+1.0400,+4.2864] \\
+96 怀素 +750 & -0.0605 [-0.0900,-0.0300] & +0.0275 [+0.0167,+0.0373] & +1.3252 [+0.3608,+2.7559] \\
+96 怀素 +1000 & -0.0611 [-0.0906,-0.0308] & +0.0257 [+0.0149,+0.0355] & +1.4530 [+0.5561,+2.7702] \\
+\bottomrule\end{tabularx}\par}
+
+\textbf{判读。}三份旧权重的SSIM、LPIPS、Ink-IoU和Frag均弱于pair110，配对区间支持伤害，因此放入末尾候选附录。严格骨架点值较高但区间跨零；怀素槽墨重合约.198--.202高于pair110的.168，其他形似/结构轴有代价，不能推广为全局收益。本次不是新增训练seed；相同source簇、分槽、3000次bootstrap仍受开发选参与作品来源不独立限制。旧二值GT分数不混入本表，保持\texttt{accepted\_model=false}。
+\subsection*{恢复与新增评测的实际成本}
+旧权重传输总量5,553,900,251字节，是本次用户明确要求4090重评所需；先查4090同源副本，未发现后才从本机上传。没有复制训练图像/latent或删除其他资产。9组任务由同一serial flock队列运行，新旧协议目录分别保留。独立CPU预检曾发现Windows路径分隔符错误，在GPU启动前修正；失败spec另存\path{evaluation/failed_preflight/}，不会被当作有效评测。每份complete记录实际用时和吞吐；GPU采样时间与含加载/指标的总评测时间分开解释，原训练成本不由这次重评估计。
+\source{docs/handover/evaluation/spec.json; assets/remote96_eval_20261121/selected_manifest.json; rescue_96_20261117/S4_binary_0030000.pt.done; docs/handover/assets/legacy96_same_grade/}
+}
+
+\clearpage\section*{96旧模型历史图 · 原图、二值目标与四个模型点}
+{\small
+\textbf{以下是原冻结历史协议，单独保留。}原灰度GT、binary GT与base20k/base30k/怀素+750/+1000同时展示，避免只看二值目标或只展示较好的后训练结果。每格完整图仅显示缩放，没有裁剪、配准、阈值重算或修笔。前八例按书家覆盖固定选择，后三例补宋楷/怀草及黄庭坚草；不按输出质量筛选。
+
+\begin{center}\includegraphics[width=.96\linewidth]{assets/deployment/legacy96/history_1.png}\end{center}
+
+\textbf{历史合同：}200源图；原binary GT；逐图噪声90+img\_id；EMA、Heun50/NFE100/CFG1、U-Net BF16、原S4 VAE Decoder FP16、batch8。旧summary的base30k SSIM.5539、LPIPS.3847，怀素+750 .5663/.3744，+1000 .5670/.3754；它们与新面板的GT/噪声/加权和覆盖不同，不能用数字直接连成新主线的质量时间线。
+
+\textbf{来源与读图边界。}“乘”原图反极性单列可见，不把raw低IoU解释为近空，也不改变official GT。base20k虽无现存本机权重，历史PNG及CSV身份可追；base30k既有历史图也有实物权重，两者明确区分。怀素专项+750/+1000来自20k，图中base30k是旁支参照，非它们父点。
+\source{assets/remote96_eval_20261121/eval/eval_test200.csv; reports/protocol.json; reports/ssim_all8.csv; reports/lpips_all8.csv; docs/handover/assets/deployment/legacy96/provenance.json}
+}
+
+\clearpage\section*{96旧模型历史图 · 草书、行书与局部收益边界}
+{\small
+\begin{center}\includegraphics[width=.96\linewidth]{assets/deployment/legacy96/history_2.png}\end{center}
+
+\subsection*{书家专项命名不保证专项槽得到最大收益}
+历史+1000相base20k总体SSIM约+.01426，怀素自身约+.00036；收益更多来自颜真卿、苏轼等槽。可以说完整配方改变了总体输出，不能称已修复怀素草法。草书的合法连带、异体、飞白与单GT像素差可能不一致，因此仍需了解草书的独立盲评；本报告不把OCR成功率设为草书验收指标。
+
+旧Qwen3.8锦标赛为64字、384对双向换位、768判决；宋徽宗FLUX+750相base20k综合Elo差约+70.7、区间[+18.2,+127.6]，主要在非草书，但该+750权重当前未找到，不能用怀素+750替代。只有一个自动裁判；去偏后的stroke/aesthetics/overall判决完全重合，不构成三份独立证据。40例人工盲评有效票仍为0，不能将自动Elo写成经人眼校准的书法质量。真迹Patch writer探针Top1约63.58\%，低于75\%准入线，生成侧正式风格排名不成立。
+
+\subsection*{与本轮4090新评测如何接续}
+旧图保存研究演进及失败位置，新评测统一当前请求/GT/噪声后再比较实际候选。旧binary训练支持更广、图像目标更二值，近期full-clean目标/来源/预算不同；差异不是一次清洗消融。若旧模型某槽更好，应先保留为可恢复的备选，再在独立作品/字符面板检验正确字形、风格与结构，不根据旧裁判排名自动晋级。
+\source{assets/remote96_eval_20261121/reports/ssim_all8.csv; five_dimension_eval_1123_final/tournament/judge_audit.json; docs/1123/}
+}
+\clearpage\section*{宋徽宗 · seen 拟合与断笔风险分开看}
+\textbf{训练越久没有让所有细笔更完整。}最终面板宋楷50k→100k：SSIM .623→.661、Ink-IoU .260→.320，但Frag1.91→2.91；pair110降至2.47，VAE9k再降至1.89。结构相似度与断笔并非同一方向，不能称随训练全面变好。
+
+\begin{center}\includegraphics[width=.97\linewidth]{assets/deployment/comparisons/huizong_heldout.png}\end{center}
+{\small 固定heldout：持、樂、穡；同源图与同噪声。Qwen-area+9k改善墨量/组件数，但部分细笔连接与形状仍偏离GT。}
+
+\begin{center}\includegraphics[width=.97\linewidth]{assets/deployment/comparisons/huizong_seen.png}\end{center}
+{\small 固定seen：東、可、伐；clean57/PatchGAN可把原本拟合较好的细笔抽淡、打碎。这里GT是训练目标，不能替代原扫描质量审计。}
+
+\clearpage\section*{怀素草书与行书 · 墨量正常仍可能结构不对}
+{\small\textbf{Heldout：}怀素草书、黄庭坚行书、米芾行书；左GT，后四列为相同噪声的候选输出。}
+\begin{center}\includegraphics[width=.70\linewidth]{assets/deployment/comparisons/cursive_running.png}\end{center}
+
+{\small\textbf{Seen：}对应三个训练槽；拟合差异与未见图泛化分别观察。}
+\begin{center}\includegraphics[width=.70\linewidth]{assets/deployment/comparisons/cursive_running_seen.png}\end{center}
+
+\subsection*{怀素/草}
+默认候选seen墨IoU .807，heldout只有.168；墨量.972接近GT，但合法连笔路径、转折与部件位置仍可能不对。原VAE pair110→VAE9k的Frag1.95→1.77不能自动解释为草书修复；clean57/GAN到4.43/5.94显示更明确伤害。
+
+\subsection*{黄庭坚/行与米芾/行}
+黄行SSIM .603、墨IoU .406，在本面板相对稳定；米行SSIM .562、Frag1.89。两者均要看长笔、笔势和连带，不能只按白底SSIM；当前主线黄庭坚是行书槽，不能把它写成已训练草书。
+
+\warning{未训练草书槽：宋徽宗、欧阳询、王羲之、米芾、黄庭坚。它们与已训练怀素草书是不同泛化任务；本包不把五个OOD槽的分数放入默认排序。原始标签、图像笔画与作品出处有冲突时进入人工核验，不自动改图、改标签或删数据。}
+
+\clearpage\normalsize\section*{全量指标 · seen 训练采样面板}
+{
+{\fontsize{7.4}{10}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrrrrr@{}}\toprule
+配置 & SSIM & LPIPS & InkS & InkI & SkelI & Frag & 墨量 & 孔洞 & 空白 \\\midrule
+pair 110k+VAE9k & 0.6640 & 0.2743 & 0.5679 & 0.4705 & 0.0932 & 1.215 & 0.929 & 0.052 & 0.0000 \\
+pair 110k & 0.6621 & 0.2721 & 0.5669 & 0.4699 & 0.0912 & 1.380 & 0.926 & 0.053 & 0.0000 \\
+pixel\_partial 112.5k & 0.6605 & 0.2750 & 0.5639 & 0.4581 & 0.0849 & 1.191 & 0.934 & 0.049 & 0.0000 \\
+Qwen-area 115k+VAE9k & 0.6614 & 0.2790 & 0.5626 & 0.4554 & 0.0768 & 1.082 & 0.925 & 0.052 & 0.0000 \\
+full 50k & 0.6189 & 0.3094 & 0.5093 & 0.3857 & 0.0321 & 1.498 & 0.953 & 0.048 & 0.0000 \\
+full 100k & 0.6543 & 0.2803 & 0.5560 & 0.4504 & 0.0888 & 1.396 & 0.941 & 0.052 & 0.0000 \\
+env 103k & 0.6498 & 0.2834 & 0.5511 & 0.4441 & 0.0770 & 1.479 & 0.951 & 0.052 & 0.0000 \\
+env 110k & 0.6578 & 0.2775 & 0.5604 & 0.4580 & 0.0922 & 1.432 & 0.940 & 0.052 & 0.0000 \\
+pair 103k & 0.6601 & 0.2715 & 0.5649 & 0.4719 & 0.0816 & 1.316 & 0.941 & 0.052 & 0.0000 \\
+freq 112.5k & 0.6583 & 0.2762 & 0.5630 & 0.4558 & 0.0822 & 1.279 & 0.946 & 0.053 & 0.0000 \\
+freq 115k & 0.6615 & 0.2741 & 0.5669 & 0.4614 & 0.0885 & 1.297 & 0.949 & 0.051 & 0.0000 \\
+clean57 112.5k & 0.6416 & 0.2952 & 0.5302 & 0.3893 & 0.0470 & 1.477 & 0.834 & 0.051 & 0.0000 \\
+clean57 115k & 0.6389 & 0.3018 & 0.5233 & 0.3790 & 0.0464 & 1.668 & 0.821 & 0.053 & 0.0000 \\
+patchgan 112.5k & 0.6354 & 0.3057 & 0.5190 & 0.3754 & 0.0427 & 1.750 & 0.828 & 0.046 & 0.0000 \\
+patchgan 115k & 0.6385 & 0.3040 & 0.5222 & 0.3761 & 0.0464 & 1.753 & 0.818 & 0.046 & 0.0000 \\
+Qwen-topo 112.5k & 0.6623 & 0.2756 & 0.5636 & 0.4447 & 0.0784 & 1.306 & 0.866 & 0.049 & 0.0000 \\
+Qwen-topo 115k & 0.6591 & 0.2800 & 0.5586 & 0.4355 & 0.0741 & 1.299 & 0.868 & 0.048 & 0.0000 \\
+Qwen-area 112.5k & 0.6611 & 0.2742 & 0.5638 & 0.4582 & 0.0798 & 1.220 & 0.919 & 0.051 & 0.0000 \\
+Qwen-area 115k & 0.6600 & 0.2755 & 0.5620 & 0.4551 & 0.0760 & 1.199 & 0.923 & 0.053 & 0.0000 \\
+full 100k+VAE9k & 0.6560 & 0.2822 & 0.5569 & 0.4509 & 0.0898 & 1.195 & 0.944 & 0.051 & 0.0000 \\
+freq 115k+VAE9k & 0.6633 & 0.2763 & 0.5678 & 0.4619 & 0.0893 & 1.156 & 0.951 & 0.049 & 0.0000 \\
+patchgan 115k+VAE9k & 0.6401 & 0.3050 & 0.5231 & 0.3765 & 0.0462 & 1.524 & 0.818 & 0.044 & 0.0000 \\
+Qwen-topo 115k+VAE9k & 0.6604 & 0.2847 & 0.5592 & 0.4358 & 0.0745 & 1.169 & 0.870 & 0.046 & 0.0000 \\
+96 binary 30k & 0.5882 & 0.3632 & 0.4861 & 0.3190 & 0.0225 & 4.348 & 0.997 & 0.048 & 0.0050 \\
+96 怀素 +750 & 0.5933 & 0.3462 & 0.4876 & 0.3281 & 0.0231 & 2.893 & 0.999 & 0.047 & 0.0025 \\
+96 怀素 +1000 & 0.5944 & 0.3436 & 0.4882 & 0.3284 & 0.0233 & 2.724 & 1.001 & 0.048 & 0.0000 \\
+\bottomrule\end{tabularx}\par}\par\small S/I 越高、L 越低表示对应相似度更好；Frag、墨量与孔洞需结合 GT 解读，不是单调越小越好。表按交付目录排序，不作单一综合排名。\par\subsection*{面板支持与权重}\small 200 张训练源图，每图两个固定噪声，共 400 输出/配置。九槽源图数：宋楷29、王行23、王楷29、欧楷25、苏行23、黄行10、颜楷29、米行15、怀草17。训练采样器经验分布不代表线上请求分布。\par{\centering\includegraphics[width=0.90\linewidth]{assets/deployment/comparisons/front_seen.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{全量指标 · 历史 heldout 支持槽}
+{
+{\fontsize{7.4}{10}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrrrrr@{}}\toprule
+配置 & SSIM & LPIPS & InkS & InkI & SkelI & Frag & 墨量 & 孔洞 & 空白 \\\midrule
+pair 110k+VAE9k & 0.5246 & 0.4395 & 0.4233 & 0.3076 & 0.0235 & 1.161 & 0.855 & 0.053 & 0.0000 \\
+pair 110k & 0.5233 & 0.4366 & 0.4228 & 0.3074 & 0.0243 & 1.380 & 0.853 & 0.055 & 0.0000 \\
+pixel\_partial 112.5k & 0.5247 & 0.4348 & 0.4231 & 0.3064 & 0.0239 & 1.279 & 0.853 & 0.053 & 0.0000 \\
+Qwen-area 115k+VAE9k & 0.5213 & 0.4433 & 0.4178 & 0.2987 & 0.0229 & 1.008 & 0.872 & 0.052 & 0.0000 \\
+full 50k & 0.5046 & 0.4525 & 0.3967 & 0.2672 & 0.0207 & 1.481 & 0.895 & 0.054 & 0.0000 \\
+full 100k & 0.5179 & 0.4403 & 0.4130 & 0.2901 & 0.0238 & 1.505 & 0.853 & 0.056 & 0.0000 \\
+env 103k & 0.5126 & 0.4431 & 0.4069 & 0.2820 & 0.0222 & 1.384 & 0.874 & 0.057 & 0.0000 \\
+env 110k & 0.5164 & 0.4415 & 0.4129 & 0.2883 & 0.0224 & 1.458 & 0.857 & 0.055 & 0.0000 \\
+pair 103k & 0.5201 & 0.4382 & 0.4191 & 0.3016 & 0.0245 & 1.391 & 0.863 & 0.055 & 0.0000 \\
+freq 112.5k & 0.5203 & 0.4379 & 0.4190 & 0.3035 & 0.0240 & 1.490 & 0.866 & 0.053 & 0.0000 \\
+freq 115k & 0.5213 & 0.4376 & 0.4199 & 0.3041 & 0.0242 & 1.466 & 0.867 & 0.051 & 0.0032 \\
+clean57 112.5k & 0.5171 & 0.4413 & 0.4057 & 0.2696 & 0.0214 & 1.600 & 0.792 & 0.052 & 0.0000 \\
+clean57 115k & 0.5162 & 0.4432 & 0.4022 & 0.2646 & 0.0214 & 1.890 & 0.771 & 0.055 & 0.0000 \\
+patchgan 112.5k & 0.5149 & 0.4447 & 0.4011 & 0.2643 & 0.0211 & 2.050 & 0.778 & 0.054 & 0.0000 \\
+patchgan 115k & 0.5155 & 0.4447 & 0.4027 & 0.2637 & 0.0216 & 2.225 & 0.771 & 0.052 & 0.0000 \\
+Qwen-topo 112.5k & 0.5236 & 0.4404 & 0.4197 & 0.2848 & 0.0231 & 1.345 & 0.802 & 0.050 & 0.0000 \\
+Qwen-topo 115k & 0.5225 & 0.4404 & 0.4180 & 0.2853 & 0.0230 & 1.301 & 0.812 & 0.046 & 0.0000 \\
+Qwen-area 112.5k & 0.5206 & 0.4392 & 0.4179 & 0.2986 & 0.0235 & 1.201 & 0.869 & 0.052 & 0.0000 \\
+Qwen-area 115k & 0.5204 & 0.4392 & 0.4176 & 0.2986 & 0.0234 & 1.152 & 0.871 & 0.053 & 0.0000 \\
+full 100k+VAE9k & 0.5190 & 0.4433 & 0.4133 & 0.2903 & 0.0232 & 1.314 & 0.855 & 0.055 & 0.0000 \\
+freq 115k+VAE9k & 0.5224 & 0.4408 & 0.4202 & 0.3043 & 0.0236 & 1.272 & 0.869 & 0.049 & 0.0032 \\
+patchgan 115k+VAE9k & 0.5167 & 0.4462 & 0.4023 & 0.2639 & 0.0209 & 1.944 & 0.771 & 0.050 & 0.0000 \\
+Qwen-topo 115k+VAE9k & 0.5233 & 0.4459 & 0.4182 & 0.2853 & 0.0227 & 1.163 & 0.813 & 0.045 & 0.0000 \\
+96 binary 30k & 0.5006 & 0.4749 & 0.3971 & 0.2490 & 0.0288 & 3.840 & 0.859 & 0.040 & 0.0032 \\
+96 怀素 +750 & 0.5035 & 0.4641 & 0.3984 & 0.2470 & 0.0260 & 2.705 & 0.835 & 0.043 & 0.0032 \\
+96 怀素 +1000 & 0.5050 & 0.4623 & 0.3994 & 0.2463 & 0.0253 & 2.833 & 0.823 & 0.046 & 0.0032 \\
+\bottomrule\end{tabularx}\par}\par\small S/I 越高、L 越低表示对应相似度更好；Frag、墨量与孔洞需结合 GT 解读，不是单调越小越好。表按交付目录排序，不作单一综合排名。\par\subsection*{泛化缺口}\small 154 张历史 heldout 源图，每图两个噪声，共 308 输出/配置。跨槽按训练采样器概率重加权、槽内均匀。王行缺失；同字其他槽 seen、精确字格 seen 和全局 unseen 是不同条件，不能只用一个 seen/unseen 标签。\par{\centering\includegraphics[width=0.65\linewidth]{assets/deployment/comparisons/cursive_running.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{配对证据 · 改善与伤害同时报告}
+{
+{\small \par\noindent\begin{tabularx}{\linewidth}{@{}X l r l@{}}\toprule
+相对原 VAE pair110 & 指标 & 配对差值 & 95\% 区间 \\\midrule
+pair 110k+VAE9k & ssim & +0.00126 & [+0.00091, +0.00172] \\
+pair 110k+VAE9k & lpips & +0.00293 & [+0.00223, +0.00366] \\
+pair 110k+VAE9k & ink\_iou & +0.00015 & [+0.00002, +0.00030] \\
+pair 110k+VAE9k & skel\_iou & -0.00085 & [-0.00131, -0.00039] \\
+pair 110k+VAE9k & frag\_ratio & -0.21901 & [-0.30045, -0.14330] \\
+pair 110k+VAE9k & soft\_ink\_ratio & +0.00185 & [+0.00128, +0.00248] \\
+pixel\_partial 112.5k & ssim & +0.00136 & [-0.00046, +0.00326] \\
+pixel\_partial 112.5k & lpips & -0.00183 & [-0.00439, +0.00010] \\
+pixel\_partial 112.5k & ink\_iou & -0.00099 & [-0.00562, +0.00405] \\
+pixel\_partial 112.5k & skel\_iou & -0.00040 & [-0.00157, +0.00061] \\
+pixel\_partial 112.5k & frag\_ratio & -0.10097 & [-0.18139, -0.01738] \\
+pixel\_partial 112.5k & soft\_ink\_ratio & +0.00015 & [-0.01035, +0.00969] \\
+Qwen-area 115k+VAE9k & ssim & -0.00205 & [-0.00477, +0.00056] \\
+Qwen-area 115k+VAE9k & lpips & +0.00670 & [+0.00410, +0.00959] \\
+Qwen-area 115k+VAE9k & ink\_iou & -0.00872 & [-0.01425, -0.00407] \\
+Qwen-area 115k+VAE9k & skel\_iou & -0.00141 & [-0.00265, -0.00038] \\
+Qwen-area 115k+VAE9k & frag\_ratio & -0.37132 & [-0.51196, -0.24372] \\
+Qwen-area 115k+VAE9k & soft\_ink\_ratio & +0.01891 & [+0.00485, +0.03456] \\
+\bottomrule\end{tabularx}\par}\par\small 按书家/书体分层，以 source\_img\_id 为簇，两次噪声共同聚合，3,000 次重抽样。区间仅反映现有源图面板波动，不含训练 seed、作品来源、选参偏差或新请求分布。不同字帖中同字未合成字符簇；不要与历史 5,000 次汉字簇结果混用。\par{\centering\includegraphics[width=0.87\linewidth]{assets/deployment/charts/paired_intervals.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{多指标权衡 · 按正确方向显示名次}
+{
+\par{\centering\includegraphics[width=0.88\linewidth]{assets/deployment/charts/metric_ranks.png}\par}\vspace{1mm}\small 每列独立排序，1 最好；绿优红差。SSIM/Ink-IoU/Skel-IoU 按降序，LPIPS 按升序，Frag/墨量按距 1 排序。此图只定位权衡，不计算综合接受分。低 Frag 可能来自缺笔或误合并，必须回到真实图。
+}
+\clearpage\normalsize\section*{交付身份 · 17 个权重与 6 个 decoder 组合}
+{
+{\fontsize{9.2}{11.5}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}p{37mm}X r l@{}}\toprule
+唯一生成器权重 & run 目录（共同前缀见下） & step & SHA 前12位 \\\midrule
+full 50k & \path{S4_top8_flux_full} & 50000 & ec720d41a4d5 \\
+full 100k & \path{S4_top8_flux_full_100k} & 100000 & 5473c2d582e1 \\
+env 103k & \path{S4_top8_flux_full_posttrain_1205_std_envelope} & 103000 & 7dfb0d53c32a \\
+env 110k & \path{S4_top8_flux_full_posttrain_1205_std_envelope} & 110000 & 1d8d1530dcf2 \\
+pair 103k & \path{S4_top8_flux_full_posttrain_1205_std_envelope_pair} & 103000 & e4f136e1866d \\
+pair 110k & \path{S4_top8_flux_full_posttrain_1205_std_envelope_pair} & 110000 & f3a27082dad8 \\
+freq 112.5k & \path{S4_top8_flux_full_posttrain_1206_freq_sharp_pair110} & 112500 & 7d1b62f3b674 \\
+freq 115k & \path{S4_top8_flux_full_posttrain_1206_freq_sharp_pair110} & 115000 & e0b352e9404c \\
+clean57 112.5k & \path{S4_top8_flux_full_posttrain_1205_clean57k_hz_cur} & 112500 & aa1958c6e759 \\
+clean57 115k & \path{S4_top8_flux_full_posttrain_1205_clean57k_hz_cur} & 115000 & 479a360804dc \\
+patchgan 112.5k & \path{S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k} & 112500 & 8c3d39f48efd \\
+patchgan 115k & \path{S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k} & 115000 & 6a90bbcbeacf \\
+pixel\_partial 112.5k & \path{S4_top8_flux_full_posttrain_1206_pixel_sharp_complete} & 112500 & 16bd8763beee \\
+Qwen-topo 112.5k & \path{S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50} & 112500 & c5480e28fa11 \\
+Qwen-topo 115k & \path{S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50} & 115000 & 1d4daf7f7920 \\
+Qwen-area 112.5k & \path{S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50} & 112500 & c9bfe53efbd9 \\
+Qwen-area 115k & \path{S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50} & 115000 & 20a35348db80 \\
+\bottomrule\end{tabularx}\par}\par\small 完整权重路径 = \path{/root/Workspace/DiT/assets/flux-full/runs/} + run + \path{/checkpoints/} + 七位 step + \path{.pt}。本包不含权重；manifest 保留完整 checkpoint/marker/size/SHA，SHA 读取自原子发布登记，本轮没有重新 hash 大文件。\par\subsection*{VAE 与推理合同}\small 六个 cross-VAE 配置共用\par\path{/root/Workspace/DiT/assets/flux-full/posttrain_1205/decoder_polish_10k/vae_0009000}\par VAE9k 文件登记 334,643,268 bytes；9k 发布与末 9,150 日志已验证，计划 10k 的 completion 未核实。其余配置使用 checkpoint 默认 VAE。冻结 remap、STD-soft 条件、latent 缩放 SF=.17382337054525954 / SHIFT=1.227033472576295 与灰度极性；不得把旧 Top10 的 SF=.18215 / SHIFT=0 套到本主线。EMA、Heun50、CFG1、batch16 与逐图噪声保持同协议；线上延迟未实测。\subsection*{共同草书槽外面板 · 原 VAE 配置的完整指标}{\fontsize{7.4}{10}\selectfont \par\noindent\begin{tabularx}{\linewidth}{@{}Xrrrrrrrrr@{}}\toprule
+配置 & SSIM & LPIPS & InkS & InkI & SkelI & Frag & 墨量 & 孔洞 & 空白 \\\midrule
+full 100k & 0.5183 & 0.4537 & 0.3688 & 0.1615 & 0.0113 & 1.923 & 0.861 & 0.048 & 0.0326 \\
+pair 110k & 0.5189 & 0.4538 & 0.3673 & 0.1642 & 0.0111 & 2.100 & 0.854 & 0.046 & 0.0543 \\
+patchgan 115k & 0.5255 & 0.4486 & 0.3619 & 0.1407 & 0.0111 & 6.586 & 0.640 & 0.027 & 0.0543 \\
+Qwen-topo 115k & 0.5286 & 0.4534 & 0.3754 & 0.1429 & 0.0104 & 2.040 & 0.757 & 0.034 & 0.0761 \\
+Qwen-area 115k & 0.5223 & 0.4533 & 0.3695 & 0.1625 & 0.0107 & 1.611 & 0.845 & 0.038 & 0.0217 \\
+96 binary 30k & 0.5220 & 0.4464 & 0.3968 & 0.2239 & 0.0177 & 4.177 & 0.855 & 0.068 & 0.0217 \\
+96 怀素 +750 & 0.5129 & 0.4433 & 0.3838 & 0.2209 & 0.0167 & 2.749 & 0.948 & 0.054 & 0.0109 \\
+96 怀素 +1000 & 0.5138 & 0.4415 & 0.3841 & 0.2223 & 0.0162 & 2.792 & 0.955 & 0.055 & 0.0109 \\
+\bottomrule\end{tabularx}\par}\par\small 46源图×2噪声=92输出/配置；宋草12、欧草7、王草13、米草7、黄草7。面板按full-clean定义槽外；新增96旧binary本来训练若干这些草书槽，各自支持分开解读。所有8项均原VAE，均匀按源图汇总，不纳入支持槽部署排序；pair110+VAE9k无此评测。Frag/墨量仍须查缺笔与错连，不能只从某项SSIM提高称泛化改善。
+}
+\clearpage\normalsize\section*{附录 · full 50k\hfill{\normalsize 早期参照}}
+\label{ckpt:flux_full_50k}
+{
+{\small\textbf{方法：}124,486 行 full-clean 从头训练的 50k 快照；用于展示早期拟合，不与其他数据版本的旧 S4 混同。\par\textbf{表现与用途：}早期参照。heldout 王楷/欧楷相似度弱；宋楷碎裂虽少于 100k，结构与墨 IoU 也更弱，不能仅按组件数选回早期点。\par}{\scriptsize 状态：已发布中间快照；模型 SHA ec720d41a4d5；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.728 & 0.623/0.260 & 1.91/0.95 & -0.059 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.603 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.590 & 0.412/0.222 & 0.55/0.74 & -0.057 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.623 & 0.455/0.212 & 0.78/0.83 & -0.011 & heldout 形似偏弱，查内部安排 \\
+苏轼/行 & 0.588 & 0.486/0.330 & 1.46/0.90 & +0.003 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.565 & 0.580/0.346 & 1.96/0.95 & -0.025 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.560 & 0.505/0.335 & 2.00/0.95 & -0.008 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.570 & 0.551/0.357 & 2.22/1.03 & +0.011 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.714 & 0.566/0.180 & 2.54/1.05 & +0.004 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_50k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_50k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · env 103k\hfill{\normalsize 保留比较}}
+\label{ckpt:std_envelope_103k}
+{
+{\small\textbf{方法：}从 100k 续训 3k；STD 字心包络 W(G) 空间加权 FM。未加入同字跨书家 Δv。\par\textbf{表现与用途：}中间快照。包络加权没有在本最终面板获得通用优势；宋楷与怀草组件仍偏多。\par}{\scriptsize 状态：已发布中间快照；模型 SHA 7dfb0d53c32a；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.832 & 0.658/0.320 & 2.42/0.84 & +0.001 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.609 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.605 & 0.424/0.261 & 0.36/0.74 & -0.017 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.629 & 0.456/0.220 & 0.63/0.83 & -0.003 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.587 & 0.489/0.326 & 1.28/0.87 & -0.002 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.578 & 0.586/0.343 & 1.91/0.92 & -0.029 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.557 & 0.505/0.334 & 1.70/0.94 & -0.008 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.561 & 0.546/0.337 & 1.87/1.02 & -0.008 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.867 & 0.571/0.177 & 2.49/1.06 & +0.001 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/std_envelope_103k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/std_envelope_103k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · env 110k\hfill{\normalsize 保留比较}}
+\label{ckpt:std_envelope_110k}
+{
+{\small\textbf{方法：}STD 包络臂续训 10k 的完整生成器终点；与 103k 同路线，原 VAE。\par\textbf{表现与用途：}不推荐通用替换。最终 heldout SSIM/LPIPS/墨 IoU 均弱于 100k；怀草 Frag 下降，但黄行组件偏多，收益不一致。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 1d8d1530dcf2；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.851 & 0.659/0.314 & 2.63/0.81 & -0.006 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.618 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.604 & 0.435/0.282 & 0.36/0.71 & +0.004 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.637 & 0.457/0.218 & 0.71/0.80 & -0.005 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.597 & 0.492/0.327 & 1.25/0.85 & -0.001 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.598 & 0.594/0.363 & 2.68/0.91 & -0.009 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.560 & 0.506/0.340 & 1.72/0.95 & -0.003 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.564 & 0.550/0.343 & 2.01/1.01 & -0.002 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.874 & 0.570/0.178 & 2.10/1.05 & +0.003 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/std_envelope_110k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/std_envelope_110k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · pair 103k\hfill{\normalsize 保留比较}}
+\label{ckpt:pair_103k}
+{
+{\small\textbf{方法：}100k 父点加 W(G)、25\% 同字跨书家配对采样与 velocity-pair Δv 监督，续训 3k。\par\textbf{表现与用途：}配对臂中间点。王楷、黄行的墨 IoU 已提高；保留用于观察路线演变，默认比较用完整 110k。\par}{\scriptsize 状态：已发布中间快照；模型 SHA e4f136e1866d；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.841 & 0.659/0.324 & 2.48/0.84 & +0.004 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.620 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.619 & 0.442/0.326 & 0.45/0.73 & +0.047 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.640 & 0.464/0.225 & 0.70/0.80 & +0.002 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.601 & 0.493/0.335 & 1.44/0.86 & +0.008 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.582 & 0.594/0.388 & 2.01/0.95 & +0.016 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.576 & 0.504/0.335 & 1.53/0.96 & -0.007 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.574 & 0.560/0.350 & 2.11/0.95 & +0.005 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.851 & 0.574/0.171 & 1.99/1.02 & -0.004 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_103k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/pair_103k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · freq 112.5k\hfill{\normalsize 保留比较}}
+\label{ckpt:freq_1125k}
+{
+{\small\textbf{方法：}pair110 在原 full-clean 上全模型续训 2.5k；潜空间 FFT 高频加权 FM。\par\textbf{表现与用途：}局部收益候选。宋楷/米行墨 IoU 提高，王楷/欧楷/颜楷没有同步改善；高频目标不足以证明通用升级。\par}{\scriptsize 状态：已发布中间快照；模型 SHA 7d1b62f3b674；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.798 & 0.665/0.337 & 2.67/0.84 & +0.013 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.624 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.636 & 0.436/0.327 & 0.31/0.76 & -0.015 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.641 & 0.462/0.218 & 0.74/0.80 & -0.011 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.608 & 0.497/0.335 & 1.29/0.83 & +0.001 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.597 & 0.599/0.408 & 2.04/0.96 & +0.002 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.585 & 0.503/0.321 & 2.02/0.94 & -0.016 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.561 & 0.558/0.366 & 2.30/1.00 & +0.012 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.847 & 0.580/0.177 & 2.18/1.00 & +0.009 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · freq 115k\hfill{\normalsize 保留比较}}
+\label{ckpt:freq_115k}
+{
+{\small\textbf{方法：}pair110 的 FFT 高频 FM 臂完整 5k 终点；数据保持原 full-clean。\par\textbf{表现与用途：}无稳定通用收益。宋楷/米行局部优势仍在，其他槽混合；heldout near-blank 率为 1/308，需保留失败例。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA e0b352e9404c；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.800 & 0.665/0.337 & 2.52/0.85 & +0.013 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.625 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.638 & 0.441/0.333 & 0.36/0.75 & -0.008 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.640 & 0.461/0.218 & 0.75/0.82 & -0.012 & heldout 形似偏弱，查内部安排 \\
+苏轼/行 & 0.610 & 0.496/0.336 & 1.48/0.84 & +0.002 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.610 & 0.596/0.394 & 1.98/0.95 & -0.012 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.590 & 0.505/0.321 & 2.06/0.92 & -0.016 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.559 & 0.558/0.371 & 2.07/1.01 & +0.017 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.860 & 0.582/0.174 & 2.02/0.98 & +0.006 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_115k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/freq_115k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · clean57 112.5k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:clean57_1125k}
+{
+{\small\textbf{方法：}pair110 在 57,074 行 clean 子集全模型续训 2.5k；宋徽宗/怀素专项配比、W(G)+Δv 与像素监督共同变化。\par\textbf{表现与用途：}拒绝。专项槽先出现伤害：宋楷墨 IoU 0.187、墨量比 0.644，怀草 Frag 3.34；背景 SSIM 不足以掩盖减墨。\par}{\scriptsize 状态：已发布中间快照；模型 SHA aa1958c6e759；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.735 & 0.625/0.187 & 2.70/0.64 & -0.137 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.628 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.619 & 0.437/0.298 & 0.37/0.71 & -0.044 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.637 & 0.467/0.223 & 0.61/0.75 & -0.006 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.604 & 0.495/0.332 & 1.52/0.86 & -0.002 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.605 & 0.597/0.361 & 2.98/0.91 & -0.044 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.578 & 0.511/0.310 & 1.76/0.85 & -0.027 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.586 & 0.557/0.327 & 1.85/0.91 & -0.027 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.776 & 0.580/0.166 & 3.34/0.91 & -0.002 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/clean57_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/clean57_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · clean57 115k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:clean57_115k}
+{
+{\small\textbf{方法：}clean57k 专项臂完整 5k 终点；restoration-v2 目标和采样分布同时改变，不是纯清洗消融。\par\textbf{表现与用途：}拒绝。宋楷墨 IoU 0.167/墨量 0.595、怀草 Frag 4.43；其他槽也退化。单 seed 结果支持停止此配方。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 479a360804dc；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.725 & 0.618/0.167 & 3.09/0.59 & -0.157 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.634 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.613 & 0.437/0.301 & 0.54/0.71 & -0.041 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.640 & 0.467/0.221 & 0.68/0.74 & -0.008 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.602 & 0.497/0.333 & 1.46/0.84 & -0.002 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.614 & 0.591/0.355 & 3.73/0.90 & -0.051 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.577 & 0.508/0.301 & 1.85/0.84 & -0.037 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.584 & 0.557/0.323 & 2.22/0.90 & -0.031 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.757 & 0.587/0.160 & 4.43/0.81 & -0.008 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/clean57_115k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/clean57_115k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · patchgan 112.5k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:patchgan_1125k}
+{
+{\small\textbf{方法：}pair110 在 clean57k 上续训 2.5k；LPIPS、PatchGAN、低噪像素与过墨约束。\par\textbf{表现与用途：}拒绝。宋楷 Frag 3.70、怀草 5.50；感知/对抗监督未恢复结构，不能靠低 loss 或较锐边缘接受。\par}{\scriptsize 状态：已发布中间快照；模型 SHA 8c3d39f48efd；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.723 & 0.616/0.165 & 3.70/0.61 & -0.158 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.632 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.611 & 0.435/0.296 & 0.44/0.71 & -0.046 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.639 & 0.467/0.221 & 0.65/0.74 & -0.008 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.600 & 0.495/0.334 & 1.72/0.86 & -0.000 & 组件偏多，查断笔与合法分笔 \\
+黄庭坚/行 & 0.603 & 0.592/0.360 & 3.34/0.92 & -0.046 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.575 & 0.507/0.304 & 2.07/0.85 & -0.034 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.581 & 0.557/0.324 & 2.02/0.91 & -0.031 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.744 & 0.583/0.161 & 5.50/0.82 & -0.007 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · patchgan 115k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:patchgan_115k}
+{
+{\small\textbf{方法：}同一 PatchGAN 臂完整 5k 终点；保留其目标图与负结果，不用于默认配置。\par\textbf{表现与用途：}拒绝。宋楷/怀草/黄行 Frag 达 4.34/5.94/4.19，欠墨与碎裂显著；保留为负结果。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 6a90bbcbeacf；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.724 & 0.618/0.163 & 4.34/0.59 & -0.160 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.632 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.614 & 0.436/0.300 & 0.52/0.72 & -0.041 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.640 & 0.467/0.221 & 0.65/0.75 & -0.008 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.603 & 0.495/0.332 & 1.49/0.85 & -0.003 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.616 & 0.590/0.357 & 4.19/0.91 & -0.049 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.577 & 0.508/0.300 & 1.97/0.84 & -0.037 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.585 & 0.558/0.323 & 2.14/0.89 & -0.032 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.754 & 0.585/0.158 & 5.94/0.80 & -0.010 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_115k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_115k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · Qwen-topo 112.5k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:qwen_topology_1125k}
+{
+{\small\textbf{方法：}pair110 的宋徽宗 mix50 臂续训 2.5k：25\% 原 GT 锚点、25\% Qwen 拓扑目标、50\% 其他槽回放；local pixel/complete。\par\textbf{表现与用途：}不推荐宋徽宗专项替换。宋楷墨 IoU 0.236、墨量比 0.675；其他槽近似基线不代表目标槽修复成功。\par}{\scriptsize 状态：已发布中间快照；模型 SHA c5480e28fa11；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.812 & 0.649/0.236 & 2.75/0.67 & -0.087 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.626 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.636 & 0.447/0.327 & 0.32/0.70 & -0.014 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.646 & 0.468/0.213 & 0.61/0.75 & -0.016 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.609 & 0.497/0.330 & 1.28/0.84 & -0.004 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.608 & 0.602/0.384 & 1.71/0.91 & -0.022 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.580 & 0.508/0.333 & 1.57/0.93 & -0.005 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.584 & 0.563/0.335 & 2.03/0.88 & -0.019 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.839 & 0.588/0.155 & 1.97/0.92 & -0.013 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · Qwen-topo 115k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:qwen_topology_115k}
+{
+{\small\textbf{方法：}raw Qwen 拓扑目标 mix50 臂完整 5k 终点；无 pair loss，目标存在整字重绘与减墨。\par\textbf{表现与用途：}拒绝。宋楷墨 IoU 进一步降到 0.219、墨量比 0.630；学习了目标的减墨与重绘倾向。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 1d4daf7f7920；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.792 & 0.645/0.219 & 2.98/0.63 & -0.105 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.628 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.633 & 0.447/0.331 & 0.31/0.72 & -0.011 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.647 & 0.467/0.214 & 0.59/0.76 & -0.015 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.608 & 0.496/0.332 & 1.18/0.85 & -0.002 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.607 & 0.601/0.391 & 1.54/0.93 & -0.015 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.579 & 0.507/0.334 & 1.32/0.94 & -0.004 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.583 & 0.562/0.342 & 1.84/0.91 & -0.013 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.839 & 0.587/0.159 & 2.05/0.94 & -0.009 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_115k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_115k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · Qwen-area 112.5k\hfill{\normalsize 保留比较}}
+\label{ckpt:qwen_area_matched_1125k}
+{
+{\small\textbf{方法：}同一 mix50 配比，Qwen 图先按原 GT 二值墨面积做 0--12px 自适应膨胀；续训 2.5k。\par\textbf{表现与用途：}仅作面积校准对照。宋楷墨量约 0.972、Frag 2.00，但 SSIM 0.635/墨 IoU 0.288 仍弱于 pair110。\par}{\scriptsize 状态：已发布中间快照；模型 SHA c9bfe53efbd9；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.810 & 0.635/0.288 & 2.00/0.97 & -0.035 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.625 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.632 & 0.446/0.334 & 0.35/0.73 & -0.008 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.648 & 0.467/0.227 & 0.70/0.79 & -0.003 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.608 & 0.496/0.331 & 1.36/0.85 & -0.003 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.604 & 0.602/0.400 & 1.53/0.94 & -0.006 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.579 & 0.507/0.336 & 1.37/0.95 & -0.002 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.584 & 0.561/0.348 & 1.64/0.94 & -0.007 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.838 & 0.582/0.162 & 1.97/0.96 & -0.007 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_1125k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_1125k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · Qwen-area 115k\hfill{\normalsize 保留比较}}
+\label{ckpt:qwen_area_matched_115k}
+{
+{\small\textbf{方法：}面积匹配 Qwen mix50 臂完整 5k 终点；总墨量校准不保证正确笔画连接。\par\textbf{表现与用途：}完整度权衡候选。宋楷 Frag 1.71、墨量 0.954，但墨 IoU 0.284；粗细恢复不能替代拓扑保持。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 20a35348db80；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.803 & 0.636/0.284 & 1.71/0.95 & -0.039 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.627 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.632 & 0.446/0.335 & 0.32/0.74 & -0.007 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.647 & 0.467/0.227 & 0.61/0.79 & -0.002 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.608 & 0.495/0.331 & 1.34/0.85 & -0.004 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.603 & 0.603/0.406 & 1.53/0.95 & +0.001 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.579 & 0.506/0.334 & 1.28/0.95 & -0.004 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.583 & 0.561/0.349 & 1.77/0.94 & -0.005 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.837 & 0.581/0.162 & 2.13/0.97 & -0.006 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_115k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_area_matched_115k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · full 100k+VAE9k\hfill{\normalsize 保留比较}}
+\label{ckpt:flux_full_100k_vae9k}
+{
+{\small\textbf{方法：}同一 full-clean 主线到 100k 的共同父点；生成器、EMA 与全状态训练资产保留。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}父点解码参照。宋楷 Frag 2.23，仍高于 pair110+9k 的 1.89；用于拆解生成器变化与 decoder 变化。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 5473c2d582e1；逐槽 I 差值参考 full 100k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.842 & 0.661/0.320 & 2.23/0.81 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.611 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.605 & 0.432/0.279 & 0.37/0.72 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.640 & 0.461/0.223 & 0.63/0.80 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.597 & 0.494/0.328 & 1.48/0.86 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.585 & 0.597/0.372 & 1.83/0.92 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.566 & 0.509/0.343 & 1.43/0.95 & +0.000 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.564 & 0.555/0.345 & 1.77/0.98 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.867 & 0.579/0.175 & 2.42/1.01 & +0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_100k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux_full_100k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · patchgan 115k+VAE9k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:patchgan_115k_vae9k}
+{
+{\small\textbf{方法：}同一 PatchGAN 臂完整 5k 终点；保留其目标图与负结果，不用于默认配置。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}拒绝。更换 decoder 后宋楷/怀草 Frag 仍达 3.57/5.07；VAE9k 无法挽救已退化的生成器。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 6a90bbcbeacf；逐槽 I 差值参考 patchgan 115k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.725 & 0.619/0.164 & 3.57/0.58 & +0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.633 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.615 & 0.438/0.301 & 0.45/0.72 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.641 & 0.467/0.221 & 0.59/0.75 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.605 & 0.497/0.332 & 1.43/0.85 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.618 & 0.591/0.357 & 3.74/0.91 & -0.000 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.579 & 0.509/0.300 & 1.82/0.84 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.587 & 0.560/0.323 & 1.93/0.90 & -0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.756 & 0.586/0.158 & 5.07/0.80 & -0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_115k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/patchgan_115k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · Qwen-topo 115k+VAE9k\hfill{\normalsize 拒绝替换}}
+\label{ckpt:qwen_topology_115k_vae9k}
+{
+{\small\textbf{方法：}raw Qwen 拓扑目标 mix50 臂完整 5k 终点；无 pair loss，目标存在整字重绘与减墨。 仅推理更换 VAE9k；9k 发布与末 9150 日志已验证，10k completion 未核实。\par\textbf{表现与用途：}拒绝。宋楷墨 IoU 0.218/墨量 0.630 未恢复，整体 LPIPS 更差；组件数降低不能称无损修复。\par}{\scriptsize 状态：生成器完成点 / VAE 依身份区分；模型 SHA 1d4daf7f7920；逐槽 I 差值参考 Qwen-topo 115k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.793 & 0.645/0.218 & 2.65/0.63 & -0.000 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.629 & -- & -- & -- & 只有 seen；缺独立行书评测 \\
+王羲之/楷 & 0.634 & 0.447/0.331 & 0.27/0.72 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.648 & 0.467/0.214 & 0.55/0.77 & +0.000 & 组件偏少，查缺笔与错误粘连 \\
+苏轼/行 & 0.610 & 0.498/0.333 & 1.09/0.85 & +0.000 & heldout 形似偏弱，查内部安排 \\
+黄庭坚/行 & 0.608 & 0.603/0.390 & 1.43/0.93 & -0.000 & 此槽较稳；仍需风格与笔画盲评 \\
+颜真卿/楷 & 0.581 & 0.508/0.334 & 1.18/0.94 & +0.000 & heldout 形似偏弱，查内部安排 \\
+米芾/行 & 0.584 & 0.563/0.342 & 1.66/0.92 & +0.000 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.841 & 0.588/0.159 & 1.75/0.94 & -0.000 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{Seen / 训练集：九槽真实输出；每格左 GT、右模型。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_115k_vae9k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/qwen_topology_115k_vae9k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · 96 binary 30k\hfill{\normalsize 96 旧线比较}}
+\label{ckpt:binary96_30k}
+{
+{\small\textbf{方法：}96 旧 Top8 binary 线 30k 原子权重；16,228 行、15 个实际 writer/script 槽，独立于 full-clean。4090 按共同 GT/STD/噪声重评。\par\textbf{表现与用途：}旧路线重评：共同面板 SSIM 0.5006、LPIPS 0.4749、墨 IoU 0.2490。三项及Frag均弱于pair110，配对区间支持伤害，因此附录留档；怀素墨重合有局部优势与结构代价。严格骨架点值较高但区间跨零；共同面板不等于旧模型自身训练覆盖。\par}{\scriptsize 状态：旧线存档权重；本轮只重评；模型 SHA 65858ef08991；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.691 & 0.592/0.146 & 2.64/0.82 & -0.178 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.552 & -- & -- & -- & 旧线该槽未训练；无 heldout \\
+王羲之/楷 & 0.602 & 0.433/0.261 & 1.15/0.61 & -0.081 & 欠墨突出，形似分不能独立验收 \\
+欧阳询/楷 & 0.605 & 0.486/0.248 & 1.09/0.76 & +0.019 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.557 & 0.474/0.299 & 7.88/0.88 & -0.036 & 组件偏多，查断笔与合法分笔 \\
+黄庭坚/行 & 0.516 & 0.525/0.242 & 12.22/1.00 & -0.163 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.529 & 0.492/0.272 & 5.87/0.88 & -0.065 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.517 & 0.516/0.347 & 4.94/1.27 & -0.007 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.661 & 0.560/0.202 & 2.60/1.15 & +0.034 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{共同 train 面板：相对 full-clean 的 seen，旧线王行未训练。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/binary96_30k/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/binary96_30k/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · 96 怀素 +750\hfill{\normalsize 96 旧线比较}}
+\label{ckpt:flux96_huaisu_20750}
+{
+{\small\textbf{方法：}96 怀素 FLUX +750；从 binary20k EMA 初始化、新优化器，累计 20,750。不是 binary30k 续训；保持原生成器及默认 VAE。\par\textbf{表现与用途：}旧路线重评：共同面板 SSIM 0.5035、LPIPS 0.4641、墨 IoU 0.2470。三项及Frag均弱于pair110，配对区间支持伤害，因此附录留档；怀素墨重合有局部优势与结构代价。严格骨架点值较高但区间跨零；共同面板不等于旧模型自身训练覆盖。\par}{\scriptsize 状态：旧线存档权重；本轮只重评；metadata SHA ae98644505aa（非权重全文件 SHA）；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.688 & 0.596/0.158 & 2.73/0.79 & -0.166 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.560 & -- & -- & -- & 旧线该槽未训练；无 heldout \\
+王羲之/楷 & 0.604 & 0.437/0.258 & 0.66/0.60 & -0.084 & 欠墨突出，形似分不能独立验收 \\
+欧阳询/楷 & 0.609 & 0.477/0.226 & 1.12/0.74 & -0.003 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.569 & 0.483/0.307 & 3.78/0.87 & -0.027 & 组件偏多，查断笔与合法分笔 \\
+黄庭坚/行 & 0.515 & 0.534/0.260 & 11.52/0.94 & -0.146 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.535 & 0.506/0.271 & 3.24/0.82 & -0.066 & 组件偏多，查断笔与合法分笔 \\
+米芾/行 & 0.528 & 0.522/0.342 & 2.14/1.19 & -0.013 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.671 & 0.552/0.199 & 2.24/1.21 & +0.030 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{共同 train 面板：相对 full-clean 的 seen，旧线王行未训练。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux96_huaisu_20750/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux96_huaisu_20750/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\normalsize\section*{附录 · 96 怀素 +1000\hfill{\normalsize 96 旧线比较}}
+\label{ckpt:flux96_huaisu_21000}
+{
+{\small\textbf{方法：}96 怀素 FLUX +1000；同一 binary20k EMA 起点，累计 21,000。旧数据/专项目标与 full-clean 不同，作为完整旧路线方案比较。\par\textbf{表现与用途：}旧路线重评：共同面板 SSIM 0.5050、LPIPS 0.4623、墨 IoU 0.2463。三项及Frag均弱于pair110，配对区间支持伤害，因此附录留档；怀素墨重合有局部优势与结构代价。严格骨架点值较高但区间跨零；共同面板不等于旧模型自身训练覆盖。\par}{\scriptsize 状态：旧线存档权重；本轮只重评；metadata SHA 5d22e67c68fd（非权重全文件 SHA）；逐槽 I 差值参考 pair 110k。\par}{\fontsize{7.7}{9.3}\selectfont\renewcommand{\arraystretch}{1.04}\par\noindent\begin{tabularx}{\linewidth}{@{}p{22mm}r p{26mm}p{25mm}r X@{}}\toprule
+书家/书体 & Train S & Held S / I & Frag / 墨量 & $\Delta$I & 风险与适用判断 \\\midrule
+宋徽宗/楷 & 0.687 & 0.598/0.154 & 3.48/0.76 & -0.169 & 细笔断点/减墨须逐字复核 \\
+王羲之/行 & 0.558 & -- & -- & -- & 旧线该槽未训练；无 heldout \\
+王羲之/楷 & 0.603 & 0.437/0.263 & 0.63/0.62 & -0.079 & 组件偏少，查缺笔与错误粘连 \\
+欧阳询/楷 & 0.612 & 0.476/0.226 & 1.07/0.74 & -0.003 & 欠墨突出，形似分不能独立验收 \\
+苏轼/行 & 0.571 & 0.485/0.306 & 3.66/0.86 & -0.029 & 组件偏多，查断笔与合法分笔 \\
+黄庭坚/行 & 0.519 & 0.538/0.256 & 10.88/0.92 & -0.150 & 组件偏多，查断笔与合法分笔 \\
+颜真卿/楷 & 0.538 & 0.509/0.269 & 3.54/0.80 & -0.069 & 欠墨突出，形似分不能独立验收 \\
+米芾/行 & 0.530 & 0.524/0.338 & 2.23/1.16 & -0.017 & 组件偏多，查断笔与合法分笔 \\
+怀素/草 & 0.673 & 0.554/0.198 & 2.80/1.19 & +0.030 & 草书墨重合低，连笔结构须盲评 \\
+\bottomrule\end{tabularx}\par}\vspace{1mm}{\small\textbf{共同 train 面板：相对 full-clean 的 seen，旧线王行未训练。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux96_huaisu_21000/train_sampler.png}\par}\vspace{1mm}{\small\textbf{Heldout / 历史开发面板：八槽；王羲之行缺失。}}\par{\centering\includegraphics[width=0.82\linewidth]{assets/deployment/sheets/flux96_huaisu_21000/heldout_supported.png}\par}\vspace{1mm}
+}
+\clearpage\section*{交付包索引 · 文档、指标与复现}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{39mm}X@{}}\toprule
+入口 & 本目录内的交付内容\\\midrule
+最终报告与LaTeX & \path{DEPLOYMENT_HANDOVER_20261207.pdf/.tex}；正文为可重建LaTeX，旧36页评估PDF和首版38页部署PDF保留，README明确区分版本。\\
+排版源与脚本 & \path{source/}含序言/前置判断/A-B与交接/实验记录与科学解释；\path{build/}含图像/报告/历史图生成与逐页QA脚本，无GPU或训练调用。\\
+指标/身份 & \path{assets/final_ckpt_eval/}：checkpoint/panel manifest、三个冻结panel CSV、metrics summary CSV/JSON与evaluation plan。\\
+新增旧96重评 & \path{assets/legacy96_same_grade/}：合并60组/26配置summary与manifest、新9组complete/request/config/CSV及样例；\path{evaluation/}含不可变spec、CPU身份核验与队列脚本。\\
+真实样例 & \path{assets/deployment/sheets/}每候选两张17组对照，\path{comparisons/}专项图；\path{provenance.json}记录索引/标签/噪声/选样方式。\\
+台账快照 & \path{records/root/}：training、ckpts、1203、Data、Disk。保留原快照的时间/历史状态，不把旧实时观察写成现在。\\
+本轮实验文档 & \path{records/125/}：七篇后训练、宋徽宗、clean57k、sharp/Qwen与证据文档，加原README。\\
+完整项目登记 & \path{records/method/experiment_ledger.csv}、\path{source_links.csv}、\path{evaluation_observations.csv}：逐run与协议观察及来源；不能把异构旧分数混成当前榜。\\
+历史/归因/方向 & \path{records/research/}含results/history/objectives/evaluation/future\_directions；\path{records/evidence/}含最新后训练身份快照与最终bootstrap源码。\\
+来源映射 & \path{records/index.json}列每份快照的原路径与字节数；快照正文的旧相对链接需在原仓库解析。原文不因纳入包而更新状态。\\\bottomrule
+\end{tabularx}\par
+
+\subsection*{本地重建命令}
+在仓库根目录执行：
+\begin{quote}\ttfamily\small
+python docs/handover/build/deployment\_assets.py\\
+python docs/handover/build/deployment\_report.py
+\end{quote}
+依赖Pillow、NumPy、Matplotlib与XeLaTeX/latexmk。两步只读冻结panel/指标/PNG，生成报告图和LaTeX，再编译；小panel CSV通过manifest SHA核对，GT/模型索引同源配对。\path{build/deployment_qa.py}另用PyMuPDF与Poppler渲染全页、核对配置/样例覆盖和链接；人工视觉检查在QA中单独签记。不重算推理或smoke、不读取latent、不修改训练图/数据，不hash图片或大权重。
+
+\subsection*{保留的远端资产位置与新增重评}
+\path{4090:/root/Workspace/DiT/assets/flux-full/final_random_eval_20261206/}\par
+该目录是原51组评测逐样本CSV/PNG/complete来源；新增旧96三模型同等级评测在\path{assets/flux-full/legacy96_eval_20261207/}，有独立spec/CPU核验/queue/complete。本包保存摘要、identity与固定样例，不复制GB级权重与全量原图；需要独立复算时，应在资产所在地使用被冻结协议。目录名/元数据中旧device字段曾硬编码3090，硬件归属以已有真实运行审计为准，不据字段冒称本轮实测。
+
+\subsection*{交付验收记录}
+PDF以XeLaTeX生成，逐页渲染检查页眉页码、表格、中文与真实图；输出同目录审查记录\path{assets/deployment/qa.json}。报告展示442组同等级checkpoint对照，另有11例历史协议六列对照，样例为固定槽覆盖，非质量挑选。开发面板曾参与选参、缺王行/默认VAE9k OOD、暂无线上延迟和盲评，全部在前置页与A/B页披露。
+
+\callout{模型仍是开发候选，需独立作品、第二训练seed和线上A/B验收；本包保留完整身份、真实样例、实验记录与恢复路径。}
+\end{document}

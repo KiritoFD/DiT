@@ -1,7 +1,7 @@
 # P3/P4：原始扫描确定性恢复清洗与修复前后视觉验收
 
 > 执行机器：`3090` (`1616e754d275`, 32 核多进程)｜耗时：`47.77s`
-> 脚本：[p3_restore_clean.py](file:///g:/GitHub/DiT/tools/data_audit/p3_restore_clean.py)、[p3_verify_panels.py](file:///g:/GitHub/DiT/tools/data_audit/p3_verify_panels.py)
+> 脚本：[p3_restore_clean.py](../../tools/data_audit/p3_restore_clean.py)、[p3_verify_panels.py](../../tools/data_audit/p3_verify_panels.py)
 > 产物：`/root/Workspace/DiT/data_audit/cleaned_images/`（124,486 项：10,417 确定性恢复新图 + 114,069 无损符号链接）、`repair_logs/{p3_repair_log.csv,p3_summary.json}`、`review_panels/p3_*.jpg`
 
 ## 1. 清洗策略与 P4 生成式修复边界
@@ -15,7 +15,7 @@
    - 软色调映射（基于前景/背景分位数平滑拉伸，保留细笔与飞白灰阶）；
    - 仅移除与主字不连通的边缘噪块与极微小孤立尘点（保留 2px 抗锯齿墨晕）；
    - 等比居中缩放至 `256×256` 白底画布（主字跨度 `216px`，不拉伸字形）。
-2. **P4 局部生成式修复决定**：在视觉检查 `p3_unrecoverable.jpg` 后确认，剩余 690 张无法通过原图确定性恢复的样本均属于“原图严重风化/低对比度 + Klein 幻觉/丢偏旁”（如 `治→台`、`沙→少`、`一→本/古/大`、`心→乱码`）。遵循**“宁可舍弃坏图，也不让生成式修补伪造真迹”**原则，本轮对这 690 张**不做生成式脑补**，全部直接隔离移交 P5 判入 `Reject`。
+2. **P4 局部生成式修复决定**：不对算法标记不可恢复的样本做生成式补笔，避免伪造真迹。此前文案将 690 张描述为已逐张人工确认，这是不准确的：原始面板只呈现有限案例，未记录逐 ID 人工判断。690 条是 P3 规则产生的自动处置标签，将在 P5 作为可追溯的 Reject 候选，允许后续人工复核推翻。
 
 ## 2. 全量执行统计
 
@@ -23,14 +23,20 @@
 |---|---:|---:|---|
 | `keep_klein_clean` | 109,399 | 87.88% | 无缺陷触发标记，无损符号链接保留原清洗图 |
 | `restored_from_raw` | **10,417** | **8.37%** | 直接从原始扫描图确定性恢复并通过 QC（含 `1,653` 例幻觉/丢墨抢救 + `7,239` 例空心干笔条纹修复） |
-| `restore_rejected_qc` | 2,774 | 2.23% | 原图本身风化/噪点过多导致恢复未过 QC，交 P5 降级至 `Bronze` |
-| `unrecoverable_klein_corrupt` | **690** | **0.55%** | Klein 严重幻觉/丢字且原图不可恢复，交 P5 强制 `Reject` |
+| `restore_rejected_qc` | 2,774 | 2.23% | 恢复 QC 规则未过，P5 作为不确定样本隔离 |
+| `unrecoverable_klein_corrupt` | **690** | **0.55%** | P3 算法标记不可恢复；非逐图人工确诊 |
 | `keep_klein_better` | 646 | 0.52% | 轻微碎点触发，经定量对比原 Klein 图更干净，保留原图 |
 | `keep_klein_lowres_raw` | 556 | 0.45% | 原图最大边 `<80px` 且 Klein 未畸变，保留原图并由 P5 降级 |
 | `restore_failed_keep_orig` | 4 | <0.01% | 原图无对比度，交 P5 隔离 |
-| **合计** | **124,486** | **100%** | 零覆盖原有资产，全部操作记录于 `p3_repair_log.csv` |
+| **合计** | **124,486** | **100%** | action 计数来自 master 与 p3 summary；旧 `p3_repair_log.csv` 仅含 10,417 成功恢复记录，并非全体行级 action 日志 |
 
-## 3. 修复前后视觉验收结论
+## 3. 有限修复前后面板案例（不能外推全量验收）
+
+## 4. 逐图人工终审（进行中，2026-12-05）
+
+自动分类不能替代“确认 GT 可用”。Reject 690 个 ID 首轮已有审阅记录，保守建议 keep_final 419、keep_klein 76、restore_original 153、needs_source 42；尚非全体独立双审。restore-QC-failed 队列已有逐图审阅 manifest：第0–9页80行、第10–19页80行、第20–28页72行、第30–35页48行完成核查，当前导出的唯一 ID 状态仍有文件重叠，必须按 manifest ID 合并；当前能确认的唯一审阅 ID 为 280/2,774。对于已复核样本的建议以 keep_final 为主，少量 needs_source；不能外推未审样本。
+
+必须逐行人工审阅并填 `keep_final`、`restore_original`、`keep_klein` 或 `reject_gt`；无足够来源判定时填 `needs_source`。Reject 抽审发现大量 raw 的一、二、八、人、入被 final/Klein 加上复杂笔画，证明自动 tier 不能当作质量终审。restore_original 建议尚未批量执行图像替换及 latent 重建；须独立复核后实施，再按 ID 重建 tier。QC 失败图尚余至少 2,494 张未审，另有 4 restore-failed 和 Silver/Bronze 主体未审，全库验收未完成。
 
 直接查看了 `p3_before_after_halluc.jpg`、`p3_before_after_thin.jpg`、`p3_unrecoverable.jpg` 三张四联对照面板：
 

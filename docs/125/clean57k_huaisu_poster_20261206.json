@@ -1,0 +1,331 @@
+{
+  "title": "Clean57k 专项后训练 · 怀素草书全 25 例",
+  "n": 25,
+  "samples": [
+    {
+      "idx": 0,
+      "img_id": 156055,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "來",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt0.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g0.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g0.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g0.png"
+      }
+    },
+    {
+      "idx": 1,
+      "img_id": 156065,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "倫",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt1.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g1.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g1.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g1.png"
+      }
+    },
+    {
+      "idx": 2,
+      "img_id": 156243,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "嚴",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt2.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g2.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g2.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g2.png"
+      }
+    },
+    {
+      "idx": 3,
+      "img_id": 156351,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "寓",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt3.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g3.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g3.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g3.png"
+      }
+    },
+    {
+      "idx": 4,
+      "img_id": 156562,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "政",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt4.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g4.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g4.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g4.png"
+      }
+    },
+    {
+      "idx": 5,
+      "img_id": 156610,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "曁",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt5.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g5.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g5.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g5.png"
+      }
+    },
+    {
+      "idx": 6,
+      "img_id": 156731,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "深",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt6.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g6.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g6.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g6.png"
+      }
+    },
+    {
+      "idx": 7,
+      "img_id": 156745,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "滿",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt7.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g7.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g7.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g7.png"
+      }
+    },
+    {
+      "idx": 8,
+      "img_id": 156790,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "犢",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt8.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g8.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g8.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g8.png"
+      }
+    },
+    {
+      "idx": 9,
+      "img_id": 156859,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "眞",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt9.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g9.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g9.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g9.png"
+      }
+    },
+    {
+      "idx": 10,
+      "img_id": 156865,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "知",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt10.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g10.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g10.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g10.png"
+      }
+    },
+    {
+      "idx": 11,
+      "img_id": 156890,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "禽",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt11.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g11.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g11.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g11.png"
+      }
+    },
+    {
+      "idx": 12,
+      "img_id": 156944,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "組",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt12.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g12.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g12.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g12.png"
+      }
+    },
+    {
+      "idx": 13,
+      "img_id": 156962,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "縱",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt13.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g13.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g13.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g13.png"
+      }
+    },
+    {
+      "idx": 14,
+      "img_id": 157002,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "職",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt14.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g14.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g14.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g14.png"
+      }
+    },
+    {
+      "idx": 15,
+      "img_id": 157161,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "辰",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt15.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g15.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g15.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g15.png"
+      }
+    },
+    {
+      "idx": 16,
+      "img_id": 157228,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "金",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt16.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g16.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g16.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g16.png"
+      }
+    },
+    {
+      "idx": 17,
+      "img_id": 157266,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "隱",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt17.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g17.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g17.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g17.png"
+      }
+    },
+    {
+      "idx": 18,
+      "img_id": 157366,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "黎",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt18.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g18.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g18.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g18.png"
+      }
+    },
+    {
+      "idx": 185,
+      "img_id": 403792,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "散",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt185.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g185.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g185.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g185.png"
+      }
+    },
+    {
+      "idx": 186,
+      "img_id": 403996,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "思",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt186.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g186.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g186.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g186.png"
+      }
+    },
+    {
+      "idx": 187,
+      "img_id": 404033,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "幸",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt187.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g187.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g187.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g187.png"
+      }
+    },
+    {
+      "idx": 188,
+      "img_id": 404046,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "搅",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt188.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g188.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g188.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g188.png"
+      }
+    },
+    {
+      "idx": 198,
+      "img_id": 412006,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "溢",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt198.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g198.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g198.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g198.png"
+      }
+    },
+    {
+      "idx": 199,
+      "img_id": 412078,
+      "calligrapher": "怀素",
+      "script": "草",
+      "character": "楷",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt199.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g199.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g199.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g199.png"
+      }
+    }
+  ]
+}

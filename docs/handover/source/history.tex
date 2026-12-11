@@ -1,0 +1,70 @@
+% Full Lifecycle Evolution Tree (Pre-S4 4090/48G -> S4 -> 96/3090/4090) + Master Ledger
+\clearpage
+\sectionbar[\badge{accentbg}{accent}{全周期研究谱系}]{从 DiT 探索、4090 S4 定型到后训练交付 · 演化总图与路线台账}
+{\fontsize{8.1}{10.6}\selectfont 本图按真实权重派生与方法转折绘制，完整衔接 \textbf{8--11 月初（4090/48G，确立 S4 配方）} 与 \textbf{11 月中--12 月（96/3090/4090，Top8 主线与专项后训练）}。}
+
+\vspace{1pt}
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  node distance=4mm and 6mm,
+  box/.style={draw=rulegray,rounded corners=2pt,align=center,font=\fontsize{6.9}{8.6}\selectfont,inner sep=2.8pt,minimum height=6mm,fill=white},
+  pre/.style={box,draw=slate,fill=rowalt,text=ink,line width=0.65pt},
+  good/.style={box,draw=emerald,fill=emeraldbg,text=ink,line width=0.8pt},
+  rec/.style={box,draw=accent,fill=accentbg,text=ink,line width=0.8pt},
+  bad/.style={box,draw=rose,fill=rosebg,text=rose,line width=0.65pt},
+  amberbox/.style={box,draw=amber,fill=amberbg,text=ink,line width=0.65pt}
+]
+  % Row 1: Pre-S4 (Aug - Oct 2026, 4090 & 48G)
+  \node[pre] (aug) {\textbf{8月 DiT/FM}\\{\fontsize{6}{7.5}\selectfont DDPM$\to$FM $\cdot$ MoYi 4ch/12ch}};
+  \node[pre, right=4.5mm of aug] (sep) {\textbf{9月 STD 开集与纠偏}\\{\fontsize{6}{7.5}\selectfont v10b/v13 $\cdot$ 否决两阶段 SkelNet}};
+  \node[pre, right=4.5mm of sep] (oct1) {\textbf{10月上旬 4090/48 底座}\\{\fontsize{6}{7.5}\selectfont v68 / v84A STD-soft / Deep85}};
+  \node[rec, right=4.5mm of oct1] (mat) {\textbf{10月下旬 Matrix64 (4090/48)}\\{\fontsize{6}{7.5}\selectfont S0--S9 筛选 $\to$ \textbf{锁定 S4 (R2$\times$I1)}}};
+  \node[pre, right=4.5mm of mat] (p75) {\textbf{11月初 4090 诊断}\\{\fontsize{6}{7.5}\selectfont P75/K $\cdot$ Oracle/GAR/ABC}};
+
+  % Row 2: Top8 S4 Mainline (96 / 3090 / 4090)
+  \node[pre, below=8mm of aug, xshift=10mm] (v4v5) {\textbf{3090 V4$\to$V5$\to$pure68k}\\{\fontsize{6}{7.5}\selectfont 40k/60k/50k 数据清洗演进}};
+  \node[good, right=6mm of v4v5] (f100) {\textbf{full-clean 100k}（部署推荐）\\{\fontsize{6}{7.5}\selectfont 3090 $\cdot$ 124,486行 9槽}};
+  \node[amberbox, below=5.5mm of f100, xshift=-10mm] (m3090) {\textbf{3090 消融}\\{\fontsize{6}{7.5}\selectfont sqrt 103k / FG $\alpha2,\alpha.5$}};
+  \node[rec, right=7mm of f100] (pair110) {\textbf{pair 110k}（4090 主基线）\\{\fontsize{6}{7.5}\selectfont $W(G)$ + 25\%配对 + $\Delta v$}};
+  \node[rec, right=9mm of pair110, yshift=8mm] (vae9k) {\textbf{pair110+VAE9k}（首轮A/B）\\{\fontsize{6}{7.5}\selectfont Decoder 9k $\cdot$ Frag 1.16}};
+  \node[amberbox, right=9mm of pair110, yshift=-0.5mm] (arms_ok) {\textbf{freq+9k / pixel112.5 / area+9k}\\{\fontsize{6}{7.5}\selectfont 4090 局部对照与完整度A/B}};
+  \node[bad, right=9mm of pair110, yshift=-9mm] (arms_bad) {\textbf{clean57 / PatchGAN / Qwen-topo}\\{\fontsize{6}{7.5}\selectfont 目标减墨重绘 $\cdot$ 淘汰}};
+
+  % Parallel Legacy 96
+  \node[good, below=14mm of v4v5, xshift=2mm] (bin96) {\textbf{96 binary 30k}（审美备选）\\{\fontsize{6}{7.5}\selectfont 16,228行15槽 $\cdot$ +750/+1000}};
+
+  % Arrows
+  \draw[->] (aug) -- (sep);
+  \draw[->] (sep) -- (oct1);
+  \draw[->] (oct1) -- (mat);
+  \draw[->] (mat) -- (p75);
+  \draw[->, thick, accent] (mat.south) -- ++(0,-3.2mm) -| (v4v5.north);
+  \draw[->] (v4v5) -- (f100);
+  \draw[->] (f100.south) -- ++(0,-2mm) -| (m3090.north);
+  \draw[->] (f100) -- (pair110);
+  \draw[->] (pair110.east) -- ++(3.5mm,0) |- (vae9k.west);
+  \draw[->] (pair110.east) -- ++(3.5mm,0) |- (arms_ok.west);
+  \draw[->] (pair110.east) -- ++(3.5mm,0) |- (arms_bad.west);
+  \draw[->, dashed, slate] (mat.south) -- ++(0,-3.2mm) -| (bin96.north);
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+\subhead{全周期关键里程碑总账（8 月前驱探索 $\to$ 4090 S4 定型 $\to$ Top8 主线与后训练）}
+{\fontsize{7.4}{9.4}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{18mm}p{12mm}p{16mm}X@{}}\toprule
+\textbf{阶段 / 路线} & \textbf{机器 / 规模} & \textbf{代表权重 / 状态} & \textbf{核心实测结论}\\\midrule
+8月早期 DDPM/FM & 旧集群 / 48 & MoYi 4ch@80k (252M) & 揭示三元组覆盖极稀疏（0.264\%）；确立 Latent FM；MoYi 4ch 107面板双轴 85.58/83.14。\\
+9月 STD 与 SkelNet & 4090 / 旧机 & v10b, v13, v21$\to$v23 & 证明纯 STD 可开集泛化；测得 SkelNet 38$\times$ 方差塌缩与 stage1 泄漏，回归单阶段路线。\\
+10月上旬 开集锚点 & 4090 / 48 & v68, v83A, v84A, Deep85 & v68 闭集上限 .6169；v83A 否决盲目增强；v84A 确立 STD-soft（$\sigma$=0.65）；Deep-Sym4 扩展 U-Net。\\
+10月下旬 Matrix64 & \textbf{4090} + 48 & S0--S9 @50k, J0--J7 & \textbf{锁定 S4 配方（R2$\times$I1）}：S4 获矩阵最高 Ink-IoU .2951 与 Skel-F1 .196；J 组证明条件 Decoder 无风格收益。\\
+11月初 迁移与诊断 & \textbf{4090} & P75/K, GAR, ABC & P1 混合迁移令身份跳升 +18.5pp；Oracle 证明断笔生在生成 latent（2.657 vs GT 1.029）；ABC 证纯重建足够。\\
+11月中 96 new8 & 96 (2$\times$48G) & 96 binary30k / +750/+1000 & S4 从头训 16,228 行二值数据；怀素“夕/來”笔势简洁但全局量化弱于 full-clean。\\
+11月末 数据清洗线 & 3090 / \textbf{4090} & V4/V5/pure68k/full100k & 4090 Klein 全洗 124,486 张；50k$\to$100k 确立通用推荐 \texttt{full100}（宋楷碎裂仍需后续解决）。\\
+1201--1203 消融 & 3090 & sqrt 103k, FG $\alpha2/\alpha.5$ & sqrt 低支持采样区间全跨零；GT 前景加权提 IoU 但过墨伤 SSIM/LPIPS。\\
+1205 空间/配对/VAE & \textbf{4090} & env110, \textbf{pair110}, VAE9k & 单 $W(G)$ 无净收益；配对+$\Delta v$ 确立主基线 pair110；VAE9k 降 Frag（1.38$\to$1.16）伴微小 LPIPS 代价。\\
+1206 后训练四方向 & \textbf{4090} & FFT, pixel, clean/GAN, Qwen & pixel 黄行第一（停 113890）；Qwen-area+9k 完整度备选；clean57k/PatchGAN/raw Qwen 受目标污染淘汰。\\\bottomrule
+\end{tabularx}\par}
+\source{docs/TRAINING\_RECIPES\_S4\_S5\_K.md; docs/handover/records/research/history.md; docs/1028/README.md; Milestones.md; docs/handover/assets/legacy96\_same\_grade/metrics\_summary.json}

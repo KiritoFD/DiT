@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-07",
+  "pdf": "docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf",
+  "pdf_bytes": 32082999,
+  "page_count": 46,
+  "render": "Poppler pdftoppm, every page, 110 dpi",
+  "automated_checks": "passed: 7 front 1-page dossiers + 19 3-up appendix cards, 234 slots, 442 pairs, 20 weights, 11-seen/10-heldout atlases, TikZ lineage, panel SHA, snapshot sizes, text/image bounds, PDF links, zero TeX overflow/missing glyphs",
+  "candidate_pages": {
+    "pair_110k_vae9k": 7,
+    "pair_110k": 8,
+    "flux_full_100k": 9,
+    "binary96_30k": 10,
+    "qwen_area_matched_115k_vae9k": 11,
+    "freq_115k_vae9k": 12,
+    "pixel_partial_1125k": 13,
+    "flux_full_50k": 40,
+    "std_envelope_103k": 40,
+    "std_envelope_110k": 40,
+    "pair_103k": 41,
+    "freq_1125k": 41,
+    "freq_115k": 41,
+    "clean57_1125k": 42,
+    "clean57_115k": 42,
+    "patchgan_1125k": 42,
+    "patchgan_115k": 43,
+    "qwen_topology_1125k": 43,
+    "qwen_topology_115k": 43,
+    "qwen_area_matched_1125k": 44,
+    "qwen_area_matched_115k": 44,
+    "flux_full_100k_vae9k": 44,
+    "patchgan_115k_vae9k": 45,
+    "qwen_topology_115k_vae9k": 45,
+    "flux96_huaisu_20750": 45,
+    "flux96_huaisu_21000": 46
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 1519,
+      "image_blocks": 1,
+      "body_bottom_pt": 759.9,
+      "internal_links": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 1693,
+      "image_blocks": 0,
+      "body_bottom_pt": 518.5,
+      "internal_links": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2379,
+      "image_blocks": 1,
+      "body_bottom_pt": 660.4,
+      "internal_links": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2624,
+      "image_blocks": 0,
+      "body_bottom_pt": 528.2,
+      "internal_links": 52
+    },
+    {
+      "page": 5,
+      "text_chars": 413,
+      "image_blocks": 1,
+      "body_bottom_pt": 772.2,
+      "internal_links": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 467,
+      "image_blocks": 1,
+      "body_bottom_pt": 790.5,
+      "internal_links": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 1397,
+      "image_blocks": 2,
+      "body_bottom_pt": 789.5,
+      "internal_links": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 1335,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.4,
+      "internal_links": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 1286,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.5,
+      "internal_links": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 1314,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.5,
+      "internal_links": 0
+    },
+    {
+      "page": 11,
+      "text_chars": 1313,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.5,
+      "internal_links": 0
+    },
+    {
+      "page": 12,
+      "text_chars": 1328,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.8,
+      "internal_links": 0
+    },
+    {
+      "page": 13,
+      "text_chars": 1307,
+      "image_blocks": 2,
+      "body_bottom_pt": 762.8,
+      "internal_links": 0
+    },
+    {
+      "page": 14,
+      "text_chars": 873,
+      "image_blocks": 2,
+      "body_bottom_pt": 766.4,
+      "internal_links": 0
+    },
+    {
+      "page": 15,
+      "text_chars": 511,
+      "image_blocks": 2,
+      "body_bottom_pt": 807.1,
+      "internal_links": 0
+    },
+    {
+      "page": 16,
+      "text_chars": 522,
+      "image_blocks": 2,
+      "body_bottom_pt": 799.2,
+      "internal_links": 0
+    },
+    {
+      "page": 17,
+      "text_chars": 1747,
+      "image_blocks": 0,
+      "body_bottom_pt": 649.1,
+      "internal_links": 0
+    },
+    {
+      "page": 18,
+      "text_chars": 2202,
+      "image_blocks": 0,
+      "body_bottom_pt": 675.1,
+      "internal_links": 0
+    },
+    {
+      "page": 19,
+      "text_chars": 1750,
+      "image_blocks": 0,
+      "body_bottom_pt": 609.8,
+      "internal_links": 0
+    },
+    {
+      "page": 20,
+      "text_chars": 1967,
+      "image_blocks": 0,
+      "body_bottom_pt": 700.3,
+      "internal_links": 0
+    },
+    {
+      "page": 21,
+      "text_chars": 1947,
+      "image_blocks": 0,
+      "body_bottom_pt": 635.2,
+      "internal_links": 0
+    },
+    {
+      "page": 22,
+      "text_chars": 1959,
+      "image_blocks": 0,
+      "body_bottom_pt": 668.8,
+      "internal_links": 0
+    },
+    {
+      "page": 23,
+      "text_chars": 1963,
+      "image_blocks": 0,
+      "body_bottom_pt": 670.3,
+      "internal_links": 0
+    },
+    {
+      "page": 24,
+      "text_chars": 1783,
+      "image_blocks": 0,
+      "body_bottom_pt": 616.5,
+      "internal_links": 0
+    },
+    {
+      "page": 25,
+      "text_chars": 2160,
+      "image_blocks": 0,
+      "body_bottom_pt": 671.5,
+      "internal_links": 0
+    },
+    {
+      "page": 26,
+      "text_chars": 1964,
+      "image_blocks": 0,
+      "body_bottom_pt": 650.4,
+      "internal_links": 0
+    },
+    {
+      "page": 27,
+      "text_chars": 2162,
+      "image_blocks": 0,
+      "body_bottom_pt": 651.8,
+      "internal_links": 0
+    },
+    {
+      "page": 28,
+      "text_chars": 2026,
+      "image_blocks": 0,
+      "body_bottom_pt": 647.3,
+      "internal_links": 0
+    },
+    {
+      "page": 29,
+      "text_chars": 2141,
+      "image_blocks": 0,
+      "body_bottom_pt": 702.3,
+      "internal_links": 0
+    },
+    {
+      "page": 30,
+      "text_chars": 2127,
+      "image_blocks": 0,
+      "body_bottom_pt": 723.4,
+      "internal_links": 0
+    },
+    {
+      "page": 31,
+      "text_chars": 1783,
+      "image_blocks": 0,
+      "body_bottom_pt": 697.1,
+      "internal_links": 0
+    },
+    {
+      "page": 32,
+      "text_chars": 2010,
+      "image_blocks": 0,
+      "body_bottom_pt": 696.1,
+      "internal_links": 0
+    },
+    {
+      "page": 33,
+      "text_chars": 1950,
+      "image_blocks": 0,
+      "body_bottom_pt": 668.7,
+      "internal_links": 0
+    },
+    {
+      "page": 34,
+      "text_chars": 1738,
+      "image_blocks": 0,
+      "body_bottom_pt": 506.0,
+      "internal_links": 0
+    },
+    {
+      "page": 35,
+      "text_chars": 364,
+      "image_blocks": 2,
+      "body_bottom_pt": 781.8,
+      "internal_links": 0
+    },
+    {
+      "page": 36,
+      "text_chars": 1301,
+      "image_blocks": 1,
+      "body_bottom_pt": 628.9,
+      "internal_links": 0
+    },
+    {
+      "page": 37,
+      "text_chars": 310,
+      "image_blocks": 1,
+      "body_bottom_pt": 585.4,
+      "internal_links": 0
+    },
+    {
+      "page": 38,
+      "text_chars": 4264,
+      "image_blocks": 0,
+      "body_bottom_pt": 712.4,
+      "internal_links": 0
+    },
+    {
+      "page": 39,
+      "text_chars": 2640,
+      "image_blocks": 0,
+      "body_bottom_pt": 583.6,
+      "internal_links": 0
+    },
+    {
+      "page": 40,
+      "text_chars": 1131,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.8,
+      "internal_links": 0
+    },
+    {
+      "page": 41,
+      "text_chars": 1139,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.8,
+      "internal_links": 0
+    },
+    {
+      "page": 42,
+      "text_chars": 1160,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.8,
+      "internal_links": 0
+    },
+    {
+      "page": 43,
+      "text_chars": 1149,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.8,
+      "internal_links": 0
+    },
+    {
+      "page": 44,
+      "text_chars": 1140,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.8,
+      "internal_links": 0
+    },
+    {
+      "page": 45,
+      "text_chars": 1234,
+      "image_blocks": 3,
+      "body_bottom_pt": 640.9,
+      "internal_links": 0
+    },
+    {
+      "page": 46,
+      "text_chars": 1329,
+      "image_blocks": 1,
+      "body_bottom_pt": 460.4,
+      "internal_links": 0
+    }
+  ],
+  "contact_sheets": [
+    "tmp/pdfs/deployment/review/contact-1.png",
+    "tmp/pdfs/deployment/review/contact-2.png",
+    "tmp/pdfs/deployment/review/contact-3.png",
+    "tmp/pdfs/deployment/review/contact-4.png",
+    "tmp/pdfs/deployment/review/contact-5.png",
+    "tmp/pdfs/deployment/review/contact-6.png"
+  ],
+  "aesthetic_recommendation": {
+    "legacy_pick": "binary96_30k",
+    "full100_included": true,
+    "explanation_page": 14,
+    "basis": "qualitative native256 review; no metric-based inclusion; no human ballot"
+  },
+  "visual_review": "passed_agent_page_audit"
+}

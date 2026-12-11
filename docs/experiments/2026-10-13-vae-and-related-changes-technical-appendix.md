@@ -46,7 +46,7 @@
 
 batch288 的 200k 是 57.6M，batch512 的 100k 是 51.2M。跨 batch 对齐后者需要约 177,778 个 batch288 步；同为 100k 并非同预算。即使曝光量相同，数据多样性、epoch 数和 LR horizon 仍可能不同。
 
-来源：[4090 快照](recent_vae_20261013/remote_4090_snapshot.json)、[48 快照](recent_vae_20261013/remote_48_snapshot.json)。
+来源：4090 快照（原始文件当前不在checkout：`recent_vae_20261013/remote_4090_snapshot.json`）、48 快照（原始文件当前不在checkout：`recent_vae_20261013/remote_48_snapshot.json`）。
 
 ## 2 VAE 路线的变化与有效成果
 
@@ -68,7 +68,7 @@ batch288 的 200k 是 57.6M，batch512 的 100k 是 51.2M。跨 batch 对齐后�
 | 墨量 / GT | 1.001 | 1.000 | 总墨量稳定 |
 | 后验相对宽度 | 0.3914 | 0.2769 | 变窄，但非近确定性后验 |
 
-这些数值来自远端 [acceptance 原始快照](recent_vae_20261013/vae_acceptance.json)。该 JSON 没有明确写 LPIPS backbone；配方文档记作 VGG。重建 LPIPS 不拿来与生成 LPIPS 直接比较，后续验收制品应补上完整实现身份。
+这些数值来自远端 acceptance 原始快照（原始文件当前不在checkout：`recent_vae_20261013/vae_acceptance.json`）。该 JSON 没有明确写 LPIPS backbone；配方文档记作 VGG。重建 LPIPS 不拿来与生成 LPIPS 直接比较，后续验收制品应补上完整实现身份。
 
 SD 的既有参照为 PSNR 26.80、SSIM 0.9738、顶带份额比 0.816。物理 VAE 的高频仍不是无损：径向谱最高一带的重建/GT 能量比约 0.800。这个**能量比**与表中的**顶带份额比**不是同一个量，不能混成矛盾读数。
 
@@ -256,7 +256,7 @@ A0 相对 V68 配方去掉 REPA，5k–85k 的 17 个匹配评测点描述性平
 
 更重要的是协议问题：A0 保存 γ=0.5 + C2OT；48 上当前 sampler 含 corrected drift，文件更新时间 10 月 12 日 13:50，早于 A0 的 15:11 启动；A0 启动源码 manifest 的 sha256 又为空。历史 V68 使用旧漂移。这是较强的版本不一致线索，**因此现有 A0/V68 曲线还不能认作已闭合的 REPA 单变量消融**。应先在同一 ODE 协议重评相应 checkpoint，再讨论效应。
 
-本次只重新整理证据，没有重评生成。来源：[描述性差值及正确检验方向](recent_vae_20261013/repa_descriptive.json)、[A0 sampler 溯源](recent_vae_20261013/A0_sampler_provenance.json)。
+本次只重新整理证据，没有重评生成。来源：描述性差值及正确检验方向（原始文件当前不在checkout：`recent_vae_20261013/repa_descriptive.json`）、A0 sampler 溯源（原始文件当前不在checkout：`recent_vae_20261013/A0_sampler_provenance.json`）。
 
 A1 morphE 已完成 100k，A2 elastic 到 30k，都是 batch512、noOT、REPA0、SD VAE、ODE。A1 终点 LPIPS-vgg=0.33041、Ink IoU=0.33284；目前不能说 morphE 优于 elastic，也不能把它与 REPA-on 的旧增广臂横比后只归因于增广方式。A 系列与 V 系列保留独立命名，避免历史 V83 撞号。
 
@@ -291,15 +291,15 @@ A1 morphE 已完成 100k，A2 elastic 到 30k，都是 batch512、noOT、REPA0�
 
 ## 9 数据与来源索引
 
-本次证据目录 [recent_vae_20261013](recent_vae_20261013/) 保存远端评测点、配置关键字段、生产 provenance、VAE 验收及 REPA 溯源。每个远端 JSON 记录来源路径与 SHA256，可离线核对，不依赖报告里的四舍五入。
+本次证据目录 recent_vae_20261013（原始文件当前不在checkout：`recent_vae_20261013/`） 保存远端评测点、配置关键字段、生产 provenance、VAE 验收及 REPA 溯源。每个远端 JSON 记录来源路径与 SHA256，可离线核对，不依赖报告里的四舍五入。
 
 | 来源 | 主要用途 |
 |---|---|
-| [4090 snapshot](recent_vae_20261013/remote_4090_snapshot.json) | V80 完成、V83 无效/有效 run 分离、V84 最新曲线及数据行数 |
-| [48 snapshot](recent_vae_20261013/remote_48_snapshot.json) | A0/A1/A2 状态及协议 |
-| [VAE acceptance](recent_vae_20261013/vae_acceptance.json) | 同批往返结果 |
-| [REPA summary](recent_vae_20261013/repa_descriptive.json) | 17 点描述性差值，正确单侧检验方向 |
-| [A0 sampler provenance](recent_vae_20261013/A0_sampler_provenance.json) | 当前源文件、更新时间、旧 manifest 为空的证据 |
+| 4090 snapshot（原始文件当前不在checkout：`recent_vae_20261013/remote_4090_snapshot.json`） | V80 完成、V83 无效/有效 run 分离、V84 最新曲线及数据行数 |
+| 48 snapshot（原始文件当前不在checkout：`recent_vae_20261013/remote_48_snapshot.json`） | A0/A1/A2 状态及协议 |
+| VAE acceptance（原始文件当前不在checkout：`recent_vae_20261013/vae_acceptance.json`） | 同批往返结果 |
+| REPA summary（原始文件当前不在checkout：`recent_vae_20261013/repa_descriptive.json`） | 17 点描述性差值，正确单侧检验方向 |
+| A0 sampler provenance（原始文件当前不在checkout：`recent_vae_20261013/A0_sampler_provenance.json`） | 当前源文件、更新时间、旧 manifest 为空的证据 |
 | [V80 PNG 行指标](v68_v70_sde/row_metrics_summary.csv) | 统一 alex 口径，不与训练 vgg 混合 |
 | [V80 预留验证](v80_65k_inference_tuning/paired_holdout.json) | CFG/SDE 配对增量及 CI |
 | [V83 55k 修复](../../ANALYSIS/v83A_eval_contract_fix_20261012.md) | 条件缺失、实际 encoder 输入与白化复核 |

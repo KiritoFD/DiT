@@ -1,5 +1,10 @@
 # 数据资产与重建
 
+2026-12-07（**旧96同等级评测面板与报告证据登记**）：
+- 新评测严格复用 `final_random_eval_20261206` 三个冻结panel CSV、逐行噪声和full-clean GT/STD/remap；三份旧模型各400/308/92输出，新增9组。旧binary实际15槽、共同full-clean为9槽，面板名不替代逐模型训练支持；旧二值GT/seed90+img_id历史图单独存档，不与新表混算。
+- 小证据包[legacy96_same_grade](docs/handover/assets/legacy96_same_grade/)含60组汇总、57组配对差值、26配置manifest及新增9组complete/request/config/CSV；固定21张新GT与原报告GT逐像素一致，63张新增模型样例配对核验。报告全量442组GT/模型对照、11例历史六列对照保留来源登记；图像仅显示缩放，未裁剪/配准/修笔。
+- 本轮未传输训练图像/latent、未重建或修改训练集。包装/拼图不额外hash图片/latent/大权重；官方评测器沿用内置protocol摘要。极性sidecar及Klein源链边界维持，不自动改/删数据。
+
 2026-12-05 21:40 +0800（**3090 书法数据 v2 深度清洗完成并独立验收**）：
 - 全量 124,486 行已完成 G1a 视觉 embedding、G2a VGG16 LPIPS、G2b S4@100k FM/writer-affinity、Qwen3-VL pair/trio 与分组 surrogate 审计；产物在 3090 `data_audit/deep_clean_v2/`。
 - 最终 Gold 1,199、Silver 47,374、Clean 48,573；Bronze 75,912、Reject 1。Clean 覆盖 9,223 个字格、3,402 个单例格。
@@ -206,3 +211,7 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 
 
 2026-12-03 22:58 CST（**source审计与fixed16诊断批次身份预检**）：固定28候选图与已保留的22张raw扫描目视核对；6行`new`原始输入缺失，当前full-clean生成journal及原作目录元数据未找到，因此source真实性和简繁标签合同仍未定。未改图片、标签、manifest或latent。冻结16行mechanism诊断批次，经3090 host CPU核实CSV→256PNG→latent shard ID/name索引→STD字面`(script_id,character)`→模型remap一致，且与eval200/fixed28零重叠。未读取latent values、不哈希图片/latent/权重。具体冻结身份与限定见`assets/posttrain_1203/decoder_gradient_fixed16/{spec,audit}.json`。
+
+2026-12-07 在线推理复用 4090 现存 assets/top8_merged_20261127/std_bbox64、assets/new8_20261115/font_remap.json 及 VAE9k；未复制或重建数据资产。
+
+2026-12-07 推理补充资产：4090 `assets/serving/std_bbox64_8105_v1/` 由 `tools/gradio_ui/build_full_std.py` 在服务器 CPU 本地构建；旧 `assets/top8_merged_20261127/std_bbox64/` 保持原位，13,302 个旧 PNG 逐文件字节比较一致。以 `tools/charsets/std_8105.txt` 的 8,105 个 literal 字为边界，对 raw script 0/3/8 新增 14,942 个键，合计 28,244；构建时 `StdSoftGlyphStore` 检查 24,315 个应覆盖组合无缺项。`index.csv` 附每个新增字形的字体来源；`provenance.json` 记 charset/base index SHA、字体级联、几何和极性。仅供当前在线推理，新键字体近似并非训练源字形；未改训练 STD/标签。

@@ -1,0 +1,67 @@
+% Aesthetic comparison page + Special topic pages (Huizong & Cursive/Running)
+\clearpage
+\sectionbar[\badge{amberbg}{amber}{美学与书风专题}]{美学部署对比 · 96 binary30k 与 full100 的真实字取舍}
+{\fontsize{8.5}{11.5}\selectfont \textbf{96 三份按实际字观感选 \texttt{binary 30k}；\texttt{full 100k} 另列为完整主线部署推荐。}人工美学核验关注结体、笔势、起收笔、墨色与字内留白；没有按 SSIM 挑选 96。以下四例均取自固定 21 源图面板，用于直观展示风格权衡，非盲评胜率统计。}
+
+\vspace{2pt}
+\begin{center}
+  \includegraphics[width=.98\linewidth]{assets/deployment/comparisons/aesthetic_train_sampler.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{8}{10.5}\selectfont\textbf{共同 Train 面板观察：}怀素“夕”中，\texttt{binary30k} 下行笔势干脆简洁；两份 96 FLUX 多出细交叉线、钩化与末笔分叉（+750 略整洁，+1000 未胜出）。颜真卿“曰”呈现旧 96 浓墨取向，而 \texttt{full100} 保持更自然的笔画肌理与边沿过渡（注：王羲之/行在 96 未训练，共同 train 不等于旧线 seen）。}
+
+\vspace{3pt}
+\begin{center}
+  \includegraphics[width=.98\linewidth]{assets/deployment/comparisons/aesthetic_heldout_supported.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{8}{10.5}\selectfont\textbf{Heldout 测试面板观察：}怀素“來”中，\texttt{binary30k} 上部横画与下部回环更具连贯笔势；FLUX 将横画缩短并钩化，+1000 末端枯断。米芾“且”是分水岭：三份 96 均出现过墨粘连（SoftInk 1.27）、内腔挤死；\texttt{full100} 完整留出字内留白。}
+
+\vspace{2pt}
+\callout[推荐边界与已知反例]{%
+  \textbf{96 binary30k} 定位为“偏浓墨、简洁草势”风格 A/B 备选（怀素/草与部分楷行参考），\textbf{禁用作宋徽宗楷首选，也不路由王羲之行}；\textbf{full100} 定位为原生墨色与稳健结体的通用 A/B 推荐。%
+  在历史“倫”例中 FLUX 左上厚笔反胜，说明 binary30k 并非逐字占优，96 内部排序（+750/+1000 近乎平局）信心有限；旧 96 相对 pair110 的全局指标退化如实保留。%
+}
+\source{assets/deployment/provenance.json; assets/final_ckpt_eval/visuals/; assets/deployment/legacy96/; assets/deployment/qa.json}
+
+% Page: Special Topic 1 - Huizong Thin Strokes
+\clearpage
+\sectionbar[\badge{rosebg}{rose}{难点书家 I}]{宋徽宗瘦金体专题 · 细笔断口与清洗/对抗臂退化对照}
+{\fontsize{8.3}{11.0}\selectfont \textbf{主线延长训练并未消除瘦金体细笔断裂，而盲目更换清洗/对抗目标会显著伤字。}宋徽宗/楷从 50k$\to$100k 时 SSIM .623$\to$.661、Ink-IoU .260$\to$.320，但 Frag 反升 1.91$\to$2.91；pair110 降至 2.47，叠加 VAE9k 进一步压至 1.89。}
+
+\vspace{2pt}
+\begin{center}
+  \includegraphics[width=.93\linewidth]{assets/deployment/comparisons/huizong_heldout.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{8.0}{10.5}\selectfont\textbf{宋徽宗 Heldout 测试三例（持/樂/穡，同源同噪）：}Qwen-area+9k 显著补粗增墨（Frag 1.41，SoftInk .95），但“持/樂”部分细钩位置与原型尚有偏差；pair110+9k 较好兼顾了瘦劲笔锋与连贯性。}
+
+\vspace{3pt}
+\begin{center}
+  \includegraphics[width=.93\linewidth]{assets/deployment/comparisons/huizong_seen.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{8.0}{10.5}\selectfont\textbf{宋徽宗 Seen 训练集退化对照（東/可/伐）：}\texttt{clean57k} 与 \texttt{PatchGAN} 在本来拟合极佳的训练集源图上将细笔抽淡、打碎（SoftInk 掉至 .598），印证当 \texttt{restoration\_v2} 训练目标本身存在减墨/白孔麻点时，感知与对抗判别器会把目标缺陷当真实纹理放大。}
+
+% Page: Special Topic 2 - Huaisu Cursive & Running Scripts
+\clearpage
+\sectionbar[\badge{amberbg}{amber}{难点书家 II}]{怀素草书与行书专题 · 墨量正常不代表连笔结构正确}
+{\fontsize{8.3}{11.0}\selectfont 怀素/草在默认候选上 \textbf{Seen 墨 IoU 达 .807，而 Heldout 仅 .168}；墨量（.972）接近真迹但连笔走向、转折与部件位置易偏离。黄庭坚/行（S .603, I .406）与米芾/行（S .562, F 1.89）长笔更稳，须逐字排查非法粘连。}
+
+\vspace{2pt}
+\begin{center}
+  \includegraphics[width=.82\linewidth]{assets/deployment/comparisons/cursive_running.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{7.9}{10.2}\selectfont\textbf{Heldout（左 GT，后四列同噪）：}原 VAE pair110$\to$VAE9k 使怀草 Frag 从 1.95 降至 1.77，但“來”连笔结构偏差未根本消失；\texttt{clean57k} 与 \texttt{PatchGAN} 碎片暴增至 4.43/5.94。}
+
+\vspace{3pt}
+\begin{center}
+  \includegraphics[width=.82\linewidth]{assets/deployment/comparisons/cursive_running_seen.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{7.9}{10.2}\selectfont\textbf{Seen 训练集对照：}在训练源图上退化路线同样显现抽淡碎裂，而主线 pair110 与 +9k 保持稳定墨色。}
+
+\warning[未训练草书 OOD 槽声明]{%
+  宋徽宗、欧阳询、王羲之、米芾、黄庭坚五个\textbf{草书}槽在当前 \texttt{full-clean} 主线未训练（黄庭坚仅训练了行书），其 OOD 92 输出结果单独统计于后文身份页，不混入支持槽排序；草书必须由熟悉草法评审盲评。%
+}

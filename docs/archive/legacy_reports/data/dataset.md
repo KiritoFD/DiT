@@ -2,7 +2,7 @@
 
 > DiT 书法生成 — 数据管线全景：原始图像 → VAE 编码 → latent 分片 → 数据集加载。
 > 本文档以远程服务器 `/root/Workspace/xy/DiT/` 为权威路径，本地仓库仅保留只读脚本与文档。
-> 编码/验证命令详见 [tools/vae/DATA_PIPELINE.md](../../tools/vae/DATA_PIPELINE.md)。
+> 编码/验证命令详见 [tools/vae/DATA_PIPELINE.md](../../../../tools/vae/DATA_PIPELINE.md)。
 
 > ⚠ **新数据接入前必读**：[gt_denoise_and_std_scale.md](gt_denoise_and_std_scale.md)
 > —— GT 去噪（散点/纹理/反色 + 描满修复）与**条件侧尺度对齐**（std 骨架长边归一到 230）。
@@ -126,7 +126,7 @@ np.savez(path, latents=np.stack(shard_lats).astype(np.float16),
          img_ids=np.array(shard_ids, dtype=np.int64))
 ```
 
-> 编码命令与验证命令详见 [tools/vae/DATA_PIPELINE.md](../../tools/vae/DATA_PIPELINE.md)。
+> 编码命令与验证命令详见 [tools/vae/DATA_PIPELINE.md](../../../../tools/vae/DATA_PIPELINE.md)。
 
 ### 3.3 Shard 格式
 
@@ -269,7 +269,7 @@ labels/
 | `benchmark_vae.py` | 4-VAE 对比（MSE / SSIM / latent 统计） |
 | `train_vae.py` | VAE 微调 / 从头训练（plan B/C） |
 
-> 完整编码/验证命令、benchmark 结果、训练运行状态见 [tools/vae/DATA_PIPELINE.md](../../tools/vae/DATA_PIPELINE.md)。
+> 完整编码/验证命令、benchmark 结果、训练运行状态见 [tools/vae/DATA_PIPELINE.md](../../../../tools/vae/DATA_PIPELINE.md)。
 
 ---
 

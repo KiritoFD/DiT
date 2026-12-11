@@ -1,0 +1,9 @@
+binary96_30k	train_sampler
+binary96_30k	heldout_supported
+binary96_30k	heldout_unsupported
+flux96_huaisu_20750	train_sampler
+flux96_huaisu_20750	heldout_supported
+flux96_huaisu_20750	heldout_unsupported
+flux96_huaisu_21000	train_sampler
+flux96_huaisu_21000	heldout_supported
+flux96_huaisu_21000	heldout_unsupported

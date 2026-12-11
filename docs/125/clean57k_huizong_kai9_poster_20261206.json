@@ -1,0 +1,167 @@
+{
+  "title": "Clean57k 专项后训练 · 宋徽宗楷书 9 例 + 乘/冠",
+  "n": 11,
+  "samples": [
+    {
+      "idx": 95,
+      "img_id": 313932,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "持",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt95.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g95.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g95.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g95.png"
+      }
+    },
+    {
+      "idx": 96,
+      "img_id": 313990,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "樂",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt96.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g96.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g96.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g96.png"
+      }
+    },
+    {
+      "idx": 97,
+      "img_id": 314141,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "穡",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt97.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g97.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g97.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g97.png"
+      }
+    },
+    {
+      "idx": 98,
+      "img_id": 314172,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "紈",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt98.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g98.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g98.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g98.png"
+      }
+    },
+    {
+      "idx": 99,
+      "img_id": 314261,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "荷",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt99.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g99.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g99.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g99.png"
+      }
+    },
+    {
+      "idx": 100,
+      "img_id": 314275,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "藏",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt100.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g100.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g100.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g100.png"
+      }
+    },
+    {
+      "idx": 101,
+      "img_id": 314317,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "調",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt101.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g101.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g101.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g101.png"
+      }
+    },
+    {
+      "idx": 102,
+      "img_id": 314364,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "輶",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt102.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g102.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g102.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g102.png"
+      }
+    },
+    {
+      "idx": 103,
+      "img_id": 314479,
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "駭",
+      "training_status": "seen",
+      "exact_slot_count": 2,
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt103.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g103.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g103.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g103.png"
+      }
+    },
+    {
+      "idx": 19,
+      "img_id": 204638,
+      "calligrapher": "欧阳询",
+      "script": "楷",
+      "character": "乘",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt19.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g19.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g19.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g19.png"
+      }
+    },
+    {
+      "idx": 191,
+      "img_id": 404903,
+      "calligrapher": "欧阳询",
+      "script": "楷",
+      "character": "冠",
+      "images": {
+        "GT": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\gt191.png",
+        "pair110": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\pair110\\g191.png",
+        "112500": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean112500\\g191.png",
+        "115000": "G:\\GitHub\\DiT\\docs\\125\\assets\\clean57k_poster\\clean115000\\g191.png"
+      }
+    }
+  ]
+}

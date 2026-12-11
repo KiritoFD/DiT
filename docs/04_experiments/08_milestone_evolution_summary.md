@@ -8,7 +8,7 @@
 
 > **阅图指南**：每一列代表一个相同的汉字与目标书家；每一行代表一次核心架构迭代。从上至下，您可以清晰地观察到笔画由生硬到灵动、结构由描红到形变、质感由平滑到苍劲枯笔的跃升过程。
 
-![全阶段基准演进汇报海报](imgs/milestone_eval200_evolution_poster.png)
+![全阶段基准演进汇报海报](imgs/milestone_eval200_evolution_poster.webp)
 
 ---
 
@@ -92,7 +92,7 @@
 
 为了实现更宽视角的交叉实证，我们将 **48 服务器** 上的多项代表性生成实验（墨意 MoYi 系列与 DiT-B Capacity Ladder 实验）拉取回本地，并与 4090 服务器的主线里程碑展开直接对决：
 
-![跨平台多维现代基准矩阵](imgs/modern_comparative_benchmark_poster.png)
+![跨平台多维现代基准矩阵](imgs/modern_comparative_benchmark_poster.webp)
 
 ### [48 服务器代表 1] MoYi 12ch: 多通道流匹配探索 (50k 步)
 * **运行设定 (Settings)**:

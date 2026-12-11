@@ -1,0 +1,42 @@
+% Legacy 96 same-grade re-eval + Historical 6-col sheets
+\clearpage
+\sectionbar[\badge{rowalt}{ink}{96 旧线专题}]{96 旧模型同等级重评 · 资产核实、身份差异与历史六列协议}
+{\fontsize{8.2}{10.8}\selectfont 三份旧线核心权重均已于 4090 按统一 \texttt{full-clean} 面板、原默认 VAE 与 \texttt{Heun50/CFG1} 完成同等级重评（每模型 800 输出，共 2,400 图）。\texttt{binary30k} 位于 \path{rescue_96_20261117/}，两份怀素专项（+750/+1000）位于 \path{assets/remote96_eval_20261121/checkpoints/}。注意旧 binary 仅训练 15 槽（\textbf{王羲之/行未训练}）。}
+
+\vspace{2pt}
+{\fontsize{7.6}{9.8}\selectfont
+\rowcolors{2}{rowalt}{white}
+\par\noindent\begin{tabularx}{\linewidth}{@{}p{29mm}p{16mm}p{24mm}X@{}}\toprule
+\textbf{旧线权重} & \textbf{累计 Step} & \textbf{文件字节} & \textbf{父点谱系、结构与身份}\\\midrule
+96 binary 30k & 30,000 & 1,851,285,257 & Scratch 二值线；原 \texttt{.done} 完整，SHA \texttt{65858ef08991}，同为 R2/I1 192/384/576 4-block。\\
+96 怀素 FLUX +750 & 20,750 & 1,851,307,497 & 由 binary20k EMA 分叉 +750 步新优化器（非 30k 续训）。\\
+96 怀素 FLUX +1000 & 21,000 & 1,851,307,497 & 同由 binary20k EMA 分叉 +1000 步；两份怀素无原原子 marker，已通过 ZIP/EMA 结构核验。\\\bottomrule
+\end{tabularx}\par}
+
+\vspace{3pt}
+\subhead{同等级量化表现与相对 pair110 配对 95\% 置信区间（Heldout 308 输出）}
+{\fontsize{7.8}{10.2}\selectfont @@LEGACY_METRICS@@}
+\vspace{2pt}
+{\fontsize{7.8}{10.2}\selectfont @@LEGACY_DELTAS@@}
+
+\vspace{2pt}
+\callout[为什么指标全面落后仍保留 binary 30k 作为审美备选？]{%
+  三份旧权重在 SSIM、LPIPS、Ink-IoU 与 Frag 上均显著劣于 pair110，如实留作统计负结果；但美学评审按原生 256px 实际字观感确认 \textbf{binary 30k} 在怀素“夕/來”保持更简洁干练的笔势与回环（FLUX 两份反而多出细叉或断笔，且历史“倫”反例亦提示排序信心有限）。因此仅把 binary 30k 纳入偏浓墨/简洁草势的定向美学 A/B 对比，两份 FLUX 留档附录。%
+}
+\source{docs/handover/evaluation/spec.json; assets/legacy96_same_grade/; docs/handover/assets/deployment/legacy96/provenance.json}
+
+% Historical 6-column protocol page
+\clearpage
+\sectionbar[\badge{rowalt}{slate}{历史冻结协议}]{96 旧线原历史六列协议图集 · 原灰度 GT / 二值 GT / 四模型对照}
+{\fontsize{8.2}{10.8}\selectfont 下方两图完整保留 96 线原冻结协议（200 源图 / 原 binary GT / 逐图噪声 \texttt{90+img\_id} / Heun50 / 仅缩放不修图）。旧协议分母、噪声与二值目标皆不同于当前主线，数值禁止与新版混排；“乘”原图反极性单列可见。}
+
+\vspace{1pt}
+\begin{center}
+  \includegraphics[width=.62\linewidth]{assets/deployment/legacy96/history_1.png}
+\end{center}
+\vspace{-4pt}
+\begin{center}
+  \includegraphics[width=.62\linewidth]{assets/deployment/legacy96/history_2.png}
+\end{center}
+\vspace{-2pt}
+{\fontsize{7.5}{9.6}\selectfont\textbf{历史实验附注：}旧报告中 +1000 相对 base20k 全局 SSIM 提升（约 +.01426）主要来自颜楷/苏行等槽，怀素自身仅 +.00036；旧 Qwen3.8 自动锦标赛因单裁判脱偏后维度重合且缺人工盲评有效票，不构成独立质量结论。}

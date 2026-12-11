@@ -1,0 +1,190 @@
+{
+  "total": 124486,
+  "tier_counts": {
+    "Gold": 1199,
+    "Silver": 47374,
+    "Bronze": 75912,
+    "Reject": 1
+  },
+  "clean_rows": 48573,
+  "selected_restoration_v2": 9948,
+  "trio_winner_counts": {
+    "1": 9948,
+    "2": 6482,
+    "3": 3178,
+    "4": 1
+  },
+  "direct_vlm_rows": 19611,
+  "surrogate_only_rows": 104875,
+  "eval200_holdout_rows": 737,
+  "near_duplicate_groups": 14851,
+  "near_duplicate_review_rows": 29792,
+  "near_duplicate_exclusions": 0,
+  "near_duplicate_policy": "review candidates only; no automatic exclusion without exact-pixel or source-identity evidence",
+  "source_work_unknown_rows": 11214,
+  "recovered_bronze_to_silver": 3779,
+  "gold_policy": "direct Qwen3-VL only; grade>=4.0; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
+  "gold_grade_threshold": 4.0,
+  "silver_grade_threshold": 3.5,
+  "by_slot": {
+    "怀素_草": {
+      "Bronze": 1847,
+      "Silver": 482,
+      "Gold": 113
+    },
+    "欧阳询_楷": {
+      "Bronze": 12102,
+      "Silver": 6065,
+      "Gold": 15
+    },
+    "王羲之_楷": {
+      "Bronze": 10021,
+      "Silver": 6969,
+      "Reject": 1,
+      "Gold": 23
+    },
+    "米芾_行": {
+      "Bronze": 9736,
+      "Silver": 8361,
+      "Gold": 269
+    },
+    "苏轼_行": {
+      "Bronze": 6502,
+      "Silver": 4691,
+      "Gold": 60
+    },
+    "宋徽宗_楷": {
+      "Bronze": 802,
+      "Gold": 419,
+      "Silver": 759
+    },
+    "颜真卿_楷": {
+      "Bronze": 24033,
+      "Silver": 11789,
+      "Gold": 99
+    },
+    "黄庭坚_行": {
+      "Bronze": 4005,
+      "Silver": 2647,
+      "Gold": 80
+    },
+    "王羲之_行": {
+      "Bronze": 6864,
+      "Silver": 5611,
+      "Gold": 121
+    }
+  },
+  "characters": 4067,
+  "cells": 15499,
+  "singleton_cells": 5179,
+  "clean_cells": 9223,
+  "clean_singleton_cells": 3402,
+  "clean_selected_restoration_v2": 7396,
+  "stroke_bank": {
+    "gold_rows": 1199,
+    "scales": {
+      "8": {
+        "patches": 3597,
+        "shards": 1,
+        "direction_counts": {
+          "vertical": 680,
+          "diag_up": 529,
+          "horizontal": 1346,
+          "diag_down": 663,
+          "mixed": 379
+        },
+        "structure_counts": {
+          "stroke": 3203,
+          "turn": 378,
+          "drybrush": 3,
+          "solid": 13
+        }
+      },
+      "16": {
+        "patches": 3597,
+        "shards": 1,
+        "direction_counts": {
+          "mixed": 2848,
+          "horizontal": 564,
+          "diag_down": 51,
+          "diag_up": 62,
+          "vertical": 72
+        },
+        "structure_counts": {
+          "turn": 2848,
+          "solid": 656,
+          "stroke": 93
+        }
+      },
+      "32": {
+        "patches": 3193,
+        "shards": 1,
+        "direction_counts": {
+          "mixed": 2525,
+          "horizontal": 340,
+          "vertical": 113,
+          "diag_down": 91,
+          "diag_up": 124
+        },
+        "structure_counts": {
+          "turn": 2483,
+          "solid": 268,
+          "stroke": 387,
+          "drybrush": 55
+        }
+      },
+      "64": {
+        "patches": 3596,
+        "shards": 1,
+        "direction_counts": {
+          "mixed": 3010,
+          "diag_up": 117,
+          "vertical": 97,
+          "diag_down": 170,
+          "horizontal": 202
+        },
+        "structure_counts": {
+          "turn": 2167,
+          "stroke": 359,
+          "drybrush": 1056,
+          "solid": 14
+        }
+      }
+    },
+    "total_patches": 13983
+  },
+  "defect_bank": {
+    "rows": 16431,
+    "winner_counts": {
+      "1": 9948,
+      "2": 6482,
+      "4": 1
+    },
+    "paired_rows": 16430
+  },
+  "latents": {
+    "manifest_path": "/root/Workspace/DiT/data_audit/manifests_v2/clean.csv",
+    "manifest_size_bytes": 82768248,
+    "rows": 48573,
+    "encoded_rows": 10680,
+    "reused_original_rows": 37893,
+    "scaling_factor": 0.17382337054525954,
+    "shift_factor": 1.227033472576295,
+    "source_cache_path": "/root/Workspace/DiT/assets/flux-full/latents",
+    "source_cache_size_bytes": 1028264188,
+    "vae_path": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+    "selection_policy": "v2 Gold/Silver only; restoration_v2 or changed v1 final re-encoded",
+    "shards": 12,
+    "seconds": 113.3,
+    "complete": true,
+    "accelerated_by": "RTX 3090 CUDA FP16 VAE encode for changed/restored images; unchanged original latents reused by img_id"
+  },
+  "image_identity_checks": 48573,
+  "training_identity_fields": [
+    "img_id",
+    "calligrapher_id",
+    "script_id",
+    "character",
+    "character_id"
+  ]
+}

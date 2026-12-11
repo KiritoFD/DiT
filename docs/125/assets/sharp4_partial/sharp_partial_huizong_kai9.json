@@ -1,0 +1,150 @@
+{
+  "title": "Sharp 4-arm partial · 宋徽宗楷书 9 例",
+  "n": 9,
+  "samples": [
+    {
+      "idx": 95,
+      "img_id": "313932",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "持",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "other_slot_same_char_count": 121,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt95.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g95.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g95.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png"
+      }
+    },
+    {
+      "idx": 96,
+      "img_id": "313990",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "樂",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "other_slot_same_char_count": 110,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt96.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g96.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g96.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png"
+      }
+    },
+    {
+      "idx": 97,
+      "img_id": "314141",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "穡",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "other_slot_same_char_count": 1,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt97.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g97.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g97.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png"
+      }
+    },
+    {
+      "idx": 98,
+      "img_id": "314172",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "紈",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "other_slot_same_char_count": 1,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt98.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g98.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g98.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png"
+      }
+    },
+    {
+      "idx": 99,
+      "img_id": "314261",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "荷",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "other_slot_same_char_count": 22,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt99.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g99.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g99.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png"
+      }
+    },
+    {
+      "idx": 100,
+      "img_id": "314275",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "藏",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "other_slot_same_char_count": 66,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt100.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g100.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g100.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png"
+      }
+    },
+    {
+      "idx": 101,
+      "img_id": "314317",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "調",
+      "training_status": "seen",
+      "exact_slot_count": 1,
+      "other_slot_same_char_count": 39,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt101.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g101.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g101.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png"
+      }
+    },
+    {
+      "idx": 102,
+      "img_id": "314364",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "輶",
+      "training_status": "unseen",
+      "exact_slot_count": 0,
+      "other_slot_same_char_count": 0,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt102.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g102.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g102.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png"
+      }
+    },
+    {
+      "idx": 103,
+      "img_id": "314479",
+      "calligrapher": "宋徽宗",
+      "script": "楷",
+      "character": "駭",
+      "training_status": "seen",
+      "exact_slot_count": 2,
+      "other_slot_same_char_count": 7,
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt103.png",
+        "pair110": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g103.png",
+        "FFT 112.5k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_112500/eval_samples_ctrl/step0112500/eval200fix/g103.png",
+        "FFT 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_freq_sharp_pair110/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png"
+      }
+    }
+  ]
+}

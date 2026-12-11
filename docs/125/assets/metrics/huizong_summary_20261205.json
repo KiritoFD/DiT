@@ -1,0 +1,81 @@
+{
+  "kai_9": {
+    "n": 9,
+    "means": {
+      "100k": {
+        "ssim": 0.6516666666666667,
+        "lpips": 0.2843944444444444,
+        "ink_iou": 0.30127,
+        "skel_iou": 0.03358777777777778,
+        "frag_ratio": 2.4452,
+        "soft_ink_ratio": 0.8182566666666666
+      },
+      "env103": {
+        "ssim": 0.6488666666666666,
+        "lpips": 0.28467666666666663,
+        "ink_iou": 0.29979222222222224,
+        "skel_iou": 0.03322666666666667,
+        "frag_ratio": 2.1433555555555555,
+        "soft_ink_ratio": 0.8387133333333333
+      },
+      "env110": {
+        "ssim": 0.6487555555555554,
+        "lpips": 0.28420666666666666,
+        "ink_iou": 0.3029266666666667,
+        "skel_iou": 0.030461111111111112,
+        "frag_ratio": 2.6650444444444443,
+        "soft_ink_ratio": 0.8379133333333333
+      },
+      "pair103": {
+        "ssim": 0.6498777777777778,
+        "lpips": 0.28492111111111107,
+        "ink_iou": 0.2953922222222223,
+        "skel_iou": 0.03167777777777778,
+        "frag_ratio": 2.1958444444444445,
+        "soft_ink_ratio": 0.8154733333333334
+      },
+      "pair110": {
+        "ssim": 0.652411111111111,
+        "lpips": 0.28501333333333334,
+        "ink_iou": 0.3015655555555556,
+        "skel_iou": 0.03237888888888889,
+        "frag_ratio": 2.3604000000000003,
+        "soft_ink_ratio": 0.81155
+      }
+    },
+    "wins_vs_100k": {
+      "env103": {
+        "ssim": 4,
+        "lpips": 5,
+        "ink_iou": 6,
+        "skel_iou": 4,
+        "frag_ratio": 5,
+        "soft_ink_ratio": 9
+      },
+      "env110": {
+        "ssim": 3,
+        "lpips": 4,
+        "ink_iou": 6,
+        "skel_iou": 5,
+        "frag_ratio": 3,
+        "soft_ink_ratio": 6
+      },
+      "pair103": {
+        "ssim": 3,
+        "lpips": 4,
+        "ink_iou": 3,
+        "skel_iou": 3,
+        "frag_ratio": 7,
+        "soft_ink_ratio": 7
+      },
+      "pair110": {
+        "ssim": 5,
+        "lpips": 3,
+        "ink_iou": 4,
+        "skel_iou": 4,
+        "frag_ratio": 3,
+        "soft_ink_ratio": 5
+      }
+    }
+  }
+}

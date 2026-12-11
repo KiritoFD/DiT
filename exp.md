@@ -443,7 +443,7 @@ Top2仍在训。测试固定checkpoint30k EMA，CFG1，Heun50；测试量Top20/1
 | 历史逐run原始总表 | 2026-10-05 原始清单 499 行，含中断、smoke、失败和配置缺失项，逐行保留 | [逐run展开](docs/experiments/ledger/early_runs.md) · [完整设置CSV](docs/experiments/all_runs_20261005.csv) · [870点评测曲线](docs/experiments/all_runs_curves_20261005.csv) |
 | 本地运行产物与镜像 | 本地 126 份 resolved_config，含旧 run 镜像与配置追溯 | [设置、评测、原图逐项索引](docs/experiments/ledger/local_runs.md) |
 | 最新远端在训两线 | 48 机器 U-Net 100k 对照、4090 机器 DiT 32×256；实际配置、运行身份与指标 | [实时快照](docs/experiments/ledger/live_snapshot_20261018.json) · [当前状态](state.md) |
-| 历史决策与演进 | 整理前 state 全文，包括 VAE、OT、SDE、增广、停启及被替代计划 | [原state归档](docs/experiments/ledger/state_history_20261018.md) |
+| 历史决策与演进 | 2026-10-18整理前state快照索引；研究结论以方法库为准，远端运行状态以新鲜采样为准 | [历史state快照索引](docs/experiments/ledger/state_history_20261018.md) |
 | 早期演进编年史 | 2026-08 起的研究阶段及代表实验完整脉络记录 | [旧编年史](docs/04_experiments/00_exhaustive_experiment_chronicle.md) |
 
 ### 账本规范与记录规则
@@ -622,7 +622,7 @@ Top2仍在训。测试固定checkpoint30k EMA，CFG1，Heun50；测试量Top20/1
 | 系列代号 | 架构与核心设定 | 主要数据与产物路径 | 关键结果与结论边界 | 可视化图表链接 |
 | :--- | :--- | :--- | :--- | :--- |
 | **v1–v9** | DiT/DDPM，离散 char 与 writer 标签条件注入，后引入 REPA 表征辅助。 | `data/top10_style23`，旧 checkpoints | 验证了字形生成可行性，但在未见字符上发生模式崩塌（Seen 记忆不等于泛化）。 | [旧纪元报告](docs/04_experiments/00_exhaustive_experiment_chronicle.md) |
-| **v10a/v10b** | 引入 STD 骨架空间条件，41 书家开集探索，长训至 200k。 | `assets/runs/v10a/` | Seen 与 Strict 协议不同，Strict 测试下 SSIM 约 0.5058。 | [历史全景图](docs/04_experiments/imgs/historical_strict_common_poster.png) |
+| **v10a/v10b** | 引入 STD 骨架空间条件，41 书家开集探索，长训至 200k。 | `assets/runs/v10a/` | Seen 与 Strict 协议不同，Strict 测试下 SSIM 约 0.5058。 | [历史全景图](docs/04_experiments/imgs/historical_strict_common_poster.webp) |
 | **v18/v21 (SkelNet)** | 两阶段：标准骨架→书家骨架（SkelNet）→最终图像。引入 latent/pixel 骨架回归。 | `assets/results/v21_skelnet_200k/` | Latent 骨架损失下降无法保证细笔连通与拓扑准确，两阶段级联误差放大，路线被封存。 | [v21实际Strict海报](assets/results/v21_skelnet_200k/posters/strict_poster.png) · [两阶段封存归档](docs/experiments/2026-10-03-twostage-archive.md) |
 | **v46** | 彻底放弃中间骨架生成，转向单阶段直接生成图像。 | `docs/experiments/2026-10-03-v46-singlestage-experiment-summary.md` | 证实单阶段端到端训练在内容保真度上显著优于两阶段。 | [v46实验报告](docs/experiments/2026-10-03-v46-singlestage-experiment-summary.md) |
 | **Recurrent Refine** | 递归骨架迭代细化（Recurrent Skeleton Refinement）。 | `docs/106moyi/recurrent_skel_refine/` | 迭代修正未带来稳定收益，反而增加了推理延时。 | [逐点指标CSV](docs/106moyi/recurrent_skel_refine/recurrent_refine_metrics.csv) · [原图海报](docs/106moyi/recurrent_skel_refine/recurrent_refine_poster.png) |
@@ -651,7 +651,7 @@ Top2仍在训。测试固定checkpoint30k EMA，CFG1，Heun50；测试量Top20/1
 | **A2 elastic** | 弹性变形 (Elastic Distortion) | 0.6044 | 0.3304 | 0.3381 | 2.412 | `assets/results/A2_elastic/` |
 | **A3 grid** | 局部网格形变 (Grid Distortion) | 0.6031 | 0.3313 | 0.3338 | 2.242 | `assets/results/A3_grid/` |
 | **A4 affine** | 经典仿射变换 (Affine) | 0.5970 | 0.3371 | 0.3187 | 2.430 | `assets/results/A4_affine/` |
-- **对比图表**：[七臂增强全景图](ANALYSIS/aug_family_100k.png) · [数据配置清单](docs/experiments/ledger/state_history_20261018.md)。
+- **对比图表**：[七臂增强全景图](ANALYSIS/aug_family_100k.png) · [A1–A4协议、曝光量与指标](docs/experiments/2026-10-13-vae-and-related-changes-technical-appendix.md)。
 
 ---
 

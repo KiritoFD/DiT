@@ -1,317 +1,77 @@
 # 5-script factorized 3-condition experiment
 
-## Objective
-
-Improve generalization to unseen `(calligrapher, script, character)` triples when
-the individual factors and pairwise relations were all observed in training.
-
-## Baseline stopped
-
-- Config: `exp_s_assets.json`
-- Directory: `assets/results/exp_s_assets/20260815-131017-DiT-3Cond-S-2`
-- Stopped cleanly with SIGTERM on 2026-08-15 at approximately step 25,760,
-  epoch 39. The last complete checkpoint is `0025000.pt`.
-- Model: legacy concatenation MLP, 36.16M trainable parameters, random sampler,
-  no EMA, no structural losses.
-- Best recorded free-sampling checkpoint before stop was around 10k--15k;
-  20k regressed on the 100-sample mixed evaluation set.
-
-## Data coverage
-
-- 147,841 rows and 93,738 unique triples.
-- Unique triple coverage is 0.264% of the configured 35,516,430-cell space.
-- 81.98% of observed triples have one image.
-- The clean composition test stratum requires an unseen triple with all factors
-  and all three pairwise edges present in training.
-
-## V1 design
-
-- Keep the DiT-S/2 latent backbone.
-- Replace the joint nonlinear condition MLP with independent compact embeddings
-  and additive projections: calligrapher 128, script 32, character 192 -> hidden 384.
-- Controlled condition masks: 75% full, 10% all-null, 15% exactly one factor null.
-- Tempered factor-balanced sampling: character exponent 0.35 and calligrapher 0.15.
-  The initial 0.5/0.25 proposal produced a 33.2x maximum row weight and only
-  54.9% unique-row coverage per sampled epoch. The selected milder setting caps
-  the maximum at 10.3x and covers 59.7%, while raising median sampled exposure
-  from 10 to 15 per character and from 5 to 13 per calligrapher.
-- AdamW weight decay 0.02.
-- 500-step warmup followed by cosine decay to 10% of the initial learning rate.
-- Full-model EMA with decay 0.9999; evaluation uses EMA weights.
-- EMA uses update-count warmup before reaching the 0.9999 cap, preventing the
-  early checkpoints from retaining mostly random initialization.
-- Batch 224 for the no-structural-loss run.
-
-## Structural-loss decision protocol
-
-Canny and skeleton losses require differentiable VAE decode of predicted `x0`.
-They will only be enabled if a short probe demonstrates safe peak VRAM and useful
-throughput. They sharpen observed target geometry but do not themselves identify
-factor composition, so the primary V1 run keeps them off unless the probe is
-clearly cheap. Probe results are appended below before the formal launch.
-
-## Execution log
-
-- 2026-08-15: inspected remote process tree, log and checkpoints.
-- 2026-08-15: stopped only PID 295381 and its eight DataLoader children; verified
-  that no `exp_s_assets.json` training process remained.
-- 2026-08-15: confirmed local and remote core-file SHA-256 hashes matched before
-  applying the new patches; preserved all pre-existing dirty-worktree changes.
-
-## Results
-
-### Validation and memory probes
-
-- Four unit tests pass: factorized forward/CFG shapes, explicit all-null masking,
-  sampler determinism/tail weighting, and non-preload latent lookup.
-- The latter test exposed and fixed a pre-existing missing `_get_latent` method;
-  the formal run still uses preload.
-- Canny+Skeleton, batch 64: OOM during differentiable VAE decode backward after
-  22.43 GiB was allocated.
-- Canny+Skeleton, batch 32: still OOM during VAE decode backward after 21.30 GiB
-  was allocated (22.89 GiB reserved).
-- No structural losses, batch 224, EMA enabled: 3.54 steps/s after warm-up and
-  19.20 GiB peak reserved memory. This matches the legacy throughput closely.
-
-Decision: keep Canny/Skeleton off in V1. They would require batch approximately
-16 plus at least 14-way accumulation to recover the effective batch, while they
-supervise observed target geometry rather than factor composition.
-
-### End-to-end smoke
-
-- Batch-224 training, EMA update, cosine scheduler, checkpoint serialization,
-  automatic free-sampling evaluation, resolved config and source manifest all ran.
-- Standalone `eval_gen.py` reconstructed the factorized architecture from saved
-  checkpoint arguments and loaded EMA with zero missing or unexpected keys.
-
-### Formal V1
-
-- Launched directory:
-  `assets/results/compositional/20260815-155912-s2-factorized-add-balanced-ema-no-struct-v1`
-- Planned stop: 20,000 optimizer steps; checkpoint/eval every 2,000 steps.
-- Clean composition auto-eval: 100 unseen triples, 20 per script, with every
-  factor and pairwise edge observed in training.
-
-Checkpoint results pending.
-
-#### Step 2,000 (EMA warmup run)
-
-- Online diffusion loss: 0.0958.
-- Effective EMA decay: 0.995520.
-- Clean unseen-triple free-sampling evaluation (100 fixed examples, 20 per
-  script, DDIM-50, CFG 4.0, seed 0): MSE 1.49122, SSIM 0.31829.
-- Runtime remained stable at about 3.52 steps/s and 19.20 GiB peak reserved
-  VRAM. The checkpoint is 522 MiB.
-- The fixed-EMA diagnostic at the same step gave MSE 3.2513 / SSIM 0.0302;
-  this is evidence that the EMA warmup correction works, not a model ablation.
-- Visual inspection shows some recognizable stroke/character structure but
-  still substantial block-like and ink-blob artifacts. This checkpoint is too
-  early to claim successful compositional generalization.
+> Historical experiment index. Local configs/logs preserve observations, while the canonical ledger labels formal V1 `PARTIAL` and the latent-structure continuation `SMOKE_PROFILE`. This document does not upgrade their status. Historical sample-sheet paths are absent from this checkout.
 
-Visual sheet (prediction on the left, GT on the right):
+## Question and data contract
 
-![Factorized V1 step 2,000](assets/factorized-v1-step002000.png)
+Test generalization to an unseen `(calligrapher, script, character)` triple when each factor and every pairwise edge are seen during training. The clean composition stratum therefore holds out the triple, not its three factors or pairwise relations.
 
-#### Step 4,000
+- 147,841 rows; 93,738 unique triples across 35,516,430 configured cells (0.264% observed coverage).
+- 81.98% of observed triples contain one image; sparse support limits conclusions.
+- Baseline `exp_s_assets.json`: legacy concatenation MLP, 36.16M trainable parameters, random sampler, no EMA or structural loss. Stopped cleanly near 25,760/epoch 39; last complete checkpoint was `0025000.pt`. Mixed-100 free-sampling performance peaked around 10k–15k and regressed at 20k.
 
-- Online diffusion loss: 0.0885; effective EMA decay: 0.997755.
-- Clean unseen-triple: MSE 1.09868, SSIM 0.43136.
-- Relative to step 2,000, MSE improved by 26.3% and SSIM by 35.5% under the
-  identical fixed-sample/free-sampling protocol.
-- The held-out composition metric is still improving, so there is no evidence
-  for early stopping or composition overfit at this point. Visuals remain
-  imperfect: block artifacts are reduced overall, but several samples have
-  missing strokes or ink blobs.
+## Formal V1 contract
 
-![Factorized V1 step 4,000](assets/factorized-v1-step004000.png)
+V1 used a DiT-S/2 latent backbone, replacing the joint condition MLP with factorized additive projections (calligrapher/script/character dimensions 128/32/192 into hidden 384).
 
-#### Step 6,000
+- Condition masks: 75% full, 10% all-null, 15% exactly one factor null.
+- Factor-balanced sampler: character exponent 0.35 and calligrapher 0.15. The rejected 0.5/0.25 proposal gave 33.2× maximum row weight and 54.9% unique-row coverage per sampled epoch. Selected settings cap maximum weight at 10.3×, cover 59.7%, and raise median exposure 10→15 per character and 5→13 per calligrapher.
+- AdamW weight decay .02; 500-step warmup, cosine decay to 10% LR; global batch 224, seed 0; EMA .9999 with update-count warmup. No Canny/Skeleton loss.
+- Fixed auto-eval: [`clean_unseen_triple_100.csv`][eval], N=100 (20 per script), DDIM-50, CFG=4, seed=0.
+- Four tests passed: factorized forward/CFG shapes, all-null mask, sampler determinism/tail weighting, and non-preload latent lookup. The last test exposed and fixed a pre-existing `_get_latent` method bug; formal V1 still used preload.
 
-- This is approximately 9.1 dataset-equivalent draws at batch 224. Because the
-  balanced sampler draws with replacement, it is not a literal nine complete
-  scans, but continued training to 20k makes even minimum-weight rows very
-  unlikely to remain unseen.
-- Clean unseen-triple: MSE 1.06167, SSIM 0.43805.
-- Improvement over 4k continues but is slower: MSE -3.4%, SSIM +1.6%. Continue
-  the planned run rather than early-stop before all rows have been revisited.
+Formal runtime config: [resolved_config.json][v1cfg]. Runtime observations: [log.txt][v1log]. Earlier same-name runtime `154610` lacked EMA warmup and is a separate `PARTIAL` ledger identity, not a V1 ablation.
 
-![Factorized V1 step 6,000](assets/factorized-v1-step006000.png)
+## Structural-loss decision and launch correction
 
-#### Step 8,000
+Differentiable VAE decode backward OOMed with Canny+Skeleton at batch 64 (22.43 GiB allocated) and batch 32 (21.30 GiB allocated, 22.89 GiB reserved). No-structure batch 224 ran at 3.54 steps/s and 19.20 GiB peak reserved, close to legacy throughput. These losses supervise observed geometry, not factor composition, so V1 kept them off.
 
-- Approximately 12.1 dataset-equivalent draws.
-- Clean unseen-triple: MSE 1.03357, SSIM 0.44684.
-- The curve continues to improve over 6k (MSE -2.6%, SSIM +2.0%) without a
-  reversal, although visual inspection still finds missing strokes on difficult
-  clean-unseen examples.
+The first 2k launch used fixed EMA; its early diagnostic had healthy online loss (~.096) but invalid EMA MSE 3.2513 / SSIM .0302 because EMA still contained about 81.9% initial weights. It was stopped and retained as infrastructure evidence. The formal warmup run is a separate runtime, not a model comparison.
 
-![Factorized V1 step 8,000](assets/factorized-v1-step008000.png)
+## Formal V1 measurements
 
-#### Step 10,000
+The formal log records checkpoints/evaluations every 2k, reaches 20k, and reports a clean stop. The ledger still labels this runtime `PARTIAL`. Although the log names an endpoint checkpoint, `assets/results/.../0020000.pt` is absent in this checkout, so its weight identity cannot be independently recovered here.
 
-- Approximately 15.2 dataset-equivalent draws.
-- Clean unseen-triple: MSE 1.02764, SSIM 0.45251.
-- The curve remains monotonic but is nearing a plateau: versus 8k, MSE improves
-  only 0.57% while SSIM improves 1.27%. Continue through 20k to distinguish a
-  plateau from a later reversal.
+| Step | MSE | SSIM | Coverage / observation |
+|---:|---:|---:|---|
+| 2k | 1.49122 | .31829 | EMA-warmup endpoint; block/ink-blob artifacts |
+| 4k | 1.09868 | .43136 | same fixed N=100 protocol |
+| 6k | 1.06167 | .43805 | improvement slowed |
+| 8k | 1.03357 | .44684 | difficult examples still miss strokes |
+| 10k | 1.02764 | .45251 | near plateau |
+| 12k | 1.01722 | .45602 | 147,832/147,841 rows seen |
+| 14k | 1.01751 | .45607 | 147,840/147,841 rows seen |
+| 16k | 1.01425 | .45655 | all rows seen at least once |
+| 18k | 1.00873 | .45779 | best SSIM; marginal gain |
+| 20k | 1.00497 | .45762 | best MSE; selected as V2 base in run log |
 
-![Factorized V1 step 10,000](assets/factorized-v1-step010000.png)
+Deterministic sampler replay: 147,825 rows seen at 10k, one unseen at 14k, all seen at 16k. At 20k, minimum/first-percentile/tenth-percentile/median exposures were 1/9/15/26. With-replacement sampling does not guarantee repeated exposure of every row.
 
-#### Step 12,000
+Pixel metrics improved and plateaued; visual review reported missing strokes and occasional solid ink blobs. This does not verify compositional generalization. Ten historical images `assets/factorized-v1-step002000.png` through `...020000.png` are absent; no current claim relies on viewing them.
 
-- Approximately 18.2 dataset-equivalent draws; exact cumulative coverage is
-  147,832 / 147,841 rows (nine not yet sampled).
-- Clean unseen-triple: MSE 1.01722, SSIM 0.45602.
-- Relative to 10k: MSE -1.0%, SSIM +0.8%. The curve has not reversed but is in
-  a clear plateau region. Visuals still contain missing-stroke failures, which
-  motivates the decoder-free structural V2 after V1 reaches full coverage.
+## Decoder-free evaluator and latent-structure probes
 
-![Factorized V1 step 12,000](assets/factorized-v1-step012000.png)
+An image evaluator had obsolete category sizes. A separate local latent evaluator was trained only for relative checkpoint diagnostics (2,794,730 parameters, eight epochs, deterministic 5% validation): character top-1/top-5 53.67%/76.76%; calligrapher 57.60%/78.76%; script 86.58%. These are not OCR or absolute quality claims.
 
-#### Step 14,000
+A deterministic 512-example latent diagnostic compared latent-gradient energy to pooled structure maps. Canny pooled/per-image Pearson and equal-density IoU were .5452/.5197/.5558; Skeleton .3542/.3341/.2092. The local frozen probe [`best.pt`][probe] used 38,562 parameters, five epochs, RTX 4070 Laptop, and .143 GiB peak; held-out Canny/Skeleton IoU was .97649/.89444. This supports probe feasibility, not generated-image quality.
 
-- Approximately 21.2 dataset-equivalent draws; exact cumulative coverage is
-  147,840 / 147,841 rows.
-- Clean unseen-triple: MSE 1.01751, SSIM 0.45607.
-- This is statistically a plateau versus 12k (MSE +0.03%, SSIM +0.01%), not a
-  meaningful regression. Continue at least through 16k full-row coverage.
+The remote B224 structure smoke [config/log][smoke] resumed the V1 20k checkpoint, ran its configured 20 steps, and stopped cleanly. It used 19.47 GiB peak and 3.44 steps/s; latent Canny/Skeleton contributions were .0086–.0090/.0024–.0029 (about 15% of diffusion loss). The ledger marks it `SMOKE_PROFILE`.
 
-![Factorized V1 step 14,000](assets/factorized-v1-step014000.png)
-
-#### Step 16,000
+A separate latent Canny/Skeleton continuation [config/log][v2log] actually reached 24k and reported MSE 1.00220 / SSIM .4503 before a clean stop. It used loss weights .05/.005 and `max_t=500`; ledger status remains `SMOKE_PROFILE`, so it is not an accepted V2 quality comparison. The original 4k fine-tune plan is not evidence that a 4k run was the observed endpoint.
 
-- Approximately 24.2 dataset-equivalent draws. Exact replay confirms that all
-  147,841 training rows have now appeared at least once.
-- Clean unseen-triple: MSE 1.01425, SSIM 0.45655, the best result so far but
-  only marginally ahead of the 12k--14k plateau.
-- Visual inspection still shows missing strokes and an occasional solid ink
-  blob, so further diffusion-only optimization is not solving all structural
-  failures. Complete the planned 20k V1, then test latent structural V2.
-
-![Factorized V1 step 16,000](assets/factorized-v1-step016000.png)
-
-#### Step 18,000
-
-- Approximately 27.3 dataset-equivalent draws.
-- Clean unseen-triple: MSE 1.00873, SSIM 0.45779, a small new best.
-- Relative to 16k: MSE -0.54%, SSIM +0.27%. Pixel metrics still move in the
-  right direction, but visual structural failures remain and marginal returns
-  are low.
-
-![Factorized V1 step 18,000](assets/factorized-v1-step018000.png)
-
-#### Step 20,000 / V1 complete
-
-- V1 stopped cleanly at its configured maximum with no NaN or OOM.
-- Approximately 30.3 dataset-equivalent draws; every row has appeared, with
-  1st/10th/median exposure counts of 9/15/26.
-- Clean unseen-triple: MSE 1.00497 (best), SSIM 0.45762. The SSIM-only best is
-  18k at 0.45779, a negligible 0.04% difference.
-- Select 20k as the V2 base because it has the best MSE, complete planned
-  training/coverage, and statistically tied SSIM.
-
-![Factorized V1 step 20,000](assets/factorized-v1-step020000.png)
-
-### Decoder-free condition evaluator
-
-The repository's image-space evaluator has no remote checkpoint and is sized
-for the obsolete 7,765/2,243/12 categories. A separate local latent condition
-probe was therefore trained only for evaluation using the compact
-7,026/1,011/5 label spaces and a deterministic 5% validation holdout.
-
-- 2,794,730 parameters; eight epochs; 0.172 GiB peak CUDA reserved.
-- Character: top-1 53.67%, top-5 76.76%.
-- Calligrapher: top-1 57.60%, top-5 78.76%.
-- Script: top-1 86.58%.
-
-These accuracies are sufficient for relative checkpoint/stratum diagnostics,
-especially top-5, but not for an absolute OCR claim. Final conclusions retain
-pixel metrics and visual inspection and label probe accuracy as a lower-bound
-relative evaluator.
-
-#### Exact cumulative sampler coverage
-
-The deterministic sampler sequence (seed 0, batch 224) was replayed exactly.
-At 10k, 147,825 / 147,841 rows have appeared; only 16 have not. At 14k only one
-row is unseen, and at 16k all rows have appeared. At the planned 20k stop:
-
-- all 147,841 rows have appeared at least once;
-- minimum exposure is 1 (one high-frequency/minimum-weight outlier);
-- 1st percentile exposure is 9;
-- 10th percentile exposure is 15;
-- median exposure is 26.
-
-Thus the corpus is repeatedly sampled in aggregate and for 99% of rows, while
-the with-replacement balanced sampler does not strictly guarantee multiple
-visits for every single high-frequency row. A future strict-coverage sampler
-can concatenate one no-replacement pass with one balanced pass per super-epoch.
-
-### Latent-space structural-loss diagnostic
-
-To avoid the VAE-decoder backward memory cost, 512 deterministic training
-examples were used to compare spatial gradient energy in the cached 32x32 GT
-latents with max-pooled structural maps:
-
-- Canny: pooled Pearson 0.5452, mean per-image Pearson 0.5197, equal-density IoU
-  0.5558.
-- Skeleton: pooled Pearson 0.3542, mean per-image Pearson 0.3341, equal-density
-  IoU 0.2092.
-
-Decision for V2: Canny can use an inexpensive edge-weighted latent-gradient
-consistency loss between predicted and GT `x0`. A raw latent-gradient skeleton
-loss is not justified by the diagnostic; skeleton supervision should use a
-small pretrained/frozen latent-to-skeleton probe, or remain disabled. V1 is not
-changed mid-run.
-
-#### Local CUDA structure probe
-
-- Cache: 147,841 row-aligned fp16 latents plus bit-packed 32x32 Canny/Skeleton
-  targets, 1.16 GiB. No 256x256 source images were copied locally.
-- Experiment: `20260815-latent32-canny-skel-width32-depth2-v1`.
-- Hardware: local RTX 4070 Laptop 8 GiB; batch 64; five epochs.
-- Probe: 38,562 parameters; 0.143 GiB peak CUDA reserved; about 62 seconds total.
-- Deterministic 5% validation: Canny IoU 0.97649, Skeleton IoU 0.89444 at the
-  best (epoch 5) checkpoint.
-
-The high held-out skeleton IoU confirms that skeleton geometry is recoverable
-from the cached VAE latent. V2 can therefore freeze this probe and backpropagate
-through it to `pred_xstart`, avoiding the full VAE decoder. The probe remains
-frozen so it cannot adapt to or conceal poor DiT predictions.
-
-The default-off V2 implementation adds:
-
-- Canny-weighted gradient consistency between predicted and GT `x0` latents.
-- Frozen-probe BCE+Dice skeleton supervision.
-- A configurable maximum diffusion timestep (initially 500) so very noisy
-  `x0` estimates are not forced through the structure objective.
-- 32x32 max-pooled map preload rather than retaining/transferring full 256x256
-  maps during training.
-- Separate raw/contribution logging for latent Canny and latent Skeleton losses.
-
-All seven unit tests pass after this addition. The implementation remained local
-until V1 finished, so the V1 experiment's captured source hashes and in-memory
-code were unchanged.
-
-#### Remote batch-224 latent-structure probe
-
-- Directory: `20260815-174444-s2-factorized-latent-struct-b224-probe-from20k`.
-- Resumed V1 step 20k with zero missing/unexpected model keys and restored EMA.
-- 32x32 Canny+Skeleton preload adds only about 0.2 GiB host RAM (2.5 GiB total
-  cached data versus 2.3 GiB for V1).
-- Stable batch 224: 19.47 GiB peak GPU memory and 3.44 steps/s, versus 19.20 GiB
-  and 3.52 steps/s for V1.
-- Typical contributions: latent Canny 0.0086--0.0090 and latent Skeleton
-  0.0024--0.0029, together about 15% of the diffusion loss.
-- No OOM/NaN; stopped cleanly after 20 configured probe steps.
-
-Decision: use batch 224, weights 0.05/0.005 and `max_t=500` for a 4k-step V2
-fine-tune from V1 step 20k. Keep LR constant at 1e-5 and evaluate every 1k.
-
-### V1 launch correction
-
-The first launch reached step 2,000 with healthy online diffusion loss (about
-0.096), but its fixed 0.9999 EMA still contained approximately 81.9% initial
-weights and produced an invalid early EMA evaluation (MSE 3.2513, SSIM 0.0302).
-It was stopped cleanly and its checkpoint retained as a diagnostic. The formal
-run is restarted from zero with update-count EMA warmup; this is a training
-infrastructure correction, not a result comparison.
+Local V2 code (kept off during V1) added latent Canny gradient consistency, frozen-probe BCE+Dice skeleton loss, a timestep cap, 32x32 pooled map preload, and separate raw/weighted logging. Seven implementation tests passed; that does not change the runtime status above.
+
+## Reproducibility boundary and conclusion
+
+Primary evidence is the resolved config/logs, evaluation CSV, frozen probe, and source-link/ledger runtime identities. The baseline, warmup launch, formal V1, 20-step structure smoke, and 24k continuation are separate identities. Do not merge them by shared experiment name, recover an absent endpoint SHA from the log, or upgrade ledger states from prose.
+
+Safe conclusion: factor-balanced additive conditioning trained stably and improved this fixed pixel panel through the 20k log endpoint, while pixel gains plateaued and visual structural failures remained. The local endpoint checkpoint is absent and canonical status remains `PARTIAL`; verified compositional generalization is not established. Latent structural supervision showed a smoke-path feasibility signal and remains a separate follow-up.
+
+[eval]: ../../assets/eval_strata/clean_unseen_triple_100.csv
+[v1cfg]: ../../results/5script/compositional/20260815-155912-s2-factorized-add-balanced-ema-no-struct-v1/resolved_config.json
+[v1log]: ../../results/5script/compositional/20260815-155912-s2-factorized-add-balanced-ema-no-struct-v1/log.txt
+[probe]: ../../assets/structure_probes/20260815-latent32-canny-skel-width32-depth2-v1/best.pt
+[smoke]: ../../results/5script/probes/20260815-174444-s2-factorized-latent-struct-b224-probe-from20k/resolved_config.json
+[smoke/log]: ../../results/5script/probes/20260815-174444-s2-factorized-latent-struct-b224-probe-from20k/log.txt
+[v2log]: ../../results/5script/compositional/20260815-174722-s2-factorized-latent-canny-skel-probe-ft-from20k-v2/resolved_config.json
+[v2log/log]: ../../results/5script/compositional/20260815-174722-s2-factorized-latent-canny-skel-probe-ft-from20k-v2/log.txt

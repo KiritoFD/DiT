@@ -4,7 +4,7 @@
 
 ## 真实生成图
 
-[完整 poster](recent_vs_v68_20261017/poster.png)；[指标 CSV](recent_vs_v68_20261017/metrics.csv)；[来源及哈希证据](recent_vs_v68_20261017/evidence.json)。
+完整 poster（原始文件当前不在checkout：`recent_vs_v68_20261017/poster.png`）；指标 CSV（原始文件当前不在checkout：`recent_vs_v68_20261017/metrics.csv`）；来源及哈希证据（原始文件当前不在checkout：`recent_vs_v68_20261017/evidence.json`）。
 
 同一批 187 张 GT，统一从已生成 PNG 重评。LPIPS 使用 **alex**，不能与训练日志的 VGG 数值混比。图像与 GT 按像素哈希对账，V68 沿用原归档图，不重新采样。
 

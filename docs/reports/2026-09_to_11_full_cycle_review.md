@@ -4,7 +4,7 @@
 **资料截面：** GitHub `KiritoFD/DiT` 主分支，2026-11-02；主要证据为 `exp.md`、`Milestones.md`、`All.md`、`docs/04_experiments/`、`docs/105–108/`、`docs/1028–1031/` 和最新结构化指标。  
 **报告原则：** 以研究问题串联不同阶段，不把不兼容的 SSIM/LPIPS 混成一个排行榜；正文中未取得的图片留出原位，并写明所需素材和作图规范。
 
-**仓库外素材与补图要求：** [缺图/缺数据清单](./2026-09_to_11_missing_assets.md)。GitHub版使用仓库已有图片；仍未入库的21字整版海报保留图位，完整图已在随报告交付的PDF版中。
+**阶段内历史素材清单：** [缺图/缺数据清单](./2026-09_to_11_missing_assets.md)。该文档是2026-11-02的资料截面；其中的Git缺项和仓库外素材状态不代表当前机器/远端复核。21字海报及其他外部素材仅按当时记录标注。
 
 > **项目主结论。** 从9月初「标准骨架能否驱动未见汉字」的可行性验证出发，项目经历了 **Flow Matching与数据清洗、条件架构设计、SkelNet两阶段探索、闭集高保真上界、VAE与潜空间契约、CNN U-Net深化、Writer表征矩阵、预训练迁移、Decoder后训练与双轴评价** 等阶段。我们已经形成了可用的标准字形＋书家＋书体条件生成系统，以及一套可以分别审视**字符内容、书家身份、笔墨质量和泛化**的实验体系。最重要的成果不是某个孤立的最优 SSIM，而是把这些目标的冲突与改善来源转化为可测量、可复查的问题。
 
@@ -38,7 +38,7 @@
 
 **获得的能力与问题。** 标准字形能作为新字符的条件输入；但 Seen—Strict 差距很大，且边缘较生硬。此时最核心的瓶颈并非“完全不能生成未见字”，而是**训练内拟合能力无法转化为稳定的跨字泛化和自然笔触**。历史记录把一些错位骨架案例当作“完美结构—风格正交”的证据；后来的评测审计显示，这类证据只能证明条件通路在起作用，不能单凭Bug宣称严格零样本成功。
 
-<figure class="fig-placeholder"><div class="fig-index">FIG 02 · 待补9月初代表图</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v10b GT／Seen／Strict三列同字、同书家图，特别选复杂偏旁和细笔。<strong>候选路径：</strong> <code>docs/04_experiments/imgs/historical_strict_common_poster.png</code>；另见<code>assets/milestones_posters/01_v10b_390k.png</code>。<strong>图注：</strong> “开放输入已可行，但Seen与Strict差距仍大”；需要标注两类样本身份及真实模型步数。</figcaption></figure>
+<figure class="fig-placeholder"><div class="fig-index">FIG 02 · 待补9月初代表图</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v10b GT／Seen／Strict三列同字、同书家图，特别选复杂偏旁和细笔。<strong>候选路径：</strong> <code>docs/04_experiments/imgs/historical_strict_common_poster.webp</code>（保留PNG的无损WebP等像素替换）；另见<code>assets/milestones_posters/01_v10b_390k.png</code>。<strong>图注：</strong> “开放输入已可行，但Seen与Strict差距仍大”；需要标注两类样本身份及真实模型步数。</figcaption></figure>
 
 ### 2.2 9月8—14日：v11/v12，Flow Matching与条件注入减法
 
@@ -58,7 +58,7 @@
 
 **v15低资源迁移。** 尝试以100—200张真迹对沈周等少样本书家微调；曾有2000步达到约 **0.5568 SSIM** 的记录。它是“预训练模型可以快速适配小样本书风”的可行性信号，而不是与大规模Top10同难度的SOTA。
 
-<figure class="fig-placeholder"><div class="fig-index">FIG 03 · 待补9月中旬“清洗、条件和风格”对照</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v10b与v13同字海报、v14细分类和v15少样本风格示例；如果原图无法找齐，保留该图位不画想象样本。<strong>候选：</strong> <code>docs/04_experiments/imgs/milestone_eval200_evolution_poster.png</code>、<code>assets/milestones_posters/02_v13_155k.png</code>；<code>docs/04_experiments/08_milestone_evolution_summary.md</code>。<strong>建议：</strong> 并排标注GT、Writer、原始协议，不以不同旧面板重算一个统一均值。</figcaption></figure>
+<figure class="fig-placeholder"><div class="fig-index">FIG 03 · 待补9月中旬“清洗、条件和风格”对照</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v10b与v13同字海报、v14细分类和v15少样本风格示例；如果原图无法找齐，保留该图位不画想象样本。<strong>候选：</strong> <code>docs/04_experiments/imgs/milestone_eval200_evolution_poster.webp</code>（像素完全一致的lossless WebP版）、<code>assets/milestones_posters/02_v13_155k.png</code>；<code>docs/04_experiments/08_milestone_evolution_summary.md</code>。<strong>建议：</strong> 并排标注GT、Writer、原始协议，不以不同旧面板重算一个统一均值。</figcaption></figure>
 
 ### 2.4 9月22—27日：条件失衡诊断与SkelNet / SplitLN
 
@@ -109,7 +109,7 @@
 
 **关键认识。** 当输入条件携带了很强的字形“查表”信息，模型能把容量集中在笔墨纹理与结体拟合上，因而取得较高的单GT指标；代价是开放字符能力不足。项目从此明确了两条需要同时保存的路线：**闭集高保真上界**和**STD驱动的开放字符路线**，不能用前者的高分否定后者存在的价值。
 
-<figure class="fig-placeholder"><div class="fig-index">FIG 06 · 待补10月上旬闭集/开放条件对决</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v54、v66、v68和v70真实对照；列为同一个字、行为不同模型，附GT和输入条件。<strong>已登记图片：</strong><code>docs/04_experiments/imgs/milestone_eval200_evolution_poster.png</code>；<code>assets/milestones_posters/05_v66_150k.png</code>、<code>06_v68_200k.png</code>；<code>docs/experiments/v68_v70_sde/poster.png</code>。<strong>图注必须写：</strong> 闭集字表/开放STD条件不同，不能凭一张漂亮图片证明开放泛化。</figcaption></figure>
+<figure class="fig-placeholder"><div class="fig-index">FIG 06 · 待补10月上旬闭集/开放条件对决</div><div class="fig-space"></div><figcaption><strong>应引用：</strong> v54、v66、v68和v70真实对照；列为同一个字、行为不同模型，附GT和输入条件。<strong>已登记图片：</strong><code>docs/04_experiments/imgs/milestone_eval200_evolution_poster.webp</code>（PNG源已按像素无损替换）；<code>assets/milestones_posters/05_v66_150k.png</code>、<code>06_v68_200k.png</code>；<code>docs/experiments/v68_v70_sde/poster.png</code>。<strong>图注必须写：</strong> 闭集字表/开放STD条件不同，不能凭一张漂亮图片证明开放泛化。</figcaption></figure>
 
 ### 3.4 v70/v72/v80：早期好不等于后期好，VAE收益也需拆解
 
@@ -492,7 +492,7 @@ K vs GAR@672 为 **0.0047**，均在 0–1 灰度尺度上），这与「SSIM �
 |---|---|---|---|
 | FIG01 | 整个研究分叉/收敛流程 | `All.md`＋编年史＋模型配置 | 技术路线框图 |
 | FIG02 | 9月v10b Seen/Strict/GT | `assets/milestones_posters/01_v10b_390k.png` | 三列真实生成对照 |
-| FIG03 | v10b/v13/v14及小样本 | `docs/04_experiments/imgs/milestone_eval200_evolution_poster.png` | 同字对照 |
+| FIG03 | v10b/v13/v14及小样本 | `docs/04_experiments/imgs/milestone_eval200_evolution_poster.webp`（PNG源已按像素无损替换） | 同字对照 |
 | FIG04 | v21/v23骨架、SplitLN诊断 | 9月SkelNet run、历史里程碑 | 机制图＋真实结果 |
 | FIG05 | 两阶段污染与正确合同 | `docs/experiments/2026-09-30-stage1-skel.md` | 同条件反事实 |
 | FIG06 | v54/v66/v68/v70闭集与开放 | `docs/experiments/v68_v70_sde/poster.png` | 真实生成对照 |
@@ -520,4 +520,4 @@ K vs GAR@672 为 **0.0047**，均在 0–1 灰度尺度上），这与「SSIM �
 **数据纪律：** 报告中所有跨时代绝对值均附所属口径；同一时间的“不同步数/不同GT集合/不同LPIPS网络/不同采样器”不按数值大小直接计算增益。历史旧报告中超出当前证据的“物理上限”“永久证伪”和“毫无缺点”表述，在本报告一律降格为**该次实验的经验观察**。
 
 
-**GitHub版图片与数据状态：** 参见 [仓库已有/缺失素材的逐项核对清单](./2026-09_to_11_missing_assets.md)。
+**本报告的历史图位和数据缺项：** 参见[2026-11-02素材清单](./2026-09_to_11_missing_assets.md)。其中“仓库当前缺失”仅针对该报告记录的当时Git快照。

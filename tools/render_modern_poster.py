@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.stdout.reconfigure(encoding="utf-8")
 
 # 输出路径
-OUT_PATH = "docs/04_experiments/imgs/modern_comparative_benchmark_poster.png"
+OUT_PATH = "docs/04_experiments/imgs/modern_comparative_benchmark_poster.webp"
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 
 # 10 个代表性汉字列信息

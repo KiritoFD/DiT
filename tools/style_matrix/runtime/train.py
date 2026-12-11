@@ -33,13 +33,18 @@ def main():
     p.add_argument('--resume',default='');p.add_argument('--run',required=True)
     a=p.parse_args();spec=json.loads(Path(a.spec).read_text());cfg=Config(**spec['config'])
     if getattr(cfg,'study_spec',''):raise ValueError('S/J runtime does not mix legacy study adapters')
+    requested_stop=a.stop
     run=Path(a.run);run.mkdir(parents=True,exist_ok=True)
-    if not spec.get('schedule_restart') and not 0<a.stop<=cfg.lr_decay_steps:raise ValueError('Stop outside fixed LR horizon')
+    if not spec.get('schedule_restart') and not 0<a.stop<=cfg.lr_decay_steps:
+        raise ValueError('Stop outside fixed LR horizon')
     if (run/'identity.json').exists() and json.loads((run/'identity.json').read_text()) not in (
             spec['identity'],spec.get('continues_identity')):
         raise ValueError('Run directory belongs to another experiment')
     if not a.resume and any((run/'checkpoints').glob('*.pt')):
         raise FileExistsError('Existing checkpoint: resume explicitly, never restart over it')
+    existing=sorted((run/'checkpoints').glob('*.pt.done'))
+    if existing and (not a.resume or Path(a.resume).resolve()!=existing[-1].with_suffix('').resolve()):
+        raise FileExistsError('Resume must use the newest published checkpoint in this arm')
     logging.basicConfig(level=logging.INFO,format='%(asctime)s %(message)s');log=logging.getLogger('matrix')
     torch.set_num_threads(8);torch.backends.cudnn.benchmark=True;torch.backends.cuda.matmul.allow_tf32=True;torch.backends.cudnn.allow_tf32=True
     raw,cfg,transfer=construct(spec,initialize_source=not bool(a.resume))
@@ -89,8 +94,17 @@ def main():
     resume=torch.load(a.resume,map_location='cpu',weights_only=False) if a.resume else None
     start=int(resume['train_steps']) if resume else 0
     if resume:
-        assert resume['matrix_identity'] in (spec['identity'],spec.get('continues_identity')), 'Scientific run identity changed'
-        assert start<a.stop, 'Resume already reached the requested boundary'
+        source_identity=resume.get('study_identity',resume['matrix_identity'])
+        if resume['matrix_identity'] not in (spec['continues_identity'],spec['identity']) or source_identity not in (spec['continues_identity'],spec['identity']):
+            raise ValueError('Resume checkpoint identity does not match this arm parent or continuation')
+        assert start<requested_stop, 'Resume already reached the requested study boundary'
+        schedule=spec.get('schedule_restart')
+        if schedule and start==schedule['origin']:
+            marker=json.loads(Path(a.resume).with_suffix('.pt.done').read_text())
+            if marker['sha256']!=spec['identity']['resume_checkpoint_sha256']:
+                raise ValueError('Resume checkpoint marker differs from sealed parent identity')
+        elif resume['matrix_identity']!=spec['identity']:
+            raise ValueError('Only this arm can resume beyond its pinned parent checkpoint')
         raw.load_state_dict(resume['delta'],strict=True)
     else:
         # `inspect(calibrate=True)` rescales every injection gain so that
@@ -137,55 +151,59 @@ def main():
         auxiliary=PerceptualObjective(cfg,pc);reader=PairedTargets(pc['manifest'])
         if resume and 'perceptual' in resume:auxiliary.restore(resume)
     ema=copy.deepcopy(raw).eval().requires_grad_(False)
+    if resume:
+        ema.load_state_dict(resume['ema'],strict=True)
     opt=optimizer(raw,cfg,auxiliary.vae.decoder if auxiliary else None,scratch=spec.get('initialization')=='scratch')
     if spec.get('decoder_lr'):
         hit=[g for g in opt.param_groups if g.get('name')=='decoder']
         if not hit:raise ValueError('decoder_lr set but no decoder group exists (needs a joint arm)')
         for g in hit:g['lr']=float(spec['decoder_lr'])
         print(f'[decoder] lr overridden to {spec["decoder_lr"]}',flush=True)
-    config_lrs=[g['lr'] for g in opt.param_groups]
+    config_lrs=spec.get('restart_base_lrs',[g['lr'] for g in opt.param_groups])
     restart=spec.get('schedule_restart')
     if restart and not resume:raise ValueError('Controlled LR restart requires --resume')
     if resume:
-        ema.load_state_dict(resume['ema'],strict=True)
         if disabled_sites:
             print(f'[sites] disabled on ema {disable_sites(ema,disabled_sites,freeze=False)}',flush=True)
-        if len(resume['opt']['param_groups'])!=len(opt.param_groups):
-            print(f'[resume] optimizer topology changed '
-                  f'({len(resume["opt"]["param_groups"])} -> {len(opt.param_groups)} groups); '
-                  'fresh moments for this phase',flush=True)
-        else:
-            opt.load_state_dict(resume['opt'])
+        opt.load_state_dict(resume['opt'])
     if restart:
         origin=restart.get('origin',start)
         scheduler=build_restart_scheduler(opt,start_step=origin,horizon=restart['horizon'],
             warmup_steps=restart['warmup'],peak_scale=restart['peak_scale'],min_lr_ratio=cfg.min_lr_ratio)
-        scheduler.last_epoch=start;assert scheduler.last_epoch==start
-        # 2026-10-31 [A/B/C]: 峰值 LR 取自本 spec 的 config 分组;
-        # resume 已把 param_groups 覆盖成旧 phase 的衰减 LR / 旧拓扑, 不能作 base。
+        scheduler.last_epoch=start
         scheduler.base_lrs=config_lrs
-        for group,lr in zip(opt.param_groups,config_lrs):group['initial_lr']=lr
-        if start>origin and resume['matrix_identity']==spec['identity']:
+        for group,lr in zip(opt.param_groups,config_lrs):
+            group['initial_lr']=lr
+        if start>origin:
+            if resume['matrix_identity']!=spec['identity']:
+                raise ValueError('Restart continuation checkpoint identity mismatch')
             scheduler.load_state_dict(resume['scheduler'])
-        # The first restarted step keeps the pre-restart LR for exact continuity,
-        # then the fresh warmup takes over on the next scheduler tick.
-        scheduler_state=resume['scheduler']
-        previous_lrs=scheduler_state.get('_last_lr',scheduler_state.get('last_lr'))
+        previous_lrs=resume['scheduler'].get('_last_lr',resume['scheduler'].get('last_lr'))
         if previous_lrs is None:
             raise KeyError('Checkpoint scheduler state has neither _last_lr nor last_lr')
         if len(previous_lrs)!=len(opt.param_groups):
-            if resume['matrix_identity']==spec['identity']:
-                raise ValueError(f'Checkpoint LR groups ({len(previous_lrs)}) do not match optimizer groups ({len(opt.param_groups)})')
-            print(f'[restart] LR-group topology changed across phase boundary '
-                  f'({len(previous_lrs)} -> {len(opt.param_groups)}); skip first-step LR continuity',flush=True)
-        else:
-            for group,lr in zip(opt.param_groups,previous_lrs):group['lr']=lr
+            raise ValueError('Parent scheduler groups do not match optimizer topology')
+        current_lrs=([float(lr) for lr in previous_lrs]
+                     if start==origin else scheduler.get_last_lr())
+        for group,lr in zip(opt.param_groups,current_lrs):group['lr']=float(lr)
     else:
         scheduler=build_cosine_scheduler(opt,warmup_steps=cfg.warmup,total_steps=cfg.lr_decay_steps,min_lr_ratio=cfg.min_lr_ratio)
         if resume:
             scheduler.load_state_dict(resume['scheduler']);assert scheduler.last_epoch==start
-    args=training_args(cfg,run);args.ckpt_every=1000;args.epoch_steps=1000
-    dataset,sampler,_,_,_=loader(cfg,args,log,0)
+    args=training_args(cfg,run)
+    args.ema_decay=float(spec.get('ema_decay',cfg.ema_decay))
+    args.ema_interval=int(spec.get('ema_interval',cfg.ema_interval))
+    args.ema_warmup=bool(spec.get('ema_warmup',cfg.ema_warmup))
+    args.ema_start_step=int(spec.get('ema_start_step',cfg.ema_start_step))
+    args.in_mem_eval=False
+    if resume:
+        args.epoch_steps=int(spec.get('sampler_epoch_steps',resume['rng_meta']['epoch_steps']))
+        args.ckpt_every=args.epoch_steps
+    args.matrix_identity=spec['identity']
+    dataset,sampler,_,_,_=loader(cfg,args,log,start)
+    sampler_epoch_origin=int(spec.get('sampler_epoch_origin',0))
+    if len(sampler)!=args.epoch_steps*cfg.batch:
+        raise ValueError('Sampler length and runtime epoch length differ')
     pair_weight=float(spec.get('velocity_pair_weight',0.))
     if pair_weight:
         import csv
@@ -195,7 +213,9 @@ def main():
         pair_rows={int(r['img_id']):r for r in csv.DictReader(open(cfg.data_csv,encoding='utf-8-sig'))}
     bank=StdBank(cfg);process=diffusion(cfg)
     save(run/'resolved_config.json',spec['config']);save(run/'identity.json',spec['identity'])
-    if resume:assert restore_rng(resume['rng'],log)
+    if resume:
+        if not restore_rng(resume['rng'],log):
+            raise ValueError('Full-state resume requires complete RNG state')
     else:seed(cfg.seed+10000)
     forward=torch.compile(raw,mode='default') if cfg.compile else raw
     log.info('Training initialization=%s compile=%s batch=%s microbatch=%s; no gradient checkpointing',
@@ -207,21 +227,24 @@ def main():
         stop_requested=True
     signal.signal(signal.SIGTERM,request_stop);signal.signal(signal.SIGINT,request_stop)
     begun=time.monotonic();checkpoint=None;step_number=start
-    milestones=set(spec['milestones'])|{a.stop}
+    milestones=set(spec['milestones'])|{requested_stop}
     trainable=[p for p in raw.parameters() if p.requires_grad]
-    while step_number<a.stop and not stop_requested:
-        epoch=step_number//1000;offset=(step_number%1000)*cfg.batch
-        gen=torch.Generator().manual_seed(cfg.seed+epoch)
+    while step_number<requested_stop and not stop_requested:
+        epoch=(step_number-sampler_epoch_origin)//args.epoch_steps
+        offset=((step_number-sampler_epoch_origin)%args.epoch_steps)*cfg.batch
+        gen=torch.Generator().manual_seed(int(spec.get('sampler_seed',cfg.seed))+epoch)
         batches=DataLoader(dataset,batch_size=cfg.batch,sampler=OffsetSampler(sampler,epoch,offset),
             num_workers=cfg.workers,pin_memory=True,drop_last=True,generator=gen,**({'prefetch_factor':4} if cfg.workers else {}))
         for batch in batches:
-            if step_number>=a.stop or stop_requested:break
+            if step_number>=requested_stop or stop_requested:break
             z=batch['latent'].cuda(non_blocking=True).float().to(memory_format=torch.channels_last)
             clean=batch['std_soft'].cuda(non_blocking=True).float()
             if batch['std_soft'].dtype==torch.uint8:clean=clean/255.
             if clean.ndim==3:clean=clean[:,None]
             g=bank(batch,'cuda',step_number,clean=clean)
             w=batch['y_callig_raw'].cuda(non_blocking=True);s=batch['y_script'].cuda(non_blocking=True)
+            spatial_weights=(batch['fm_spatial_weights'].cuda(non_blocking=True)
+                             if 'fm_spatial_weights' in batch else None)
             opt.zero_grad(set_to_none=True)
             if auxiliary:
                 loss,conditions=step(forward,process,z,g,w,s,cfg.microbatch or cfg.batch,
@@ -229,7 +252,8 @@ def main():
                 aux_stats=auxiliary.backward(forward,z,g,conditions,step_number,
                     img_ids=batch['img_id'].tolist(),reader=reader)
                 decoder_norm=auxiliary.clip_decoder()
-            else:loss=step(forward,process,z,g,w,s,cfg.microbatch or cfg.batch)
+            else:loss=step(forward,process,z,g,w,s,cfg.microbatch or cfg.batch,
+                           spatial_weights=spatial_weights)
             pair_loss=None
             if pair_weight:
                 pair_loss=pair_budget.backward(forward,z,g,w,s,batch,pair_rows,cfg.pair_fraction,
@@ -252,6 +276,8 @@ def main():
                 if auxiliary:rec.update(auxiliary=aux_stats,decoder_grad_norm=decoder_norm)
                 if pair_loss is not None:
                     rec.update(velocity_pair=float(pair_loss),pair_calibration=pair_budget.state)
+                if spatial_weights is not None:
+                    rec['spatial_weight_mean']=float(spatial_weights.mean())
                 metrics.write(json.dumps(rec)+'\n');print(json.dumps(rec),flush=True)
             if (step_number in milestones or step_number in (100,500)) and generator_trains:
                 rng=capture_rng()
@@ -265,13 +291,14 @@ def main():
                 if cfg.style_matrix_repr>=0:diagnostics['gradient']=gradient_report(raw)
                 save(run/'diagnostics'/f'{step_number:07d}.json',diagnostics)
                 assert restore_rng(rng)
-            if step_number in milestones or step_number%cfg.ckpt_every==0:
+            if step_number in milestones or step_number%args.ckpt_every==0:
                 if disabled_sites:
                     assert_sites_disabled(raw,disabled_sites);assert_sites_disabled(ema,disabled_sites)
                 ck=build_checkpoint(raw,opt,ema,scheduler,args,step_number,log)
                 if disabled_sites:ck['disabled_injection_sites']=disabled_sites
                 if pair_weight:ck['velocity_pair_calibration']=pair_budget.state
                 ck['matrix_identity']=spec['identity'];ck['rng_meta']['resume_kind']='deterministic_pair_sampler_offset'
+                ck['study_identity']=spec['identity']
                 if auxiliary:ck.update(auxiliary.checkpoint())
                 checkpoint=run/'checkpoints'/f'{step_number:07d}.pt'
                 checkpoint.parent.mkdir(exist_ok=True)
@@ -281,14 +308,14 @@ def main():
         checkpoint=run/'checkpoints'/f'{step_number:07d}.pt';checkpoint.parent.mkdir(exist_ok=True)
         if disabled_sites:
             assert_sites_disabled(raw,disabled_sites);assert_sites_disabled(ema,disabled_sites)
-        ck=build_checkpoint(raw,opt,ema,scheduler,args,step_number,log);ck['matrix_identity']=spec['identity']
+        ck=build_checkpoint(raw,opt,ema,scheduler,args,step_number,log);ck['matrix_identity']=spec['identity'];ck['study_identity']=spec['identity']
         if disabled_sites:ck['disabled_injection_sites']=disabled_sites
         if pair_weight:ck['velocity_pair_calibration']=pair_budget.state
         if auxiliary:ck.update(auxiliary.checkpoint())
         WRITER.submit(ck,str(checkpoint))
     drain_ckpt(log,strict=True)
-    save(run/'completion.json',dict(step=step_number,requested=a.stop,stopped=stop_requested,
-        checkpoint=str(checkpoint),checkpoint_sha256=sha(checkpoint),
+    save(run/'completion.json',dict(step=step_number,requested=requested_stop,stopped=stop_requested,
+        checkpoint=str(checkpoint),checkpoint_sha256=json.loads(checkpoint.with_suffix('.pt.done').read_text())['sha256'],
         seconds=time.monotonic()-begun))
     metrics.close()
     if stop_requested:raise SystemExit(75)

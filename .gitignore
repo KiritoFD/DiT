@@ -309,3 +309,13 @@ __pycache__/
 _sess_export/session.v4.jsonl
 _sess_export/bw_probe.bin
 scripts/misc/train.csv
+
+# Local-only checkpoint pulls and generated PDF review/build outputs.
+/DiT_ckpts_96/
+/tmp/
+/tmp_git_diff_names.txt
+/docs/handover/**/*.aux
+/docs/handover/**/*.fdb_latexmk
+/docs/handover/**/*.fls
+/docs/handover/**/*.out
+/docs/handover/**/*.xdv

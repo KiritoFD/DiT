@@ -16,7 +16,7 @@ if os.path.exists(ROOT):
     os.chdir(ROOT)
 
 SEEN_CSV = "assets/eval_seen_v10.csv"
-OUT_IMG = "docs/04_experiments/imgs/calligdit_evolution_master_poster.png"
+OUT_IMG = "docs/04_experiments/imgs/calligdit_evolution_master_poster.webp"
 
 # 8 行定义：Input g -> v10b -> v13 -> v21 -> v23 -> v66 -> v68 -> GT
 ROW_CONFIGS = [

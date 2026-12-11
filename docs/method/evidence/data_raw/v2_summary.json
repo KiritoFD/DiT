@@ -1,0 +1,77 @@
+{
+  "total": 124486,
+  "tier_counts": {
+    "Gold": 1199,
+    "Silver": 47374,
+    "Bronze": 75912,
+    "Reject": 1
+  },
+  "clean_rows": 48573,
+  "selected_restoration_v2": 9948,
+  "trio_winner_counts": {
+    "1": 9948,
+    "2": 6482,
+    "3": 3178,
+    "4": 1
+  },
+  "direct_vlm_rows": 19611,
+  "surrogate_only_rows": 104875,
+  "eval200_holdout_rows": 737,
+  "near_duplicate_groups": 14851,
+  "near_duplicate_review_rows": 29792,
+  "near_duplicate_exclusions": 0,
+  "near_duplicate_policy": "review candidates only; no automatic exclusion without exact-pixel or source-identity evidence",
+  "source_work_unknown_rows": 11214,
+  "recovered_bronze_to_silver": 3779,
+  "gold_policy": "direct Qwen3-VL only; grade>=4.0; v1 Silver; known source; no risk flags; no eval/near-duplicate; writer affinity>=slot p25",
+  "gold_grade_threshold": 4.0,
+  "silver_grade_threshold": 3.5,
+  "by_slot": {
+    "怀素_草": {
+      "Bronze": 1847,
+      "Silver": 482,
+      "Gold": 113
+    },
+    "欧阳询_楷": {
+      "Bronze": 12102,
+      "Silver": 6065,
+      "Gold": 15
+    },
+    "王羲之_楷": {
+      "Bronze": 10021,
+      "Silver": 6969,
+      "Reject": 1,
+      "Gold": 23
+    },
+    "米芾_行": {
+      "Bronze": 9736,
+      "Silver": 8361,
+      "Gold": 269
+    },
+    "苏轼_行": {
+      "Bronze": 6502,
+      "Silver": 4691,
+      "Gold": 60
+    },
+    "宋徽宗_楷": {
+      "Bronze": 802,
+      "Gold": 419,
+      "Silver": 759
+    },
+    "颜真卿_楷": {
+      "Bronze": 24033,
+      "Silver": 11789,
+      "Gold": 99
+    },
+    "黄庭坚_行": {
+      "Bronze": 4005,
+      "Silver": 2647,
+      "Gold": 80
+    },
+    "王羲之_行": {
+      "Bronze": 6864,
+      "Silver": 5611,
+      "Gold": 121
+    }
+  }
+}

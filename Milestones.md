@@ -18,7 +18,7 @@
 |---|---|---|---|---|
 | **A** | **MoYi 12ch @50k**（252M） | 旧 Strict：SSIM **0.5935**、LPIPS **0.3724**；后续统一 187 协议 SSIM **0.5764** | 官方/复现多通道目标锚点；12ch 并非普遍无用 | `docs/106moyi/moyi/results/moyi_top10_rf/`；`docs/107/02_model_benchmarks.md` |
 | **A** | **MoYi 4ch @50k/@80k**（252M） | 旧 Strict：50k **0.5949 / 0.3678**；80k **0.6085 / 0.3489**；统一 187 的 80k SSIM **0.5986** | 与 12ch 同步数对照及长训收益；**50k、80k 都留** | `docs/106moyi/moyi/results/moyi_top10_rf_4ch/eval_step{50000,80000}/` |
-| A | **v10b @390k** | 早期 strict SSIM 约 **0.5058**（旧协议） | 纯 STD 骨架、无 char ID 的开集可行性概念证明 | `tools/setup_milestones_dir.py`：`01_v10b`；`docs/04_experiments/imgs/milestone_eval200_evolution_poster.png` |
+| A | **v10b @390k** | 早期 strict SSIM 约 **0.5058**（旧协议） | 纯 STD 骨架、无 char ID 的开集可行性概念证明 | `tools/setup_milestones_dir.py`：`01_v10b`；`docs/04_experiments/imgs/milestone_eval200_evolution_poster.webp`（lossless） |
 | A | **v13 @125k** | 旧 strict SSIM 约 **0.5713**（版本/评测待回填） | 清洗数据、FM+轻量 AdaLN、开集路线的中间基线 | `tools/setup_milestones_dir.py`：`02_v13` |
 | **X** | **v21 SkelNet @155k** | 失败/结构不稳定；需按原协议补指标 | 保留显式骨架形变失败原型，解释级联误差 | `tools/setup_milestones_dir.py`：`03_v21`（唯一旧归档需核验） |
 | **A/X** | **v23 SplitLN @85k** | 骨架与风格两路联合归一化的修复；统一分数待补 | 对照 v21 归一化竞争，已测骨架方差约为风格 38× | `tools/setup_milestones_dir.py`：`04_v23` |

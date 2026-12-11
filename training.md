@@ -1,4 +1,123 @@
-2026-12-01 02:38 CST（**flux-full 双机最新状态**）：3090 `S4_top8_flux_full_100k` 实测 86,920/100,000，最近 0.8055 step/s；GPU 100%，显存 13,205/24,576 MiB。按剩余步数/近期吞吐估算余约 4h30（ETA 约 07:08，不含落盘和最终评测）。最新发布权重 85,000；85k CPU EMA eval200fix n=200 完成：SSIM 0.526332 / LPIPS 0.430927 / Ink-IoU 0.251756 / skeleton-IoU 0.017009 / frag 1.988332 / soft ink 0.895598；汇总 code_rev=unknown。与 82.5k 变化小且方向混合。训练 PID 64485、续训管理 PID 64484、CPU watcher 64896 存活。4090 native512 中间目录不存在；02:22 复核 256px 全量 124,486 张仍在、工作区可用 532 GiB、GPU 0%。详见[12-01 归因报告](docs/1201/README.md)及[完整研究报告](docs/1201/RESEARCH_REPORT.md)。
+2026-12-07（**按真实字的美学修订部署推荐；仅本地报告工作**）：
+- 三份96按原生256px图及历史样例复核，选择 **binary30k** 进入部署推荐：怀素“夕”的下行笔势、“來”的长横/回环较简洁；两份FLUX在这些字上增加细叉线或钩化。历史“倫”是FLUX更好的反例；96内部排序信心有限，+750/+1000近似平局，未按指标选模型。
+- **full100也明确列为部署推荐**：原默认VAE，持/樂/健笔画层次较完整，且的内腔留白优于96墨块粘连。前部保留7份配置（含研究/场景比较项）及单独美学并排页；其余19份置附录。指标伤害、独立作品/第二seed/线上证据缺口均保留，`accepted_model=false`指正式接受状态。
+- [部署报告](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)、LaTeX与[索引](docs/handover/README.md)同步推荐、A/B与恢复身份；新美学解释图复用固定21源图中的4例，属观后选例，不是盲评统计。旧55页版本另存versions。GPU/SSH/训练/推理未执行，已有60组/19,144输出不变；最终页码与审图记录见[QA](docs/handover/assets/deployment/qa.json)。
+- 文档交付收尾：最终56页，full100第8页、96 binary30k第9页，美学并排解释第10页；全页渲染与自动检查通过，独立复核第1及8–12页的推荐/边界/排版，并核对美学页20个图块与原生输出在披露的显示缩放后一致。首页明确区分固定主面板与4例观后选例；独立证据核验及配对CI未本地重算的边界保留在QA。
+
+2026-12-07 15:16 +0800（**旧96三权重4090同等级评测全部完成；部署报告重排**）：
+- serial queue PID2360080于15:04:31启动、15:16:05正常完成；9/9组，每模型400共同train、308 supported heldout、92共同OOD，共2400新输出。原51组只读复用，合计60组/19,144输出、26配置；大面板端到端约80–98s/组、OOD约43s/组，训练未重启。完成后现场4090 GPU 0%/1471MiB，恢复原有占用；该读数是完成时快照。
+- 旧binary30k/怀素+750/+1000的加权heldout SSIM=.5006/.5035/.5050，LPIPS=.4749/.4641/.4623，Ink-IoU=.2490/.2470/.2463，Frag=3.8401/2.7048/2.8327；相pair110四轴的配对区间支持伤害，严格骨架点值较高但区间跨零。怀素墨重合局部优势保留，三份均不晋级。
+- [部署交付报告](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)按“6份精选配置及真实样例→实验记录/科学发现→20份其余候选附录”重排；442组同等级GT/模型对照与11例历史六列图，完整证据在[包索引](docs/handover/README.md)。pair110+VAE9k仅为首轮A/B development candidate，`accepted_model=false`；权重、负结果与旧版保留，未新增训练或改动数据。
+- 最终交付55页：精选配置第3–8页，实验/科学解释第11–24页，其余候选第35–54页；26配置/234槽/442对照覆盖、内部跳转、字体/边界检查及全部页面视觉审查通过，记录在[qa.json](docs/handover/assets/deployment/qa.json)。本地最终排版阶段没有再次访问GPU或重算评测。
+
+2026-12-07 15:14 +0800（用户明确授权旧96权重转4090同等级评测；报告重排进行中）：
+- 已实查并转存三份主要权重：binary30k（当前仓库rescue_96_20261117实物/.done）、怀素FLUX+750/+1000（累计20750/21000，父点binary20k EMA）；共5,553,900,251 bytes。未找到20k权重，旧200PNG保留；不从M盘未挂载推断丢失。
+- 4090独立CPU核验通过后serial flock queue PID2360080运行，7/9新评测已完成，当前+1000 supported heldout；原51组结果只读复用。每模型400/308/92同GT/STD/噪声EMA-Heun50-CFG1，旧模型训练支持逐项解释，不自动接受；按约80–95s大面板/43s OOD，粗估余约2–3min加汇总。
+- 新报告按“5–10个较好配置样例→完整实验/科学解释→其余候选附录”重排；全部旧资产/首版38页与不相关dirty work保留，无新训练或数据修改。官方eval保留内置protocol摘要，包装与拼图不额外hash图片/latent/大权重。
+
+2026-12-07（**部署交付报告重写；本轮仅本地整理与编译，没有训练/推理/SSH**）：
+- 新入口：[DEPLOYMENT_HANDOVER_20261207.pdf](docs/handover/DEPLOYMENT_HANDOVER_20261207.pdf)及同目录 LaTeX/README；23 配置逐书家说明与 seen/heldout 样例前置，391 组 GT/模型对照、A/B 与回滚方案、完整实验快照统一交付。
+- 校正旧推荐措辞：pair110+VAE9k 为首轮 A/B **development candidate**，原 VAE pair110 为对照；heldout ΔSSIM +.001262，但 ΔLPIPS +.002934、Δstrict Skel-IoU −.000853 的配对区间支持伤害，保持 `accepted_model=false`。
+- 统计为 writer/script 分层、source_img_id 聚类、两噪声同簇、3000 次 bootstrap；历史 heldout 已选参、缺王羲之行，默认 VAE9k 无 OOD，独立作品/第二训练 seed/线上证据仍缺。VAE9k 发布与末9150日志已验证，10k completion未核实。
+- 旧36页报告和全部训练资产/负结果保留；本条不更新GPU实时状态，最终逐页审查记录见 `docs/handover/assets/deployment/qa.json`。
+
+2026-12-07 03:10 +0800（**最终 checkpoint 部署评估完成；train sampler + heldout 双面板、23 个模型/VAE 候选、51 组评测，报告已生成**）：
+- 评测合同：EMA、Heun50、CFG1、固定逐样本噪声；train sampler 为生产 WeightedPairEpochSampler 经验分布 200 draws × 2 noises = 400 张/候选，heldout supported 为 154 个训练槽内 heldout 图 × 2 noises = 308 张/候选；另对 5 个关键候选跑 46 个未训练槽 OOD 图 × 2 noises。
+- 结论：**默认部署推荐 pair110 + VAE9k**。Train SSIM `0.6640`（第一），heldout SSIM `0.5246`（第二），heldout Ink-IoU `0.3076`（第一），Frag `1.1606`（较 pair110 `1.3796` 明显下降）；LPIPS `0.4395` 比原 VAE pair110 `0.4366` 略升。pixel partial 112.5k 的 heldout SSIM/LPIPS 点估计略好但训练未完整跑完，只作候选；Qwen-area 115k+VAE9k 的 Frag `1.0083` 最接近 1、墨量较高，但相似度/感知指标仍偏低，是完整度优先备选。
+- clean57k/PatchGAN/Qwen-topology 均明确退化；FFT 无稳定部署收益。VAE9k 能改善 Frag，但不能挽救坏权重。
+- 最终 PDF：`docs/handover/FINAL_CHECKPOINT_EVALUATION_20261207.pdf`（36 页，含全量排行榜、train/heldout 图、分槽热图、配对 bootstrap、失败归因及 23 个 checkpoint 独立视觉页）。源 HTML、指标 CSV/JSON、manifest 与图资产均在 `docs/handover/`。4090 GPU 已空闲。
+
+2026-12-06 20:58 +0800（**面积匹配 Qwen 宋徽宗专用后训练仍在进行；已核实 step 111030/115000**）：
+- 第二轮目标按每字二值 ink fraction 选择 0–12px 自适应椭圆核 dilation；全 1,980 样本面积误差均值 `.00749`、aligned/GT ink 比 `.998`。注意仅总墨量校准，不修错字/错拓扑。
+- 独立候选/训练集与 latent 已建于 `hz_qwen21_area_matched_full_20261206/`、`hz_qwen_area_matched_train_20261206/`，126,466 行，50% Huizong（25% 原 GT + 25% 新 aligned Qwen）/50% 其他 8 槽。
+- `tmux hz_qwen_area50`，运行目录 `S4_top8_flux_full_posttrain_1206_hz_qwen_area_matched_mix50`；pair110→115k local pixel/complete，`lr=1e-5`，pair loss off。21:08 step `111990/115000`、`1.55 step/s`、峰显存 `17.21 GiB`、粗估余约 32min；评测未开始。10 例筛查表明面积匹配会增粗并降低缺失数，但仍有 `merged=1.7`，也有错拓扑同步加粗；最终只看训练终点视觉 Poster 再决定，不预判收益。
+
+2026-12-06 20:45 +0800（**面积匹配 Qwen 目标已构建；第二轮宋徽宗专用 mix50 训练已启动，后续状态受 4090 SSH 断连影响未核实**）：
+- 全量 1,980 个 Qwen 拓扑目标按逐图半径匹配二值墨面积到原 GT：半径 `0–12px` 椭圆核，平均绝对墨面积误差 `.00749`、目标/GT 墨面积比 `.998`；高比例 `r2/r3`，极少数需要 `r≥8`。这只匹配总墨量，不修复错误拓扑/缺失/错字。
+- 10 例筛查：1px 固定膨胀 IoU `0.310→0.352`，但也有快速增粗/粘连；面积匹配 + 原 GT 取墨并集平均 `IoU .715 / retention 1.0 / merged 1.6`，出现重影，未作为训练目标。可视化 `docs/125/assets/hz_qwen_stroke_align_screen/poster.png`。
+- 已构建独立候选与 VAE latents：`hz_qwen21_area_matched_full_20261206/`；新数据集 `hz_qwen_area_matched_train_20261206/`，126,466 行，原 GT 25% + 面积匹配 Qwen 25% + 其他 8 槽 50%。
+- 已启动 `tmux hz_qwen_area50`，专用 local pixel/complete 训练 pair110→115k；20:49 最后可见 step `110180/115000`，约 `1.34 step/s`，其后 SSH 多次超时，**当前状态未核实**。队列日志 `assets/flux-full/posttrain_1206/hz_qwen_area_matched_queue.log`；不要假设训练已结束或评测已完成。
+
+2026-12-06 19:37 +0800（**宋徽宗专用 mix50 后训练、eval200 与 VAE9k 评测全部完成；未优于 pair110，海报已生成**）：
+- `tmux hz_qwen_top50` 正常结束：`110k→115k` 5,000 步，`3,207.5s`，`1.56 step/s`，峰值 `17.21 GiB`；终点 checkpoint SHA256 `1d4daf7f7920fdea440a79aa0c42310dbf5abf90df11d3f122ca0ed73237710d`。
+- 全局 `eval_test200`：112.5k `SSIM .5367 / LPIPS .4294 / Ink-IoU .2495 / Frag 1.878 / SoftInk .8271`；115k `.5350 / .4300 / .2518 / 1.912 / .8462`；115k+VAE9k `.5359 / .4346 / .2519 / 1.671 / .8475`。
+- 宋徽宗楷书 9 例 Poster：pair110 vs mix50 115k vs mix50 115k+VAE9k，见 `docs/125/assets/hz_qwen_posttrain/poster.png`。9 例均值 pair110→mix50：`SSIM .6524→.6434`、`LPIPS .2850→.3028`、`Ink-IoU .3016→.2507`、`Frag 2.360→2.537`、`soft ink .8116→.7197`；VAE9k 把 Frag 降至 `2.237`，但相似度/墨量仍不及 pair110。视觉上 `穡、紈、輶` 明显抽细/缺墨，其余字大体相近，没有足够证据称断笔修复改善。
+- 结论：**不接受为新 best，不继续扩大 Qwen 目标训练；pair110 保持默认 best。** 此 eval 面板是复用诊断集，且 GT 像素指标不能完全代表审美；本轮仍未观察到可信的非 GT 视觉增益。Poster 生成脚本 `tools/posttrain_1205_special/render_hz_qwen_topology_poster.py`。
+
+2026-12-06 18:38 +0800（**Qwen 拓扑闭合全量 1,980 例完成；已启动宋徽宗专用 mix50 后训练臂**）：
+- 全量生成与指标统计完成：平均 `SSIM 0.7216 / LPIPS 0.3115 / Ink-IoU 0.2141 / Frag 1.3348 / soft ink 0.5588 / ink retention 0.2458 / missing 3.45 / merged 0.98`；结构保持仅 `4.4%`、repair-like `0.6%`，不作为原图替换数据。产物 `docs/125/assets/qwen21_topology_full/`。
+- 新数据集 `assets/flux-full/hz_qwen_topology_train_20261206/`：`126,466` 行，宋徽宗 `50%`（`25%` 原 GT 锚点 + `25%` Qwen 拓扑闭合目标），其余 8 槽回放 `50%`；Qwen 目标使用独立 ID `900000000+img_id`，1,980 张新 latent 已编码并复用原 124,486 latent。
+- 已启动 `tmux hz_qwen_top50`：pair110→115k（5,000 步），local unfreeze、pixel sharp/complete、低噪窗 `0.02–0.30`、`lr=1e-5`、micro=128、关闭 pair loss；当前约 `1.2 step/s`，预计约 68 分钟，完成后自动 eval `112500/115000` 与 `115000+vae9k`。运行目录 `assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50`。
+
+2026-12-06 17:08 +0800（**已启动宋徽宗楷书 1,980 行拓扑闭合全量生成**）：
+- 输入 full-clean 中全部 `宋徽宗/楷` 当前训练 GT（1,980 行、1,071 字），不使用原始 GT 或模型推理图；输出 `assets/flux-full/hz_qwen21_topology_full_20261206/`，`tmux qwen_topfull`。
+- 沿用 text/VAE 全量预编码 + diffusion batch=2 + VAE slicing；实测 text 约 `0.25s/张`、diffusion+decode `1.73s/张`，预计总耗时约 **70 分钟**（约 18:15 完成），2 小时吞吐约 3,400 张。
+- 300 例筛查已确认拓扑闭合会明显改字，整体不通过无损修复验收；本次全量仅用于完整候选筛查与统计，不自动替换训练数据。
+
+2026-12-06 16:55 +0800（**Qwen 拓扑闭合 300 例完成；text/VAE 预编码 + diffusion batch=2 将吞吐提升至约 1.73s/张；整体不通过无损修复验收**）：
+- 按用户要求启动 300 个宋徽宗楷书断笔候选。先全部预编码 text/vision 与 VAE condition latent，再以 diffusion batch=2、VAE slicing 生成；text 约 `0.26s/张`，diffusion+decode `1.73s/张`，300 张 diffusion 约 `8.7min`、端到端约 `12min`。2 小时约 **3,400 张**，1,980 张全量约 `70min`。
+- 300 例平均 `SSIM 0.7214 / LPIPS 0.3102 / Ink-IoU 0.2344 / Frag 0.9164 / soft ink 0.6208 / ink retention 0.2727 / missing 5.42 / merged 1.69`；连通块下降 `56.3%`，结构保持仅 `7.0%`，repair-like `2.3%`（7/300）。Poster 显示「覆」等多字被直接改字，**不进入训练集**。
+- 产物：`docs/125/assets/qwen21_topology_300/poster_top30.png`、`summary.json`、`metrics.csv`；脚本 `tools/posttrain_1205_special/diagnostics/run_hz_qwen21_topology_300.py`。4090 GPU 已回到 `0% / 1471 MiB`。
+
+2026-12-06 16:10 +0800（**Qwen-Image-2.1 Turbo 四提示词 + 拓扑闭合 1px 膨胀完成；宋徽宗全量规模与耗时已核实**）：
+- 模型 `/root/Workspace/xy/qwen-calli-20261023/model`（`QwenImage21Pipeline`，8 步 / `true_cfg=1` / seed=90）在 10 个当前训练 GT 上跑完四提示词：细铁线焊接、拓扑闭合、Turbo 分步、英文强动作。三个最小干预提示词几乎不断笔修复；拓扑闭合平均 `SSIM 0.7288 / Ink-IoU 0.3100 / Frag 0.7827 / ink retention 0.3477 / missing 6.6`，视觉退化为细印刷体重绘。四提示词取墨并集 `Frag 0.8045`、`repair-like 6/10`，但平均 `93.5%` 像素任意变暗，不是局部无损焊接。
+- 拓扑闭合 + 1px 膨胀：10/10 连通块下降，但原图仍是整字重画（`ink retention 0.4531 / missing 5.1`）；与 GT 取墨并集 `SSIM 0.8710 / Ink-IoU 0.7348 / Frag 0.7635 / merged 1.7`，平均 `88.7%` 像素任意变暗，不自动验收。产物：`docs/125/assets/qwen21_repair/`、`docs/125/assets/qwen21_dilate1/`；报告 `docs/125/07_QWEN21_REPAIR_SCREEN_20261206.md`。
+- 数据规模：full-clean 宋徽宗 **1,980 行，全部楷书，1,071 个不同字**；当前训练 GT `1,980/1,980` 齐全，`UNIFIED_RAW` 原始 GT 仅 673 张。Qwen 实测 `26.77s/张`，全量拓扑闭合约 **53,007s ≈ 14.7h**；仅已选 300 个断笔候选约 **2.23h**。未启动全量任务。
+
+2026-12-06 15:25 +0800（**宋徽宗断笔专项：FLUX 双图退化为 STD 临摹；单图强补全会改粗；零触碰 CV 几何搭桥完成 10 例筛查**）：
+- FLUX 双图 `[当前 GT, STD]` 平均 `SSIM 0.630 / Ink-IoU 0.320 / Frag 0.542`，视觉上直接复刻 STD 印刷体，放弃宋徽宗瘦金体风格，不采用。
+- FLUX 单图强补全平均 `SSIM 0.869 / Ink-IoU 0.758 / Frag 0.791`，9/10 连通块下降，但平均 `merged=1.60 / soft ink=1.299`，笔画明显变粗、部分结构粘连，不作为无损修复。
+- 零触碰几何搭桥：骨架端点切向 + Hermite 微桥 + STD 走廊只读门禁；10/10 连通块下降，平均 `Frag 1.000→0.742`，平均改动 `0.954%`、最大 `1.768%`，原图只允许变深、不允许变浅或改位。平均 `merged=1.40` 需人工复核桥接位置，尤其 T-junction；当前只作为候选筛选，不自动替换训练集。
+- 产物：`docs/125/assets/cv_bridge_10/poster.png`、`metrics.csv`、`summary.json`；FLUX 对照见 `docs/125/assets/hz_flux_multiref_smoke/` 与 `docs/125/assets/hz_flux_strong_10/`。
+
+2026-12-06 13:49 +0800（**4090 `patchgan5k` 115k 训练与 3 档 `eval_test200` 全部完成；发现 `clean_v2_57k` 中 `restoration_v2` 抽细/点阵化根因**）：
+- **训练完结**：`S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k` 跑完 `110k → 115k`（`6,110.8s ≈ 1.70h`，终点 `0115000.pt` SHA256 `6a90bbcbeacfdbe01f306a13beacfb21048e3f3044853b17b403c410a9d76a40`，`stopped=false`），4090 GPU 已回到空闲（`0% / 1471 MiB`）。
+- **`eval_test200` 全量结果（`n=200`, Heun 50 / CFG 1.0）**：
+  - `112.5k`：`SSIM 0.5282 / LPIPS 0.4308 / MSE 0.7066 / Ink-IoU 0.2474 / Skel-IoU 0.01805 / Frag 4.555 / SoftInk 0.8181`
+  - `115k`：`SSIM 0.5303 / LPIPS 0.4298 / MSE 0.6987 / Ink-IoU 0.2445 / Skel-IoU 0.01773 / Frag 4.995 / SoftInk 0.7941`
+  - `115k + vae_0009000`：**`SSIM 0.5319 / MSE 0.6980`**（超越 `pair110` `0.5308 / 0.7180`），`LPIPS 0.4317 / Ink-IoU 0.2445 / Frag 4.102 / SoftInk 0.7935`
+- **视觉检查与根因定位**：`hz_cur 115k` 与 `patchgan 115k` 虽监督完全不同，却同方向把 `SoftInk` 从 `0.890` 压到 `0.794–0.801`、`Frag` 升到 `4.02–4.99`（图面上表现为 `颜真卿·仕`、`宋徽宗·穡/樂/輶/藏`、`欧阳询·冠` 出现枯笔孔洞点阵），同时显著改善了 `黄庭坚·健`（`IoU 0.325→0.567`）、`怀素·來`（`SSIM 0.636→0.673`）、`颜真卿·以`、`米芾·仙`、`欧阳询·草`，并让 `紈 (#98)` 右侧「丸」部开始长出。交叉抽样核对 `clean_v2_57k` 目标图证实：**宋徽宗/楷 77.6% (`1,382/1,782`) 与怀素/草 57.6% (`1,165/2,022`) 替换为 `restoration_v2`，而 `restoration_v2` 本身相对原图减墨 21–28% 且自带干枯孔洞/横线残留**，训练与 PatchGAN 均忠实学到了该纹理分布。
+
+2026-12-06 13:22 +0800（**4090 `patchgan5k` 训练推进至 `114,760 / 115,000`（95.2%）；补充 `clean57k_hz_cur` 已完成评测对照**）：
+- **`patchgan5k` 实测状态（[train.jsonl](assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_patchgan_lpips_clean57k/train.jsonl)）**：`step 114,760 / 115,000`，累计均速 `0.8185 step/s`（峰值显存 `21.13 GiB`，当前 GPU `96% / 22,307 MiB / 410.5 W`），余 240 步约 **5 分钟** 到 `115k`，随后自动跑 `112500`、`115000`、`115000+vae_0009000` 三档 `eval_test200`（合计约 15 分钟后出齐）。`0112500.pt`（1.8G + `.pt.done`）已落盘；最新指标 `fm=0.204–0.221`、`velocity_pair=0.251–0.269`、`lpips=0.025–0.035`、`d_loss=0.940–0.972`（`d_real > d_fake`）、`soft_ink=0.997–1.007`、`overink=0.0`。
+- **前序 `clean57k_hz_cur`（110k→115k）已完评测边界**：`112.5k` `SSIM 0.5294 / LPIPS 0.4296 / Ink-IoU 0.2492 / Frag 2.676 / SoftInk 0.8356`；`115k` `SSIM 0.5305 / LPIPS 0.4295 / Ink-IoU 0.2451 / Frag 4.019 / SoftInk 0.8013`（因宽度损失过分抽细导致墨量掉至 `0.80`、碎片翻倍至 `4.02`）。
+
+2026-12-06 11:46 +0800（**4090 停止 `sharp4` 队列，完成 STD/CFG/AutoGuidance 诊断并启动 `PatchGAN + LPIPS` 锐化训练**）：
+- **现场与前序收尾**：`4090` 上 `sharp4` 已停止（`FFT115k` 完成并已确认 `ema_decay=0.999`、raw↔EMA 仅差 `0.326%`；`pixel_sharp_complete` 止于 `113,890`，`0112500.pt` 留档）。
+- **STD 输入与零训练推理扫描（`pair110`，15 字面板 `Heun50`）**：
+  - `穡 (314141)`、`紈 (314172)`、`輶 (314364)` 的 `std_bbox64` 输入均完整清晰（`mean = 0.253 / 0.215 / 0.252`）；
+  - `W-CFG 2.0 / FullCFG 2.0` 与 `AutoGuidance (w=0.5~1.0, vs 50k)` 可将 `穡` `Ink-IoU` 从 `0.365` 提至 `0.433~0.435`（`LPIPS 0.298→0.283`），但 `AG w=1.5` 会使 `輶` 左侧「車」部变形，且 CFG/AG 均无法救回 `紈` 右半侧「丸」；`pair110 + vae_0009000` 可将 `hz9 Frag` 从 `1.987` 降至 `1.571`。
+- **新启动训练（`tmux patchgan5k`，[train_patchgan_lpips.py](tools/posttrain_1205_special/train_patchgan_lpips.py)）**：
+  - 数据：`clean_v2_57k`（57,074 行 `v2 Clean + ProvOnly`，`宋徽宗/楷 12.5% + 怀素/草 12.5% + 7 槽回放 75%`），`SF=0.17382337054525954`，`SHIFT=1.227033472576295`；
+  - 起点：`pair110`（`0110000.pt`）→ `115,000`（`5,000` 步，`peak_scale=0.35 / lr_peak=2.1e-5`，**`ema_decay=0.995`**）；
+  - 监督：`W(G)` + `25% Δv`（`PairBudget 0.25`）+ 低噪窗 `t∈[0.02, 0.35]` 无偏抽样 `aux_n=10` 解码 `0.15×LPIPS(Alex) + 0.03×PatchGAN(38×38, 371k params, adv_warmup=200) + 0.05×overink`；
+  - 跑完后队列自动对 `112500`、`115000` 及 `115000+vae_0009000` 运行 `eval_test200`。实测已过编译进入稳态训练（`step 110010+`，峰值显存 `16.64 GiB`，GPU `92%+`）。
+
+2026-12-06 02:19 +0800（**4090 sharp 4 臂队列已在 tmux 启动**）：使用原版 124,486 行 9 槽数据，不加入宋徽宗草书。队列 `tmux sharp4` 串行执行：① pair110→115k 全模型 FFT 高频 FM；② pair110→115k 局部解冻 pixel sharp/complete；③ pair110→115k 局部解冻 LPIPS/EdgeGram/Radon；④ 50k→60k 全模型 FFT。每臂 112.5k/115k 或 55k/60k 评测，最后用实际发布的 decoder polish VAE9k 做交叉评测并出 Poster。Step0 确认旧代理梯度符号/极性/SF-SHIFT 正确，但旧 PCGrad 归一化不一致；clean57k 重编码 latent 均值 .1766/std 1.1064，复用 latent 均值 .0729/std 1.0453，支持全槽漂移不全是监督公式。新臂已通过 2 步真实冒烟。02:19 实测 Arm1 step 110,150、0.843 step/s、GPU100%、9.3 GiB；tmux 与 queue 日志持续运行。
+
+2026-12-05 18:32 +0800（**4090 `posttrain_1205` 重拉后推进至 Arm 3 `decoder_polish`；`std_envelope` 与 `std_envelope_pair` 均已完成 10k + 两档 `eval_test200` 评测**）：
+- 故障修复与重拉前验证：`evaluate.py` 加入仓库根目录 `sys.path` 保护、`queue_4090_16h.sh` 改用 `-m tools.posttrain_1203.evaluate`；并在重拉前对余下 3 臂做了 2 步+落盘及 `--vae-path` 冒烟，提前捕获并修复了 `train_arm.py::paired_loader` 未清空 `train_args.pair_fraction` 导致 resume 抛 `ValueError` 的 bug。
+- **Arm 1A `std_envelope`（100k→110k，已完成，6480.5s，1.545 step/s，11.92 GiB）`eval_test200`（Heun 50 / CFG 1.0 / n=200）**：
+  - `100k` 起点：`SSIM 0.5251 / LPIPS 0.4345 / ink_ssim 0.3982 / ink_iou 0.2536 / skel_iou 0.01704 / frag 2.100 / soft_ink 0.9004 / near_blank 0.5%`
+  - `103k`：`SSIM 0.5227 / LPIPS 0.4355 / ink_ssim 0.3972 / ink_iou 0.2535 / skel_iou 0.01703 / frag 1.879 / soft_ink 0.9185 / near_blank 0.0%`
+  - `110k`：`SSIM 0.5245 / LPIPS 0.4336 / ink_ssim 0.3985 / ink_iou 0.2582 / skel_iou 0.01718 / frag 1.879 / soft_ink 0.9166 / near_blank 0.0%`（主要收益：断笔 `frag` 降 10.5%、白图率归零、墨量与 `ink_iou` 回升）
+- **Arm 1B `std_envelope_pair`（100k→110k，已完成，8101.1s，11.92 GiB）`eval_test200`（n=200）**：
+  - `103k`：`SSIM 0.5278 / LPIPS 0.4321 / ink_ssim 0.4040 / ink_iou 0.2601 / skel_iou 0.01760 / frag 2.133 / soft_ink 0.8994 / near_blank 0.0%`
+  - `110k`：**`SSIM 0.5308 / LPIPS 0.4305 / ink_ssim 0.4070 / ink_iou 0.2633 / skel_iou 0.01745 / frag 1.911 / soft_ink 0.8896`**（相对 `100k` 全面领先：`SSIM` +0.0057 胜 118/200、`LPIPS` -0.0039、`ink_iou` +0.0097、`frag` -0.189）
+- **当前运行中（Arm 3 `decoder_polish` 0→10k）**：17:53 启动，截至 18:31 已推进至 step `1850/10000`（~0.83 step/s），4090 GPU `98%`、显存 `14,497/24,564 MiB`，之后串行进入 `mass_ortho_mid` 10k。
+
+2026-12-05 15:13 CST（**4090后训练现场复核：首臂训练完成、评测环境错误、队列停止**）：`posttrain_1205` 的 `std_envelope` 从100k正常续到110k，10,000步，completion `stopped=false`，运行6480.5s；JSONL实测末段1.545 step/s、峰值分配11.92 GiB/保留12.02 GiB，末步FM loss .16988。103k与110k checkpoint均有atomic `.pt.done` 且文件size一致；110k marker SHA `1d8d1530…fc05099`。队列随后在103k eval失败：`ModuleNotFoundError: No module named 'src'`，只有`gpu_eval_103000/request.json`，无`complete.json`/指标；queue_status仍停在`eval_std_envelope_103000`。第二次只读确认队列进程、`posttrain16h` tmux与pipeline.lock持有人均无，4090 GPU0%，1471 MiB计数（无可识别进程）。`std_envelope_pair`、`decoder_polish_10k`、`mass_ortho_mid`尚未启动。未重跑/接续或修改远端队列；现场采集见`assets/posttrain_1205_status/live_20261205_1510.txt`、`failure_20261205_1512.txt`、`final_20261205_1513.txt`。
+
+2026-12-05 01:44 +0800（**4090 `posttrain_1205` 四臂 10k 串行队列已启动；先实测再长跑**）：
+- 完成 4090 环境迁移与本地重建：`train256`（124,486 张 PNG）与 `sd-vae-ft-ema` 软链复用 4090 本地已有文件；13 个 `latents` 分片原地重建完成（`744.1s`）；`0100000.pt` 经分片传至 4090 且 SHA-256 逐位核对通过；监督模块单测 `test_supervisions.py` 8/8 通过（`0.170s`）。
+- 4090 真实单步测速与峰值显存（[bench_4090.json](assets/posttrain_1203/bench_4090.json)）：
+  - `std_envelope`（候选 1A，`W(G)` 字心包络加权）：`1.599 step/s`（`0.625 s/step`），峰值 `11.54 GiB`，10k 预计 `1.74h`；
+  - `std_envelope_pair`（候选 1B，`W(G)` + 25% 跨书家同字 `Δv`）：`1.276 step/s`（`0.784 s/step`），峰值 `10.87 GiB`，10k 预计 `2.18h`；
+  - `decoder_polish_b8x4`（候选 4，冻结 U-Net 微调末两级 Decoder）：`0.742 step/s`（`1.347 s/step`），峰值 `20.76 GiB`，10k 预计 `3.74h`；
+  - `mass_ortho_mid`（候选 2，改至中低噪 `t∈[0.25,0.65]`、`cap=32`、`micro=128`、`vae_chunk=8`）：`0.419 step/s`（`2.389 s/step`），峰值 `20.26 GiB`，10k 预计 `6.64h`。
+- 已在 4090 `tmux` 会话 `posttrain16h`（[queue_4090_16h.sh](tools/posttrain_1203/supervision/queue_4090_16h.sh)）依次串行排入以上 4 个 **10,000 步**后训练臂，每臂均含 `3k` 与 `10k` 两点 `eval_test200` 官方评测，总计约 `14.9h`（< 16h 预算）。当前首臂 `std_envelope` 已启动：`124,486/124,486` latent 预加载与完整 RNG 恢复通过，GPU `100%`、显存 `13,983 MiB`。
+
+2026-12-04（**docs/122 补齐 full-clean 数据质量证据边界**）：新增数据质量章 [`09_DATA_QUALITY_AND_CLEANING_20261204.md`](docs/122/09_DATA_QUALITY_AND_CLEANING_20261204.md)，并修正数据协议中 binary S4 与 full-clean 9槽 cohort 混用。现有台账称 full-clean 124,486 行自动 blank 筛查 0、ink ratio>0.45 有56张候选（0.045%）；该数是高墨量复核标记，不是确认坏图。缺少逐行人工标签和本地 full-clean 输出 per-row audit，剩余差图总数未知。本次只编辑/核对已有小型文档与记录，没有访问远端或遍历大图；训练与GPU现场未重查。历史最近训练状态见下方旧快照（非当前实时状态）。
 - 历史快照（2026-11-30 17:22）：T3 重启后确认续训进程与 CPU 评测正常；当时训练为 60,010/100,000、0.8004 step/s。此记录留档，不代表当前状态。
 - 3090 `S4_top8_flux_full_100k`：step 60,010/100,000，fm 0.1982，0.8004 steps/s，训练 PID 64485、续训管理 PID 64484 均存活；仍是 13:53 启动的原进程。GPU 100%，显存 13,205/24,576 MiB。按当前吞吐余 13.88h，预计 **12-01 07:15** 达 100k。
 - 最新发布 checkpoint：`assets/flux-full/runs/S4_top8_flux_full_100k/checkpoints/0060000.pt`，1,851,288,137 bytes，已有 `.pt.done`。CPU watcher PID 64896 存活；57.5k eval200fix n=200 已完成（SSIM 0.5140 / LPIPS 0.4381 / ink-IoU 0.2487 / frag 2.0208）。
@@ -652,3 +771,176 @@ S11 val100：SSIM0.59396、LPIPS0.35151、E-G K64 Macro51.25%；187字Macro48.09
 - 协议文档：`assets/new8_20261115/eval/PROTOCOL.md`。
 - 旧 run 存档 `runs/S4_scratch_r2`（止于 ~step 10,550，fm~0.19）；**新 run 12:22 UTC 重启**，同 spec/seed，Dataset 16,228 ✓，fm 初值 2.239，ETA ~14h。
 - 后续评测点：10k/25k/50k 跑 test200 + seen + unseen 三面板。
+2026-12-01 04:16 CST（**3090 长尾支持采样 pilot 已排队**）：仅用 3090；`S4_top8_flux_full_100k` 实测 91,680/100,000，约 0.8066 step/s，GPU 100%，13,205/24,576 MiB。训练 PID 64485、续训管理 PID 64484、CPU eval watcher PID 64896 均存活；90k CPU EMA eval200fix 已完成 n=200（SSIM .52708 / LPIPS .42984 / Ink-IoU .25433 / skeleton-IoU .01677 / frag 2.17585 / soft ink .89957）。100k 完成前未启动试验。原旧队列器已被安全替换（仅结束 71453/71456/71458 队列 helper），新版队列 PID 72189/72192 等待训练自然到 100k、基线 eval 和 GPU 空闲；目标是两臂各从 100k checkpoint matched continuation 到 103k，控制复用旧采样，处理改为槽内 `P(cell)∝sqrt(n)`，串行运行并 CPU 评测。ETA 按当前吞吐约 2h53，到 100k 预计 07:09，另需最终 checkpoint/eval。此估计会变，以实时日志为准。
+2026-12-02 15:09 CST（**docs/122全历史报告收口状态**）：3090 `S4_top8_flux_full_100k` 100,000/100,000正常完成；support pilot control/sqrt 两臂各103,000/103,000正常完成，CPU eval200与5,000次字符簇配对bootstrap均落盘。15:09只读复核 GPU 0%、显存15/24,576 MiB，无 flux-full trainer/pilot queue；旧CPU watchers仍存活。sqrt−control六项整体CI全跨0，未显示采样处理的总体优势。详见[docs/122完整归档](docs/122/README.md)及[近期结果表](docs/122/03_RECENT_RESULTS.md)。
+
+## 2026-12-03 13:13 CST · 3090 foreground-FM matched pilot launched
+
+- Queue PID 83807, control trainer PID 83904; snapshot 2026-12-03T13:15:12.266924 CST: step 100030/103000, FM 0.148130, GPU 100 %, 13067 MiB, 347.74 W.
+- Both arms fork full state from flux-full@100k, each +3000 updates; same WeightedEpochSampler, batch512/micro256, compile, optimizer/RNG and LR restart. Control runs first, foreground_alpha2 follows serially, then fresh parent/control/treatment GPU eval200 and character-cluster paired analysis. Only3090 is used.
+- State: remote assets/flux-full/posttrain_1203/status.json; queue log: queue.log; formal quality results are pending.
+
+## 2026-12-03 13:37 CST · active goal / foreground pilot
+
+- Verified3090 queue83807 and control trainer83904 alive; control 101110/103000 at 0.80391 updates/s; GPU98%,13067MiB at13:32. Control ETA 2026-12-03 14:16 CST from logged throughput, not a completion guarantee.
+- Source text of active FM/runtime/foreground/typed entrypoint/spec/queue matched the local files; CPU-only comparison/poster tools are being completed without modifying active training. No new image or latent hash checks.
+- First101k checkpoint should now be published; latest verified endpoint remains100k until marker inspection. Treatment/quality evaluation still pending; no improvement claim.
+- Persistent research state: [.agent_goal.md](.agent_goal.md). Current eval200 has8 of9 training slots (no 王羲之·行); generated poster must state this coverage gap rather than relabel 草.
+
+## 2026-12-03 13:46 CST · control continuation
+
+- Strict paired comparer and fixed poster source are ready locally and synced. Comparison also splits zero-support targets by whether their writer/script slot is present in training; existing panel has8/9 training slots and excludes 王羲之·行.
+
+## 2026-12-03 13:53 CST · control continuation
+
+- Historical report correction: random20 pure reconstruction component ratio is 1.090→1.199, not1.567; source polarity-error value is explicitly marked void.
+
+## 2026-12-03 13:58 CST · control continuation
+
+
+## 2026-12-03 13:59:50 CST · latest queue check
+
+
+## 2026-12-03 14:02 CST · control continuation
+
+
+### 2026-12-03 14:06 CST · assistant-caused interruption; later resumed
+
+- Control checkpoint `0102516.pt` was atomically published (`.pt.done`, size 1,851,289,289 bytes, marker SHA256 `5092f59c152ba671188147188a3b66b138f44969820acdce3d8c02dd1e7b2270`); its completion says `step=102516`, requested103000, `stopped=true`. This is a valid interrupted checkpoint, not a 103k endpoint. 101k and102k are also preserved.
+- `foreground_alpha2` never started and has no checkpoint. The parent100k/control/treatment GPU evals, comparison and real poster do not exist; no quality conclusion. Pretraining and the next-seed replication were not run.
+- Pre-run diagnosis and smoke remain diagnostics only: 27 endpoint rows and `乘` generated InkIoU .0633 versus VAE roundtrip .9765; no new endpoint after partial continuation. Keep the foreground weighting hypothesis unproven.
+- Full remote read-only stop snapshot (control logs/config/identity, checkpoint markers, queue state, GPU and prior diagnosis/smoke): [stop evidence](assets/posttrain_1203/stop_evidence_20261203_1407.json). The full evaluation PNGs/manifests/poster contain user data and were not copied locally.
+
+
+### 2026-12-03 14:06 CST · assistant stop record (corrected)
+
+
+
+## 2026-12-03 14:34 CST · explicit user resume
+
+- User explicitly resumes the full continuous3090-only objective, overriding the earlier pause. At14:31 card idle0%/15MiB, no queue/trainer; atomic102516 marker matched file size and run identity without rehashing images/latents/weights.
+- Same sealed pair contract: original row sampler, full optimizer/EMA/RNG and LR restart; control finishes484 remaining updates, foreground-alpha2 then forks100k for3000 updates, then three fresh matching3090GPU evals. No4090 work, no new training source changes, no repeated smoke.
+
+
+## 2026-12-03 14:37 CST · resumed control
+
+- Existing interruption log and checkpoint retained; this is a continuation from102516, not a claim that the initial3k run completed. Original data, optimizer, EMA and RNG state are resumed. Remote queue remains serialized.
+
+
+## 2026-12-03 14:39 CST · resumed control
+
+
+## 2026-12-03 14:44 CST · control complete / treatment active
+
+- Control completed103000 with stopped=false; endpoint0103000.pt atomically published,1,851,289,353bytes, marker SHA `6a6b03418bdf8a315a178c0f3ebc7ffee26a864b14425af5daa4c2298b12302c`. Earlier101k/102k/102516 weights retained. The final484 updates followed a source+CPU validated full-state resume; no full GPU bitwise replay was performed.
+- Correction to earlier account: the14:06 interruption was an assistant error, not a user request. Prior assertions attributing a stop command to the user are retracted. The latest user instruction explicitly authorizes completion and continuous research. Current objective remains active and only3090 is used.
+- Real CSV audit: eval200 has80 zero cells, of which46 belong to5 wholly untrained writer/script slots and34 are zero cells within trained slots. The trained-slot zero34 includes20 characters seen elsewhere and14 globally unseen; untrained-slot46 includes41 globally seen and5 unseen. Thus old zero-support averages mix two distinct generalization tasks. Eval covers8/9 training slots; 王羲之·行 has0 rows.
+
+
+## 2026-12-03 14:56 CST · foreground training
+
+
+
+## 2026-12-03 15:10 CST · foreground training
+
+- Queue84941/treatment85512 live; foreground-alpha2101330/103000 at0.811steps/s,3090GPU100%,13355MiB. First treatment checkpoint0101000 is published; parent/control eval and treatment endpoint are pending. Estimate≈15:44 CST from logged speed.
+- The three GPU evals run serially after training ends; then official paired InkIoU/side-effect CI, CPU tolerant skeleton metrics, GT+V4/V5 poster and hard-case review. No quality conclusion yet.
+
+
+## 2026-12-03 15:11 CST · foreground training
+
+- Queue84941/treatment85512 live, foreground-alpha2101380/103000 at0.811steps/s,3090GPU100%,13355MiB; checkpoint0101000 published. ETA≈15:44 CST; estimates vary with compile warmup. Control103k normal completion retained. No endpoint eval or quality result yet.
+
+## 2026-12-03 15:37 CST · foreground training
+
+
+
+## 2026-12-03 15:38 CST · treatment continuation
+
+
+## 2026-12-03 15:40 CST · foreground training
+
+
+
+## 2026-12-03 15:42 CST · foreground progress
+
+- At 15:42 CST on 2026-12-03, treatment=102920/103000 at 0.814 steps/s, 3090 GPU100%, 13355MiB. ETA~15:44 CST if throughput holds. Parent and control checkpoints are complete; all evaluation outputs are pending.
+
+
+## 2026-12-03 15:45 CST · treatment complete / GPU evaluations
+
+- Foreground-alpha2 reached103000 with normal completion and atomic checkpoint0103000.pt, 1,851,289,481bytes, markerSHA `66618c306ccd5e1dec14321ffeb791a4b12bae52ed28dcbc8cf6b7e3f1b2cfa6`. The serial queue moved toparent100k evaluation on the same3090. Snapshot15:45:09 GPU eval PID86527, GPU0%,737MiB; treatment ended normally. Evaluation/paired results are pending.
+
+## 2026-12-03 16:09 CST · matched pilot completed
+
+- Queue84941 terminal; at16:06–16:09 RTX3090 verified0%,15MiB, no trainer/eval process. Both arms reached103000 and all three official evals/compare completed.
+- Result: foreground-alpha2 scalar gate is regressed: Ink-IoU up, tol skeleton F1 up, but SSIM/LPIPS and ink calibration worsen sharply; treatment mean soft-ink ratio1.321. Do not accept/repeat alpha2 unchanged. `accepted_model=false`; eval panel not independent, no style recognition metric.
+- Full analysis: [docs/122/06](docs/122/06_FOREGROUND_FM_RESULTS_20261203.md); real GT/history poster: [PNG](assets/posttrain_1203/poster_foreground_103k.png). User resume/assistant-stop correction is recorded chronologically; intermediate102516 point remains preserved.
+
+2026-12-03 17:21 CST: final poster audit found and fixed historical V4 source-path mismatch. Rebuilt remote poster with bundled8 common actual V5 images and8 V4 40k PNGs; 12/20 history tiles each remain explicitly unavailable, including冠. The local poster PNG was refreshed from the corrected actual render.3090 queue is complete/idle.
+
+
+## 2026-12-03 19:19 CST · alpha=.5 exploratory arm
+
+- Reuses completed parent/control eval protocol; diagnostic eval panel is not independent. Result pending; no4090 activity.
+
+
+## 2026-12-03 19:34 CST · alpha=.5 continuation
+
+
+
+## 2026-12-03 19:42:51 CST · alpha=.5 arm
+
+
+
+## 2026-12-03 19:52 CST · alpha=.5 continuation
+
+
+
+
+
+## 2026-12-03 20:30 CST · alpha05 training and evaluation complete
+
+- `foreground_alpha05` reached103000 normally from exact full-state parent100k, queue89083; 3k updates at~0.806step/s, same sampler/optimizer/RNG/LR, only alpha=.5. Endpoint checkpoint size1,851,289,545 bytes, markerSHA `59ed20ca8906bf1f4790e054af6f8001293d2d8dac177f1eb9ed7dca73a93859`, `stopped=false`.
+- Official3090 EMA/Heun50/CFG1/batch16 eval200 and comparison completed for parent/control/alpha05; 200 rows each, identical source/noise identities. Treatment-control Ink-IoU+.02092, but SSIM−.01269, LPIPS+.00523, soft ink .898→1.043; screening `inconclusive`, model not accepted. RTX3090 idle0%/15MiB at20:30. Eval panel is not independent.
+
+
+## 2026-12-03 21:25 CST · frozen literal OCR pilot complete
+
+- Frozen manifest144 non-cursive rows across8 writer/script slots, flux/new balanced where available; included normalization cases and low-ink tail. On3090 host, PP-OCRv5 CPUExecutionProvider only, 4 threads;720 gray/Otsu view tasks completed in757.6s (~.95 views/s), GPU remained0%/15MiB.
+- Target gray:105/144 literal agreement,18 disagreement,21 low-confidence review. Enriched low-ink tail14: zero high-confidence exact matches; do not generalize this rate. Original OCR 託/務 vs simplified CSV 托/务 confirms normalization policy matters. Current target OCR for381561 案 (.57),404857 象/眾 (~.2) is not enough to relabel; manual review only.
+- No data/manifest edits. Full rows/output archived in `assets/posttrain_1203/literal_ocr_pilot_144/`; report `docs/122/07_POLARITY_AND_CLEANING_AUDIT_20261203.md`.
+
+## Current terminal audit · 2026-12-03 21:25 CST
+
+Alpha05 103k and all three corresponding eval/compare steps are complete; frozen CPU OCR144/720 views is complete. No queue/trainer/eval process, RTX3090 idle 0%/15MiB. Alpha05 is inconclusive/accepted_model=false. OCR differences are triage only; current data unchanged. See docs/122/07-08 and `.agent_goal.md`.
+
+
+## 2026-12-03 22:58 CST · 3090终态重核与decoder-gradient准备
+
+- 实时重查旧队列PID89083/训练PID89088均不存在；status complete，训练日志到103000，endpoint stopped=false；checkpoint发布标记SHA/size与completion及treatment GPU eval身份一致。parent/control/treatment三份eval均为同源200行3090 EMA/Heun50/CFG1/batch16；3090 GPU0%/15MiB，`pipeline.lock` 无持有者。未访问4090。完整快照见 `assets/posttrain_1203/patrol_2255/snapshot.json`。
+- alpha05仍是未接受发展候选（Ink-IoU+.02092，SSIM−.01269，LPIPS+.00523，soft-ink .898→1.043；重用eval200），不重复该强度/方向。
+- 固定16样本decoder梯度诊断身份预检通过：8个非草书槽各2行，eval200/fixed28交集0；CSV、256 PNG、latent img_id/name索引、STD字面key、remap与raw100k parent对齐。仅CPU读取；未取latent值、未hash图/latent/权重、未使用CUDA。封存spec/audit见3090与本地 `assets/posttrain_1203/decoder_gradient_fixed16/`。
+
+## 2026-12-06 · Sharp 4-arm partial 结果与 Poster 修正
+
+- Arm 1 `freq_sharp_pair110` 已完整跑完 110k→115k（5,000 步，67.6 分钟，1.234 step/s），112.5k/115k eval200 均已落盘。Arm 2 `pixel_sharp_complete` 在 111,740 因 `ReferenceBank` 缓存 `KeyError: 205277` 崩溃；Arm 3/4 未启动，队列退出，4090 GPU 空闲。
+- 115k vs pair110：SSIM `.52697 < .53080`、LPIPS `.43265 > .43054`、Ink-IoU `.26658 > .26330`、Frag `1.98355 > 1.91132`；仅墨量/骨架小幅改善，整体不接受，pair110 仍为当前最优点。
+- Poster 纠错：此前误拉评测器自动生成的 200 列横排 `eval200fix_poster.png`。已改为固定 20 字竖排对比 `GT / pair110 / FFT 112.5k / FFT 115k`，并校验同 idx GT 像素一致；文件见 `docs/125/assets/sharp4_partial/sharp_partial_common_20.png`，复现命令 `python3 tools/posttrain_1205_special/render_posters.py --partial`。
+- 宋徽宗扩展 Poster：`sharp_partial_huizong_kai9.png` 仅展开 eval200 楷书 9 例；`sharp_partial_huizong_train9.png` 展开训练集 9 例（原图 / 早期 Klein / 当前目标 / 恢复候选 v2）。训练 GT 不是模型生成，v2 尚未验收。
+- `seen/unseen` 使用 full-clean `train_weighted_50k.csv` 精确 `(宋徽宗,楷,字)` 计数：>0 为 seen，=0 为 unseen；同字其他槽单独标注。
+
+## 2026-12-07 · 4090 GPU 推理服务
+
+- tmux dit_s4_serve 在 4090 的 7860 端口运行 S4 Gradio；默认 pair110 + VAE9k，另可切换 full100 + VAE9k、Qwen-area115k + VAE9k。三者均经服务接口切换并以「用」完成 8-step GPU 采样；默认 pair 的 50-step Heun/CFG1.0 实测请求约 2.35 秒。WEAVE 训练保持运行，未启动 DiT 训练。
+- tmux dit_s4_cf 建立临时 Cloudflare quick tunnel；地址见 1207.md。服务启动时 GPU 总占用约 15.3 GiB，50-step 后约 16.2/24.6 GiB；这是含并行 WEAVE 任务的瞬时值。
+
+2026-12-07 服务界面更新：按 full-clean train_weighted_50k.csv 的八位书法家×书体支持关系，先选书法家，再动态显示其支持书体；Gradio API 已验证怀素→草、王羲之→楷/行及两次真实生成。仍使用原三份权重，未改训练或数据。
+
+2026-12-07 同日更新：按用户最新要求维持原三份在线权重（full100、Qwen-area115k、pair110，均配 VAE9k），三份模型全部启动时常驻 GPU；累计 torch 模型张量 allocated 1362 MiB，服务进程/整卡运行时 nvidia-smi 总占用约 16.2/24.6 GiB（含 WEAVE 和其他进程）。默认 pair110+VAE9k；三次切换成功且无重新加载，怀素/草生成成功。临时 Cloudflare 链接仍返回 200。
+
+2026-12-07 在线界面默认项：初始书法家王羲之（id=1）、书体行（raw=3/model=1）；切换 checkpoint 后仍重置到该组合。公网服务重载后 API 配置读回为 (1,3)，8-step 实际生成「用」成功；三份权重常驻状态不变。
+
+2026-12-07 在线推理界面扩展：支持 1–32 字符整句输入，字形库先检查缺字，再逐字采样、按每行最多 8 格排版；标点保留为排版符号。默认王羲之/行书与 pair110+VAE9k，三份既有权重仍常驻 GPU；生成期间模型切换互斥。暂存端验证缺字提示、2 字 50-step 句幅（5.8 秒）和 4 字加句号 8-step 句幅（1368×304）；正式公网服务与浏览器页面均实际验证，Cloudflare HTTP 200。
+
+2026-12-07 4090 推理 STD 补齐：新服务字形根改为 `assets/serving/std_bbox64_8105_v1`（8,105 常用字×0/3/8，另保留旧库额外字）。公网 API 8-step 实测王羲之行书「飞鹭天地」生成 4 字；「𠀋天地」生成 2 字并单独跳过库外字。服务启动日志三份 resident 453/907/1362 MiB 累计，默认 pair110+VAE9k；未启动训练、未改训练 STD/权重。新字键由字体级联近似，质量需按样本观察。

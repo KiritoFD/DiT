@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "version": 1,
+    "checkpoint": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_clean57k_hz_cur/checkpoints/0112500.pt",
+    "checkpoint_sha256": "aa1958c6e759065f8dcbd02e0394895db4fd6120f843d6e5fb6fcd1291023fb0",
+    "checkpoint_size": 1851282364,
+    "step": 112500,
+    "source_csv": "/root/Workspace/DiT/assets/remote96_eval_20261121/eval/eval_test200.csv",
+    "source_csv_sha256": "e9f53859678faf2a8a8ed319804e152ca9e9b559b3c350a85a061c65e90d5b2e",
+    "n": 200,
+    "device": "3090_gpu",
+    "ema": true,
+    "sampler": "heun",
+    "steps": 50,
+    "cfg": 1.0,
+    "eval_batch": 16,
+    "noise": "unchanged official fixed_eval_noise from source row order"
+  },
+  "metrics": {
+    "batch_sha256": "27beced982b51726c56e461ce400725d4b0cb66a17be974247ee41e94b443485",
+    "summary_sha256": "f1d0f00ce0de4f1e79708334e2cdf69f9784dda84037acdc7aca5ff3aa031e0e"
+  },
+  "result": {
+    "eval200fix": {
+      "ssim": 0.5293520138456295,
+      "mse": 0.716256896480918,
+      "lpips": 0.4296445632725954,
+      "ink_ssim": 0.3978630927792159,
+      "ink_iou": 0.24917661564711796,
+      "skel_iou": 0.017296062456642922,
+      "frag": 2.676341936445618,
+      "hole": 0.04348842746898587,
+      "hole_gt": 0.05889988477448943,
+      "soft_ink_ratio": 0.8356230942873879,
+      "near_blank_rate": 0.005,
+      "gt_soft_mass": 0.2286422668583691,
+      "n": 200,
+      "nn_ssim": null,
+      "nn_mean": null,
+      "tgt_spec": null,
+      "cal_enrich": null
+    }
+  }
+}

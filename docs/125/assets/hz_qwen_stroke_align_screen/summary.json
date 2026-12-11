@@ -1,0 +1,473 @@
+{
+  "protocol": {
+    "n": 10,
+    "source": "current training GT",
+    "operation": "grayscale erosion equals black-ink dilation",
+    "radii": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "adaptive_rule": "choose radius minimizing absolute binary ink-area difference to GT",
+    "accepted": 0
+  },
+  "samples": [
+    {
+      "img_id": 1087685,
+      "character": "論",
+      "break_rank": 1,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1087685.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1087685_topology_close.png",
+      "gt_ink_fraction": 0.097503662109375,
+      "qwen_ink_fraction": 0.051116943359375,
+      "matched_radius": 1,
+      "matched_ink_fraction": 0.0805206298828125,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1088250,
+      "character": "覆",
+      "break_rank": 2,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1088250.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1088250_topology_close.png",
+      "gt_ink_fraction": 0.1088104248046875,
+      "qwen_ink_fraction": 0.04034423828125,
+      "matched_radius": 2,
+      "matched_ink_fraction": 0.1093597412109375,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1083569,
+      "character": "靡",
+      "break_rank": 3,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1083569.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1083569_topology_close.png",
+      "gt_ink_fraction": 0.108367919921875,
+      "qwen_ink_fraction": 0.1020965576171875,
+      "matched_radius": 0,
+      "matched_ink_fraction": 0.1020965576171875,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1116497,
+      "character": "益",
+      "break_rank": 4,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1116497.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1116497_topology_close.png",
+      "gt_ink_fraction": 0.0847015380859375,
+      "qwen_ink_fraction": 0.062103271484375,
+      "matched_radius": 1,
+      "matched_ink_fraction": 0.0897369384765625,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1088161,
+      "character": "體",
+      "break_rank": 5,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1088161.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1088161_topology_close.png",
+      "gt_ink_fraction": 0.1533050537109375,
+      "qwen_ink_fraction": 0.092987060546875,
+      "matched_radius": 1,
+      "matched_ink_fraction": 0.136962890625,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1087704,
+      "character": "雞",
+      "break_rank": 6,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1087704.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1087704_topology_close.png",
+      "gt_ink_fraction": 0.13751220703125,
+      "qwen_ink_fraction": 0.04815673828125,
+      "matched_radius": 2,
+      "matched_ink_fraction": 0.121612548828125,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1039773,
+      "character": "率",
+      "break_rank": 7,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1039773.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1039773_topology_close.png",
+      "gt_ink_fraction": 0.1235504150390625,
+      "qwen_ink_fraction": 0.0366668701171875,
+      "matched_radius": 3,
+      "matched_ink_fraction": 0.1161651611328125,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1042910,
+      "character": "晋",
+      "break_rank": 8,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1042910.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1042910_topology_close.png",
+      "gt_ink_fraction": 0.157806396484375,
+      "qwen_ink_fraction": 0.05560302734375,
+      "matched_radius": 4,
+      "matched_ink_fraction": 0.163848876953125,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1088006,
+      "character": "黎",
+      "break_rank": 9,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1088006.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1088006_topology_close.png",
+      "gt_ink_fraction": 0.0845489501953125,
+      "qwen_ink_fraction": 0.0767822265625,
+      "matched_radius": 0,
+      "matched_ink_fraction": 0.0767822265625,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    },
+    {
+      "img_id": 1088213,
+      "character": "稱",
+      "break_rank": 10,
+      "current_gt": "/root/Workspace/DiT/assets/flux-full/hz_flux_repair_20261206/current_gt/1088213.png",
+      "qwen_input": "/root/Workspace/DiT/assets/flux-full/hz_qwen21_topology_full_20261206/train256/1088213_topology_close.png",
+      "gt_ink_fraction": 0.1137237548828125,
+      "qwen_ink_fraction": 0.05950927734375,
+      "matched_radius": 1,
+      "matched_ink_fraction": 0.0939178466796875,
+      "variants": [
+        "qwen_raw",
+        "dilate1",
+        "dilate2",
+        "dilate3",
+        "dilate4",
+        "area_match",
+        "area_match_gt_union"
+      ]
+    }
+  ],
+  "by_variant": {
+    "qwen_raw": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7270756032658732,
+        "mse": 0.32862676922231915,
+        "lpips": 0.29860924910753966,
+        "ink_ssim": 0.6266794077488272,
+        "ink_iou": 0.30326218514219305,
+        "skel_iou": 0.09895780056216798,
+        "frag_ratio": 0.7826923076923077,
+        "soft_ink_ratio": 0.6773226380928341,
+        "ink_retention": 0.3411808619960906,
+        "ink_precision": 0.5411813356212487,
+        "missing_components": 6.8,
+        "merged_components": 1.9
+      },
+      "median": {
+        "ssim": 0.6949327351236971,
+        "mse": 0.369663268327713,
+        "lpips": 0.3695465177297592,
+        "ink_ssim": 0.5612232190652531,
+        "ink_iou": 0.16948652769366007,
+        "skel_iou": 0.023204933119685217,
+        "frag_ratio": 0.7980769230769231,
+        "soft_ink_ratio": 0.6300909391436704,
+        "ink_retention": 0.21956335203410546,
+        "ink_precision": 0.4585151313098226,
+        "missing_components": 7.5,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 0.7,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.0
+    },
+    "dilate1": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7234941256549812,
+        "mse": 0.3492971736937761,
+        "lpips": 0.276892514154315,
+        "ink_ssim": 0.6293916978737282,
+        "ink_iou": 0.347416597537785,
+        "skel_iou": 0.09277974227596889,
+        "frag_ratio": 0.7416666666666666,
+        "soft_ink_ratio": 0.9639998747352287,
+        "ink_retention": 0.44733930595799193,
+        "ink_precision": 0.4978826391071253,
+        "missing_components": 5.1,
+        "merged_components": 2.2
+      },
+      "median": {
+        "ssim": 0.6882342623795014,
+        "mse": 0.3832351863384247,
+        "lpips": 0.33285151422023773,
+        "ink_ssim": 0.5641809709211321,
+        "ink_iou": 0.21418532531924728,
+        "skel_iou": 0.02312506722885389,
+        "frag_ratio": 0.8076923076923077,
+        "soft_ink_ratio": 0.9319182167295612,
+        "ink_retention": 0.31422877586056,
+        "ink_precision": 0.43796077033282554,
+        "missing_components": 5.0,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 1.0,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.1
+    },
+    "dilate2": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.6865066628738956,
+        "mse": 0.4113627694547176,
+        "lpips": 0.28228320479393004,
+        "ink_ssim": 0.594193547207218,
+        "ink_iou": 0.3432224240558117,
+        "skel_iou": 0.09147680188708388,
+        "frag_ratio": 0.660897435897436,
+        "soft_ink_ratio": 1.3058862399327764,
+        "ink_retention": 0.5381395399948093,
+        "ink_precision": 0.4413295511187189,
+        "missing_components": 4.1,
+        "merged_components": 2.1
+      },
+      "median": {
+        "ssim": 0.6799969218567681,
+        "mse": 0.42911259829998016,
+        "lpips": 0.31648653745651245,
+        "ink_ssim": 0.5629786303848354,
+        "ink_iou": 0.2545506281867307,
+        "skel_iou": 0.024299524823857117,
+        "frag_ratio": 0.6923076923076923,
+        "soft_ink_ratio": 1.2835249488161826,
+        "ink_retention": 0.4291555167411282,
+        "ink_precision": 0.41495365445263493,
+        "missing_components": 4.0,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 1.0,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.1
+    },
+    "dilate3": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.6534435995562082,
+        "mse": 0.481483556330204,
+        "lpips": 0.2953168287873268,
+        "ink_ssim": 0.5552282639706781,
+        "ink_iou": 0.3287853510333406,
+        "skel_iou": 0.08772361575223811,
+        "frag_ratio": 0.5403846153846155,
+        "soft_ink_ratio": 1.5844857243318309,
+        "ink_retention": 0.5957927727235665,
+        "ink_precision": 0.40253523748007014,
+        "missing_components": 3.1,
+        "merged_components": 2.6
+      },
+      "median": {
+        "ssim": 0.6666264157044277,
+        "mse": 0.48687148094177246,
+        "lpips": 0.31597471237182617,
+        "ink_ssim": 0.5511237714112498,
+        "ink_iou": 0.28115159213217555,
+        "skel_iou": 0.025603129679750508,
+        "frag_ratio": 0.5608974358974359,
+        "soft_ink_ratio": 1.5729348351534824,
+        "ink_retention": 0.5180702691783292,
+        "ink_precision": 0.3938299874427361,
+        "missing_components": 2.5,
+        "merged_components": 3.0
+      },
+      "component_reduced_frac": 1.0,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.0,
+      "repair_like_frac": 0.0
+    },
+    "dilate4": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.6186015140545206,
+        "mse": 0.5765709400177002,
+        "lpips": 0.3165396168828011,
+        "ink_ssim": 0.5110064360502824,
+        "ink_iou": 0.30962611176629684,
+        "skel_iou": 0.07935591546216045,
+        "frag_ratio": 0.41025641025641024,
+        "soft_ink_ratio": 1.9106022246530805,
+        "ink_retention": 0.6500412699236326,
+        "ink_precision": 0.3644282912621134,
+        "missing_components": 2.9,
+        "merged_components": 2.1
+      },
+      "median": {
+        "ssim": 0.634822827880706,
+        "mse": 0.5565095543861389,
+        "lpips": 0.3252645283937454,
+        "ink_ssim": 0.4947719312023928,
+        "ink_iou": 0.30025890009847334,
+        "skel_iou": 0.023194851294223686,
+        "frag_ratio": 0.4166666666666667,
+        "soft_ink_ratio": 1.9075754486046965,
+        "ink_retention": 0.6059256685903256,
+        "ink_precision": 0.3655036934936984,
+        "missing_components": 2.0,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 1.0,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.0,
+      "repair_like_frac": 0.0
+    },
+    "area_match": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7202233380713954,
+        "mse": 0.37167708445340397,
+        "lpips": 0.2686346581205726,
+        "ink_ssim": 0.6280631091120858,
+        "ink_iou": 0.37957695595412383,
+        "skel_iou": 0.09924585216878817,
+        "frag_ratio": 0.6833333333333333,
+        "soft_ink_ratio": 1.0667298406323968,
+        "ink_retention": 0.4824926904425874,
+        "ink_precision": 0.5202674097649599,
+        "missing_components": 4.1,
+        "merged_components": 1.7
+      },
+      "median": {
+        "ssim": 0.6784863659461129,
+        "mse": 0.40830299258232117,
+        "lpips": 0.31671442091464996,
+        "ink_ssim": 0.5598375920697732,
+        "ink_iou": 0.2573388054558397,
+        "skel_iou": 0.024247849688209887,
+        "frag_ratio": 0.7596153846153846,
+        "soft_ink_ratio": 1.051905037538961,
+        "ink_retention": 0.3904353065657363,
+        "ink_precision": 0.42715255171004207,
+        "missing_components": 4.5,
+        "merged_components": 1.5
+      },
+      "component_reduced_frac": 0.9,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.0
+    },
+    "area_match_gt_union": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.862281635630219,
+        "mse": 0.182921795907896,
+        "lpips": 0.1367622517514974,
+        "ink_ssim": 0.8240156824369296,
+        "ink_iou": 0.7153213111549451,
+        "skel_iou": 0.3923796319294147,
+        "frag_ratio": 0.7480769230769231,
+        "soft_ink_ratio": 1.5679348396891932,
+        "ink_retention": 1.0,
+        "ink_precision": 0.7153213111549451,
+        "missing_components": 0.0,
+        "merged_components": 1.6
+      },
+      "median": {
+        "ssim": 0.8331471057720858,
+        "mse": 0.20586849749088287,
+        "lpips": 0.15730763226747513,
+        "ink_ssim": 0.7939138785899715,
+        "ink_iou": 0.6538998649105032,
+        "skel_iou": 0.3174471554891292,
+        "frag_ratio": 0.8397435897435898,
+        "soft_ink_ratio": 1.6480745030276154,
+        "ink_retention": 1.0,
+        "ink_precision": 0.6538998649105032,
+        "missing_components": 0.0,
+        "merged_components": 1.5
+      },
+      "component_reduced_frac": 0.8,
+      "component_increased_frac": 0.1,
+      "structure_preserved_frac": 0.4,
+      "repair_like_frac": 0.3
+    }
+  }
+}

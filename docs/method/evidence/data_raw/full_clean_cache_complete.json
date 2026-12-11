@@ -1,0 +1,75 @@
+{
+  "rows": 124486,
+  "encoded": 124486,
+  "train_csv_sha256": "89819ae7ae51bbd80d57e5403a8986d5fab4d3f04393a620d08e6657e0a1ccbe",
+  "scaling_factor": 0.17382337054525954,
+  "shift_factor": 1.227033472576295,
+  "shards": [
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00000.npz",
+      "rows": 10368,
+      "sha256": "d7f15593b99f8a79f01ba613292f300688389dfcf7230edf8f5f0ebbcedfbaea"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00001.npz",
+      "rows": 10368,
+      "sha256": "aa2f2bfc518a849068c39ce5e5071652f596581fca44f2e36292f9820e6344ac"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00002.npz",
+      "rows": 10368,
+      "sha256": "069e9cde63250f1457a1490146e3e9589b5e9457e552312513d7f1139cd541da"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00003.npz",
+      "rows": 10368,
+      "sha256": "71a2633bd069e14ed036443f7915e3043cae578673b8f826f0e1da5aaa207afd"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00004.npz",
+      "rows": 10368,
+      "sha256": "50a7dc0f93849d39034839b1f36eb24fd12a49b66ed1d21e15c2395853229b45"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00005.npz",
+      "rows": 10368,
+      "sha256": "9eef37e4ba8190b76e2e364f74936b66237a88e724fcdc8e06e0c9d82f841f64"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00006.npz",
+      "rows": 10368,
+      "sha256": "c3491c1233b8c164bf6e3fa3761f47a873c240fdf9c0d2c9ccacf6a87b6b9bf7"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00007.npz",
+      "rows": 10368,
+      "sha256": "94bdc6da4f9038b4455cbc6ae80f63085858f16d774063a1de5723e5c91b6f7f"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00008.npz",
+      "rows": 10368,
+      "sha256": "4f40b4ab97d283dcebd2993f9bed97189ab2e877ed5dc02ffb103346e0258532"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00009.npz",
+      "rows": 10368,
+      "sha256": "f351daf04e4c110980a3790d0679beabd464c3863e4546be4a20842963e21995"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00010.npz",
+      "rows": 10368,
+      "sha256": "6440ba88a0b38a415f024e9a2b0c129a696c1260a67bdb7a0001f96895095ce8"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00011.npz",
+      "rows": 10368,
+      "sha256": "5fd1881b08d3b064a70b50830c5cee84deef64e1c36e925980763a05dac17966"
+    },
+    {
+      "path": "/root/Workspace/DiT/assets/flux-full/latents/shard_00012.npz",
+      "rows": 70,
+      "sha256": "dafe321c4394114eb66254385a9520384423157c8c6bca72d0efdf0a4a66fc10"
+    }
+  ],
+  "seconds": 1078.4990993710235
+}

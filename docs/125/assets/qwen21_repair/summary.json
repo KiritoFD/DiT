@@ -1,0 +1,211 @@
+{
+  "protocol": {
+    "model": "/root/Workspace/xy/qwen-calli-20261023/model",
+    "pipeline": "QwenImage21Pipeline",
+    "steps": 8,
+    "true_cfg_scale": 1.0,
+    "seed": 90,
+    "resolution": 512,
+    "sample_sigmas": [
+      1.0,
+      0.978453,
+      0.95418,
+      0.926626,
+      0.89508,
+      0.845148,
+      0.704534,
+      0.414568
+    ],
+    "input": "current training GT",
+    "rows": 10,
+    "prompts": {
+      "wire_weld": "对输入图像做局部断笔焊接。先定位每一处因图像质量造成的断笔端点，只把本属同一笔画的断口用与原图最细笔画完全相同的线宽焊接起来，约2–3像素，保持原笔画轨迹、起收笔、粗细变化和锐利锋颖。不得加粗任何原有笔画，不得把字重绘成普通粗楷。保留所有点、撇、捺、钩以及原有像素，背景纯白，单字居中。",
+      "topology_close": "将输入图像中断裂、虚断的笔画拓扑强行闭合为同一个完整汉字。只修复连接关系，不改变字形结构、笔画位置、长短和书体。保持宋徽宗瘦金体极细、劲挺、硬锐的黑色线条，不得把笔画变粗、变圆、粘连成印刷体。保留飞白、顿折、尖锋和全部细节，黑墨白底。",
+      "turbo_steps": "分步修复：第一步找出所有断笔、虚断和相交处缺口；第二步只补齐缺失的连接拓扑；第三步锁定笔画宽度为原图最细笔画，约2–3像素；第四步核对所有点、钩、撇、捺和尖端均保留。输出结构完整但风格与输入完全一致的宋徽宗瘦金体，不做美术化重绘，不加粗，不改字。",
+      "english_action": "Repair only the broken strokes in the input Chinese calligraphy image. Locate every disconnected stroke endpoint and weld each gap with an ultra-thin wire stroke matching the original thinnest stroke width, approximately 2–3 pixels. Preserve every existing ink pixel, stroke path, dot, hook, taper, sharp tip, and Song-Huizong shoujin-style razor edge. Do not thicken, redraw, smooth, stylize, or turn the character into ordinary bold regular script. Keep the exact glyph topology and layout, black ink on a pure white background."
+    },
+    "accepted": 0
+  },
+  "by_variant": {
+    "wire_weld": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.9638721576094078,
+        "mse": 0.015823116735555233,
+        "lpips": 0.019268796453252433,
+        "ink_ssim": 0.9646357082043238,
+        "ink_iou": 0.9117741148652216,
+        "skel_iou": 0.5421985493752374,
+        "frag_ratio": 0.9923076923076923,
+        "soft_ink_ratio": 1.0369657852184184,
+        "ink_retention": 0.93114752638261,
+        "ink_precision": 0.9772167873922688,
+        "missing_components": 0.2,
+        "merged_components": 0.0
+      },
+      "median": {
+        "ssim": 0.9795341153557007,
+        "mse": 0.007951105246320367,
+        "lpips": 0.013872962445020676,
+        "ink_ssim": 0.9803442729803151,
+        "ink_iou": 0.9353381748160747,
+        "skel_iou": 0.6194148245913884,
+        "frag_ratio": 1.0,
+        "soft_ink_ratio": 1.0442588906410308,
+        "ink_retention": 0.9478352771442635,
+        "ink_precision": 0.9842284974478439,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "component_reduced_frac": 0.2,
+      "component_increased_frac": 0.1,
+      "structure_preserved_frac": 0.8,
+      "repair_like_frac": 0.0
+    },
+    "topology_close": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.7288233449265384,
+        "mse": 0.3246629610657692,
+        "lpips": 0.29307029843330384,
+        "ink_ssim": 0.6295989458602326,
+        "ink_iou": 0.310002635333006,
+        "skel_iou": 0.09176639267766125,
+        "frag_ratio": 0.7826923076923078,
+        "soft_ink_ratio": 0.6643098514381647,
+        "ink_retention": 0.34765953801883837,
+        "ink_precision": 0.5440181966623207,
+        "missing_components": 6.6,
+        "merged_components": 1.8
+      },
+      "median": {
+        "ssim": 0.6937329223872508,
+        "mse": 0.36891381442546844,
+        "lpips": 0.35779353976249695,
+        "ink_ssim": 0.5598025789464778,
+        "ink_iou": 0.17277998434722017,
+        "skel_iou": 0.027647745679246494,
+        "frag_ratio": 0.7596153846153846,
+        "soft_ink_ratio": 0.6255183829066475,
+        "ink_retention": 0.21684438438679954,
+        "ink_precision": 0.467579133976571,
+        "missing_components": 7.5,
+        "merged_components": 2.0
+      },
+      "component_reduced_frac": 0.6,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.1,
+      "repair_like_frac": 0.0
+    },
+    "turbo_steps": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.9652941770785665,
+        "mse": 0.014968421636149287,
+        "lpips": 0.016421202663332225,
+        "ink_ssim": 0.9657485494566924,
+        "ink_iou": 0.9150922413891435,
+        "skel_iou": 0.5419864493360254,
+        "frag_ratio": 0.9846153846153847,
+        "soft_ink_ratio": 1.053316241238804,
+        "ink_retention": 0.936726517904186,
+        "ink_precision": 0.9747333886666556,
+        "missing_components": 0.2,
+        "merged_components": 0.0
+      },
+      "median": {
+        "ssim": 0.9785037437162238,
+        "mse": 0.008146241074427962,
+        "lpips": 0.013639363460242748,
+        "ink_ssim": 0.979620395986852,
+        "ink_iou": 0.929413022269864,
+        "skel_iou": 0.6065656414153535,
+        "frag_ratio": 1.0,
+        "soft_ink_ratio": 1.060606289998352,
+        "ink_retention": 0.9466236852125269,
+        "ink_precision": 0.9798964462456896,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "component_reduced_frac": 0.2,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.8,
+      "repair_like_frac": 0.0
+    },
+    "english_action": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.9752966026790671,
+        "mse": 0.010202211793512106,
+        "lpips": 0.013209042930975556,
+        "ink_ssim": 0.9759322445981079,
+        "ink_iou": 0.9354902544961871,
+        "skel_iou": 0.6055274461892192,
+        "frag_ratio": 1.0076923076923077,
+        "soft_ink_ratio": 1.0767491701859737,
+        "ink_retention": 0.9594468838551269,
+        "ink_precision": 0.9737491316385842,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "median": {
+        "ssim": 0.9824035057084677,
+        "mse": 0.006011796183884144,
+        "lpips": 0.011057750321924686,
+        "ink_ssim": 0.9830183955341611,
+        "ink_iou": 0.9506608956693047,
+        "skel_iou": 0.6482147136352744,
+        "frag_ratio": 1.0,
+        "soft_ink_ratio": 1.0791503073787718,
+        "ink_retention": 0.966854720371306,
+        "ink_precision": 0.9767900338248734,
+        "missing_components": 0.0,
+        "merged_components": 0.0
+      },
+      "component_reduced_frac": 0.0,
+      "component_increased_frac": 0.1,
+      "structure_preserved_frac": 1.0,
+      "repair_like_frac": 0.0
+    },
+    "max_ink_union": {
+      "n": 10,
+      "mean": {
+        "ssim": 0.9021507471273982,
+        "mse": 0.0799365971935913,
+        "lpips": 0.11303308703936636,
+        "ink_ssim": 0.8800002277041662,
+        "ink_iou": 0.8178423185555281,
+        "skel_iou": 0.4439812472223327,
+        "frag_ratio": 0.8044871794871795,
+        "soft_ink_ratio": 1.3476477182360054,
+        "ink_retention": 1.0,
+        "ink_precision": 0.8178423185555281,
+        "missing_components": 0.0,
+        "merged_components": 1.5
+      },
+      "median": {
+        "ssim": 0.8931180708720623,
+        "mse": 0.08539088442921638,
+        "lpips": 0.13097961246967316,
+        "ink_ssim": 0.8562142561163067,
+        "ink_iou": 0.8025623348469457,
+        "skel_iou": 0.4010540293105962,
+        "frag_ratio": 0.8397435897435898,
+        "soft_ink_ratio": 1.3372412999084609,
+        "ink_retention": 1.0,
+        "ink_precision": 0.8025623348469457,
+        "missing_components": 0.0,
+        "merged_components": 1.0
+      },
+      "component_reduced_frac": 0.8,
+      "component_increased_frac": 0.0,
+      "structure_preserved_frac": 0.8,
+      "repair_like_frac": 0.6
+    }
+  },
+  "union": {
+    "only_darkened_all": true,
+    "mean_changed_frac": 0.9350845336914062,
+    "max_changed_frac": 0.9803009033203125
+  }
+}

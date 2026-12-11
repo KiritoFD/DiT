@@ -36,7 +36,7 @@
 ![固定条件替换书家3](../ANALYSIS/writer_counterfactual_20261014/poster_03.png)
 ![固定条件替换书家4](../ANALYSIS/writer_counterfactual_20261014/poster_04.png)
 
-完整逐图数据：[metrics](../assets/writer_counterfactual_20261014/metrics.json)、[来源与协议](../assets/writer_counterfactual_20261014/manifest.json)。其中按书家/书体 BSD 使用每槽最多100张真实参考，和此前全局池化943张的 BSD 不是同一口径，不应横向拼表。
+完整逐图数据的历史路径为`../assets/writer_counterfactual_20261014/metrics.json`，来源与协议路径为`../assets/writer_counterfactual_20261014/manifest.json`；这两个文件当前不在checkout。其中按书家/书体 BSD 使用每槽最多100张真实参考，和此前全局池化943张的 BSD 不是同一口径，不应横向拼表。
 
 ## 已实现的匹配 20k 实验
 
@@ -56,7 +56,7 @@
 
 20:47:45，解冻臂 **2,950/20,000**：FM0.2078，REPA0.0058，表梯度0.00725，真实行漂移0.000583，**null最大漂移0**，速度约5.14步/秒。冻结20k臂随后顺序运行。漂移只是实现健康检查，不是风格改善指标。
 
-配置：[解冻](../src/train/configs/v86A_writer_table_20k.json)、[冻结](../src/train/configs/v86A_writer_frozen_20k.json)。远端日志位于 `/root/Workspace/xy/DiT/logs/v86A_writer_table_20261014.log` 与 `v86A_writer_table_chain_20261014.log`；队列脚本见[run_v86A_writer_table.sh](../tools/analysis/run_v86A_writer_table.sh)。
+配置的历史路径为`../src/train/configs/v86A_writer_table_20k.json`（解冻）和`../src/train/configs/v86A_writer_frozen_20k.json`（冻结），当前均不在checkout。远端日志位于 `/root/Workspace/xy/DiT/logs/v86A_writer_table_20261014.log` 与 `v86A_writer_table_chain_20261014.log`；队列脚本历史路径为`../tools/analysis/run_v86A_writer_table.sh`，当前不在checkout。
 
 ## 旧短实验与下一步
 

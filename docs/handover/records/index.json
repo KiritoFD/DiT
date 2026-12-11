@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-07",
+  "files": [
+    {
+      "source": "training.md",
+      "snapshot": "records/root/training.md",
+      "bytes": 114073
+    },
+    {
+      "source": "ckpts.md",
+      "snapshot": "records/root/ckpts.md",
+      "bytes": 49396
+    },
+    {
+      "source": "1203.md",
+      "snapshot": "records/root/1203.md",
+      "bytes": 16193
+    },
+    {
+      "source": "Data.md",
+      "snapshot": "records/root/Data.md",
+      "bytes": 27245
+    },
+    {
+      "source": "Disk.md",
+      "snapshot": "records/root/Disk.md",
+      "bytes": 20211
+    },
+    {
+      "source": "docs/125/README.md",
+      "snapshot": "../125/README.md",
+      "bytes": 6548
+    },
+    {
+      "source": "docs/125/01_STATUS_AND_RESULTS.md",
+      "snapshot": "../125/01_STATUS_AND_RESULTS.md",
+      "bytes": 5277
+    },
+    {
+      "source": "docs/125/02_HUIZONG_ANALYSIS.md",
+      "snapshot": "../125/02_HUIZONG_ANALYSIS.md",
+      "bytes": 6824
+    },
+    {
+      "source": "docs/125/03_ATTRIBUTION_AND_NEXT.md",
+      "snapshot": "../125/03_ATTRIBUTION_AND_NEXT.md",
+      "bytes": 4322
+    },
+    {
+      "source": "docs/125/04_PROVENANCE.md",
+      "snapshot": "../125/04_PROVENANCE.md",
+      "bytes": 3078
+    },
+    {
+      "source": "docs/125/05_CLEAN57K_RESULTS_20261206.md",
+      "snapshot": "../125/05_CLEAN57K_RESULTS_20261206.md",
+      "bytes": 6526
+    },
+    {
+      "source": "docs/125/06_SHARP_4ARM_QUEUE_20261206.md",
+      "snapshot": "../125/06_SHARP_4ARM_QUEUE_20261206.md",
+      "bytes": 5276
+    },
+    {
+      "source": "docs/125/07_QWEN21_REPAIR_SCREEN_20261206.md",
+      "snapshot": "../125/07_QWEN21_REPAIR_SCREEN_20261206.md",
+      "bytes": 9686
+    },
+    {
+      "source": "docs/method/README.md",
+      "snapshot": "records/method/README.md",
+      "bytes": 7544
+    },
+    {
+      "source": "docs/method/experiments.md",
+      "snapshot": "records/method/experiments.md",
+      "bytes": 10876
+    },
+    {
+      "source": "docs/method/experiment_ledger.csv",
+      "snapshot": "records/method/experiment_ledger.csv",
+      "bytes": 1879750
+    },
+    {
+      "source": "docs/method/evaluation_observations.csv",
+      "snapshot": "records/method/evaluation_observations.csv",
+      "bytes": 318302
+    },
+    {
+      "source": "docs/method/source_links.csv",
+      "snapshot": "records/method/source_links.csv",
+      "bytes": 1027427
+    },
+    {
+      "source": "docs/method/research/results.md",
+      "snapshot": "records/research/results.md",
+      "bytes": 15688
+    },
+    {
+      "source": "docs/method/research/history.md",
+      "snapshot": "records/research/history.md",
+      "bytes": 10112
+    },
+    {
+      "source": "docs/method/research/objectives.md",
+      "snapshot": "records/research/objectives.md",
+      "bytes": 12509
+    },
+    {
+      "source": "docs/method/research/evaluation.md",
+      "snapshot": "records/research/evaluation.md",
+      "bytes": 5517
+    },
+    {
+      "source": "docs/method/research/future_directions.md",
+      "snapshot": "records/research/future_directions.md",
+      "bytes": 9161
+    },
+    {
+      "source": "docs/method/evidence/latest_posttrain_20261206.json",
+      "snapshot": "records/evidence/latest_posttrain_20261206.json",
+      "bytes": 114830
+    },
+    {
+      "source": "tools/posttrain_1205_special/summarize_final_random_eval.py",
+      "snapshot": "records/evidence/summarize_final_random_eval.py",
+      "bytes": 8766
+    },
+    {
+      "source": "assets/remote96_eval_20261121/selected_manifest.json",
+      "snapshot": "records/legacy96/selected_manifest.json",
+      "bytes": 1044
+    },
+    {
+      "source": "assets/remote96_eval_20261121/reports/protocol.json",
+      "snapshot": "records/legacy96/protocol.json",
+      "bytes": 533
+    },
+    {
+      "source": "assets/remote96_eval_20261121/reports/ssim_all8.csv",
+      "snapshot": "records/legacy96/ssim_all8.csv",
+      "bytes": 3440
+    },
+    {
+      "source": "assets/remote96_eval_20261121/reports/lpips_all8.csv",
+      "snapshot": "records/legacy96/lpips_all8.csv",
+      "bytes": 3518
+    },
+    {
+      "source": "rescue_96_20261117/S4_binary_0030000.pt.done",
+      "snapshot": "records/legacy96/S4_binary_0030000.pt.done",
+      "bytes": 159
+    },
+    {
+      "source": "docs/handover/evaluation/spec.json",
+      "snapshot": "records/legacy96/spec.json",
+      "bytes": 15831
+    }
+  ],
+  "boundary": "Documentation snapshots and canonical docs/125 references; original relative links resolve in repository, not necessarily inside snapshots. No raw checkpoints copied."
+}

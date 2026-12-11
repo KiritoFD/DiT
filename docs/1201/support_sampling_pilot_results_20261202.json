@@ -1,0 +1,398 @@
+{
+  "protocol": {
+    "panel": "eval_test200",
+    "n": 200,
+    "support_source": "/root/Workspace/DiT/assets/flux-full/train_weighted_50k.csv",
+    "bootstrap_iterations": 5000,
+    "independent_test": false
+  },
+  "overall": {
+    "100k": {
+      "ssim": 0.525011,
+      "lpips": 0.4313924,
+      "ink_iou": 0.2541471,
+      "skel_iou": 0.016889849999999998,
+      "frag_ratio": 2.0827335,
+      "soft_ink_ratio": 0.9052886499999999
+    },
+    "control_103k": {
+      "ssim": 0.526261,
+      "lpips": 0.42989310000000003,
+      "ink_iou": 0.25600785000000004,
+      "skel_iou": 0.017311649999999998,
+      "frag_ratio": 1.9404829999999997,
+      "soft_ink_ratio": 0.90633665
+    },
+    "sqrt_103k": {
+      "ssim": 0.5267805000000001,
+      "lpips": 0.43010550000000003,
+      "ink_iou": 0.25524585,
+      "skel_iou": 0.01726175,
+      "frag_ratio": 2.047624,
+      "soft_ink_ratio": 0.9051336499999999
+    }
+  },
+  "support_groups": {
+    "100k": {
+      "zero": {
+        "n": 80,
+        "metrics": {
+          "ssim": 0.52564375,
+          "lpips": 0.4388148750000001,
+          "ink_iou": 0.170770125,
+          "skel_iou": 0.012539124999999998,
+          "frag_ratio": 2.29641625,
+          "soft_ink_ratio": 0.8116070000000001
+        }
+      },
+      "low_1_4": {
+        "n": 61,
+        "metrics": {
+          "ssim": 0.5218622950819672,
+          "lpips": 0.446612131147541,
+          "ink_iou": 0.29003754098360657,
+          "skel_iou": 0.02125786885245902,
+          "frag_ratio": 1.8031098360655737,
+          "soft_ink_ratio": 0.9873059016393444
+        }
+      },
+      "high_5_plus": {
+        "n": 59,
+        "metrics": {
+          "ssim": 0.5274084745762713,
+          "lpips": 0.4055923728813559,
+          "ink_iou": 0.33009355932203394,
+          "skel_iou": 0.01827305084745762,
+          "frag_ratio": 2.0820966101694913,
+          "soft_ink_ratio": 0.9475171186440677
+        }
+      }
+    },
+    "control_103k": {
+      "zero": {
+        "n": 80,
+        "metrics": {
+          "ssim": 0.5264675,
+          "lpips": 0.43723799999999996,
+          "ink_iou": 0.17184149999999998,
+          "skel_iou": 0.012647374999999999,
+          "frag_ratio": 2.10559375,
+          "soft_ink_ratio": 0.8093981250000001
+        }
+      },
+      "low_1_4": {
+        "n": 61,
+        "metrics": {
+          "ssim": 0.5227491803278689,
+          "lpips": 0.4453886885245901,
+          "ink_iou": 0.29580704918032785,
+          "skel_iou": 0.022264098360655737,
+          "frag_ratio": 1.6278934426229503,
+          "soft_ink_ratio": 0.99963
+        }
+      },
+      "high_5_plus": {
+        "n": 59,
+        "metrics": {
+          "ssim": 0.5296118644067797,
+          "lpips": 0.4039130508474576,
+          "ink_iou": 0.32898338983050845,
+          "skel_iou": 0.018515762711864406,
+          "frag_ratio": 2.0397898305084747,
+          "soft_ink_ratio": 0.941322881355932
+        }
+      }
+    },
+    "sqrt_103k": {
+      "zero": {
+        "n": 80,
+        "metrics": {
+          "ssim": 0.52713625,
+          "lpips": 0.436744125,
+          "ink_iou": 0.17421425,
+          "skel_iou": 0.013387,
+          "frag_ratio": 2.2127237500000003,
+          "soft_ink_ratio": 0.8232790000000001
+        }
+      },
+      "low_1_4": {
+        "n": 61,
+        "metrics": {
+          "ssim": 0.5222950819672131,
+          "lpips": 0.44646704918032787,
+          "ink_iou": 0.29168442622950824,
+          "skel_iou": 0.021353606557377044,
+          "frag_ratio": 1.7687836065573772,
+          "soft_ink_ratio": 0.9863047540983607
+        }
+      },
+      "high_5_plus": {
+        "n": 59,
+        "metrics": {
+          "ssim": 0.530935593220339,
+          "lpips": 0.4041877966101695,
+          "ink_iou": 0.3274454237288136,
+          "skel_iou": 0.01828508474576271,
+          "frag_ratio": 2.1120525423728815,
+          "soft_ink_ratio": 0.9322003389830509
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "control_minus_100k": {
+      "ssim": {
+        "delta": 0.001250000000000001,
+        "ci95": [
+          3.9058163086673605e-06,
+          0.0025571311188811244
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "lpips": {
+        "delta": -0.001499300000000002,
+        "ci95": [
+          -0.0025982148492462325,
+          -0.00046059945905758563
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "ink_iou": {
+        "delta": 0.0018607499999999985,
+        "ci95": [
+          -0.0013808458351992842,
+          0.005403338707269739
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "skel_iou": {
+        "delta": 0.00042180000000000017,
+        "ci95": [
+          -0.00012814349660925957,
+          0.00097648971259358
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "frag_ratio": {
+        "delta": -0.14225050000000003,
+        "ci95": [
+          -0.35576902487562184,
+          0.052266811107777665
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "soft_ink_ratio": {
+        "delta": 0.0010479999999999966,
+        "ci95": [
+          -0.008364433472657607,
+          0.011858378712498103
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      }
+    },
+    "sqrt_minus_control": {
+      "ssim": {
+        "delta": 0.000519499999999996,
+        "ci95": [
+          -0.0012576393048988775,
+          0.002336411178107598
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "lpips": {
+        "delta": 0.00021240000000000148,
+        "ci95": [
+          -0.0013311476090958844,
+          0.0018160185268526834
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "ink_iou": {
+        "delta": -0.0007619999999999982,
+        "ci95": [
+          -0.005499738090706054,
+          0.003602512552621509
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "skel_iou": {
+        "delta": -4.9899999999999946e-05,
+        "ci95": [
+          -0.0007170824999999998,
+          0.0005925869211921193
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "frag_ratio": {
+        "delta": 0.10714100000000004,
+        "ci95": [
+          -0.10798764660804021,
+          0.3419484237175725
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "soft_ink_ratio": {
+        "delta": -0.0012029999999999936,
+        "ci95": [
+          -0.013980900474588482,
+          0.010823065917085432
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      }
+    },
+    "sqrt_minus_100k": {
+      "ssim": {
+        "delta": 0.0017694999999999966,
+        "ci95": [
+          0.00026643156003417525,
+          0.003382217358435346
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "lpips": {
+        "delta": -0.0012869000000000003,
+        "ci95": [
+          -0.0026744075247524726,
+          4.993820625972073e-05
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "ink_iou": {
+        "delta": 0.00109875,
+        "ci95": [
+          -0.002265232907432535,
+          0.00436711160108548
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "skel_iou": {
+        "delta": 0.00037190000000000015,
+        "ci95": [
+          -0.0002364363567839195,
+          0.001012646987145491
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "frag_ratio": {
+        "delta": -0.03510949999999999,
+        "ci95": [
+          -0.2229874545918367,
+          0.1630397987804875
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      },
+      "soft_ink_ratio": {
+        "delta": -0.0001549999999999979,
+        "ci95": [
+          -0.009434607103960388,
+          0.009148048810365728
+        ],
+        "bootstrap": "character-cluster paired",
+        "clusters": 192,
+        "n": 200
+      }
+    }
+  },
+  "hard_cases": [
+    {
+      "img_id": 204638,
+      "writer": "欧阳询",
+      "script": "楷",
+      "character": "乘",
+      "support": 12,
+      "arms": {
+        "100k": {
+          "ssim": 0.0,
+          "lpips": 0.66179,
+          "ink_iou": 0.06328,
+          "skel_iou": 0.00154,
+          "frag_ratio": 2.6,
+          "soft_ink_ratio": 0.1808
+        },
+        "control_103k": {
+          "ssim": -0.0003,
+          "lpips": 0.66202,
+          "ink_iou": 0.06273,
+          "skel_iou": 0.00154,
+          "frag_ratio": 3.0,
+          "soft_ink_ratio": 0.1812
+        },
+        "sqrt_103k": {
+          "ssim": 0.0009,
+          "lpips": 0.66381,
+          "ink_iou": 0.06415,
+          "skel_iou": 0.00206,
+          "frag_ratio": 3.2,
+          "soft_ink_ratio": 0.18014
+        }
+      }
+    },
+    {
+      "img_id": 404903,
+      "writer": "欧阳询",
+      "script": "楷",
+      "character": "冠",
+      "support": 46,
+      "arms": {
+        "100k": {
+          "ssim": 0.2373,
+          "lpips": 0.69104,
+          "ink_iou": 0.12602,
+          "skel_iou": 0.01236,
+          "frag_ratio": 0.1156,
+          "soft_ink_ratio": 0.41923
+        },
+        "control_103k": {
+          "ssim": 0.247,
+          "lpips": 0.68595,
+          "ink_iou": 0.16185,
+          "skel_iou": 0.01014,
+          "frag_ratio": 0.0578,
+          "soft_ink_ratio": 0.45822
+        },
+        "sqrt_103k": {
+          "ssim": 0.2318,
+          "lpips": 0.69171,
+          "ink_iou": 0.11801,
+          "skel_iou": 0.0087,
+          "frag_ratio": 0.0462,
+          "soft_ink_ratio": 0.43197
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Song-Huizong Kai Qwen topology mix50 post-training",
+  "samples": [
+    {
+      "img_id": 313932,
+      "idx": 95,
+      "character": "持",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt95.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g95.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g95.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g95.png"
+      }
+    },
+    {
+      "img_id": 313990,
+      "idx": 96,
+      "character": "樂",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt96.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g96.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g96.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g96.png"
+      }
+    },
+    {
+      "img_id": 314141,
+      "idx": 97,
+      "character": "穡",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt97.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g97.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g97.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g97.png"
+      }
+    },
+    {
+      "img_id": 314172,
+      "idx": 98,
+      "character": "紈",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt98.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g98.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g98.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g98.png"
+      }
+    },
+    {
+      "img_id": 314261,
+      "idx": 99,
+      "character": "荷",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt99.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g99.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g99.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g99.png"
+      }
+    },
+    {
+      "img_id": 314275,
+      "idx": 100,
+      "character": "藏",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt100.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g100.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g100.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g100.png"
+      }
+    },
+    {
+      "img_id": 314317,
+      "idx": 101,
+      "character": "調",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt101.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g101.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g101.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g101.png"
+      }
+    },
+    {
+      "img_id": 314364,
+      "idx": 102,
+      "character": "輶",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt102.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g102.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g102.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g102.png"
+      }
+    },
+    {
+      "img_id": 314479,
+      "idx": 103,
+      "character": "駭",
+      "images": {
+        "GT": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/gt103.png",
+        "pair110 baseline": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/gpu_eval_110000/eval_samples_ctrl/step0110000/eval200fix/g103.png",
+        "Huizong mix50 115k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000/eval_samples_ctrl/step0115000/eval200fix/g103.png",
+        "Huizong mix50 115k + VAE9k": "/root/Workspace/DiT/assets/flux-full/runs/S4_top8_flux_full_posttrain_1206_hz_qwen_topology_mix50/gpu_eval_115000_vae9k/eval_samples_ctrl/step0115000/eval200fix/g103.png"
+      }
+    }
+  ]
+}

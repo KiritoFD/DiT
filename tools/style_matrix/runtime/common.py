@@ -167,7 +167,7 @@ def condition_report(model,config,calibrate=False):
     model.train(old);return result
 
 
-def step(model,process,z,g,w,s,micro,timing=None,amp=True,return_conditions=False,fm=True):
+def step(model,process,z,g,w,s,micro,timing=None,amp=True,return_conditions=False,fm=True,spatial_weights=None):
     """One optimizer-step FM graph split into microbatches, identical random draws.
 
     ``fm=False`` skips the velocity regression entirely (D1 trains the decoder only)
@@ -191,7 +191,8 @@ def step(model,process,z,g,w,s,micro,timing=None,amp=True,return_conditions=Fals
         with torch.autocast('cuda',dtype=torch.bfloat16,enabled=amp):
             loss=process.training_losses(model,z[part],t[part],
                 dict(g=g[part],y_callig=w[part],y_script=s[part],condition_dropped=True),
-                noise=noise[part])['loss'].sum()/len(z)
+                noise=noise[part],
+                spatial_weights=None if spatial_weights is None else spatial_weights[part])['loss'].sum()/len(z)
         if timing is not None:events[1].record()
         loss.backward();losses.append(loss.detach())
         if timing is not None:

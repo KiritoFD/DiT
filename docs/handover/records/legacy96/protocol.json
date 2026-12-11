@@ -1,0 +1,22 @@
+{
+  "n": 200,
+  "writer_counts": {
+    "6": 25,
+    "2": 23,
+    "1": 22,
+    "7": 42,
+    "4": 25,
+    "3": 21,
+    "0": 23,
+    "5": 19
+  },
+  "weights": "EMA",
+  "noise": "seed90+img_id",
+  "sampling": "Heun50/NFE100/CFG1, BF16 UNet, FP16 original S4 decoder",
+  "batch": 8,
+  "memory_format": "channels_last, identical for all variants",
+  "ssim": "CPU float64; gray256; original binary GT; Gaussian11/sigma1.5/population covariance",
+  "gpu": 1,
+  "allocator_fraction": 0.1,
+  "created_utc": "2026-11-21T01:37:04.200346+00:00"
+}

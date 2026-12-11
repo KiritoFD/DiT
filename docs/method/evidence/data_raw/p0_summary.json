@@ -1,0 +1,94 @@
+{
+  "total_rows": 124486,
+  "raw_scan_exists": 124486,
+  "binary_source_exists": 124486,
+  "processed_exists": 124486,
+  "cleaned_exists": 124486,
+  "full_chain_exists": 124486,
+  "std_exists": 124486,
+  "eval200_id_overlap": 0,
+  "jdj_char_mismatch": 0,
+  "jdj_multi_char_rows": 26011,
+  "has_source_work": 113272,
+  "by_slot": {
+    "怀素_草": 2442,
+    "欧阳询_楷": 18182,
+    "王羲之_楷": 17014,
+    "米芾_行": 18366,
+    "苏轼_行": 11253,
+    "宋徽宗_楷": 1980,
+    "颜真卿_楷": 35921,
+    "黄庭坚_行": 6732,
+    "王羲之_行": 12596
+  },
+  "by_dataset_group": {
+    "flux": 11214,
+    "new": 113272
+  },
+  "by_source_dataset": {
+    "mccd": 7552,
+    "hcsu_wild": 3045,
+    "hcsu_bei": 355,
+    "hcsu_tie": 262,
+    "jdj_v4_clean": 113272
+  },
+  "by_processing": {
+    "klein_clean_full_20261129": 124486
+  },
+  "singleton_cells": 5179,
+  "unique_works_count": 316,
+  "unique_work_hashes_count": 6334,
+  "unique_chars_count": 4067,
+  "unique_cells_count": 15499,
+  "duplicate_pixel_sha256_rows": 0,
+  "duplicate_source_pixel_sha256_rows": 0,
+  "duplicate_raw_scan_path_rows": 0,
+  "per_slot_summary": {
+    "宋徽宗_楷": {
+      "rows": 1980,
+      "unique_chars": 1071,
+      "unique_cells": 1071
+    },
+    "怀素_草": {
+      "rows": 2442,
+      "unique_chars": 1349,
+      "unique_cells": 1349
+    },
+    "欧阳询_楷": {
+      "rows": 18182,
+      "unique_chars": 1891,
+      "unique_cells": 1891
+    },
+    "王羲之_楷": {
+      "rows": 17014,
+      "unique_chars": 1361,
+      "unique_cells": 1361
+    },
+    "王羲之_行": {
+      "rows": 12596,
+      "unique_chars": 1302,
+      "unique_cells": 1302
+    },
+    "米芾_行": {
+      "rows": 18366,
+      "unique_chars": 2102,
+      "unique_cells": 2102
+    },
+    "苏轼_行": {
+      "rows": 11253,
+      "unique_chars": 1951,
+      "unique_cells": 1951
+    },
+    "颜真卿_楷": {
+      "rows": 35921,
+      "unique_chars": 2924,
+      "unique_cells": 2924
+    },
+    "黄庭坚_行": {
+      "rows": 6732,
+      "unique_chars": 1548,
+      "unique_cells": 1548
+    }
+  },
+  "elapsed_sec": 16.37
+}

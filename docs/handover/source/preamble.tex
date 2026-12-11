@@ -1,0 +1,105 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[left=12mm,right=12mm,top=15mm,bottom=13mm,headheight=19pt,headsep=4mm]{geometry}
+\usepackage{ctex,fontspec,graphicx,booktabs,tabularx,array,fancyhdr,enumitem,titlesec,amsmath,amssymb,multicol,needspace}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{Consolas}
+
+\definecolor{ink}{HTML}{12263A}
+\definecolor{accent}{HTML}{1D5B79}
+\definecolor{accentbg}{HTML}{F0F5F8}
+\definecolor{emerald}{HTML}{1B6B4A}
+\definecolor{emeraldbg}{HTML}{ECF7F1}
+\definecolor{amber}{HTML}{9A5418}
+\definecolor{amberbg}{HTML}{FDF4EB}
+\definecolor{rose}{HTML}{9E2A2B}
+\definecolor{rosebg}{HTML}{FDF0F0}
+\definecolor{slate}{HTML}{475569}
+\definecolor{rowalt}{HTML}{F8FAFC}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={S4 书法生成模型 · 部署交付与完整实验报告},
+  pdfauthor={DiT Research}
+}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{slate}\textbf{S4 书法生成模型} · 部署交付、A/B 赛道与实验档案}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{slate}2026-12-07}
+\fancyfoot[L]{\fontsize{7.5}{9.5}\selectfont\color{slate}开发交付版（accepted\_model=false；独立作品与线上 A/B 待执行）}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\color{ink}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=13pt,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=16pt,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+% Semantic status badge
+\newcommand{\badge}[3]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \colorbox{#1}{\fontsize{7.5}{9}\selectfont\color{#2}\textbf{\,#3\,}}%
+  \endgroup%
+}
+
+% Section header bar with left accent stripe and bottom rule
+\newcommand{\sectionbar}[2][]{%
+  \par\noindent%
+  \begin{tikzpicture}
+    \fill[accent] (0,0) rectangle (2.6pt,13.5pt);
+  \end{tikzpicture}\hspace{5pt}%
+  {\fontsize{13}{16}\selectfont\bfseries\color{ink}#2}%
+  \if\relax\detokenize{#1}\relax\else\hfill #1\fi%
+  \par\vspace{1.5pt}\noindent{\color{rulegray}\hrule height 0.55pt}\vspace{4pt}%
+}
+
+\newcommand{\subhead}[1]{%
+  \par\vspace{4pt}\noindent{\fontsize{9.8}{12.5}\selectfont\bfseries\color{accent}#1}\par\vspace{1.5pt}%
+}
+
+\newcommand{\callout}[2][重点摘要]{%
+  \begin{tcolorbox}[enhanced,breakable=false,colback=accentbg,colframe=accent,boxrule=0pt,leftrule=2.8pt,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=3pt,after skip=3pt]
+    \raggedright\fontsize{8.3}{11.0}\selectfont\textbf{\color{ink}#1：}#2
+  \end{tcolorbox}%
+}
+
+\newcommand{\goodbox}[2][部署建议]{%
+  \begin{tcolorbox}[enhanced,breakable=false,colback=emeraldbg,colframe=emerald,boxrule=0pt,leftrule=2.8pt,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=3pt,after skip=3pt]
+    \raggedright\fontsize{8.3}{11.0}\selectfont\textbf{\color{emerald}#1：}#2
+  \end{tcolorbox}%
+}
+
+\newcommand{\warning}[2][边界与风险]{%
+  \begin{tcolorbox}[enhanced,breakable=false,colback=amberbg,colframe=amber,boxrule=0pt,leftrule=2.8pt,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=3pt,after skip=3pt]
+    \raggedright\fontsize{8.3}{11.0}\selectfont\textbf{\color{amber}#1：}#2
+  \end{tcolorbox}%
+}
+
+\newcommand{\badbox}[2][淘汰与负结果]{%
+  \begin{tcolorbox}[enhanced,breakable=false,colback=rosebg,colframe=rose,boxrule=0pt,leftrule=2.8pt,arc=1.5pt,left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=3pt,after skip=3pt]
+    \raggedright\fontsize{8.3}{11.0}\selectfont\textbf{\color{rose}#1：}#2
+  \end{tcolorbox}%
+}
+
+\newcommand{\source}[1]{\par\vspace{1pt}{\fontsize{7}{9}\selectfont\color{slate}\textbf{来源：}\nolinkurl{#1}}\par}
+
+\begin{document}

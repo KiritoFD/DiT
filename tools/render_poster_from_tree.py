@@ -115,7 +115,7 @@ def load_stages(tree_dir: str):
 
 def render_poster(
     tree_dir: str = "assets/poster_tree",
-    output_path: str = "docs/04_experiments/imgs/calligdit_evolution_master_poster.png",
+    output_path: str = "docs/04_experiments/imgs/calligdit_evolution_master_poster.webp",
     cell_size: int = 200,
     main_title: str = "马良 (Callig-DiT) 跨代演进与多阶段全景对比汇报海报",
     subtitle: str = "全景演进脉络：初代骨架(v10b) → 50k高保真清洗(v13) → 显式SkelNet形变(v21/v23) → 风格层级路由(v66) → 3x对称增广+C2OT旗舰(v68)",
@@ -249,7 +249,7 @@ def render_poster(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Render Callig-DiT Evolution Poster from Directory Tree")
     parser.add_argument("--tree-dir", type=str, default="assets/poster_tree", help="阶段目录树路径")
-    parser.add_argument("--output", type=str, default="docs/04_experiments/imgs/calligdit_evolution_master_poster.png", help="输出图片路径")
+    parser.add_argument("--output", type=str, default="docs/04_experiments/imgs/calligdit_evolution_master_poster.webp", help="输出图片路径")
     parser.add_argument("--cell-size", type=int, default=200, help="单元格图像边长尺寸")
     parser.add_argument("--title", type=str, default="马良 (Callig-DiT) 跨代演进与多阶段全景对比汇报海报", help="海报大标题")
     args = parser.parse_args()
