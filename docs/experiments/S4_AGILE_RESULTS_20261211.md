@@ -108,3 +108,10 @@
 - 使用v2 validation固定12个身份（9槽各1例，另加宋徽宗/黄庭坚/米芾额外例），噪声seed 9012–9023，50步Heun。F0/F1均由10K checkpoint采样；pair110来自EMA step110K；图、row/seed/checkpoint/STD-writer-script条件sidecar在 `runs/kg_s4_agile_review/balanced/`。
 - 视觉显示极性核对通过。此缩略面板中F0/F1的全局墨形很接近，但相对GT有增粗、局部锯齿/粘连；F1 skeleton覆盖主笔画结构，没有显出稳定超过F0或pair110的细笔优势。n=12且Field无writer/STD条件、pair110带条件，故这只是分布探测面板，不能做严格因果比较或Go决定。
 - 未完成的生成域探测：pair110真实生成图送入Fsoft v2，并检查输入梯度有限非零。它需要兼容serving checkpoint/decoder和isolated训练venv，暂未产出；记录为blocked，不伪称完成。
+
+## Wave2 F0/F1/pair110 固定面板，2026-12-12
+
+- 均衡支持槽面板12个v2验证身份已完成：楷4位、行6位、草书怀素2位；F0/F1/pair110均使用同 row_id、seed9012–9023、Heun50，pair110 checkpoint=EMA@110000。pair110输出12/12非空且row/seed identity完全一致；截图与manifest在 `runs/kg_s4_agile_review/balanced/F0_F1_pair110_panel.png` 和 `F0_F1_pair110_manifest.json`，逐样本墨率另存 `ink_summary.csv`。
+- 显示极性已离线复核：GT与pair110原为白底黑墨，F0/F1的I输出需显示为`1-I_pred`。原第一版面板曾把GT/pair110额外反色，已由正确极性的CPU重拼版本替代；交付版四列墨率均在 `.064–.391` 有墨范围。
+- 12例均值墨率 GT/F0/F1/pair110=`.1941/.1967/.2712/.1955`，F1比F0平均多墨 `.0745`。肉眼查看缩略面板时，F0/F1多数格相近，局部F1有增墨或多出枝形（如“乘”“中”），未见稳定细笔断裂改善。pair110条件包含作者+书体+STD，F0/F1无条件，因此只算有限视觉参照，不能做严格条件相同的生成因果对照。
+- F0/F1 10K训练和panel已经结束，但这12张小面板不足以满足作者逐样本审阅及F1是否锐过pair110的完整Go/No-Go；Field-FM当前没有晋级30K的充分证据。
