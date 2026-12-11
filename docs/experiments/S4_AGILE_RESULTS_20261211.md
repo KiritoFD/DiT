@@ -115,3 +115,11 @@
 - 显示极性已离线复核：GT与pair110原为白底黑墨，F0/F1的I输出需显示为`1-I_pred`。原第一版面板曾把GT/pair110额外反色，已由正确极性的CPU重拼版本替代；交付版四列墨率均在 `.064–.391` 有墨范围。
 - 12例均值墨率 GT/F0/F1/pair110=`.1941/.1967/.2712/.1955`，F1比F0平均多墨 `.0745`。肉眼查看缩略面板时，F0/F1多数格相近，局部F1有增墨或多出枝形（如“乘”“中”），未见稳定细笔断裂改善。pair110条件包含作者+书体+STD，F0/F1无条件，因此只算有限视觉参照，不能做严格条件相同的生成因果对照。
 - F0/F1 10K训练和panel已经结束，但这12张小面板不足以满足作者逐样本审阅及F1是否锐过pair110的完整Go/No-Go；Field-FM当前没有晋级30K的充分证据。
+
+## Wave2 补充：样本平衡 F0/F1/pair110 与评测更正，2026-12-12
+
+- 修正版生成面板从 Fsoft-gen-check 提供的全怀素草书12样本面板改用 balanced support 行：作者涵盖颜/王/欧/宋/苏/黄/怀/米，书体包括楷/行/草，seed9012–9023。Pair110 使用隔离 server venv 的严格 EMA checkpoint `0110000.pt`，`generate()` 单字 API 返回12/12有效图；serving PID和服务资产未修改。F0/F1字段来自各自step10000 checkpoint，与pair110按同一row identity和seed合并。
+- 第一版面板把已是白底黑墨的 GT 和 pair110 做了 `1-gray` 反相，人工发现并纠正；最终 [F0_F1_pair110_panel.png](../../runs/kg_s4_agile_review/balanced/F0_F1_pair110_panel.png) 与 manifest sidecar 使用统一白底黑墨显示。脚本在 CPU 本地重拼，无额外GPU；CSV `ink_summary.csv` 用原图、F0/F1 I通道及pair110图像测了同一阈值墨率，12/12 identity与seed匹配，所有列非空。
+- 12样本平均 ink fraction GT/F0/F1/pair110分别 `.1941/.1967/.2712/.1955`，F1相对F0 +`.0745`；肉眼缩略图未见稳定细笔/出锋优势，部分样本F1明显增墨。因模型条件和解码体系不同，这只是条件不匹配的有界参考，不作因果或作者风格胜负声明。Field-FM 10K探测完成，30K扩展判为不放行。
+- Pair110 API 初试 `_start_ar` SSE只返回“开始生成0/1”无样图；通过 isolated serving `src` package shim和 serving venv直接调现有 `generate()` 成功，训练代码无需改动。pair110图片/manifest本地留于 `runs/kg_s4_agile_review/balanced/pair110/`。
+- 更正Wave1旧 T 数字：在 `S4_T_PAIR_MATRIX_20261212.md` 中确认此前74.53%用了“同一图目标writer vs rival logit”而非跨图2AFC，已撤回。修正后是T53.21% overall（46,444有向判断），Kai51.99%、Xing64.31%；详见更正文档，不用于准入。
