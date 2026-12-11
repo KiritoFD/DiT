@@ -13,3 +13,4 @@
 {"ts":"2026-12-12T00:28:40+08:00","level":"info","event":"stage_status","detail":"sprint4_field_fm: planned -> active; F0/F1 serial queue started after C2; last verified F0 training active; current host reconnect pending."}
 {"ts":"2026-12-12T00:32:07+08:00","level":"info","event":"stage_status","detail":"sprint2_c2: validated -> validated; C2 six-epoch source-group split run completed with atomically published best/latest; metrics recorded, generator acceptance remains false."}
 {"ts":"2026-12-12T00:32:08+08:00","level":"info","event":"stage_status","detail":"sprint4_field_fm: active -> active; F0 is running on structure-v2 cache; F1 queued serially after F0."}
+{"ts":"2026-12-12T04:19:01+08:00","level":"info","event":"stage_status","detail":"sprint4_field_fm: active -> validated; F0/F1 structure-v2 10k arms completed; fixed-seed comparative visual/metric panel pending."}
