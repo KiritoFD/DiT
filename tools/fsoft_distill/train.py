@@ -95,7 +95,7 @@ def train(cfg: Config) -> dict:
         batch_position, epoch_rows = int(state["batch_position"]), state["epoch_rows"]
         last_loss = float(state["last_loss"])
         torch.set_rng_state(state["rng_state"].cpu())
-        torch.cuda.set_rng_state_all(state["cuda_rng_state"])
+        torch.cuda.set_rng_state_all([rng.cpu() for rng in state["cuda_rng_state"]])
         random.setstate(state["python_rng_state"])
         np.random.set_state(state["numpy_rng_state"])
 
