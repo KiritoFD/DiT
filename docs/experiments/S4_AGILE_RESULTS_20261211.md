@@ -88,3 +88,10 @@
 - F0 F1结构场匹配配置各以10,000 step为预算。F0已完成10,000 step，末步总/base loss `.067910`，无F1 consistency项；10个checkpoint间隔已写，末checkpoint按 step=10000 核实。
 - F1由串行队列在F0结束后启动。step550总loss `.07884`、base `.07770`、原始consistency `.02272`，乘权重`.05`后consistency贡献约`.00114`。显存总23.09/24GiB、功率349.3W、利用率100%；F1 step1000 checkpoint尚未发布。
 - Go/No-Go尚未得出。需等待F1 10K完成，并按相同验证行、相同初始噪声、同一采样步数生成F0/F1对照；当前只比较训练损失不符合视觉裁决合同。
+
+## Wave 1 B分支实物验尸，2026-12-12
+
+- 从 v2 验证 split 取同字同书体“去”的行书两位作者，row_id=11842/writer5 与 row_id=115936/writer1。用当前实现直接调用 `extract_brush_patches(image, geom, 48)`，检查了 `grid_sample` 实际输出图像patch，不只看中心坐标。
+- 两行各8块patch的暗墨像素占比范围分别 `.290–.812` 与 `.168–.618`；没有全空背景patch，中心在归一化 `(x=col,y=row)` 坐标中，肉眼可见都采到真实笔画或转折。panel=`runs/kg_s4_agile_review/B_patch_audit.png`，identity/每块墨率=`B_patch_audit.json`。
+- 四个“方向”patch的中心在第一作者约 `(-.02,.03)–(-.03,.10)`，第二作者约 `(.01,.08)–(.05,.21)`，高度集中且画面明显重叠；后四个高曲率块覆盖左右转折/长笔。故坐标反转/采空假设不成立，旧B低分更可能是方向桶中心过于集中、无序池化/局部上下文不足及仅训练6轮的组合。仅两例尸检不能证明B的根因，也不能断言128²没有笔法信息。
+- 原审计记录的 B branch step-run validation 2AFC 为 `.4821`、slot accuracy `.3384`，支持“当前B实现未通过”；后续 `M_full`（全图单主干）和单方向T runner用新的验证协议再检验。未修旧B，保留作为负结果。
