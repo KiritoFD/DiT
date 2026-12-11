@@ -18,11 +18,11 @@
 
 ### Sprint 1, geometry and Fsoft
 
-先审计已有 raster、STD、Fhard、manifest 和 source identity。输出为 `manifest`、128x128 五通道定义 `[I,S,U_tilde,V_tilde,D]`、int8 memmap、`valid_bitmap`、属性表和可恢复写入记录；过滤规则必须可复现并记录行级原因。Fsoft 训练入口支持只读已完成行的流式读取，先 smoke，再固定短预算，最后才允许全量微调。放行条件是 shape/dtype/row identity 校验、非空有效行、梯度 smoke 和一张真实来源的原图/Fhard/Fsoft 面板；不能用随机 synthetic 结果替代。
+先审计已有 raster、STD、Fhard、manifest 和 source identity。实际审计发现原方向算法在±45°笔画中心线 U/V 模长为0，旧Fsoft五轮结果已记录在[S4_AGILE_RESULTS](S4_AGILE_RESULTS_20261211.md)并禁止用于C2/F1。结构张量切线双角 v2 已通过 0–165°、每15°方向 smoke，v2真实缓存已完成124,486行，新Fsoft从头训练中。后续必须先检查 9 槽真实来源方向面板及极性候选，再将该版本作为 C2/F1 数据源。输出为 `manifest`、128x128 五通道定义 `[I,S,U_tilde,V_tilde,D]`、int8 memmap、`valid_bitmap`、属性表和可恢复写入记录；过滤规则必须可复现并记录行级原因。Fsoft 训练入口支持只读已完成行的流式读取，先 smoke，再固定短预算，最后才允许全量微调。放行条件是 shape/dtype/row identity 校验、非空有效行、梯度 smoke 和一张真实来源的原图/Fhard/Fsoft 面板；不能用随机 synthetic 结果替代。
 
 ### Sprint 2, C2 critic
 
-C2 必须有物理阻断的 `E_G`、`E_T`、`E_B`。`E_G` 只接收目标与 STD 特征的差分/乘积，不能把目标特征直接接入分类头；`E_T` 读取 `[S,U_tilde,V_tilde]`；`E_B` 通过方向/端点高曲率 patch 做无序池化，避免绝对坐标捷径。训练入口必须记录数据切分、seed、槽内 CE/rank、属性损失和怀素原型项。放行条件是真实 batch 的 forward/backward smoke、冻结参数无梯度检查和预声明的 val 2AFC/字符探针结果。未训练或未达到门槛时状态为 `blocked` 或 `validated`，不能写成冻结完成。
+C2 已有真实缓存 reader 和单作者槽过滤。怀素草书为单作者槽，2,442行不参加槽内 CE，保持原始缓存并留给待实现的怀素原型项。真实 16 样本 v2 几何 batch 的三分支 CUDA BF16 forward/backward 已通过，完整 25 epoch 训练尚未开始。C2 必须有物理阻断的 `E_G`、`E_T`、`E_B`。`E_G` 只接收目标与 STD 特征的差分/乘积，不能把目标特征直接接入分类头；`E_T` 读取 `[S,U_tilde,V_tilde]`；`E_B` 通过方向/端点高曲率 patch 做无序池化，避免绝对坐标捷径。训练入口必须记录数据切分、seed、槽内 CE/rank、属性损失和怀素原型项。放行条件是真实 batch 的 forward/backward smoke、冻结参数无梯度检查和预声明的 val 2AFC/字符探针结果。未训练或未达到门槛时状态为 `blocked` 或 `validated`，不能写成冻结完成。
 
 ### Sprint 3, S4-G3 route
 
