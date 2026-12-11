@@ -159,3 +159,27 @@ python -c "import torch; print({'torch':torch.__version__,'cuda_available':torch
 
 本表是接口审计结论，不是对其他 worker 未提交改动的验收。阶段转移应由编排器在读取 artifact、state 和 smoke 输出后执行。
 
+## 2026-12-11 后续几何/Fsoft 交叉审阅
+
+在数据/Fsoft workers 修复 reader 后，独立复跑以下检查：
+
+```text
+python -m tools.geometry_memmap.smoke
+python -m tools.fsoft_distill.integration_smoke
+python -m tools.field_fm.smoke
+```
+
+缓存 builder 冒烟通过，覆盖 `stop_after=1` 后用同一 manifest 续建；Fsoft 合成链路从 builder、bitmap reader、CUDA 训练一步走到原子 `latest.pt`；F0/F1 也各完成一次 CUDA smoke。以上是可执行性证据，数据均为临时合成样本，不代表 3090 全量数据训练。
+
+### 通道数值合同
+
+我用确定性、方向已知的 128² 黑笔画检查了当前字段。`load_gray` 的张量口径是白底 1、黑墨 0，`I=1-gray`，二值 ink mask 用 `gray<0.5`；距离场 `D=EDT(~ink)-EDT(ink)`，因此墨内负、背景正。F1 配置使用 `sdf_ink_sign=-1`，该符号相符。原 STD 条件库 `std_bbox64` 是黑底白字，`tools/agile_runtime/prepare_rows.py` 检查后显式反相并缩放为白底黑字，方向和极性合同一致。
+
+轴向检查中，粗水平/竖直笔画分别得到 `U≈+0.79/V≈0` 和 `U≈-0.80/V≈0`，与当前 `x` 向右、`y` 向下、无向切线双角约定一致。但把同一笔画旋转到 ±45° 后，`median hypot(U,V)` 都是 **0.000**，其他 15° 网格方向约为 0.65–0.89。原因是当前方向由局部灰度梯度计算，在笔画中心线梯度退化处，恰好 ±45° 的 U/V 场会消失。C2 的 `E_T` 与 F1 都会直接消费这两个通道，所以几何 cache 虽然完成 shape/reader smoke，方向场尚未通过科学验收，不能开全量 ETL 或据此训练 C2/F1。建议用 structure tensor 的主特征方向导出切线双角方向，再以水平、竖直、±45° 和每 15° 的方向扫描验证字段模长和角度。
+
+历史 `is_inverted` 字段是上游曾否反转的来源记录，不等于当前图像仍待反转。本地已清洗 `assets/new8_20261115/train.csv` 共 16,228 行，例 `img_id=381245` 的标记为 `1`，但当前文件四角中位灰度约 202、暗像素约 9.7%，已经是白底黑墨；对这张图再按历史标记反转会造成监督错配。Cache producer 应只接受明示针对当前 `image_path` 的翻转字段，实际训练准备脚本目前不输出该字段时默认不翻转，并把历史标记单独保留为 provenance。另一个高墨样本 `img_id=204929` 四角为白而暗像素约 67.7%，当前被记录为 `ambiguous_polarity_or_solid` 并隔离，不能仅凭四角猜测并自动反相。
+
+stroke-width 属性已按 128px 缓存换算成像素单位并写入 metadata。8 邻域 crossing number 已替换旧的普通邻居计数，确定性拓扑 fixture 通过：水平线 `(2 endpoints, 0 junctions)`、折角 L `(2,0)`、T `(3,1)`、X `(4,1)`。实现和 fixture 在提交 `246e0b83`，`python -m tools.geometry_memmap.smoke`、`ruff check tools/geometry_memmap/fields.py tools/geometry_memmap/smoke.py` 均通过。
+
+剩余验证限制：拓扑 fixture 是细化后的合成像素画；目标作者样本的 crossing number 分布、8 邻域端点与交点在草书自交处的含义仍需 9 槽真实面板核验。Fsoft integration smoke 也尚未覆盖历史反转标记样本，因此其 reader 是否使用 manifest 显式 invert flag 必须在真实训练前核对，确保 input grayscale 与 producer target 使用同一 polarity。
+
