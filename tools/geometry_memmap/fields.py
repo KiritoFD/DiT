@@ -9,7 +9,6 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image
 from scipy.ndimage import (
-    convolve,
     distance_transform_edt,
     gaussian_filter,
     label,
@@ -27,6 +26,9 @@ ATTR_NAMES = (
     "b_skeleton_length", "b_endpoint_count", "b_junction_count",
     "b_component_count", "b_curvature_proxy",
 )
+
+_NEIGHBOR_RING = ((-1, 0), (-1, 1), (0, 1), (1, 1),
+                  (1, 0), (1, -1), (0, -1), (-1, -1))
 
 
 def load_gray(path: str, size: int, invert: bool = False) -> np.ndarray:
@@ -106,14 +108,12 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
     cy = float((weights * np.arange(h)[:, None]).sum() / total / max(h - 1, 1))
 
     skeleton = skeleton_field > 0.5
-    neighbors = convolve(skeleton.astype(np.int16), np.ones((3, 3), np.int16), mode="constant") - skeleton
+    endpoint_count, junction_count = _skeleton_topology(skeleton)
     inside_distance = np.maximum(-signed_distance, 0.0)
     widths = 2.0 * inside_distance[skeleton] * h
     if widths.size == 0:
         widths = np.zeros(1, dtype=np.float32)
     component_count = int(label(skeleton)[1])
-    endpoint_count = int(label(neighbors == 1)[1])
-    junction_count = int(label(neighbors > 2)[1])
     u_weight = u * skeleton_field
     v_weight = v * skeleton_field
     direction_concentration = float(np.hypot(u_weight.mean(), v_weight.mean()))
@@ -130,3 +130,25 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
         float(endpoint_count), float(junction_count), float(component_count), curvature,
     )
     return np.asarray(values, dtype=np.float32)
+
+
+def _skeleton_topology(skeleton: np.ndarray) -> tuple[int, int]:
+    """Count 8-neighbor crossing-number endpoints and clustered junctions.
+
+    Diagonal neighbors do not add a second edge when either orthogonal pixel is
+    already occupied. This prevents a diagonal line from looking like a branch.
+    """
+    padded = np.pad(skeleton.astype(np.uint8), 1)
+    endpoints = np.zeros(skeleton.shape, dtype=bool)
+    branches = np.zeros(skeleton.shape, dtype=bool)
+    for y, x in zip(*np.nonzero(skeleton)):
+        neighbors = [int(padded[y + 1 + dy, x + 1 + dx]) for dy, dx in _NEIGHBOR_RING]
+        neighbors[1] &= 1 - neighbors[0] & 1 - neighbors[2]
+        neighbors[3] &= 1 - neighbors[2] & 1 - neighbors[4]
+        neighbors[5] &= 1 - neighbors[4] & 1 - neighbors[6]
+        neighbors[7] &= 1 - neighbors[6] & 1 - neighbors[0]
+        crossing_number = sum(neighbors[i] != neighbors[(i + 1) % 8] for i in range(8)) // 2
+        endpoints[y, x] = crossing_number == 1
+        branches[y, x] = crossing_number >= 3
+    junction_count = int(label(branches)[1])
+    return int(endpoints.sum()), junction_count

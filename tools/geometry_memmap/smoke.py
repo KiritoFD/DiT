@@ -12,9 +12,32 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .build_memmap import build_cache
+from .fields import build_fields, fields_to_attrs
+
+
+def _assert_topology_attributes() -> None:
+    fixtures = (
+        ("line", lambda draw: draw.line((20, 64, 108, 64), fill=0, width=8), 2, 0),
+        ("L", lambda draw: (draw.line((20, 64, 64, 64), fill=0, width=8),
+                            draw.line((64, 20, 64, 64), fill=0, width=8)), 2, 0),
+        ("T", lambda draw: (draw.line((20, 40, 108, 40), fill=0, width=8),
+                            draw.line((64, 40, 64, 108), fill=0, width=8)), 3, 1),
+        ("X", lambda draw: (draw.line((20, 20, 108, 108), fill=0, width=8),
+                            draw.line((20, 108, 108, 20), fill=0, width=8)), 4, 1),
+    )
+    for name, draw_fixture, expected_endpoints, expected_junctions in fixtures:
+        image = Image.new("L", (128, 128), 255)
+        draw_fixture(ImageDraw.Draw(image))
+        gray = np.asarray(image, dtype=np.float32) / 255.0
+        fields, reason, _ = build_fields(gray)
+        assert not reason, f"{name} topology fixture rejected: {reason}"
+        attrs = fields_to_attrs(fields)
+        assert round(float(attrs[20])) == expected_endpoints, (name, attrs[20])
+        assert round(float(attrs[21])) == expected_junctions, (name, attrs[21])
 
 
 def main() -> None:
+    _assert_topology_attributes()
     with tempfile.TemporaryDirectory(prefix="geometry_memmap_smoke_") as temporary:
         root = Path(temporary)
         for name, offset in (("a.png", 0), ("b.png", 8)):
