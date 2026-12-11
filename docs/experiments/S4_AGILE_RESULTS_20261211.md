@@ -68,3 +68,9 @@
 - v2 C2 真实训练已完成：6 epochs / 10,638 steps，best validation total loss `1.1206277`。最后一轮验证总 loss `1.1249381`；G/T/B 槽准确率 `.4598/.4101/.3384`，批内同字同书体 2AFC `.5982/.7054/.4821`，每分支配对数112。验证数据按 source-group 固定切分；训练只覆盖楷/行两种多作者书体，排除怀素单作者草书2,442行。`accepted_for_generator=false`，待独立2AFC、字符分类探针、怀素原型损失及真实面板复核。
 - Field-FM 队列在 C2 结束后自动启动，F0 已实测 step1 loss `1.16808`、step50 `.14936`、step100 `.11343`；当时3090采样为 GPU100%、346.96W、22.93GiB/24GiB。此时F0仍在运行，无 checkpoint终点；F1仅排队，未见实测。
 - 随后3090 SSH连续超时，当前 F0/F1 进程、最终 checkpoint、完成状态无法复核。监控与日志保留在远端隔离 run root；不把这次启动快照写成10K完成或Go结论。
+
+## Sprint 2/4 update，2026-12-12
+
+- C2 结构场 v2 run 完成 6 轮 / 10,638 steps，best val 总 loss `1.1206277`，last val `1.1249381`。末次 G/T/B 槽准确率 `.4598/.4101/.3384`，batch内同字异家2AFC `.5982/.7054/.4821`（每分支112对）。笔势 T 的批内点值最高，但它不是独立评测，所有分支均低于提案预期72%，且缺独立2AFC、字符探针和怀素prototype；生成器准入仍 false。
+- 单作者怀素草书 2,442 行被 C2 槽内分类过滤，原cache/manifest保持完整；active split 113,480 train / 8,564 val，2个书体×7个writer槽。过滤映射与excluded rows存于远端 `critic_structure_v2/slot_filter.json`。
+- Field-FM F0 从 v2 cache 启动，step750 loss `.079239`（base only）。3090功率347W、显存22.93/24GiB、利用率100%；F0按1,000 steps保存，尚无首个checkpoint；F1待F0按串行队列完成后运行。
