@@ -102,7 +102,7 @@ def build_fields(gray: np.ndarray) -> tuple[np.ndarray, str, float]:
 
 def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
     """Compute the fixed 24-dimensional G/T/B attribute vector."""
-    ink, soft_skel, u, v, signed_distance = fields
+    ink, skeleton_field, u, v, signed_distance = fields
     mask = ink > 0.5
     if not bool(mask.any()):
         return np.full(len(ATTR_NAMES), np.nan, dtype=np.float32)
@@ -116,18 +116,20 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
     cx = float((weights * np.arange(w)[None, :]).sum() / total / max(w - 1, 1))
     cy = float((weights * np.arange(h)[:, None]).sum() / total / max(h - 1, 1))
 
-    skeleton = soft_skel > 0.5
+    skeleton = skeleton_field > 0.5
     neighbors = convolve(skeleton.astype(np.int16), np.ones((3, 3), np.int16), mode="constant") - skeleton
     inside_distance = np.maximum(-signed_distance, 0.0)
     widths = 2.0 * inside_distance[skeleton] * h
     if widths.size == 0:
         widths = np.zeros(1, dtype=np.float32)
     component_count = int(label(skeleton)[1])
-    u_weight = u * soft_skel
-    v_weight = v * soft_skel
+    endpoint_count = int(label(neighbors == 1)[1])
+    junction_count = int(label(neighbors > 2)[1])
+    u_weight = u * skeleton_field
+    v_weight = v * skeleton_field
     direction_concentration = float(np.hypot(u_weight.mean(), v_weight.mean()))
-    curvature = float(np.abs(np.gradient(np.gradient(soft_skel, axis=0), axis=0)).mean()
-                      + np.abs(np.gradient(np.gradient(soft_skel, axis=1), axis=1)).mean())
+    curvature = float(np.abs(np.gradient(np.gradient(skeleton_field, axis=0), axis=0)).mean()
+                      + np.abs(np.gradient(np.gradient(skeleton_field, axis=1), axis=1)).mean())
 
     values = (
         float(mask.mean()), bw / w, bh / h, bw / bh,
@@ -136,6 +138,6 @@ def fields_to_attrs(fields: np.ndarray) -> np.ndarray:
         float(np.abs(u_weight).mean() + np.abs(v_weight).mean()),
         float(np.hypot(u_weight, v_weight).std()), float(skeleton.mean()), direction_concentration,
         float(widths.mean()), float(widths.std()), float(widths.max()), float(skeleton.sum()),
-        float((neighbors == 1).sum()), float((neighbors > 2).sum()), float(component_count), curvature,
+        float(endpoint_count), float(junction_count), float(component_count), curvature,
     )
     return np.asarray(values, dtype=np.float32)
