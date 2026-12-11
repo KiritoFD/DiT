@@ -29,21 +29,10 @@ ATTR_NAMES = (
 )
 
 
-def load_gray(path: str, size: int) -> np.ndarray:
-    """Load a polarity-normalized square grayscale image, white background=1."""
+def load_gray(path: str, size: int, invert: bool = False) -> np.ndarray:
+    """Load grayscale as float32, with inversion controlled by manifest provenance."""
     array = load_gray_raw(path, size)
-    return 1.0 - array if _dark_corner_background(array) else array
-
-
-def polarity_inverted(path: str, size: int = 32) -> bool:
-    """Return whether corner background indicates a dark-background source."""
-    return _dark_corner_background(load_gray_raw(path, size))
-
-
-def _dark_corner_background(array: np.ndarray) -> bool:
-    corners = np.concatenate((array[:4, :4].ravel(), array[:4, -4:].ravel(),
-                              array[-4:, :4].ravel(), array[-4:, -4:].ravel()))
-    return float(np.median(corners)) < 0.5
+    return 1.0 - array if invert else array
 
 
 def load_gray_raw(path: str, size: int) -> np.ndarray:
@@ -59,7 +48,7 @@ def _ink_geometry(gray: np.ndarray) -> tuple[np.ndarray, np.ndarray, float, str]
     if ratio <= 1e-4:
         return ink, np.zeros_like(gray, dtype=bool), ratio, "empty"
     if ratio >= 0.55:
-        return ink, np.zeros_like(gray, dtype=bool), ratio, "polarity_or_solid"
+        return ink, np.zeros_like(gray, dtype=bool), ratio, "ambiguous_polarity_or_solid"
     border = np.concatenate((gray[0], gray[-1], gray[1:-1, 0], gray[1:-1, -1]))
     if float((border < 0.5).mean()) > 0.5:
         return ink, np.zeros_like(gray, dtype=bool), ratio, "dark_border_polarity"

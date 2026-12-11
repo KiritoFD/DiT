@@ -98,24 +98,24 @@ def _open_raw(path: Path, dtype: np.dtype, shape: tuple[int, ...]) -> np.memmap:
     return np.memmap(path, mode="r+" if path.exists() else "w+", dtype=dtype, shape=shape)
 
 
-def _worker(task: tuple[int, str, str, str, int]) -> tuple[int, np.ndarray, np.ndarray, np.ndarray, bool, str, bool]:
-    row_id, image_path, std_path, root_text, size = task
+def _worker(task: tuple[int, str, str, str, bool, bool, int]) -> tuple[int, np.ndarray, np.ndarray, np.ndarray, bool, str, bool, float]:
+    row_id, image_path, std_path, root_text, invert, std_invert, size = task
     root = Path(root_text)
-    image = load_gray(str(_path(root, image_path)), size)
-    std_image = load_gray(str(_path(root, std_path)), size)
-    fields, reason, _ = build_fields(image)
-    std_fields, std_reason, _ = build_fields(std_image)
+    image = load_gray(str(_path(root, image_path)), size, invert)
+    std_image = load_gray(str(_path(root, std_path)), size, std_invert)
+    fields, reason, dark_fraction = build_fields(image)
+    std_fields, std_reason, std_dark_fraction = build_fields(std_image)
     attrs = fields_to_attrs(fields) if not reason else np.full(len(ATTR_NAMES), np.nan, dtype=np.float32)
     std_attrs = fields_to_attrs(std_fields) if not std_reason else np.full(len(ATTR_NAMES), np.nan, dtype=np.float32)
-    quality_flag = False
+    quality_flag = bool(dark_fraction >= 0.55 or std_dark_fraction >= 0.55)
     if not reason and not std_reason and np.isfinite(attrs[3]) and np.isfinite(std_attrs[3]):
-        quality_flag = bool(attrs[3] / std_attrs[3] < 0.25 or attrs[3] / std_attrs[3] > 4.0)
+        quality_flag |= bool(attrs[3] / std_attrs[3] < 0.25 or attrs[3] / std_attrs[3] > 4.0)
     valid = not reason and not std_reason
     reject_reason = ";".join(x for x in (reason, f"std:{std_reason}" if std_reason else "") if x)
     if valid:
         quant = lambda value: np.clip(np.rint(value / QUANT_SCALE), -127, 127).astype(np.int8)
-        return row_id, quant(fields), quant(std_fields), attrs, True, reject_reason, quality_flag
-    return row_id, np.zeros((5, size, size), np.int8), np.zeros((5, size, size), np.int8), attrs, False, reject_reason, quality_flag
+        return row_id, quant(fields), quant(std_fields), attrs, True, reject_reason, quality_flag, dark_fraction
+    return row_id, np.zeros((5, size, size), np.int8), np.zeros((5, size, size), np.int8), attrs, False, reject_reason, quality_flag, dark_fraction
 
 
 def _manifest_records(rows: list[dict[str, str]], image_column: str, std_image_column: str,
@@ -157,13 +157,14 @@ def _manifest_records(rows: list[dict[str, str]], image_column: str, std_image_c
 
 
 def _attrs_table(attrs: np.ndarray, valid: np.ndarray, completed: np.ndarray,
-                 reasons: list[str], quality: list[bool]) -> pa.Table:
+                 reasons: list[str], quality: list[bool], dark_fraction: list[float]) -> pa.Table:
     columns: dict[str, object] = {
         "row_id": np.arange(len(valid), dtype=np.int64),
         "geometry_ok": valid.copy(),
         "completed": completed.copy(),
         "reject_reason": reasons,
         "std_shape_ratio_suspicious": quality,
+        "dark_fraction": dark_fraction,
     }
     for index, name in enumerate(ATTR_NAMES):
         columns[name] = attrs[:, index].copy()
@@ -210,6 +211,20 @@ def build_cache(csv_path: Path, root: Path, out_dir: Path, image_column: str = "
         records = _manifest_records(rows, image_column, std_image_column, root)
         pq.write_table(pa.Table.from_pylist(records), paths["manifest_path"])
         os.chmod(paths["manifest_path"], stat.S_IREAD)
+        fields_mm = _open_raw(paths["mmap_path"], np.int8, shape)
+        std_mm = _open_raw(paths["std_mmap_path"], np.int8, shape)
+        attrs_mm = np.lib.format.open_memmap(paths["attrs_path"], mode="w+", dtype=np.float32,
+                                             shape=(len(rows), len(ATTR_NAMES)))
+        attrs_mm[:] = np.nan
+        attrs_mm.flush()
+        fields_mm.flush(); std_mm.flush()
+        initial = np.zeros(len(rows), np.bool_)
+        _atomic_npy(paths["completed_bitmap"], initial)
+        _atomic_npy(paths["valid_bitmap"], initial)
+        _atomic_parquet(paths["attrs_parquet"], _attrs_table(attrs_mm, initial, initial,
+                                                              [""] * len(rows), [False] * len(rows),
+                                                              [float("nan")] * len(rows)))
+        del fields_mm, std_mm, attrs_mm
         metadata = {
             "version": VERSION, "mmap_path": paths["mmap_path"].name, "std_mmap_path": paths["std_mmap_path"].name,
             "shape": list(shape), "dtype": "int8", "scale": [QUANT_SCALE] * 5, "zero_point": [0] * 5,
@@ -219,7 +234,7 @@ def build_cache(csv_path: Path, root: Path, out_dir: Path, image_column: str = "
             "status_path": paths["status_path"].name, "channels": list(CHANNEL_NAMES), "attrs": list(ATTR_NAMES),
             "order": "NCHW", "quantization": "x=(q-zero_point)*scale", "source_root": str(root),
         "source_csv": str(csv_path), "source_csv_sha256": source_hash, "manifest_read_only": True, "complete": False,
-            "polarity": "auto-detect from four corner patches; normalized to white background and black ink",
+            "polarity": "explicit invert_polarity flags; source images are otherwise preserved",
             "direction_convention": "x right, y down; theta counterclockwise from +x; V sign uses image y-down",
             "attrs_units": {"stroke_width": "128px at 128px cache resolution", "skeleton_counts": "128px pixel counts"},
         }
@@ -235,28 +250,31 @@ def build_cache(csv_path: Path, root: Path, out_dir: Path, image_column: str = "
         _atomic_npy(paths["completed_bitmap"], completed); _atomic_npy(paths["valid_bitmap"], valid)
     if completed.shape != (len(rows),) or valid.shape != (len(rows),):
         raise ValueError("bitmap shape mismatch")
-    reasons, quality = [""] * len(rows), [False] * len(rows)
+    reasons, quality, dark_fractions = [""] * len(rows), [False] * len(rows), [float("nan")] * len(rows)
     if paths["attrs_parquet"].exists():
-        prior = pq.read_table(paths["attrs_parquet"], columns=["reject_reason", "std_shape_ratio_suspicious"]).to_pylist()
+        prior = pq.read_table(paths["attrs_parquet"], columns=["reject_reason", "std_shape_ratio_suspicious", "dark_fraction"]).to_pylist()
         reasons, quality = [str(row["reject_reason"] or "") for row in prior], [bool(row["std_shape_ratio_suspicious"]) for row in prior]
+        dark_fractions = [float(row["dark_fraction"]) for row in prior]
     _status(paths["status_path"], len(rows), completed, valid, os.getpid(), bool(completed.all()))
-    tasks = [(record["row_id"], record["image_path"], record["std_image_path"], str(root), size)
+    tasks = [(record["row_id"], record["image_path"], record["std_image_path"], str(root),
+              record["invert_polarity"], record["std_invert_polarity"], size)
              for record in records if not completed[int(record["row_id"])] ]
     processed = 0
 
     def flush_state() -> None:
         fields_mm.flush(); std_mm.flush(); attrs_mm.flush()
-        _atomic_npy(paths["completed_bitmap"], completed); _atomic_npy(paths["valid_bitmap"], valid)
-        _atomic_parquet(paths["attrs_parquet"], _attrs_table(attrs_mm, valid, completed, reasons, quality))
+        _atomic_npy(paths["valid_bitmap"], valid); _atomic_npy(paths["completed_bitmap"], completed)
+        _atomic_parquet(paths["attrs_parquet"], _attrs_table(attrs_mm, valid, completed, reasons, quality, dark_fractions))
         _status(paths["status_path"], len(rows), completed, valid, os.getpid(), bool(completed.all()))
 
     pool = mp.Pool(processes=workers) if workers > 1 else None
     iterator = map(_worker, tasks) if pool is None else pool.imap_unordered(_worker, tasks, chunksize=1)
     try:
-        for row_id, field, std_field, attr, row_valid, reason, suspicious in iterator:
+        for row_id, field, std_field, attr, row_valid, reason, suspicious, dark_fraction in iterator:
             fields_mm[row_id], std_mm[row_id], attrs_mm[row_id] = field, std_field, attr
             valid[row_id], completed[row_id] = row_valid, True
             reasons[row_id], quality[row_id] = reason, suspicious
+            dark_fractions[row_id] = dark_fraction
             processed += 1
             if processed % batch_size == 0 or (stop_after is not None and processed >= stop_after):
                 flush_state()
