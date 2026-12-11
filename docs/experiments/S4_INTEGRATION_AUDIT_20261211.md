@@ -122,6 +122,21 @@ python -c "import torch; print({'torch':torch.__version__,'cuda_available':torch
 4. **把观察证据接入 run state**：每 2,500 步记录固定 panel manifest、adapter RMS、`g_aux/g_base`、显存和吞吐。日志/诊断使用允许的边界同步，不能把每步 `.item()` 扩散到主模型 forward。
 5. **最后才跑 Field-FM bounded spike**：F0/F1 共享 manifest、seed、预算和采样协议；Go/No-Go 面板必须独立于训练 loss 记录。没有 10K 证据时只写 validated/hypothesis。
 
+### 本轮并行产物的 reader 交接缺口
+
+本审计完成前再次静态核对新增模块，发现 geometry builder 与 Field-FM 已共享同一 metadata 合同，但 Fsoft/C2 仍有独立格式：
+
+| producer/consumer | 当前输入/输出 | 交接状态 |
+|---|---|---|
+| `tools/geometry_memmap/build_memmap.py` | 写 `metadata.json`、`geom_128x5.mmap`、`std_geom_128x5.mmap`、`attrs.f32.npy`、`valid_bitmap.npy`、`manifest.parquet`；metadata 有 shape、scale、zero_point | producer 合同清楚，尚需真实全量构建和 source split 验证 |
+| `tools/field_fm/data.py` | 直接读上述 metadata 和 mmap，按 bitmap 过滤无效行 | 与 producer 静态接口已对齐 |
+| `tools/fsoft_distill/data.py` | 读 `targets.npy`、`manifest.json`、`valid_bitmap.npy`，并要求所有 bitmap 都为 true | 不能直接消费 geometry builder；既不能读取逐行就绪的有效子集，也不能按同一 row_id 流式扩展 |
+| `tools/c2_critic/data.py` | 读 `torch.save` payload，包含 int8 `geom/std_geom`、256² image、writer/script/character/source-group、attrs 和 slot_mask | 尚无从 metadata/mmap 到该 payload 的 adapter；一次性全量 tensor payload 还会重复缓存占用 |
+
+还存在 Fhard 单源缺口：`tools/fsoft_distill/hard_target.py` 的 `extract_fhard()` 使用硬 skeleton、无 `K` 权重的 `U/V` 和按图像尺寸归一的 `D`；`tools/geometry_memmap/fields.py` 的 `build_fields()` 使用软 skeleton、structure-tensor coherence 权重和独立 SDF 归一。两者不能未经数值合同对齐就共同被称为计划中的 `[I,S,U~,V~,D]`。集成时应让 Fsoft 直接蒸馏同一 geometry producer 的字段，并保留原 row_id、bitmap 和量化解码公式。
+
+这些是静态接口缺口，已通知编排器；本文未修改 worker 代码，也未将这些组件标记为端到端通过。
+
 ## 不应直接做的接入方式
 
 - 不要把五通道 geometry 伪装成 `std_soft` 一通道输入。`LatentUNet.forward()` 已严格要求 `[B,1,64,64]`，这会破坏旧 checkpoint 和 STD 语义。
