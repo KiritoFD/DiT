@@ -82,3 +82,9 @@
 - F0 step100为`.1134`，step1000附近降至`.0673`，step10000末步`.06791`，全程 `consistency=0`。完整 F0 训练时间因跑在3090+现有serving且F0大模型占显存约17.4GiB、总占用22.93GiB，阶段实时 throughput取不同区间约需用保存日志复算；在线样本持续显示GPU100%、约347–349W。
 - F1初始step1总loss1.1302，其中base1.1209与consistency0.1861（系数0.05后贡献约0.0093）；step50总.3323/base.3257/raw consistency.1314；step150总.1299/base.1275/raw consistency.0487。正则分项在早期有实际梯度贡献，需观察训练是否稳定及最终指标/面板。
 - 当前F0/F1共用 v2数据协议但训练噪声/seed固定90；正式Go/No-Go仍需完成两臂10K、保存checkpoint，并生成同样本/噪声/采样步数的 F0/F1/Fsoft/父VAE对照面板。训练loss不能替代笔锋视觉比较。
+
+### F0/F1 10K阶段更新，2026-12-12
+
+- F0 F1结构场匹配配置各以10,000 step为预算。F0已完成10,000 step，末步总/base loss `.067910`，无F1 consistency项；10个checkpoint间隔已写，末checkpoint按 step=10000 核实。
+- F1由串行队列在F0结束后启动。step550总loss `.07884`、base `.07770`、原始consistency `.02272`，乘权重`.05`后consistency贡献约`.00114`。显存总23.09/24GiB、功率349.3W、利用率100%；F1 step1000 checkpoint尚未发布。
+- Go/No-Go尚未得出。需等待F1 10K完成，并按相同验证行、相同初始噪声、同一采样步数生成F0/F1对照；当前只比较训练损失不符合视觉裁决合同。
