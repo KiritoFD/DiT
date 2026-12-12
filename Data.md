@@ -229,3 +229,5 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 `runs/pred_bias_1212/raw_binary_v2/` 从 `data_audit/manifests/master.csv` 的 `raw_scan_path` 重建全部 124,486 张。原图二值 256² 白底黑墨，长边 216。全量回读验证，22 张低对比旧失败样本非空。训练目标只用原图。修订 250 行的字面与字符 ID，保留图片 ID、书体、书家和行序。`train_corrected.csv` 有 7,681 个字与书体组合，全部通过 STD 路径和 ID 映射检查。重建见[二值化、标签与命令](docs/pred_bias/binary/README.md)。
 
 `runs/pred_bias_1212/glyph/` 中的灰度图和三视图向量用于排查清洗错误，早期 `xing/source/mixed` 采用 19,385 行训练、8,900 行留出。生成模型使用全表，不能沿用该留出结论。
+
+2026-12-12，3090 assets/clean7，102,508 张楷行原扫描二值图，7 家 8 槽，6,212 个 STD，264 行改标，8 个潜变量分片。训练加载覆盖 100%。[复现与抽样](docs/pred_bias/clean7/README.md)。

@@ -464,3 +464,5 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 相对 `/root/Workspace/DiT/runs/pred_bias_1212/`，`raw_binary_v2/S4/checkpoints/0000100.pt` 大小 1,851,285,385 字节，已见 `.pt.done`。模型与 EMA 各 365 项通过严格加载和有限性检查，训练与调度器均为 100 步，记录的改标摘要与训练表修订清单一致。训练仍在继续，恢复时取最新完整发布版本。该权重用于检查训练链路，线上服务未替换。[启动证据](docs/pred_bias/evidence/startup.json)
 
 `xing/90_{I,IA,F,FA}/final.pt`、`source/90_{raw,flux}/final.pt`、`mixed/90_mixed/final.pt` 为 512 步的四分类判别器，7 份均严格加载成功。训练行号和批次摘要一致，Flux 单通道与 I 的输出逐值相同。
+
+2026-12-12，3090 旧原图 S4 停于 29,140 步，runs/pred_bias_1212/raw_binary_v2/S4/checkpoints/0029140.pt，1,851,285,321 字节，已核对原子完成标记与大小。clean7 另起 runs/clean7/S4，不继承旧权重。

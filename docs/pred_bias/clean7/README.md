@@ -22,3 +22,10 @@ python -m tools.pred_bias.clean7.build
 ```
 
 训练使用 [配置副本](s4.json) 对应的 assets/clean7/s4.json，入口为 tools/pred_bias/binary/train/train.py，输出为 runs/clean7/S4。此次只验证数据及加载配置。当前训练继续使用原数据。
+## 2026-12-12 训练切换
+
+3090 于 22:38 CST 启动 clean7_s4。使用 assets/clean7/s4.json，随机初始化，单种子 90，50,000 步，全局批量 512、微批 256，峰值学习率 6e-5，预热 1,500 步，EMA 0.999。书家编号沿用旧映射，八行表中只有七家参与训练。运行日志中 flux 是来源字段，目标像素均由原扫描生成。
+
+保留 64×64 STD、书体和 R2/I1 局部书家调制，主损失为流匹配。旧 200 例开发面板中，同用包络的两组各续训 10K，配对加速度差监督相对仅包络的 SSIM 提高 0.006284，LPIPS 降低 0.003036，骨架指标区间跨零。[实验依据](../priors.md)支持后续在同一父点试 25% 配对加 Δv，首轮 50K 未加。IA 和同字残差先用来评测，尚未证实能改善生成。
+
+复现启动前在新运行目录 runs/clean7 放置与 assets/clean7/corrections.csv 完全相同的修订表，供训练入口记录摘要。执行 python tools/pred_bias/binary/train/train.py --config assets/clean7/s4.json。现有运行的身份、日志和权重在 runs/clean7/S4 下，不能用旧数据集检查点恢复。
