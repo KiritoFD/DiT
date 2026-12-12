@@ -190,3 +190,7 @@
 ## 2026-12-12 中午，3090 只读盘点
 
 `/root/Workspace` 可用约 4.0 TiB。按 `du -sb`，`/root/Workspace/DiT/runs/kg_s4_agile/` 表观大小约 42.33 GB，内含缓存 40.92 GB，其中 `geometry_structure_v2` 约 20.42 GB，旧方向场另存。独立 WC 目录的 `vae/train` 留有 16,188 张 PNG，清单变化后待复核。未清理、迁移或重建资产，服务目录保持原样。见 [3090 进展](1212.md)。
+
+## 2026-12-12，3090 原扫描训练
+
+`/root/Workspace/DiT/runs/pred_bias_1212/` 独立存放本轮结果。按 `du -sb`，`glyph` 约 2.53 GB，首版 `raw_binary` 约 1.37 GB，`raw_binary_v2/images` 约 0.29 GB，`raw_binary_v2/latents` 约 1.03 GB。保留首版用于核对重编码范围。训练所在分区可用约 4.0 TiB。按每份约 1.85 GB 估算，50K 保留 53 个训练检查点约需 98 GB。无跨机大资产拷贝或历史权重清理。见[运行路径](docs/pred_bias/binary/training.md)。

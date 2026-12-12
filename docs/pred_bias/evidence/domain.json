@@ -1,0 +1,108 @@
+{
+  "generation": {
+    "checkpoint": "/root/Workspace/DiT-serving-S4/assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt",
+    "step": 110000,
+    "weights": "ema",
+    "vae": "/root/Workspace/DiT/pretrained_models/sd-vae-ft-ema",
+    "std": "/root/Workspace/DiT-serving-S4/assets/serving/std_bbox64_cjk_v2",
+    "sigma": 0.65,
+    "script_raw": 3,
+    "script_model": 1,
+    "solver": "heun",
+    "steps": 50,
+    "cfg": 1,
+    "shift": 1,
+    "probe": "x(t=.3) - .3 * v(x(t=.3),.3)",
+    "peak_mib": 1683.1201171875
+  },
+  "fsoft": "runs/kg_s4_agile/fsoft_structure_v2/latest.pt",
+  "fsoft_step": 10906,
+  "channels": [
+    "I",
+    "S",
+    "U",
+    "V",
+    "D"
+  ],
+  "writers": [
+    1,
+    4,
+    5,
+    7
+  ],
+  "glyphs": "書其可人月者得作",
+  "seed_start": 121201,
+  "final": {
+    "n": 32,
+    "target": 10870,
+    "components": 102,
+    "thresholds": {
+      "128": {
+        "predicted": 10965,
+        "intersection": 9593,
+        "f1": 0.8786810167162812,
+        "components": 220,
+        "more_components": 32
+      },
+      "96": {
+        "predicted": 11839,
+        "intersection": 9924,
+        "f1": 0.8740147078250914,
+        "components": 128,
+        "more_components": 16
+      }
+    },
+    "orientation_weighted_mae_deg": 1.8599200248718262,
+    "gradient_abs_mean": [
+      3.0186118237907067e-05,
+      7.7479462561314e-06,
+      1.4041594113223255e-05,
+      1.6973039237200283e-05,
+      2.9987617381266318e-05
+    ],
+    "gradient_abs_min_over_images": [
+      1.6213907656492665e-05,
+      4.639496182790026e-06,
+      9.68173480941914e-06,
+      1.1648670806607697e-05,
+      1.0629408279783092e-05
+    ]
+  },
+  "t03": {
+    "n": 32,
+    "target": 10763,
+    "components": 95,
+    "thresholds": {
+      "128": {
+        "predicted": 10823,
+        "intersection": 9636,
+        "f1": 0.8928008894653943,
+        "components": 204,
+        "more_components": 29
+      },
+      "96": {
+        "predicted": 11616,
+        "intersection": 9960,
+        "f1": 0.8901202019750659,
+        "components": 119,
+        "more_components": 16
+      }
+    },
+    "orientation_weighted_mae_deg": 1.7109133005142212,
+    "gradient_abs_mean": [
+      2.916830089816358e-05,
+      7.1760464379622135e-06,
+      1.3216585102782119e-05,
+      1.5669009371777065e-05,
+      3.0031000278540887e-05
+    ],
+    "gradient_abs_min_over_images": [
+      1.576567956362851e-05,
+      4.936605364491697e-06,
+      9.443841918255202e-06,
+      1.120957313105464e-05,
+      1.0646159353200346e-05
+    ]
+  },
+  "measure_peak_mib": 2123.7890625
+}

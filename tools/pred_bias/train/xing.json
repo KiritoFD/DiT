@@ -1,0 +1,12 @@
+{
+  "cache": "runs/kg_s4_agile/cache/geometry_structure_v2",
+  "master": "data_audit/manifests/master.csv",
+  "output": "runs/pred_bias_1212/xing",
+  "seed": 90,
+  "study": "geometry",
+  "steps": 512,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "log_every": 128
+}

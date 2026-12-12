@@ -223,3 +223,9 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 按来源和作品列表组成 320 组，11,214 行缺作品名。训练与验证分别 115,901、8,585 行，manifest 来源组 ID 交集为零。排除单作者草书后为 113,480、8,564 行。跨书家判决实际覆盖 393 个字与书体组合、5,371 行和 25 个来源组。来源编号以 manifest 为准。
 
 独立目录 `/root/Workspace/DiT-wc-20261211/assets/writer_supervision_top8/manifests/` 的 train、val_source、test_source 分别为 19,687、1,409、1,464 行。旧 VAE 文件名与新划分不一致，详见 [复核记录](1212.md)。
+
+## 2026-12-12，3090 原扫描二值训练集
+
+`runs/pred_bias_1212/raw_binary_v2/` 从 `data_audit/manifests/master.csv` 的 `raw_scan_path` 重建全部 124,486 张。原图二值 256² 白底黑墨，长边 216。全量回读验证，22 张低对比旧失败样本非空。训练目标只用原图。修订 250 行的字面与字符 ID，保留图片 ID、书体、书家和行序。`train_corrected.csv` 有 7,681 个字与书体组合，全部通过 STD 路径和 ID 映射检查。重建见[二值化、标签与命令](docs/pred_bias/binary/README.md)。
+
+`runs/pred_bias_1212/glyph/` 中的灰度图和三视图向量用于排查清洗错误，早期 `xing/source/mixed` 采用 19,385 行训练、8,900 行留出。生成模型使用全表，不能沿用该留出结论。
