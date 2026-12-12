@@ -38,6 +38,7 @@ class SingleTrunkCritic(nn.Module):
     def forward(self, x: torch.Tensor) -> dict[str, torch.Tensor]:
         if x.ndim != 4 or x.shape[1:] != (5, 128, 128):
             raise ValueError(f"input must be [B,5,128,128], got {tuple(x.shape)}")
+        x = x.to(dtype=self.stem.weight.dtype)
         h = self.stem(x)
         for block in self.blocks:
             h = block(h)

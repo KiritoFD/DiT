@@ -145,9 +145,10 @@ def independent_pair_eval(model: SingleTrunkCritic, dataset: FieldDataset,
         left = [dataset[left_index] for left_index, _ in draw_batch]
         right = [dataset[right_index] for _, right_index in draw_batch]
         half = len(draw_batch)
-        features = torch.stack([row["features"] for row in left + right])
+        features = torch.stack([row["features"] for row in left + right]).to(device)
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            logits = model(model_input(features, dataset.channels))["writer_logits"].float().cpu().numpy()
+            output = model(model_input(features, dataset.channels))
+        logits = output["writer_logits"].float().cpu().numpy()
         for index, (left_row, right_row) in enumerate(zip(left, right)):
             left_writer, right_writer = left_row["writer"], right_row["writer"]
             score = int(logits[index, left_writer] > logits[index, right_writer])
@@ -210,6 +211,20 @@ def train(config: Config) -> dict:
         attr_scale = state["attr_scale"].to(device)
         torch.set_rng_state(state["rng"].cpu())
         torch.cuda.set_rng_state_all([value.cpu() for value in state["cuda_rng"]])
+    if config.resume and batch_offset == 0 and step and not history:
+        metrics = validate(model, val_loader, slot_mask, val_data, device)
+        metrics["pair_2afc"] = evaluate_pairs(model, val_loader, slot_mask, val_data, device)
+        metrics["sampled_pair_2afc"] = independent_pair_eval(
+            model, val_data, device, config.seed + start_epoch, draws=1024)
+        row = {"arm": config.arm, "epoch": start_epoch, "step": step, **metrics}
+        history.append(row)
+        best, stale = metrics["loss"], 0
+        save(output / "latest.pt", model, optimizer, start_epoch, step, best, stale, history,
+             attr_mean, attr_scale, 0)
+        save(output / "best.pt", model, optimizer, start_epoch, step, best, stale, history,
+             attr_mean, attr_scale, 0)
+        print(json.dumps(row), flush=True)
+        start_epoch += 1
     slot_filter = {"arm": config.arm, "input_channels": list(train_data.channels),
                    "fixed_model_input_channels": 5,
                    "single_writer_scripts_excluded": train_data.excluded_scripts,
