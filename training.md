@@ -944,3 +944,12 @@ Alpha05 103k and all three corresponding eval/compare steps are complete; frozen
 2026-12-07 在线推理界面扩展：支持 1–32 字符整句输入，字形库先检查缺字，再逐字采样、按每行最多 8 格排版；标点保留为排版符号。默认王羲之/行书与 pair110+VAE9k，三份既有权重仍常驻 GPU；生成期间模型切换互斥。暂存端验证缺字提示、2 字 50-step 句幅（5.8 秒）和 4 字加句号 8-step 句幅（1368×304）；正式公网服务与浏览器页面均实际验证，Cloudflare HTTP 200。
 
 2026-12-07 4090 推理 STD 补齐：新服务字形根改为 `assets/serving/std_bbox64_8105_v1`（8,105 常用字×0/3/8，另保留旧库额外字）。公网 API 8-step 实测王羲之行书「飞鹭天地」生成 4 字；「𠀋天地」生成 2 字并单独跳过库外字。服务启动日志三份 resident 453/907/1362 MiB 累计，默认 pair110+VAE9k；未启动训练、未改训练 STD/权重。新字键由字体级联近似，质量需按样本观察。
+
+## 2026-12-12 · S4 Wave2 单主干三臂与服务终态
+
+- 按用户纠正，在 RTX3090 上推进 `M_img / M_T / M_full` matched single-trunk 20 epoch / patience5 对照。三臂同固定 5-channel trunk、4,991,775参数、geometry-v2 source-group切分、seed90、batch64、AdamW；训练行113,480、验证8,564、1,354个同字同体验证组。CUDA训练利用率约65–83%、总显存约9.0GiB（在线S4服务约5.6GiB仍驻留），功率约309–322W。
+- 早停结果：M_img 8 epoch/19,503 steps，best val loss .5147，best-loss pair 2AFC .8918，峰值 .8932；M_T 12 epoch/21,276 steps，.5928/.7443，峰值 .8465；M_full 13 epoch/23,049 steps，.5020/.8771，峰值 .8905。三臂均 `accepted_for_generator=false`。
+- 字符train-centroid leakage探针（1,351类、同source-group heldout）macro Top1：M_img .7159，M_T .7615，M_full .7612。三种 embedding 都含明显字符身份信息；这不是独立作者泄漏测试。
+- 判定：M_T未胜过图像基线，M_full在best-loss同集合pair上低于M_img 1.47pp；peak epoch不能作为独立结果。Wave3/S4-G3 5K及后续30K不放行。详细证据 `docs/experiments/S4_WAVE2_SINGLE_TRUNK_RESULTS_20261212.md`，提交e74141a1/6f29d5ad/39aa808f；三checkpoint SHA及配置/metrics位于3090 `/root/Workspace/DiT/runs/kg_s4_agile/single_trunk/checkpoint_sha256.json`。
+- 配对评测dtype失败曾中断M_img三次，每次均从已存optimizer/RNG精确恢复并保留失败checkpoint；修复提交34d1eac3。Fsoft仅用12张已留存pair110图做生成域探针，输入梯度非零但S预测极稀疏，不能当作完整16图/一步解码验收。
+- 极性：3090 serving STD PNG为黑底白墨，输入墨=1/背景=0；前端最终画面为浅底深字。审计文档 `docs/experiments/DIТ_STD_POLARITY_AUDIT_20261212.md`，提交f378f004。在线S4服务PID664632、7860仍运行；最终核验3090算力0%、显存5597MiB、约25W，训练与诊断进程均退出。

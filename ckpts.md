@@ -440,3 +440,15 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 2026-12-07 同日更正：在线服务已改为上述三份权重同时常驻 GPU，不再按切换卸载；默认 pair110+VAE9k。96binary 未加入本次服务。
 
 2026-12-07 STD 补齐后服务重启仍仅加载上列三份原权重，累计 resident 模型张量 1362 MiB，默认 pair110+VAE9k；新 `assets/serving/std_bbox64_8105_v1` 只改变在线字形条件读取路径，权重文件未改。
+
+## 2026-12-12 · Wave2 单主干探测 checkpoint
+
+本实验是判别器诊断模型，不是可部署S4生成器 checkpoint。所有 best权重和完整早停 history 保留在3090 `/root/Workspace/DiT/runs/kg_s4_agile/single_trunk/`，hash清单在 `checkpoint_sha256.json`。
+
+| arm | best checkpoint SHA256 | steps | best loss | best-loss pair 2AFC | generator accepted |
+|---|---|---:|---:|---:|---|
+| M_img | `92156ff554303154c96e76a6b5ebcd07b24ae0710dca092cb3b3deadfc638fc2` | 19,503 | .5147 | .8918 | false |
+| M_T | `668d8b3519b09fd4b531114dbff58bf2090549bc4074300197c103b77ae2153a` | 21,276 | .5928 | .7443 | false |
+| M_full | `7fc7689e384bf6c3df8ad5b4b512424559893e7ff78437a3b614e36a962ce95f` | 23,049 | .5020 | .8771 | false |
+
+这些4.99M单干分类器仅用于 Wave2 同字同体跨作者配对实验与字符身份探针；没有一份通过独立作者OOD/泄漏准入，不要加载进S4生成服务。
