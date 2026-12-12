@@ -42,3 +42,5 @@ done
 训练表、逐图向量、潜变量、模型和完整日志留在 3090 的 `runs/pred_bias_1212/`。本目录只收录复核所需的小表、图板和统计。
 
 [原扫描降噪、质量分组与简繁数字筛查](variants/README.md)
+
+[clean7 七家楷行训练集与抽样](clean7/README.md)

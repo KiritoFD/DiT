@@ -11,8 +11,9 @@ def load_config(path):
     assert config.ckpt_every == 1000 and config.pair_fraction == 0
     root = Path(config.data_csv).resolve().parent
     cache = json.loads((root / "cache_complete.json").read_text())
-    filtered = root.name == "denoised_v1"
-    assert cache["rows"] == cache["encoded"] == (104779 if filtered else 124486)
+    counts = {"denoised_v1": 104779, "clean7": 102508}
+    filtered = root.name in counts
+    assert cache["rows"] == cache["encoded"] == (counts[root.name] if filtered else 124486)
     original = root / "train.csv"
     assert Path(cache["train_csv"]["path"]) == original and cache["train_csv"]["size"] == original.stat().st_size
     with (root / "corrections.csv").open() as stream:

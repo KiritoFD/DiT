@@ -18,7 +18,7 @@ def main():
     args = parser.parse_args()
     config = load_config(args.config)
     run = Path(config.output)
-    arm = "S4_raw_binary_v2"
+    arm = "S4_clean7" if Path(config.data_csv).parent.name == "clean7" else "S4_raw_binary_v2"
     identity = dict(study=arm, arm=arm, config=asdict(config), sampling="csv_uniform_v1",
                     config_sha256=hashlib.sha256(args.config.read_bytes()).hexdigest(),
                     labels_sha256=hashlib.sha256((run.parent / "corrections.csv").read_bytes()).hexdigest(),
