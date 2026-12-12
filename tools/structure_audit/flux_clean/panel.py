@@ -36,7 +36,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     font = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 12, index=2)
     glyphfont = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 15, index=2)
-    captions = ["RAW original scan", "Flux target", "Current STD", "Unverified nearest STD"]
+    captions = ["RAW original scan", "Flux cleaned", "Current STD", "Unverified nearest STD"]
     for batch_start in range(0, len(records), 10):
         batch = records[batch_start:batch_start+10]
         canvas = Image.new("RGB", (2*860, 5*240), "#e9eef2")
@@ -55,13 +55,17 @@ def main():
             alt_char=(record['alias_candidate'] if record['status']=='review_simplified_traditional_variant'
                       else record['best_flux'])
             alt_path=Path("assets/top8_merged_v4_20261127/std_bbox64")/std[train['script_id'],alt_char]
-            images=[cv2.imread(original['raw_scan_path']),cv2.imread(train['image_path']),
+            images=[cv2.imread(original['raw_scan_path']),cv2.imread(original['cleaned_path']),
                     cv2.imread(str(current_path),cv2.IMREAD_GRAYSCALE),cv2.imread(str(alt_path),cv2.IMREAD_GRAYSCALE)]
             for k,image in enumerate(images):
                 x0=x+8+k*212
-                if image.ndim==2: image=cv2.cvtColor(image,cv2.COLOR_GRAY2RGB)
+                if k >= 2: image=cv2.cvtColor(255-image,cv2.COLOR_GRAY2RGB)
                 else: image=cv2.cvtColor(image,cv2.COLOR_BGR2RGB)
-                pil=Image.fromarray(image);pil.thumbnail((204,145));canvas.paste(pil,(x0,y+49))
+                pil = Image.fromarray(image)
+                if k >= 2:
+                    pil = pil.resize((128,128))
+                pil.thumbnail((204,145))
+                canvas.paste(pil,(x0,y+49))
                 label=captions[k] if k!=3 else (f"{alt_char} · unverified" if alt_char!=train['character'] else "same label")
                 draw.text((x0,y+198),label,font=glyphfont,fill="#18324b")
             draw.text((x+8,y+218),f"STD score RAW/Flux {float(record['current_raw_score']):.2f}/{float(record['current_flux_score']):.2f} · candidate {float(record['best_raw_score']):.2f}/{float(record['best_flux_score']):.2f} · gain {float(record['raw_gain']):.2f}/{float(record['flux_gain']):.2f}",font=font,fill="#536b7c")

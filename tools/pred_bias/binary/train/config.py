@@ -11,11 +11,15 @@ def load_config(path):
     assert config.ckpt_every == 1000 and config.pair_fraction == 0
     root = Path(config.data_csv).resolve().parent
     cache = json.loads((root / "cache_complete.json").read_text())
-    assert cache["rows"] == cache["encoded"] == 124486
+    filtered = root.name == "denoised_v1"
+    assert cache["rows"] == cache["encoded"] == (104779 if filtered else 124486)
     original = root / "train.csv"
     assert Path(cache["train_csv"]["path"]) == original and cache["train_csv"]["size"] == original.stat().st_size
     with (root / "corrections.csv").open() as stream:
         edits = {int(r["row"]): r for r in csv.DictReader(stream)}
+    if filtered:
+        assert Path(config.data_csv).resolve() == original
+        original = root / "before_labels.csv"
     with original.open() as f, Path(config.data_csv).open() as g:
         for i, (old, new) in enumerate(zip(csv.DictReader(f), csv.DictReader(g), strict=True)):
             if i in edits:

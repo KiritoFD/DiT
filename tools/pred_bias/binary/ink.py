@@ -5,7 +5,7 @@ import numpy as np
 from tools.binary_clean.algorithm import normalize_polarity
 
 
-def binarize(bgr):
+def binarize(bgr, *, denoise=False):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     gray, meta = normalize_polarity(gray)
     b, g, r = cv2.split(bgr.astype(np.int16))
@@ -30,6 +30,12 @@ def binarize(bgr):
     grain = cv2.connectedComponents(mask)[0] - 1 > 100
     if grain:
         mask = segment(max(1.1, max(h, w) / 260))
+    if denoise:
+        initial = mask.sum()
+        if grain or cv2.connectedComponents(mask)[0] > 45:
+            from tools.pred_bias.binary.denoise.filter import suppress
+            mask = suppress(mask)
+        meta["removed"] = float(1-mask.sum()/initial)
     _, labels, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     x, y, width, height, area = stats.T
     largest = area[1:].max()
