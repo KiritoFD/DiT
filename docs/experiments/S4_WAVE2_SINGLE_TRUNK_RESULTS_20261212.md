@@ -18,6 +18,8 @@ The data cache contains 124,486 completed/valid rows and zero rejects. The activ
 
 Across each arm, the re-sampled 1,024-pair result is about 0.80–0.90. These are repeated draws from the same validation groups, not new independent paintings. Per-script results are also imbalanced: the validation set has 4,590 decisions for Xingshu and 41,854 for Kaishu. All source work groups are held out between train and validation, but this is not an author-disjoint split.
 
+To quantify uncertainty at the independent source-work level, the frozen best-loss checkpoints were re-scored pairwise and bootstrapped over the 18 validation `source_group_id` clusters (10,000 paired replicates, seed 20261212). Cluster-bootstrap 95% intervals were M_img [.8004,.9003], M_T [.7352,.8398], and M_full [.8516,.9269]. Paired differences versus M_img were M_T −14.76 pp [−15.82,−3.05] and M_full −1.49 pp [−2.20,+6.78]. This supports a loss for T-only features; the full field remains statistically unresolved against the image arm. Only 18 source/work groups were available after script/writer filtering, so interval precision is limited. The frozen calculation is recorded in `runs/kg_s4_agile_review/pair_cluster_bootstrap.json` and was run by `tools/single_trunk_critic/pair_cluster_bootstrap.py`.
+
 ## Character leakage diagnostic
 
 A frozen embedding, train-centroid nearest-cosine probe classified 1,351 held-out `(script, character)` classes from train-derived centroids. Macro script top-1 was 71.59% for `M_img`, 76.15% for `M_T`, and 76.12% for `M_full`. By script, the results were:
