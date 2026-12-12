@@ -186,3 +186,7 @@
 2026-12-07 4090 推理部署：复用服务器原有三份约 1.85GB 权重及 VAE9k，仅传输约 27KB 的 Gradio 脚本；未传 GB 资产、未清理磁盘。
 
 2026-12-07 4090 新增推理专用 STD `assets/serving/std_bbox64_8105_v1/`：`du -sb` 44,320,986 bytes，28,244 PNG；在服务器 CPU 本地复制旧库并增量渲染，没有跨机传输 GB 数据，没有删除旧资产或权重。复现脚本 `tools/gradio_ui/build_full_std.py`，来源账本为同目录 `provenance.json`。
+
+## 2026-12-12 中午，3090 只读盘点
+
+`/root/Workspace` 可用约 4.0 TiB。按 `du -sb`，`/root/Workspace/DiT/runs/kg_s4_agile/` 表观大小约 42.33 GB，内含缓存 40.92 GB，其中 `geometry_structure_v2` 约 20.42 GB，旧方向场另存。独立 WC 目录的 `vae/train` 留有 16,188 张 PNG，清单变化后待复核。未清理、迁移或重建资产，服务目录保持原样。见 [3090 进展](1212.md)。

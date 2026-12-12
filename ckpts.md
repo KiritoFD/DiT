@@ -445,10 +445,16 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 
 本实验是判别器诊断模型，不是可部署S4生成器 checkpoint。所有 best权重和完整早停 history 保留在3090 `/root/Workspace/DiT/runs/kg_s4_agile/single_trunk/`，hash清单在 `checkpoint_sha256.json`。
 
-| arm | best checkpoint SHA256 | steps | best loss | best-loss pair 2AFC | generator accepted |
+| arm | best checkpoint SHA256 | 最终步数 | best loss | 同图分类 | generator accepted |
 |---|---|---:|---:|---:|---|
 | M_img | `92156ff554303154c96e76a6b5ebcd07b24ae0710dca092cb3b3deadfc638fc2` | 19,503 | .5147 | .8918 | false |
 | M_T | `668d8b3519b09fd4b531114dbff58bf2090549bc4074300197c103b77ae2153a` | 21,276 | .5928 | .7443 | false |
 | M_full | `7fc7689e384bf6c3df8ad5b4b512424559893e7ff78437a3b614e36a962ce95f` | 23,049 | .5020 | .8771 | false |
 
 这些4.99M单干分类器仅用于 Wave2 同字同体跨作者配对实验与字符身份探针；没有一份通过独立作者OOD/泄漏准入，不要加载进S4生成服务。
+
+## 2026-12-12 中午，3090 权重用途复核
+
+以 `/root/Workspace/DiT/runs/kg_s4_agile/` 为根。本次严格加载 `critic_structure_v2/best.pt`（1,773 步）和 `single_trunk/{M_img,M_T,M_full}/best.pt`（依次为 10,638、12,411、14,184 步）并复评。上表登记最终步数，SHA 沿用既有清单，未重新哈希。历史 `pair_2afc` 是同图分类，跨图成绩见 [复算记录](docs/experiments/s4_3090_20261212/replay.md)。
+
+`fsoft_structure_v2/latest.pt`（10,906 步）对应生成图探针，`field_fm_structure_v2/{f0,f1}/latest.pt`（各 10,000 步）对应无条件采样。后三份按运行日志、文件和面板记录核对，未重新加载。旧方向场 `fsoft/latest.pt` 不能混用。本次无新增生成器权重。

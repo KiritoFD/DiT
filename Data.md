@@ -215,3 +215,11 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 2026-12-07 在线推理复用 4090 现存 assets/top8_merged_20261127/std_bbox64、assets/new8_20261115/font_remap.json 及 VAE9k；未复制或重建数据资产。
 
 2026-12-07 推理补充资产：4090 `assets/serving/std_bbox64_8105_v1/` 由 `tools/gradio_ui/build_full_std.py` 在服务器 CPU 本地构建；旧 `assets/top8_merged_20261127/std_bbox64/` 保持原位，13,302 个旧 PNG 逐文件字节比较一致。以 `tools/charsets/std_8105.txt` 的 8,105 个 literal 字为边界，对 raw script 0/3/8 新增 14,942 个键，合计 28,244；构建时 `StdSoftGlyphStore` 检查 24,315 个应覆盖组合无缺项。`index.csv` 附每个新增字形的字体来源；`provenance.json` 记 charset/base index SHA、字体级联、几何和极性。仅供当前在线推理，新键字体近似并非训练源字形；未改训练 STD/标签。
+
+## 2026-12-12，3090 几何缓存与 WC 清单
+
+3090 的 `/root/Workspace/DiT/runs/kg_s4_agile/cache/geometry_structure_v2/` 有两份 int8 [124486,5,128,128] 映射文件，结构张量方向场，完成和有效行均为 124,486。源表 `assets/flux-full/train.csv` 经远端 `runs/kg_s4_agile/infra/prepare_rows.py` 关联 7,812 个标准字键，在隔离目录反色至白底黑墨，再用 [build_memmap](tools/geometry_memmap/build_memmap.py) 从 `cache/rows.csv` 重建到新目录。metadata 登记该中间表 SHA256 为 `7435f2af9f9c726856f8bf4be811085cf04e1870df2be04485b4faf74f8a0cbb`。
+
+按来源和作品列表组成 320 组，11,214 行缺作品名。训练与验证分别 115,901、8,585 行，manifest 来源组 ID 交集为零。排除单作者草书后为 113,480、8,564 行。跨书家判决实际覆盖 393 个字与书体组合、5,371 行和 25 个来源组。来源编号以 manifest 为准。
+
+独立目录 `/root/Workspace/DiT-wc-20261211/assets/writer_supervision_top8/manifests/` 的 train、val_source、test_source 分别为 19,687、1,409、1,464 行。旧 VAE 文件名与新划分不一致，详见 [复核记录](1212.md)。

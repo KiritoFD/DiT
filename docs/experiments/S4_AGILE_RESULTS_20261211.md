@@ -1,5 +1,7 @@
 # S4 agile 实施阶段记录，2026-12-11
 
+> 2026-12-12 中午复核。以下是按时间追加的过程记录。[最终进展与下一步](../../1212.md) 和 [复算记录](s4_3090_20261212/replay.md) 更正了后文的指标解释。C2 全量 T 的 53.21% 是同图分类，固定书家跨图为 61.13%。12 张面板实际为楷 5、行 6、草 1。Wave2 和 pair110 的 Fsoft 诊断均已完成，仍缺一步解码验证。
+
 ## 现场与隔离
 
 - 目标主机为 `3090`，GPU 为 RTX 3090 24 GiB，`/root/Workspace` 起始可用 4.1 TiB。现有 `dit_s4_serve` PID 664632 / port 7860 保持运行，本任务仅使用 `/root/Workspace/DiT/runs/kg_s4_agile/`。
@@ -111,7 +113,7 @@
 
 ## Wave2 F0/F1/pair110 固定面板，2026-12-12
 
-- 均衡支持槽面板12个v2验证身份已完成：楷4位、行6位、草书怀素2位；F0/F1/pair110均使用同 row_id、seed9012–9023、Heun50，pair110 checkpoint=EMA@110000。pair110输出12/12非空且row/seed identity完全一致；截图与manifest在 `runs/kg_s4_agile_review/balanced/F0_F1_pair110_panel.png` 和 `F0_F1_pair110_manifest.json`，逐样本墨率另存 `ink_summary.csv`。
+- 均衡支持槽面板12个v2验证身份已完成：楷5例、行6例、草书怀素1例；F0/F1/pair110均使用同 row_id、seed9012–9023、Heun50，pair110 checkpoint=EMA@110000。pair110输出12/12非空且row/seed identity完全一致；截图与manifest在 `runs/kg_s4_agile_review/balanced/F0_F1_pair110_panel.png` 和 `F0_F1_pair110_manifest.json`，逐样本墨率另存 `ink_summary.csv`。
 - 显示极性已离线复核：GT与pair110原为白底黑墨，F0/F1的I输出需显示为`1-I_pred`。原第一版面板曾把GT/pair110额外反色，已由正确极性的CPU重拼版本替代；交付版四列墨率均在 `.064–.391` 有墨范围。
 - 12例均值墨率 GT/F0/F1/pair110=`.1941/.1967/.2712/.1955`，F1比F0平均多墨 `.0745`。肉眼查看缩略面板时，F0/F1多数格相近，局部F1有增墨或多出枝形（如“乘”“中”），未见稳定细笔断裂改善。pair110条件包含作者+书体+STD，F0/F1无条件，因此只算有限视觉参照，不能做严格条件相同的生成因果对照。
 - F0/F1 10K训练和panel已经结束，但这12张小面板不足以满足作者逐样本审阅及F1是否锐过pair110的完整Go/No-Go；Field-FM当前没有晋级30K的充分证据。
