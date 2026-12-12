@@ -231,3 +231,5 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 `runs/pred_bias_1212/glyph/` 中的灰度图和三视图向量用于排查清洗错误，早期 `xing/source/mixed` 采用 19,385 行训练、8,900 行留出。生成模型使用全表，不能沿用该留出结论。
 
 2026-12-12，3090 assets/clean7，102,508 张楷行原扫描二值图，7 家 8 槽，6,212 个 STD，264 行改标，8 个潜变量分片。训练加载覆盖 100%。[复现与抽样](docs/pred_bias/clean7/README.md)。
+
+2026-12-13，4090 的 assets/clean7 复用同机 Font-S4 的 clean7_3090_snapshot 图像与 STD。训练清单、修订表、STD 索引及 VAE 权重摘要与 3090 一致。102,508 张在 4090 本地重编码，7 个分片已回读。

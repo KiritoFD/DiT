@@ -466,3 +466,5 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 `xing/90_{I,IA,F,FA}/final.pt`、`source/90_{raw,flux}/final.pt`、`mixed/90_mixed/final.pt` 为 512 步的四分类判别器，7 份均严格加载成功。训练行号和批次摘要一致，Flux 单通道与 I 的输出逐值相同。
 
 2026-12-12，3090 旧原图 S4 停于 29,140 步，runs/pred_bias_1212/raw_binary_v2/S4/checkpoints/0029140.pt，1,851,285,321 字节，已核对原子完成标记与大小。clean7 另起 runs/clean7/S4，不继承旧权重。
+
+2026-12-13 00:50 CST，4090 runs/clean7_pair/S4/checkpoints 下 100、500、1000、2000 步的原子完成标记与文件大小一致。正式组从头训练，旧 184 步试跑在 interval_probe 中单独保存。

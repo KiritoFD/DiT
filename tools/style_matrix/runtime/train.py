@@ -205,11 +205,13 @@ def main():
     if len(sampler)!=args.epoch_steps*cfg.batch:
         raise ValueError('Sampler length and runtime epoch length differ')
     pair_weight=float(spec.get('velocity_pair_weight',0.))
+    pair_start = spec['identity'].get('pair_start_step', 0)
     if pair_weight:
         import csv
         from tools.style_matrix.velocity_pair import PairBudget
         pair_budget=PairBudget(resume.get('velocity_pair_calibration') if resume else None,
-                               target=spec.get('velocity_pair_gradient_ratio',.25))
+                               target=spec.get('velocity_pair_gradient_ratio',.25),
+                               interval=spec['identity'].get('pair_calibration_interval',500))
         pair_rows={int(r['img_id']):r for r in csv.DictReader(open(cfg.data_csv,encoding='utf-8-sig'))}
     bank=StdBank(cfg);process=diffusion(cfg)
     save(run/'resolved_config.json',spec['config']);save(run/'identity.json',spec['identity'])
@@ -255,7 +257,7 @@ def main():
             else:loss=step(forward,process,z,g,w,s,cfg.microbatch or cfg.batch,
                            spatial_weights=spatial_weights)
             pair_loss=None
-            if pair_weight:
+            if pair_weight and step_number >= pair_start:
                 pair_loss=pair_budget.backward(forward,z,g,w,s,batch,pair_rows,cfg.pair_fraction,
                                                cfg.microbatch or cfg.batch,step_number)
             norm=torch.nn.utils.clip_grad_norm_(trainable,1.,error_if_nonfinite=True) \

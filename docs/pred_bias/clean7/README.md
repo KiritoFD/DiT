@@ -29,3 +29,18 @@ python -m tools.pred_bias.clean7.build
 保留 64×64 STD、书体和 R2/I1 局部书家调制，主损失为流匹配。旧 200 例开发面板中，同用包络的两组各续训 10K，配对加速度差监督相对仅包络的 SSIM 提高 0.006284，LPIPS 降低 0.003036，骨架指标区间跨零。[实验依据](../priors.md)支持后续在同一父点试 25% 配对加 Δv，首轮 50K 未加。IA 和同字残差先用来评测，尚未证实能改善生成。
 
 复现启动前在新运行目录 runs/clean7 放置与 assets/clean7/corrections.csv 完全相同的修订表，供训练入口记录摘要。执行 python tools/pred_bias/binary/train/train.py --config assets/clean7/s4.json。现有运行的身份、日志和权重在 runs/clean7/S4 下，不能用旧数据集检查点恢复。
+
+## 4090 同字异书家配对实验
+
+两机都从头训练 50K，seed 90，batch 512，微批 256，学习率和 EMA 保持一致。4090 使用 [配对配置](../../../tools/pred_bias/binary/train/clean7_pair.json)。每批前 128 张组成 64 对，其余 384 张按原权重抽取。配对按字面和书体分组，组内选择两位不同书家。首个 1,000 步采样周期实查 64,000 对，全部符合条件，共有 3,735 个可配对组。
+
+所有样本参与流匹配。配对分支在 t=1 固定相同噪声、STD 与书体，监督不同书家预测速度之差接近反向潜变量差。校准时辅助梯度范数目标为主梯度的 25%，与配对样本占 25% 是两个独立设定。首次尝试在第 0 步校准触发了梯度保护，未完成参数更新，日志保存在 step0_probe。正式训练从首批使用配对采样，前 100 步仅优化主损失，第 101 次更新开始计算速度差。首次试跑每 50 步校准，第 100 步的权重 24563 到第 150 步降至 205，期间裁剪前梯度范数一度达到 214。修订版只对此组启用逐步校准，其他实验保持每 500 步一次。未加空间包络、前景权重或分类器。比较结果同时包含配对采样与速度差监督的影响。
+
+4090 的 DiT 工作树在 /root/Workspace/DiT。assets/clean7 下的 images 和 std_bbox64 链接到同机 Font-S4/assets/clean7_3090_snapshot。清单与修订表和 3090 摘要相同。原快照未带潜变量，保留原快照不变，使用同一 VAE 权重在本机重建。首 10,000 行 ID 顺序一致，两机潜变量标准差分别为 1.007979 和 1.007979（六位小数），FP16 数值有微小差异。不要将跨设备结果当作逐位一致的单变量实验。
+
+在 4090 仓库根目录使用 /opt/conda/envs/cu121/bin/python。仅在无缓存的独立数据目录执行第一行。训练日志位于 runs/clean7_pair/train.log 和 runs/clean7_pair/S4/train.jsonl。续跑时提供该组最新完整检查点作为 --resume。
+
+```bash
+python tools/pred_bias/binary/cache.py --clean7
+python tools/pred_bias/binary/train/train.py --config tools/pred_bias/binary/train/clean7_pair.json
+```

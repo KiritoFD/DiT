@@ -8,8 +8,9 @@ from src.unet.io import Config
 def load_config(path):
     config = Config(**json.loads(path.read_text()))
     config.validate()
-    assert config.ckpt_every == 1000 and config.pair_fraction == 0
+    assert config.ckpt_every == 1000
     root = Path(config.data_csv).resolve().parent
+    assert config.pair_fraction == 0 or (root.name == "clean7" and config.pair_fraction == .25)
     cache = json.loads((root / "cache_complete.json").read_text())
     counts = {"denoised_v1": 104779, "clean7": 102508}
     filtered = root.name in counts

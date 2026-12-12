@@ -32,27 +32,32 @@ def load_binary(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--reuse-first-pass", action="store_true")
-    reuse = parser.parse_args().reuse_first_pass
+    parser.add_argument("--clean7", action="store_true")
+    args = parser.parse_args()
+    reuse = args.reuse_first_pass
+    root = Path("assets/clean7").resolve() if args.clean7 else ROOT
+    expected_rows = 102508 if args.clean7 else 124486
+    assert not (args.clean7 and reuse)
     if reuse:
         old = json.loads((FIRST / "cache_complete.json").read_text())
         assert (old["vae_path"], old["scaling_factor"], old["shift_factor"]) == (str(VAE), SCALE, SHIFT)
         assert old["encoded"] == old["rows"] == 124486
     start = time.monotonic()
-    csv_path = ROOT / "train.csv"
+    csv_path = root / "train.csv"
     with csv_path.open(encoding="utf-8-sig", newline="") as stream:
         rows = [(int(r["img_id"]), Path(r["image_path"])) for r in csv.DictReader(stream)]
-    if len(rows) != 124486:
-        raise ValueError(f"Expected all 124486 scans, found {len(rows)}")
+    if len(rows) != expected_rows:
+        raise ValueError(f"Expected all {expected_rows} scans, found {len(rows)}")
     if len({i for i, _ in rows}) != len(rows) or len({p for _, p in rows}) != len(rows):
         raise ValueError("Repeated img_id or image_path in train.csv")
-    if not all(p == ROOT / "images" / f"{k//1000:03d}" / f"{i}.png" for k, (i, p) in enumerate(rows)):
+    if not all(p == root / "images" / f"{k//1000:03d}" / f"{i}.png" for k, (i, p) in enumerate(rows)):
         raise ValueError("Training paths do not match the raw binary export")
 
-    output = ROOT / "latents"
+    output = root / "latents"
     output.mkdir(exist_ok=True)
-    marker = ROOT / "cache_complete.json"
+    marker = root / "cache_complete.json"
     if marker.exists() or any(output.iterdir()):
-        raise FileExistsError(f"Refusing to overwrite cache in {ROOT}")
+        raise FileExistsError(f"Refusing to overwrite cache in {root}")
     vae = AutoencoderKL.from_pretrained(VAE, torch_dtype=torch.float16, local_files_only=True)
     vae.eval().requires_grad_(False).to("cuda", memory_format=torch.channels_last)
     shards = []
@@ -70,7 +75,7 @@ def main():
                     np.testing.assert_array_equal(previous["names"], names)
                     latents[:] = previous["latents"]
                 changed = np.array([j for j, (_, p) in enumerate(part)
-                                    if p.read_bytes() != (FIRST / p.relative_to(ROOT)).read_bytes()], dtype=int)
+                                    if p.read_bytes() != (FIRST / p.relative_to(root)).read_bytes()], dtype=int)
             buffer = torch.empty((len(changed), 4, 32, 32), device="cuda", dtype=torch.float16)
             for begin in range(0, len(changed), BATCH):
                 batch = changed[begin:begin + BATCH]

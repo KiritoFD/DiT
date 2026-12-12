@@ -196,3 +196,5 @@
 `/root/Workspace/DiT/runs/pred_bias_1212/` 独立存放本轮结果。按 `du -sb`，`glyph` 约 2.53 GB，首版 `raw_binary` 约 1.37 GB，`raw_binary_v2/images` 约 0.29 GB，`raw_binary_v2/latents` 约 1.03 GB。保留首版用于核对重编码范围。训练所在分区可用约 4.0 TiB。按每份约 1.85 GB 估算，50K 保留 53 个训练检查点约需 98 GB。无跨机大资产拷贝或历史权重清理。见[运行路径](docs/pred_bias/binary/training.md)。
 
 2026-12-12，3090 assets/clean7 约 1.3 GiB，新运行目录 runs/clean7。旧 raw_binary_v2 检查点和日志全部保留。
+
+2026-12-13，4090 新增 assets/clean7/latents 约 806 MiB，runs/clean7_pair/step0_probe 保留首次校准失败记录，训练目录 runs/clean7_pair/S4。须保留 Font-S4 的快照链接目标。

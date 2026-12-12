@@ -30,12 +30,12 @@ def backward_pair(model,z,g,w,s,batch,rows,fraction,weight,micro):
 
 class PairBudget:
     """Calibrate actual parameter-gradient ratio after FM backward, without replay."""
-    def __init__(self,state=None,target=.25):
-        self.state=state or {};self.target=target
+    def __init__(self,state=None,target=.25,interval=500):
+        self.state=state or {};self.target=target;self.interval=interval
 
     def backward(self,model,z,g,w,s,batch,rows,fraction,micro,step):
         parameters=[p for p in model.parameters() if p.requires_grad]
-        probe='weight' not in self.state or step%500==0
+        probe='weight' not in self.state or step%self.interval==0
         if not probe:
             loss=backward_pair(model,z,g,w,s,batch,rows,fraction,self.state['weight'],micro)
             return loss
@@ -44,7 +44,7 @@ class PairBudget:
         for p in parameters:p.grad=None
         loss=backward_pair(model,z,g,w,s,batch,rows,fraction,1.,micro)
         pair_norm=torch.stack([p.grad.float().square().sum() for p in parameters if p.grad is not None]).sum().sqrt()
-        # Explicit low-frequency synchronization boundary, once per 500 steps.
+        # Check stability before combining gradients.
         if not torch.isfinite(pair_norm) or pair_norm<1e-10:raise ValueError('Pair gradient is absent or nonfinite')
         weight=float(self.target*fm_norm/pair_norm)
         ratio=float(weight*pair_norm/fm_norm.clamp_min(1e-12))
