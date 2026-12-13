@@ -1,4 +1,4 @@
-"""Two resident S4 EMAs, with literal STD lookup and batched sentence rendering."""
+"""Serial S4 inference with on-demand GPU placement for 110k."""
 
 import json
 import os
@@ -12,6 +12,7 @@ import opencc
 import torch
 from PIL import Image, ImageDraw, ImageFont
 from tools.gradio_ui import app_s4 as ui
+from tools.gradio_ui.references import build_index, reference_sheet
 from src.unet.io import load
 from src.eval.decoder import load_eval_vae
 from src.loss.flow_matching import FlowMatching
@@ -51,20 +52,15 @@ def glyph(label, sid, ch):
 
 
 @torch.inference_mode()
-def batch(label, sid, writer, items, steps, scale, seed, sampler, gamma):
+def render_char(label, sid, writer, ch, steps, scale, seed, sampler, gamma):
     model, cfg = models[label]
-    n = len(items)
-    g = torch.stack([glyph(label, sid, ch) for i, ch in items]).cuda()
-    z = torch.cat(
-        [
-            torch.randn(1, 4, 32, 32, device="cuda", generator=torch.Generator(device="cuda").manual_seed(seed + i))
-            for i, ch in items
-        ]
-    ).contiguous(memory_format=torch.channels_last)
+    g = glyph(label, sid, ch).unsqueeze(0).cuda()
+    gen = torch.Generator(device="cuda").manual_seed(seed)
+    z = torch.randn(1, 4, 32, 32, device="cuda", generator=gen).contiguous(memory_format=torch.channels_last)
     kw = dict(
         g=g,
-        y_script=torch.full((n,), ui.script_internal(sid), device="cuda"),
-        y_callig=torch.full((n,), writer, device="cuda"),
+        y_script=torch.full((1,), ui.script_internal(sid), device="cuda"),
+        y_callig=torch.full((1,), writer, device="cuda"),
         cfg_scale=scale,
     )
     flow = FlowMatching(num_steps=steps, sampler=sampler, sde_gamma=gamma)
@@ -73,7 +69,7 @@ def batch(label, sid, writer, items, steps, scale, seed, sampler, gamma):
         rgb = vae.decode(z.float() / cfg.vae_scaling_factor + cfg.vae_shift_factor).sample.float()
     if not torch.isfinite(rgb).all():
         raise ValueError("非有限图像")
-    return ((rgb.clamp(-1, 1) + 1) * 127.5).permute(0, 2, 3, 1).byte().cpu().numpy()
+    return ((rgb.clamp(-1, 1) + 1) * 127.5)[0].permute(1, 2, 0).byte().cpu().numpy()
 
 
 def sentence(text, script, writer, label, seed, steps, scale, sampler, gamma, convert):
@@ -99,7 +95,12 @@ def sentence(text, script, writer, label, seed, steps, scale, sampler, gamma, co
     for i, c in enumerate(text):
         if unicodedata.category(c).startswith("P"):
             draw.text((152 + i % columns * cell, 152 + i // columns * cell), c, font=font, fill="#463f35", anchor="mm")
+    scripts = [ui.SCRIPT_NAMES[sid]] + [ui.SCRIPT_NAMES[s] for s in ui.SUPPORTED_SCRIPTS[writer] if s != sid]
+    gallery, summary, entries = reference_sheet(
+        references, ui.WRITER_NAMES[writer], scripts, todo, canvas, columns, NOTO
+    )
     meta = dict(
+        references=entries,
         ckpt=str(PATHS[label]),
         original_text=raw,
         text=text,
@@ -118,18 +119,31 @@ def sentence(text, script, writer, label, seed, steps, scale, sampler, gamma, co
         glyph_count=len(todo),
         skipped_chars=[],
     )
-    for start in range(0, len(todo), 16):
-        part = todo[start : start + 16]
-        pixels = batch(label, sid, writer, part, int(steps), float(scale), int(seed), sampler, float(gamma))
-        for (i, ch), tile in zip(part, pixels, strict=True):
+    model, _ = models[label]
+    torch.cuda.reset_peak_memory_stats()
+    try:
+        if label == "110k":
+            model.to("cuda")
+        for done, (i, ch) in enumerate(todo, 1):
+            tile = render_char(label, sid, writer, ch, int(steps), float(scale), int(seed) + i, sampler, float(gamma))
             rgba = ui._tile_to_rgba(tile)
             if not rgba[:, :, 3].any():
                 raise gr.Error(f"第 {i + 1} 字「{ch}」输出为空，请更换种子")
             canvas.paste(Image.fromarray(rgba), (24 + i % columns * cell, 24 + i // columns * cell))
-        done = start + len(part)
-        image = np.asarray(canvas)
-        status = f"{label} · {ui.WRITER_NAMES[writer]}{ui.SCRIPT_NAMES[sid]}书 · 已生成 {done}/{len(todo)} 字"
-        yield image, status, dict(image=image, meta=meta) if done == len(todo) else None
+            status = f"{label} · {ui.WRITER_NAMES[writer]}{ui.SCRIPT_NAMES[sid]}书 · 已生成 {done}/{len(todo)} 字"
+            if done < len(todo):
+                yield np.asarray(canvas), status, None, gallery if done == 1 else gr.skip(), summary
+    finally:
+        if label == "110k":
+            model.to("cpu")
+        torch.cuda.empty_cache()
+        print(
+            f"{label} batch=1 peak_MiB={torch.cuda.max_memory_allocated() / 2**20:.0f} "
+            f"idle_MiB={torch.cuda.memory_allocated() / 2**20:.0f} 110k={next(models['110k'][0].parameters()).device}",
+            flush=True,
+        )
+    image = np.asarray(canvas)
+    yield image, status, dict(image=image, meta=meta), gallery, summary
 
 
 def choose(writer):
@@ -141,7 +155,8 @@ def choose(writer):
 
 
 def main():
-    global clean, common, vae
+    global clean, common, vae, references
+    references = build_index()
     clean = StdSoftGlyphStore("assets/clean7/std_bbox64", preload=False)
     common = StdSoftGlyphStore(os.environ.get("S4_STD_ROOT", str(ui.GLYPH_ROOT)), preload=False)
     for face in [XING, *FACES]:
@@ -149,12 +164,13 @@ def main():
     for label, path in PATHS.items():
         marker = json.loads(path.with_suffix(".pt.done").read_text())
         assert marker["size"] == path.stat().st_size and marker["atomic"]
-        model, cfg, ck = load(path, "cuda", use_ema=True)
+        device = "cuda" if label == "pred50k" else "cpu"
+        model, cfg, ck = load(path, device, use_ema=True)
         assert ck["train_steps"] == marker["step"] == int(path.stem)
         assert not ck.get("decoder_ema") and not ck.get("decoder")
         del ck
         models[label] = (model.requires_grad_(False).to(memory_format=torch.channels_last), cfg)
-        print("loaded", label, flush=True)
+        print("loaded", label, device, flush=True)
     vae = (
         load_eval_vae("cuda", "pretrained_models/sd-vae-ft-ema")
         .eval()
@@ -182,6 +198,17 @@ def main():
         button = gr.Button("生成句幅", variant="primary", elem_id="generate-sentence")
         status = gr.Textbox(label="状态", interactive=False)
         image = gr.Image(label="整句结果", type="numpy", image_mode="RGBA", format="png", elem_id="sentence-output")
+        gr.Markdown("### 同书家真迹参考（GT）")
+        reference_status = gr.Textbox(label="匹配情况", interactive=False)
+        gallery = gr.Image(
+            label="原扫描二值图 · 与生成结果逐格对应",
+            type="numpy",
+            image_mode="RGBA",
+            format="png",
+            elem_id="reference-output",
+            interactive=False,
+        )
+        gr.Markdown("优先显示同书体同字，橙字标明其他书体或待复核样本。参考图可能来自训练集，不参与生成。")
         state = gr.State()
         with gr.Accordion("评价与保存", open=False):
             scores = [
@@ -193,7 +220,7 @@ def main():
         button.click(
             sentence,
             [text, script, writer, label, seed, steps, cfg, sampler, gamma, convert],
-            [image, status, state],
+            [image, status, state, gallery, reference_status],
             api_name="render",
             concurrency_limit=1,
         )
