@@ -1,5 +1,6 @@
-"""Layout the three clean7 runs against identical single-image references."""
+"""Layout the clean7 runs against identical single-image references."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -8,10 +9,18 @@ from PIL import Image, ImageDraw, ImageFont
 from tools.pred_bias.glyph.extract import descriptor
 
 root = Path("runs/clean7_posters")
-out = Path("docs/pred_bias/clean7/posters")
+parser = argparse.ArgumentParser()
+parser.add_argument("--history", action="store_true")
+history = parser.parse_args().history
+out = Path("docs/pred_bias/clean7") / ("history" if history else "posters")
 out.mkdir(exist_ok=True, parents=True)
-names = ["clean7_40000", "clean7_pair_40000", "clean7_pair_50000"]
-titles = ["S4  40K", "S4 + Δv  40K", "S4 + Δv  50K"]
+if history:
+    steps = (10, 30, 40, 50)
+    names = [f"clean7_pair_{k}000" for k in steps]
+    titles = [f"S4 + Δv  {k}K" for k in steps]
+else:
+    names = ["clean7_40000", "clean7_pair_40000", "clean7_pair_50000"]
+    titles = ["S4  40K", "S4 + Δv  40K", "S4 + Δv  50K"]
 info = [json.loads((root / n / "manifest.json").read_text(encoding="utf8")) for n in names]
 rows = info[0]["rows"]
 assert len(rows) == 160 and all(m["rows"] == rows for m in info)
@@ -61,11 +70,12 @@ for k, im in enumerate(images):
         label(d, x + 93, y + 187, f"{scores[k, i]:.3f}", 17, teal)
     sheet.save(out / (names[k] + ".png"))
     print(names[k], scores[k].mean(), (np.asarray(im.convert("L")) < 128).mean())
-compare = Image.new("RGB", (1376, 1510), "#edf1f4")
+width = 56 + 158 * (1 + len(images))
+compare = Image.new("RGB", (2 * width, 1510), "#edf1f4")
 d = ImageDraw.Draw(compare)
 for col, slot in enumerate((0, 7)):
-    x = col * 688
-    label(d, x + 345, 28, rows[slot][2].replace("_", " · "), 27, teal)
+    x = col * width
+    label(d, x + width // 2, 28, rows[slot][2].replace("_", " · "), 27, teal)
     for j, title in enumerate(["训练参考", *titles]):
         label(d, x + 132 + j * 158, 70, title, 19)
     for r, idx in enumerate((0, 1, 2, 8, 9, 12, 13, 14, 16)):
@@ -78,3 +88,25 @@ compare.save(out / "compare.png")
 (out / "metrics.json").write_text(
     json.dumps(dict(runs=info, cosine=scores.tolist()), ensure_ascii=False), encoding="utf8"
 )
+
+
+if history:
+    from .diagnose import metrics
+
+    results = {}
+    for name, im in zip(names, images, strict=True):
+        stats = [metrics(np.asarray(tile(im, i).convert("L")), np.asarray(tile(refs, i))) for i in range(160)]
+        results[name] = {k: float(np.mean([s[k] for s in stats])) for k in stats[0]}
+    rng = np.random.default_rng(90)
+    for i in range(1, len(images)):
+        diff = (scores[i] - scores[i - 1]).reshape(20, 8).mean(1)
+        delta = rng.choice(diff, (10000, 20)).mean(1)
+        a, b = [np.asarray(im.convert("L")) < 128 for im in images[i - 1 : i + 1]]
+        results[names[i]].update(
+            chars_improved=int((diff > 0).sum()),
+            delta_ci=np.quantile(delta, [0.025, 0.975]).tolist(),
+            pooled_iou_previous=float((a & b).sum() / (a | b).sum()),
+        )
+    report = json.dumps(results, indent=2)
+    (out / "summary.json").write_text(report)
+    print(report)
