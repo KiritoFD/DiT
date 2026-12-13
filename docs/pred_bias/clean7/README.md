@@ -44,3 +44,11 @@ python -m tools.pred_bias.clean7.build
 python tools/pred_bias/binary/cache.py --clean7
 python tools/pred_bias/binary/train/train.py --config tools/pred_bias/binary/train/clean7_pair.json
 ```
+
+## 12 月 13 日中午的生成图
+
+[同噪声局部对照](posters/compare.png) · [纯 S4 40K](posters/clean7_40000.png) · [配对 40K](posters/clean7_pair_40000.png) · [配对 50K](posters/clean7_pair_50000.png)
+
+每组 20 字 × 8 槽，EMA、Heun 50 步、CFG 1，各字使用 121201 至 121220 的独立种子，跨槽跨模型共享。取训练清单中每个字与槽的第一张作为固定参考。单格为 8×8 与 16×16 墨迹分布拼接后的余弦，参考 ID 和权重标记见 [逐格记录](posters/metrics.json)。三组均值依次为 0.7080、0.7304、0.7338。40K 时配对组有 89/160 格提高，按字平均 14/20 提高。宋徽宗一槽从 0.833 提高到 0.943，贡献约六成总增量。训练内参考图可能被记忆，未验证未见字泛化或书家辨识率。
+
+配对版欧阳询“其”到 50K 两点更完整，但“可”的口仍断开。米芾“後”的参考图和配对输出上沿都有横线，清洗仍有残留。单凭这些例子不能确定模型复制了哪一张训练图。
