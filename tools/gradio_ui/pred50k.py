@@ -1,8 +1,13 @@
 """Serial S4 inference with on-demand GPU placement for 110k."""
 
+import base64
+import io
+from collections import deque
 import json
 import os
 import unicodedata
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -36,6 +41,8 @@ coverage = FontCoverage()
 traditional = opencc.OpenCC("s2t")
 ui.FONT_REMAP_PATH = Path("assets/clean7/font_remap.json")
 models = {}
+gpu = threading.Lock()
+worker = ThreadPoolExecutor(max_workers=1)
 
 
 @lru_cache(maxsize=4096)
@@ -73,6 +80,11 @@ def render_char(label, sid, writer, ch, steps, scale, seed, sampler, gamma):
 
 
 def sentence(text, script, writer, label, seed, steps, scale, sampler, gamma, convert):
+    with gpu:
+        yield from _frames(text, script, writer, label, seed, steps, scale, sampler, gamma, convert)
+
+
+def _frames(text, script, writer, label, seed, steps, scale, sampler, gamma, convert):
     sid, writer = int(script), int(writer)
     if sid not in ui.SUPPORTED_SCRIPTS[writer]:
         raise gr.Error("请重新选择书家支持的书体")
@@ -146,6 +158,63 @@ def sentence(text, script, writer, label, seed, steps, scale, sampler, gamma, co
     yield image, status, dict(image=image, meta=meta), gallery, summary
 
 
+# Inline previews avoid a second image request through Quick Tunnel.
+def start_preview(text, script, writer, label, seed, steps, scale, sampler, gamma, convert):
+    frames = deque()
+
+    def produce():
+        for image, status, state, gallery, summary in sentence(
+            text, script, writer, label, seed, steps, scale, sampler, gamma, convert
+        ):
+            if state is not None:
+                frames.append((gr.update(value=image, visible=True), status, state, gallery, summary, ""))
+                return
+            alpha = Image.fromarray(image[:, :, 3])
+            alpha.thumbnail((1080, 1080))
+            buf = io.BytesIO()
+            alpha.point(lambda v: 255 - v).save(buf, format="PNG")
+            data = base64.b64encode(buf.getvalue()).decode("ascii")
+            html = f'<img alt="逐字生成预览" style="display:block;width:100%;height:auto" src="data:image/png;base64,{data}">'
+            frames.append((gr.skip(), status, None, gallery, summary, html))
+
+    job = (frames, worker.submit(produce))
+    return (
+        job,
+        gr.Timer(active=True),
+        gr.update(interactive=False),
+        gr.update(value=None, visible=False),
+        "正在准备逐字生成…",
+        None,
+        None,
+        "",
+        "",
+    )
+
+
+def poll_preview(job):
+    if not job:
+        return (gr.skip(),) * 9
+    frames, future = job
+    if future.done() and future.exception():
+        return (
+            None,
+            gr.Timer(active=False),
+            gr.update(interactive=True),
+            gr.update(value=None, visible=True),
+            str(future.exception()),
+            None,
+            None,
+            "",
+            "",
+        )
+    if not frames:
+        return (gr.skip(),) * 9
+    frame = frames.popleft()
+    if frame[2] is not None:
+        return None, gr.Timer(active=False), gr.update(interactive=True), *frame
+    return gr.skip(), gr.skip(), gr.skip(), *frame
+
+
 def choose(writer):
     opts = ui.script_choices(writer)
     raw = "3" if 3 in ui.SUPPORTED_SCRIPTS[writer] else opts[0][1]
@@ -197,6 +266,7 @@ def main():
                     gamma = gr.Slider(0, 1, value=0, step=0.05, label="SDE gamma")
         button = gr.Button("生成句幅", variant="primary", elem_id="generate-sentence")
         status = gr.Textbox(label="状态", interactive=False)
+        live = gr.HTML(elem_id="live-preview")
         image = gr.Image(label="整句结果", type="numpy", image_mode="RGBA", format="png", elem_id="sentence-output")
         gr.Markdown("### 同书家真迹参考（GT）")
         reference_status = gr.Textbox(label="匹配情况", interactive=False)
@@ -217,13 +287,14 @@ def main():
             ]
             save = gr.Button("保存本次")
         writer.change(choose, writer, [script, label], queue=False, api_name="choose")
-        button.click(
-            sentence,
-            [text, script, writer, label, seed, steps, cfg, sampler, gamma, convert],
-            [image, status, state, gallery, reference_status],
-            api_name="render",
-            concurrency_limit=1,
-        )
+        inputs = [text, script, writer, label, seed, steps, cfg, sampler, gamma, convert]
+        outputs = [image, status, state, gallery, reference_status]
+        job = gr.State()
+        timer = gr.Timer(value=0.35, active=False)
+        preview = [job, timer, button, *outputs, live]
+        button.click(start_preview, inputs, preview, queue=False, show_progress="hidden", api_name=False)
+        timer.tick(poll_preview, job, preview, queue=False, show_progress="hidden", api_name=False, trigger_mode="once")
+        gr.Button(visible=False).click(sentence, inputs, outputs, api_name="render", concurrency_limit=1)
         save.click(lambda st, a, b, c: ui.save_rlhf(st, a, b, c), [state, *scores], status, api_name=False)
     demo.launch(
         server_name="127.0.0.1",
