@@ -470,3 +470,5 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 2026-12-13 00:50 CST，4090 runs/clean7_pair/S4/checkpoints 下 100、500、1000、2000 步的原子完成标记与文件大小一致。正式组从头训练，旧 184 步试跑在 interval_probe 中单独保存。
 
 2026-12-13，4090 clean7_pair 50K 完成，已严格加载 40K、50K EMA 并采样。3090 clean7 已严格加载 40K EMA 采样。文件标记见 docs/pred_bias/clean7/posters/metrics.json。
+
+2026-12-13，3090 runs/clean7/S4/checkpoints/0042928.pt 的原子标记及大小 1,851,285,065 字节匹配。pred50k 为 4090 配对 50K 的 EMA 推理副本，不是该纯 S4 停点。

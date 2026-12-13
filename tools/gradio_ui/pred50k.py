@@ -1,6 +1,7 @@
 """Two resident S4 EMAs, with literal STD lookup and batched sentence rendering."""
 
 import json
+import os
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -142,7 +143,7 @@ def choose(writer):
 def main():
     global clean, common, vae
     clean = StdSoftGlyphStore("assets/clean7/std_bbox64", preload=False)
-    common = StdSoftGlyphStore(str(ui.GLYPH_ROOT), preload=False)
+    common = StdSoftGlyphStore(os.environ.get("S4_STD_ROOT", str(ui.GLYPH_ROOT)), preload=False)
     for face in [XING, *FACES]:
         coverage.cmap(face)
     for label, path in PATHS.items():
@@ -164,8 +165,8 @@ def main():
         gr.HTML('<div class="hero"><h1>书法句幅</h1><p>楷书和行书默认使用 pred50k，怀素草书自动使用 110k。</p></div>')
         with gr.Row():
             with gr.Column(scale=5, elem_classes="paper-panel"):
-                writer = gr.Radio(ui.writer_choices(8), value=1, label="书法家", elem_id="writer-radio")
-                script = gr.Radio(ui.script_choices(1), value="3", label="支持的书体", elem_id="script-radio")
+                writer = gr.Radio(ui.writer_choices(8), value=3, label="书法家", elem_id="writer-radio")
+                script = gr.Radio(ui.script_choices(3), value="0", label="支持的书体", elem_id="script-radio")
                 text = gr.Textbox(
                     value="飞流直下三千尺。", label="一句话", lines=3, placeholder="最多 256 字符，支持标点"
                 )
@@ -199,7 +200,7 @@ def main():
         save.click(lambda st, a, b, c: ui.save_rlhf(st, a, b, c), [state, *scores], status, api_name=False)
     demo.launch(
         server_name="127.0.0.1",
-        server_port=7860,
+        server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7860")),
         theme=ui.build_theme(),
         css=ui.PAGE_CSS,
         head=ui.PAGE_HEAD,

@@ -198,3 +198,5 @@
 2026-12-12，3090 assets/clean7 约 1.3 GiB，新运行目录 runs/clean7。旧 raw_binary_v2 检查点和日志全部保留。
 
 2026-12-13，4090 新增 assets/clean7/latents 约 806 MiB，runs/clean7_pair/step0_probe 保留首次校准失败记录，训练目录 runs/clean7_pair/S4。须保留 Font-S4 的快照链接目标。
+
+2026-12-13，3090 runs/serve_incoming 约 513 MiB，包含 EMA 推理权重与扩展字体。当前服务依赖此目录的链接，保留。
