@@ -1,0 +1,10 @@
+{
+  "parent": "runs/clean7_pair/S4",
+  "output": "runs/clean7_continuity/S4",
+  "origin": 50000,
+  "horizon": 2000,
+  "microbatch": 128,
+  "every": 4,
+  "samples": 4,
+  "gradient_ratio": 0.025
+}

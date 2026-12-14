@@ -1,0 +1,98 @@
+[
+  {
+    "row_id": 11256,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "中",
+    "direction_median": 0.6304131746292114,
+    "mean_tangent_angle": -1.4272395372390747
+  },
+  {
+    "row_id": 11265,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "二",
+    "direction_median": 0.4012658894062042,
+    "mean_tangent_angle": -0.34252530336380005
+  },
+  {
+    "row_id": 11312,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "便",
+    "direction_median": 0.6092066168785095,
+    "mean_tangent_angle": -1.2542892694473267
+  },
+  {
+    "row_id": 11329,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "全",
+    "direction_median": 0.6467956900596619,
+    "mean_tangent_angle": -0.764542818069458
+  },
+  {
+    "row_id": 11410,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "可",
+    "direction_median": 0.5519117712974548,
+    "mean_tangent_angle": -0.7052267789840698
+  },
+  {
+    "row_id": 11411,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "及",
+    "direction_median": 0.5725876688957214,
+    "mean_tangent_angle": -0.8320226073265076
+  },
+  {
+    "row_id": 11430,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "名",
+    "direction_median": 0.5599415898323059,
+    "mean_tangent_angle": -0.9644212126731873
+  },
+  {
+    "row_id": 11566,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "山",
+    "direction_median": 0.3201919198036194,
+    "mean_tangent_angle": -1.307821273803711
+  },
+  {
+    "row_id": 11579,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "形",
+    "direction_median": 0.5450150370597839,
+    "mean_tangent_angle": -1.3119956254959106
+  },
+  {
+    "row_id": 11709,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "水",
+    "direction_median": 0.6279491782188416,
+    "mean_tangent_angle": -1.4299590587615967
+  },
+  {
+    "row_id": 11724,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "清",
+    "direction_median": 0.5438467264175415,
+    "mean_tangent_angle": -1.3727511167526245
+  },
+  {
+    "row_id": 11775,
+    "writer_id": 6,
+    "script_id": 8,
+    "character": "病",
+    "direction_median": 0.5795297026634216,
+    "mean_tangent_angle": -0.7554172873497009
+  }
+]

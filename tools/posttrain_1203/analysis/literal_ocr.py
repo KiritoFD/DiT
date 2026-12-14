@@ -13,7 +13,7 @@ import onnxruntime as ort
 from PIL import Image, ImageOps
 
 
-def read_manifest(path):
+def read_manifest(path, allow_cursive=False):
     value = json.loads(path.read_text(encoding='utf-8'))
     rows = value['rows'] if isinstance(value, dict) else value
     required = {'img_id', 'target_path', 'raw_path', 'selected_source', 'character',
@@ -26,8 +26,8 @@ def read_manifest(path):
         if not image_id or image_id in ids:
             raise ValueError(f'Empty or duplicate img_id: {image_id}')
         ids.add(image_id)
-        if len(row['character']) != 1 or '草' in row['script']:
-            raise ValueError(f'Expected one literal label and non-cursive script: {row}')
+        if len(row['character']) != 1 or (not allow_cursive and '草' in row['script']):
+            raise ValueError(f'Expected one literal label and an allowed script: {row}')
         if not row['category']:
             raise ValueError(f'Empty audit category: {image_id}')
         for field in ('target_path', 'raw_path', 'selected_source'):
@@ -88,13 +88,21 @@ def main():
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--model', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True, help='output directory; resume-safe')
+    parser.add_argument('--stages', nargs='+', choices=('target', 'raw', 'selected_source'),
+                        default=('target', 'raw', 'selected_source'))
+    parser.add_argument('--smoke-rows', type=int, default=0,
+                        help='Process only the first N manifest rows for calibration')
     parser.add_argument('--batch', type=int, default=8, help='OCR views per inference call')
     parser.add_argument('--threads', type=int, default=4)
+    parser.add_argument('--allow-cursive', action='store_true',
+                        help='Include cursive images as low-confidence triage only')
     args = parser.parse_args()
     if args.batch < 1 or args.threads < 1:
         raise ValueError('batch and threads must be positive')
     manifest, model = args.manifest.resolve(), args.model.resolve()
-    rows = read_manifest(manifest)
+    rows = read_manifest(manifest, allow_cursive=args.allow_cursive)
+    if args.smoke_rows:
+        rows = rows[:args.smoke_rows]
     manifest_digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
     model_size = model.stat().st_size
     options = ort.SessionOptions()
@@ -104,25 +112,34 @@ def main():
     if session.get_providers() != ['CPUExecutionProvider']:
         raise ValueError(f'CPUExecutionProvider required, got {session.get_providers()}')
     inputs, outputs = session.get_inputs(), session.get_outputs()
+    compact_ctc = (len(outputs) == 2 and
+                   [item.name for item in outputs] == ['ctc_indices', 'ctc_scores'] and
+                   [item.type for item in outputs] == ['tensor(int64)', 'tensor(float)'] and
+                   all(len(item.shape) == 2 for item in outputs))
+    logits_ctc = (len(outputs) == 1 and outputs[0].type == 'tensor(float)' and
+                  len(outputs[0].shape) == 3)
     if (len(inputs) != 1 or inputs[0].type != 'tensor(float)' or
             len(inputs[0].shape) != 4 or inputs[0].shape[1:3] != [3, 48] or
-            len(outputs) != 2 or [item.name for item in outputs] != ['ctc_indices', 'ctc_scores'] or
-            [item.type for item in outputs] != ['tensor(int64)', 'tensor(float)'] or
-            any(len(item.shape) != 2 for item in outputs)):
+            not (compact_ctc or logits_ctc)):
         raise ValueError(f'Unexpected PP-OCRv5 model contract: {inputs}, {outputs}')
     metadata = session.get_modelmeta().custom_metadata_map
     characters = ['<blank>'] + metadata['character'].splitlines() + [' ']
     if len(set(characters)) != len(characters):
         raise ValueError('OCR vocabulary contains duplicate Unicode characters')
-    protocol = dict(version=1, manifest=str(manifest), manifest_sha256=manifest_digest,
-                    rows=len(rows), model=str(model), model_size=model_size,
+    full_manifest = json.loads(manifest.read_text(encoding='utf-8'))
+    all_rows = full_manifest['rows'] if isinstance(full_manifest, dict) else full_manifest
+    protocol = dict(version=2, manifest=str(manifest), manifest_sha256=manifest_digest,
+                    rows=len(rows), manifest_rows=len(all_rows), smoke_rows=args.smoke_rows,
+                    model=str(model), model_size=model_size,
                     provider='CPUExecutionProvider', onnxruntime=ort.__version__,
                     threads=args.threads, batch=args.batch, views=['gray', 'otsu'],
                     preprocess='autocontrast grayscale; invert view when border median<128; '
                                'Otsu from polarity-normalized gray; BGR; height48/width<=320; '
                                'bilinear; zero-pad to320; normalize[-1,1]',
-                    decoding='compact CTC ids and frame max-scores; greedy collapse; '
+                    decoding='compact CTC ids and frame max-scores when exported; otherwise stable softmax over recognition logits; greedy collapse; '
                              'confidence=mean emitted frame score; no top2/logits available',
+                    stages=list(args.stages),
+                    allow_cursive=args.allow_cursive,
                     normalization='none; literal Unicode only',
                     triage='confidence<0.5 or empty -> review; otherwise exact literal match -> agreement; '
                            'else disagreement. Confidence is uncalibrated; no action is automated.')
@@ -142,6 +159,8 @@ def main():
     for row in rows:
         for stage, field in (('target', 'target_path'), ('raw', 'raw_path'),
                              ('selected_source', 'selected_source')):
+            if stage not in args.stages:
+                continue
             if not row[field]:
                 continue
             for view in ('gray', 'otsu'):
@@ -167,7 +186,7 @@ def main():
     tasks = [(row, stage, view, row[field])
              for row in rows for stage, field in
              (('target', 'target_path'), ('raw', 'raw_path'), ('selected_source', 'selected_source'))
-             if row[field] for view in ('gray', 'otsu')
+             if stage in args.stages and row[field] for view in ('gray', 'otsu')
              if (str(row['img_id']), stage, view) not in completed]
     started = time.monotonic()
     done = len(completed)
@@ -185,8 +204,15 @@ def main():
                 if key not in cache:
                     cache[key] = stage_views(image_path)
                 tensors.append(cache[key][view])
-            indices, scores = session.run(['ctc_indices', 'ctc_scores'],
-                                          {inputs[0].name: np.stack(tensors)})
+            outputs_value = session.run(None, {inputs[0].name: np.stack(tensors)})
+            if logits_ctc:
+                logits = outputs_value[0]
+                shifted = logits - logits.max(axis=-1, keepdims=True)
+                exponent = np.exp(shifted)
+                probabilities = exponent / exponent.sum(axis=-1, keepdims=True)
+                indices, scores = probabilities.argmax(-1), probabilities.max(-1)
+            else:
+                indices, scores = outputs_value
             if indices.ndim != 2 or scores.shape != indices.shape or len(indices) != len(batch):
                 raise ValueError(f'Unexpected compact CTC output shapes: {indices.shape}, {scores.shape}')
             for (row, stage, view, image_path), ids, probs in zip(batch, indices, scores):

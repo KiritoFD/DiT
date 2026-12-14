@@ -1,5 +1,11 @@
 # 数据资产与重建
 
+2026-12-13（**clean7 对 Font-S4 clean Flux 配对审计完成**）：
+- 独立仓库 Font-S4 中按字符串 `img_id` 对账122,044候选：clean7 keep102,508、非草书excluded19,536完整覆盖，额外草书2,442仅在clean7排除表，保持审计范围外；槽位身份错配/未解释样本均为0。clean7 264改字均和before/after链一致，但Font-S4仍保留原字且全部label_state=probable，train_eligible=0。
+- 4090 CPU 96进程对全量Flux图计算墨量、碎点/连通域、bbox、细笔腐蚀proxy、阈值稳定性及keep配对bbox归一形态差；122,044行耗时168.59秒、723.92图/秒。按槽×状态每组最多32例（合计769）调用几何target extractor，均通过输入门，不代表全量或质量通过。GPU未用，图像/标签/train清单未改，未新增图片hash。
+- 视觉检查全部状态图板及264条更正配对；clean7 review/reject总体偏低墨、3x3细笔损失偏高，但keep/review/reject均分布重叠，拒绝状态不能直接作为Flux坏样本标签。生成2,000条排除样本人工优先队列、1,000条clean7 keep形态离群队列，均只供人工复核，未改审核决定。
+- 后续从3090只读传输了完整`quality.csv` 124,486行，文件SHA256核对一致；按img_id与楷行候选交叉，quality状态与clean7最终keep/review/reject逐行一致，HOLD一行旧quality状态为keep。304行历史quality_character与当前Font-S4 source_label不同：257行有clean7改字记录，另47行属于review/reject且无对应correction行；Fix7的7项是clean7发布版本晚于quality快照造成，保留before/after时间链。差异清单仅给人工复核，不回写标签。
+
 2026-12-07（**旧96同等级评测面板与报告证据登记**）：
 - 新评测严格复用 `final_random_eval_20261206` 三个冻结panel CSV、逐行噪声和full-clean GT/STD/remap；三份旧模型各400/308/92输出，新增9组。旧binary实际15槽、共同full-clean为9槽，面板名不替代逐模型训练支持；旧二值GT/seed90+img_id历史图单独存档，不与新表混算。
 - 小证据包[legacy96_same_grade](docs/handover/assets/legacy96_same_grade/)含60组汇总、57组配对差值、26配置manifest及新增9组complete/request/config/CSV；固定21张新GT与原报告GT逐像素一致，63张新增模型样例配对核验。报告全量442组GT/模型对照、11例历史六列对照保留来源登记；图像仅显示缩放，未裁剪/配准/修笔。
@@ -235,3 +241,9 @@ On the3090 host CPU only, PP-OCRv5 compact evaluated144 frozen non-cursive curre
 2026-12-13，4090 的 assets/clean7 复用同机 Font-S4 的 clean7_3090_snapshot 图像与 STD。训练清单、修订表、STD 索引及 VAE 权重摘要与 3090 一致。102,508 张在 4090 本地重编码，7 个分片已回读。
 
 2026-12-13，3090 的 pred50k 推理使用 clean7 训练 STD、std_bbox64_cjk_v2 和字体补字。实测含 𠮷龘靐 的 87 字全部返回。
+
+
+2026-12-14 ModelScope清洗数据备份（`kiritoFDxy/callig7`，公开仓库）：
+- 已提交并核对文件数/字节数：`clean7`（102,508）、`binary_v2`（124,486）、`new8_clean`/`new8_binary`（各16,228）、`v4_merged`（138,148）、`v5_train`/`v5_final`/`v5_final2`（各124,486）、`pure_clean`（68,384）、`flux_full`（124,486）、`clean_v2_57k`（57,074）、`klein_quality256_capacity`（16,228）、`audit_v2`（48,573）、`audit_v1`（72,383）、`p7_clean`（72,349）。
+- 15版已上传。前14版逐版文件数、大小和manifest SHA256核对通过；`flux_full`由4090直传，ModelScope重新写入ZIP容器元数据导致容器SHA变化，但25个图像分片共124,486/124,486张逐图与4090源数据匹配。总云端逻辑大小约41.08 GB。每版含相对路径 `train.csv`、图像分片及 SHA/大小 manifest，不含 latent。
+- 本机清洗图像/latent副本已清理；ModelScope已验证的15版可从该仓库恢复。clean7原有4090/3090副本仍原位。4090临时上传目录已删除。

@@ -1,0 +1,227 @@
+{
+  "checkpoint": "runs/kg_s4_agile/fsoft_structure_v2/latest.pt",
+  "checkpoint_step": 10906,
+  "checkpoint_epoch": 5,
+  "geometry_metadata": {
+    "version": 2,
+    "mmap_path": "geom_128x5.mmap",
+    "std_mmap_path": "std_geom_128x5.mmap",
+    "shape": [
+      124486,
+      5,
+      128,
+      128
+    ],
+    "dtype": "int8",
+    "scale": [
+      0.007874015748031496,
+      0.007874015748031496,
+      0.007874015748031496,
+      0.007874015748031496,
+      0.007874015748031496
+    ],
+    "zero_point": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "valid_bitmap": "valid_bitmap.npy",
+    "completed_bitmap": "completed_bitmap.npy",
+    "attrs_path": "attrs.f32.npy",
+    "attrs_shape": [
+      124486,
+      24
+    ],
+    "attrs_parquet": "attrs.parquet",
+    "manifest_path": "manifest.parquet",
+    "status_path": "status.json",
+    "channels": [
+      "I",
+      "S",
+      "U_tilde",
+      "V_tilde",
+      "D"
+    ],
+    "attrs": [
+      "g_ink_ratio",
+      "g_bbox_width",
+      "g_bbox_height",
+      "g_bbox_aspect",
+      "g_centroid_x",
+      "g_centroid_y",
+      "g_bbox_fill",
+      "g_bbox_area",
+      "t_u_mean",
+      "t_v_mean",
+      "t_u_std",
+      "t_v_std",
+      "t_coherence_mean",
+      "t_coherence_std",
+      "t_skeleton_density",
+      "t_direction_concentration",
+      "b_stroke_width_mean",
+      "b_stroke_width_std",
+      "b_stroke_width_max",
+      "b_skeleton_length",
+      "b_endpoint_count",
+      "b_junction_count",
+      "b_component_count",
+      "b_curvature_proxy"
+    ],
+    "order": "NCHW",
+    "quantization": "x=(q-zero_point)*scale",
+    "source_root": "/root/Workspace/DiT",
+    "source_csv": "/root/Workspace/DiT/runs/kg_s4_agile/cache/rows.csv",
+    "source_csv_sha256": "7435f2af9f9c726856f8bf4be811085cf04e1870df2be04485b4faf74f8a0cbb",
+    "manifest_read_only": true,
+    "complete": true,
+    "polarity": "explicit invert_polarity flags; source images are otherwise preserved",
+    "direction_convention": "x right, y down; theta counterclockwise from +x; V sign uses image y-down",
+    "attrs_units": {
+      "stroke_width": "128px at 128px cache resolution",
+      "skeleton_counts": "128px pixel counts"
+    }
+  },
+  "source_dir": "runs/kg_s4_agile/field_fm_structure_v2/comparison/pair110_balanced",
+  "rows": [
+    {
+      "row_id": 11256,
+      "file": "row_11256.png",
+      "input_ink_fraction": 0.15269559621810913,
+      "fhard_skeleton_fraction": 0.15277099609375,
+      "fsoft_ink_mean": 0.15206682682037354,
+      "fsoft_skeleton_mean": 0.016660306602716446,
+      "fsoft_ink_fraction_ge_05": 0.152587890625,
+      "input_gradient_abs_mean": 1.8102567992173135e-05,
+      "input_gradient_abs_max": 0.00012106330541428179
+    },
+    {
+      "row_id": 114309,
+      "file": "row_114309.png",
+      "input_ink_fraction": 0.10907196998596191,
+      "fhard_skeleton_fraction": 0.1207275390625,
+      "fsoft_ink_mean": 0.10742951184511185,
+      "fsoft_skeleton_mean": 0.02171149104833603,
+      "fsoft_ink_fraction_ge_05": 0.11920166015625,
+      "input_gradient_abs_mean": 2.809824945870787e-05,
+      "input_gradient_abs_max": 0.00013119663344696164
+    },
+    {
+      "row_id": 11841,
+      "file": "row_11841.png",
+      "input_ink_fraction": 0.2300211489200592,
+      "fhard_skeleton_fraction": 0.24188232421875,
+      "fsoft_ink_mean": 0.22845280170440674,
+      "fsoft_skeleton_mean": 0.028821565210819244,
+      "fsoft_ink_fraction_ge_05": 0.2413330078125,
+      "input_gradient_abs_mean": 3.4983313526026905e-05,
+      "input_gradient_abs_max": 0.00018111354438588023
+    },
+    {
+      "row_id": 11842,
+      "file": "row_11842.png",
+      "input_ink_fraction": 0.1849982738494873,
+      "fhard_skeleton_fraction": 0.20343017578125,
+      "fsoft_ink_mean": 0.18339914083480835,
+      "fsoft_skeleton_mean": 0.018654894083738327,
+      "fsoft_ink_fraction_ge_05": 0.20343017578125,
+      "input_gradient_abs_mean": 3.240920341340825e-05,
+      "input_gradient_abs_max": 0.00017467157158534974
+    },
+    {
+      "row_id": 14455,
+      "file": "row_14455.png",
+      "input_ink_fraction": 0.1843479573726654,
+      "fhard_skeleton_fraction": 0.198486328125,
+      "fsoft_ink_mean": 0.18191760778427124,
+      "fsoft_skeleton_mean": 0.03001212328672409,
+      "fsoft_ink_fraction_ge_05": 0.197021484375,
+      "input_gradient_abs_mean": 3.174304947606288e-05,
+      "input_gradient_abs_max": 0.00014753296272829175
+    },
+    {
+      "row_id": 37735,
+      "file": "row_37735.png",
+      "input_ink_fraction": 0.18676158785820007,
+      "fhard_skeleton_fraction": 0.18621826171875,
+      "fsoft_ink_mean": 0.1841408610343933,
+      "fsoft_skeleton_mean": 0.02328280359506607,
+      "fsoft_ink_fraction_ge_05": 0.18511962890625,
+      "input_gradient_abs_mean": 3.0838615202810615e-05,
+      "input_gradient_abs_max": 0.00011267162335570902
+    },
+    {
+      "row_id": 40702,
+      "file": "row_40702.png",
+      "input_ink_fraction": 0.13702726364135742,
+      "fhard_skeleton_fraction": 0.13873291015625,
+      "fsoft_ink_mean": 0.13588880002498627,
+      "fsoft_skeleton_mean": 0.02071503736078739,
+      "fsoft_ink_fraction_ge_05": 0.1375732421875,
+      "input_gradient_abs_mean": 2.34208218898857e-05,
+      "input_gradient_abs_max": 0.0001248730404768139
+    },
+    {
+      "row_id": 40765,
+      "file": "row_40765.png",
+      "input_ink_fraction": 0.19076645374298096,
+      "fhard_skeleton_fraction": 0.20068359375,
+      "fsoft_ink_mean": 0.19001464545726776,
+      "fsoft_skeleton_mean": 0.02810211479663849,
+      "fsoft_ink_fraction_ge_05": 0.2010498046875,
+      "input_gradient_abs_mean": 3.551848931238055e-05,
+      "input_gradient_abs_max": 0.00017415318870916963
+    },
+    {
+      "row_id": 53315,
+      "file": "row_53315.png",
+      "input_ink_fraction": 0.1749698370695114,
+      "fhard_skeleton_fraction": 0.1761474609375,
+      "fsoft_ink_mean": 0.17312303185462952,
+      "fsoft_skeleton_mean": 0.03822474926710129,
+      "fsoft_ink_fraction_ge_05": 0.1751708984375,
+      "input_gradient_abs_mean": 3.3777170756366104e-05,
+      "input_gradient_abs_max": 0.000132355562527664
+    },
+    {
+      "row_id": 54752,
+      "file": "row_54752.png",
+      "input_ink_fraction": 0.13810627162456512,
+      "fhard_skeleton_fraction": 0.13983154296875,
+      "fsoft_ink_mean": 0.1363963782787323,
+      "fsoft_skeleton_mean": 0.031219836324453354,
+      "fsoft_ink_fraction_ge_05": 0.13885498046875,
+      "input_gradient_abs_mean": 3.180647763656452e-05,
+      "input_gradient_abs_max": 0.0001393965067109093
+    },
+    {
+      "row_id": 87814,
+      "file": "row_87814.png",
+      "input_ink_fraction": 0.39163053035736084,
+      "fhard_skeleton_fraction": 0.39056396484375,
+      "fsoft_ink_mean": 0.38950204849243164,
+      "fsoft_skeleton_mean": 0.02898813784122467,
+      "fsoft_ink_fraction_ge_05": 0.39093017578125,
+      "input_gradient_abs_mean": 2.699858850974124e-05,
+      "input_gradient_abs_max": 0.00015370750043075532
+    },
+    {
+      "row_id": 94828,
+      "file": "row_94828.png",
+      "input_ink_fraction": 0.17715536057949066,
+      "fhard_skeleton_fraction": 0.19195556640625,
+      "fsoft_ink_mean": 0.17492705583572388,
+      "fsoft_skeleton_mean": 0.02259858325123787,
+      "fsoft_ink_fraction_ge_05": 0.19183349609375,
+      "input_gradient_abs_mean": 3.500861203065142e-05,
+      "input_gradient_abs_max": 0.00015454599633812904
+    }
+  ],
+  "limitations": [
+    "12 retained pair110 images, not 16",
+    "no t=0.3 one-step decode was retained"
+  ],
+  "output_panel": "runs/kg_s4_agile/single_trunk/fsoft_pair110_probe/pair110_fsoft_4column.png"
+}

@@ -1,0 +1,230 @@
+{
+  "protocol": {
+    "count": 12,
+    "base_seed": 9012,
+    "steps": 50,
+    "sampler": "Heun",
+    "cfg": 1.0,
+    "F0_F1_condition": "unconditional geometry generation",
+    "pair110_condition": "writer+script+STD conditional generation",
+    "limitations": "Same v2 validation identities and seed; models have different conditioning and decoding pipelines. This is a bounded visual reference, not a causal matched-conditioning comparison."
+  },
+  "rows": [
+    {
+      "row_id": 14455,
+      "character": "實",
+      "writer_id": 0,
+      "script_id": 0,
+      "seed": 9012,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.2423095703125,
+        0.2498779296875,
+        0.292236328125,
+        0.19891357421875
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 114309,
+      "character": "乘",
+      "writer_id": 1,
+      "script_id": 0,
+      "seed": 9013,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.1739501953125,
+        0.27105712890625,
+        0.32647705078125,
+        0.12176513671875
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 94828,
+      "character": "此",
+      "writer_id": 2,
+      "script_id": 0,
+      "seed": 9014,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.28289794921875,
+        0.1802978515625,
+        0.24365234375,
+        0.1925048828125
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 53315,
+      "character": "戟",
+      "writer_id": 3,
+      "script_id": 0,
+      "seed": 9015,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.17633056640625,
+        0.13629150390625,
+        0.2559814453125,
+        0.176025390625
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 37735,
+      "character": "有",
+      "writer_id": 1,
+      "script_id": 3,
+      "seed": 9016,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.28460693359375,
+        0.3280029296875,
+        0.35552978515625,
+        0.18634033203125
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 87814,
+      "character": "借",
+      "writer_id": 4,
+      "script_id": 3,
+      "seed": 9017,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.28411865234375,
+        0.16357421875,
+        0.287353515625,
+        0.39056396484375
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 11841,
+      "character": "屑",
+      "writer_id": 5,
+      "script_id": 3,
+      "seed": 9018,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.2225341796875,
+        0.16595458984375,
+        0.24603271484375,
+        0.24237060546875
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 11256,
+      "character": "中",
+      "writer_id": 6,
+      "script_id": 8,
+      "seed": 9019,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.06402587890625,
+        0.31939697265625,
+        0.36993408203125,
+        0.1527099609375
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 40702,
+      "character": "重",
+      "writer_id": 7,
+      "script_id": 3,
+      "seed": 9020,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.1241455078125,
+        0.1314697265625,
+        0.24859619140625,
+        0.138671875
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 54752,
+      "character": "倪",
+      "writer_id": 3,
+      "script_id": 0,
+      "seed": 9021,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.14154052734375,
+        0.1832275390625,
+        0.24090576171875,
+        0.14013671875
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 11842,
+      "character": "去",
+      "writer_id": 5,
+      "script_id": 3,
+      "seed": 9022,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.18267822265625,
+        0.09771728515625,
+        0.20147705078125,
+        0.20404052734375
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    },
+    {
+      "row_id": 40765,
+      "character": "吟",
+      "writer_id": 7,
+      "script_id": 3,
+      "seed": 9023,
+      "display_polarity": "white-background black-ink",
+      "ink_fraction_GT_F0_F1_pair110": [
+        0.1505126953125,
+        0.13372802734375,
+        0.1861572265625,
+        0.20147705078125
+      ],
+      "f0_step": 10000,
+      "f1_step": 10000,
+      "pair110_step": 110000,
+      "pair110_weight": "EMA"
+    }
+  ]
+}

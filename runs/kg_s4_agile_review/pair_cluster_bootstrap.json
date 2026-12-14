@@ -1,0 +1,45 @@
+{
+  "cluster": "source_group_id (work-group split)",
+  "groups": 18,
+  "bootstrap_replicates": 10000,
+  "seed": 20261212,
+  "arms": {
+    "M_img": {
+      "pair_2afc": 0.8917621221255706,
+      "cluster_bootstrap_ci95": [
+        0.800445781671245,
+        0.900289516237068
+      ]
+    },
+    "M_T": {
+      "pair_2afc": 0.7441865472396865,
+      "cluster_bootstrap_ci95": [
+        0.735208534960313,
+        0.8398105295512426
+      ]
+    },
+    "M_full": {
+      "pair_2afc": 0.876883989320472,
+      "cluster_bootstrap_ci95": [
+        0.8515546556937313,
+        0.9269453434244851
+      ]
+    }
+  },
+  "paired_deltas_vs_M_img": {
+    "M_T": {
+      "difference": -0.14757557488588413,
+      "cluster_bootstrap_ci95": [
+        -0.15823857694625784,
+        -0.03045575529852615
+      ]
+    },
+    "M_full": {
+      "difference": -0.014878132805098643,
+      "cluster_bootstrap_ci95": [
+        -0.021995610926526504,
+        0.06775748653272444
+      ]
+    }
+  }
+}

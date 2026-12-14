@@ -124,7 +124,7 @@ def main():
     disabled_sites=[int(i) for i in spec.get('disable_injection_sites',[])]
     if disabled_sites:
         print(f'[sites] disabled on raw {disable_sites(raw,disabled_sites)}',flush=True)
-    auxiliary=None;reader=None
+    auxiliary=None;reader=None;writer_auxiliary=None
     if spec.get('kind')=='joint':
         import csv
         jc=spec['joint']
@@ -150,6 +150,10 @@ def main():
         pc=spec['perceptual']
         auxiliary=PerceptualObjective(cfg,pc);reader=PairedTargets(pc['manifest'])
         if resume and 'perceptual' in resume:auxiliary.restore(resume)
+    if spec.get('writer_style'):
+        from src.unet.joint.writer_style import WriterStyleObjective
+        writer_auxiliary=WriterStyleObjective(cfg,spec['writer_style'])
+        if resume:writer_auxiliary.restore(resume)
     ema=copy.deepcopy(raw).eval().requires_grad_(False)
     if resume:
         ema.load_state_dict(resume['ema'],strict=True)
@@ -260,6 +264,8 @@ def main():
             if pair_weight and step_number >= pair_start:
                 pair_loss=pair_budget.backward(forward,z,g,w,s,batch,pair_rows,cfg.pair_fraction,
                                                cfg.microbatch or cfg.batch,step_number)
+            writer_stats=(writer_auxiliary.backward(forward,z,g,(w,s),step_number)
+                          if writer_auxiliary else None)
             norm=torch.nn.utils.clip_grad_norm_(trainable,1.,error_if_nonfinite=True) \
                 if trainable else torch.zeros((),device=z.device)
             opt.step();scheduler.step();step_number+=1
@@ -278,6 +284,7 @@ def main():
                 if auxiliary:rec.update(auxiliary=aux_stats,decoder_grad_norm=decoder_norm)
                 if pair_loss is not None:
                     rec.update(velocity_pair=float(pair_loss),pair_calibration=pair_budget.state)
+                if writer_stats is not None:rec['writer_style']=writer_stats
                 if spatial_weights is not None:
                     rec['spatial_weight_mean']=float(spatial_weights.mean())
                 metrics.write(json.dumps(rec)+'\n');print(json.dumps(rec),flush=True)
@@ -302,6 +309,7 @@ def main():
                 ck['matrix_identity']=spec['identity'];ck['rng_meta']['resume_kind']='deterministic_pair_sampler_offset'
                 ck['study_identity']=spec['identity']
                 if auxiliary:ck.update(auxiliary.checkpoint())
+                if writer_auxiliary:ck.update(writer_auxiliary.checkpoint())
                 checkpoint=run/'checkpoints'/f'{step_number:07d}.pt'
                 checkpoint.parent.mkdir(exist_ok=True)
                 WRITER.submit(ck,str(checkpoint))
@@ -314,6 +322,7 @@ def main():
         if disabled_sites:ck['disabled_injection_sites']=disabled_sites
         if pair_weight:ck['velocity_pair_calibration']=pair_budget.state
         if auxiliary:ck.update(auxiliary.checkpoint())
+        if writer_auxiliary:ck.update(writer_auxiliary.checkpoint())
         WRITER.submit(ck,str(checkpoint))
     drain_ckpt(log,strict=True)
     save(run/'completion.json',dict(step=step_number,requested=requested_stop,stopped=stop_requested,

@@ -197,6 +197,17 @@
 
 2026-12-12，3090 assets/clean7 约 1.3 GiB，新运行目录 runs/clean7。旧 raw_binary_v2 检查点和日志全部保留。
 
+2026-12-12，clean7整套处理后图像副本已直传到`4090:/root/Workspace/Font-S4/assets/clean7_3090_snapshot/`。108,735文件，精确逻辑大小275,889,315 bytes，含102,508训练PNG与6,212 STD PNG和随附元数据/审计图表。排除845,082,000 bytes的8个latent分片，不含checkpoint；路径/大小及13份元数据摘要已核验一致。没有删除文件、改动3090源资产或占用GPU。
+
 2026-12-13，4090 新增 assets/clean7/latents 约 806 MiB，runs/clean7_pair/step0_probe 保留首次校准失败记录，训练目录 runs/clean7_pair/S4。须保留 Font-S4 的快照链接目标。
 
 2026-12-13，3090 runs/serve_incoming 约 513 MiB，包含 EMA 推理权重与扩展字体。当前服务依赖此目录的链接，保留。
+
+2026-12-14 18:55 CST，`/root/Workspace/DiT/runs/stroke_repair/N0_double_dropout_invalid/` 保留误用重复condition-dropout的短训检查点3个（500/1000/1500步），总计约5.2GB；不用于评测或续训。保留作为代码修正审计证据，未删除。corrected N0从pred50k EMA新开，输出到 `runs/stroke_repair/N0/`。
+
+
+2026-12-14 本地大清理（本轮已完成）：
+- 仅保留部署备份 `deploy_backup/pair110_0110000.pt`（1,851,288,892 bytes，SHA256 `f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588`）及标准 `sd-vae-ft-ema` safetensors（334,643,276 bytes）。保留代码和文档。
+- 删除本地68份非部署权重（约45.85 GB）、MOSS及旧96评测权重/缓存、重复救援包/分片、骨架latent与图像/推理缓存；不执行远端删除。
+- `G:` 已用约241.5 GB、可用约402.8 GB；较清理前可用空间约267.4 GB增加约135.4 GB。工作树约2,097个跟踪数据/图像/结果文件显示为本地删除，尚未提交；源代码和文档保留。
+- ModelScope `kiritoFDxy/callig7` 15版均已完成备份；`flux_full` 124,486张图逐图核验通过。4090上传暂存目录已删除，服务器原训练数据未删除。

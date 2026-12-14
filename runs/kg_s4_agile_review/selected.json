@@ -1,0 +1,98 @@
+[
+  {
+    "row_id": 11256,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/中/new_1000617.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 78,
+    "character": "中"
+  },
+  {
+    "row_id": 11265,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/二/new_1000737.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 118,
+    "character": "二"
+  },
+  {
+    "row_id": 11312,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/便/new_1001311.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 231,
+    "character": "便"
+  },
+  {
+    "row_id": 11329,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/全/new_1001389.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 346,
+    "character": "全"
+  },
+  {
+    "row_id": 11410,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/可/new_1002038.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 600,
+    "character": "可"
+  },
+  {
+    "row_id": 11411,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/及/new_1002047.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 575,
+    "character": "及"
+  },
+  {
+    "row_id": 11430,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/名/new_1002429.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 618,
+    "character": "名"
+  },
+  {
+    "row_id": 11566,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/山/new_1003550.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 1139,
+    "character": "山"
+  },
+  {
+    "row_id": 11579,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/形/new_1003599.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 1345,
+    "character": "形"
+  },
+  {
+    "row_id": 11709,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/水/new_1004534.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 2081,
+    "character": "水"
+  },
+  {
+    "row_id": 11724,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/清/new_1004620.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 2186,
+    "character": "清"
+  },
+  {
+    "row_id": 11775,
+    "image_path": "/root/Workspace/DiT/assets/flux-full/train256/train/怀素/草/病/new_1004829.png",
+    "writer_id": 6,
+    "script_id": 8,
+    "character_id": 2457,
+    "character": "病"
+  }
+]

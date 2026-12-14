@@ -481,3 +481,6 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 2026-12-14 10:56 CST，`runs/stroke_repair/R2/checkpoints/0005000.pt` 已完成，配套 `.pt.done`；RepairNet `runs/stroke_repair/repair_net/checkpoints/0010000.pt` 已完成，completion 标记 step 10000、1,097,041 参数。R0/R1/R2 及 RepairNet 均为研究检查点，固定 200 字评测仍在运行，尚未择优或作为发布权重。
 
 2026-12-14 19:17 CST，`runs/stroke_repair/N0_double_dropout_invalid/checkpoints/{0000500,0001000,0001500}.pt` 是误用重复 condition-dropout 的无效短训检查点，已归档，仅作审计证据，不用于评测、续训或发布。Corrected N0 从 pred50k EMA 新建AdamW后重跑，step500 checkpoint待保存。
+
+
+2026-12-14 本地部署权重备份：`deploy_backup/pair110_0110000.pt`，从4090 `assets/flux-full/runs/S4_top8_flux_full_posttrain_1205_std_envelope_pair/checkpoints/0110000.pt`复制；1,851,288,892 bytes，SHA256 `f3a27082dad814df76f5c2e9f798b7dc3e6f9dc16fc843b3544689198ea00588`，与原子`.pt.done`一致。标准部署 VAE 依赖保留于 `data/pretrained/pretrained_models/sd-vae-ft-ema/`（safetensors，334,643,276 bytes）。其它本地模型权重已清理。

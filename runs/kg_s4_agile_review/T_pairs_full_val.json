@@ -1,0 +1,175 @@
+{
+  "checkpoint": "/root/Workspace/DiT/runs/kg_s4_agile/critic_structure_v2/best.pt",
+  "checkpoint_step": 1773,
+  "checkpoint_epoch": 0,
+  "validation_rows": 8564,
+  "cross_writer_glyph_writer_pairs": 541,
+  "all_ordered_decisions": 6499,
+  "overall_balanced_2afc": 0.7453454377596553,
+  "by_script": {
+    "楷": {
+      "balanced_accuracy": 0.7910788381742738,
+      "decisions": 4820,
+      "writer_pairs": 3,
+      "glyph_groups": 285
+    },
+    "行": {
+      "balanced_accuracy": 0.6140559857057772,
+      "decisions": 1679,
+      "writer_pairs": 6,
+      "glyph_groups": 256
+    }
+  },
+  "writer_pair_matrix": [
+    {
+      "script_id": 0,
+      "script": "楷",
+      "writer_a_id": 0,
+      "writer_a": "颜真卿",
+      "writer_b_id": 1,
+      "writer_b": "王羲之",
+      "a_accuracy": 0.88,
+      "a_decisions": 25,
+      "b_accuracy": 0.959731543624161,
+      "b_decisions": 149,
+      "balanced_pair_accuracy": 0.9482758620689655,
+      "directions": 174,
+      "glyph_groups": 23
+    },
+    {
+      "script_id": 0,
+      "script": "楷",
+      "writer_a_id": 0,
+      "writer_a": "颜真卿",
+      "writer_b_id": 2,
+      "writer_b": "欧阳询",
+      "a_accuracy": 0.6363636363636364,
+      "a_decisions": 22,
+      "b_accuracy": 0.6542857142857142,
+      "b_decisions": 350,
+      "balanced_pair_accuracy": 0.6532258064516129,
+      "directions": 372,
+      "glyph_groups": 20
+    },
+    {
+      "script_id": 0,
+      "script": "楷",
+      "writer_a_id": 1,
+      "writer_a": "王羲之",
+      "writer_b_id": 2,
+      "writer_b": "欧阳询",
+      "a_accuracy": 0.021764032073310423,
+      "a_decisions": 873,
+      "b_accuracy": 0.995589532490444,
+      "b_decisions": 3401,
+      "balanced_pair_accuracy": 0.7966775854000936,
+      "directions": 4274,
+      "glyph_groups": 242
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 1,
+      "writer_a": "王羲之",
+      "writer_b_id": 4,
+      "writer_b": "苏轼",
+      "a_accuracy": 0.6382978723404256,
+      "a_decisions": 188,
+      "b_accuracy": 0.75,
+      "b_decisions": 32,
+      "balanced_pair_accuracy": 0.6545454545454545,
+      "directions": 220,
+      "glyph_groups": 26
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 1,
+      "writer_a": "王羲之",
+      "writer_b_id": 5,
+      "writer_b": "黄庭坚",
+      "a_accuracy": 0.514161220043573,
+      "a_decisions": 459,
+      "b_accuracy": 0.6013986013986014,
+      "b_decisions": 143,
+      "balanced_pair_accuracy": 0.5348837209302325,
+      "directions": 602,
+      "glyph_groups": 72
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 1,
+      "writer_a": "王羲之",
+      "writer_b_id": 7,
+      "writer_b": "米芾",
+      "a_accuracy": 0.6140350877192983,
+      "a_decisions": 456,
+      "b_accuracy": 0.7352941176470589,
+      "b_decisions": 102,
+      "balanced_pair_accuracy": 0.6362007168458781,
+      "directions": 558,
+      "glyph_groups": 69
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 4,
+      "writer_a": "苏轼",
+      "writer_b_id": 5,
+      "writer_b": "黄庭坚",
+      "a_accuracy": 0.6521739130434783,
+      "a_decisions": 23,
+      "b_accuracy": 0.6136363636363636,
+      "b_decisions": 44,
+      "balanced_pair_accuracy": 0.6268656716417911,
+      "directions": 67,
+      "glyph_groups": 20
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 4,
+      "writer_a": "苏轼",
+      "writer_b_id": 7,
+      "writer_b": "米芾",
+      "a_accuracy": 0.65,
+      "a_decisions": 20,
+      "b_accuracy": 0.6153846153846154,
+      "b_decisions": 26,
+      "balanced_pair_accuracy": 0.6304347826086957,
+      "directions": 46,
+      "glyph_groups": 16
+    },
+    {
+      "script_id": 1,
+      "script": "行",
+      "writer_a_id": 5,
+      "writer_a": "黄庭坚",
+      "writer_b_id": 7,
+      "writer_b": "米芾",
+      "a_accuracy": 0.8461538461538461,
+      "a_decisions": 104,
+      "b_accuracy": 0.6219512195121951,
+      "b_decisions": 82,
+      "balanced_pair_accuracy": 0.7473118279569892,
+      "directions": 186,
+      "glyph_groups": 53
+    }
+  ],
+  "train_writer_slots": {
+    "楷": [
+      "颜真卿",
+      "王羲之",
+      "欧阳询",
+      "宋徽宗"
+    ],
+    "行": [
+      "王羲之",
+      "苏轼",
+      "黄庭坚",
+      "米芾"
+    ]
+  },
+  "caveat": "Each image is reused across author comparisons; ordered decisions are not independent. Validation identities remain source-group heldout. This is a development diagnostic, not C2 admission."
+}
