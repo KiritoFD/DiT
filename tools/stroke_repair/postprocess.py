@@ -213,17 +213,23 @@ def repair_mask(mask, evidence=None, min_gap=1, max_gap=4, min_width_ratio=0.6,
 
 def defect_regions(mask, max_gap=4, max_spur_length=6):
     """Return local regions eligible for learned repair, not a whole-image mask."""
-    binary = np.asarray(mask) > (0.5 if np.issubdtype(np.asarray(mask).dtype, np.floating) else 127)
+    source = np.asarray(mask)
+    if source.dtype == np.bool_:
+        binary = source
+    elif np.issubdtype(source.dtype, np.integer):
+        binary = source > 127
+    else:
+        binary = source > 0.5
     skeleton = skeletonize(binary)
     endpoints, _ = _topology(skeleton)
     distance = distance_transform_edt(binary)
-    regions = cv2.dilate(skeleton.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    regions = cv2.dilate(skeleton.astype(np.uint8), np.ones((5, 5), np.uint8))
     points = list(zip(*np.nonzero(endpoints)))
     for i, a in enumerate(points):
         for b in points[i + 1:]:
             if 1 <= np.linalg.norm(np.array(a) - b) <= max_gap:
                 cv2.line(regions, (a[1], a[0]), (b[1], b[0]), 1, 3)
-    return regions & (distance <= 4)
+    return (regions > 0) & (distance <= 4)
 
 
 __all__ = ["repair_mask", "defect_regions", "_topology", "_trace_spur"]

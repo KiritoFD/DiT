@@ -86,8 +86,8 @@ def image_metrics(gray, reference=None):
         return result
     ref = np.asarray(reference, dtype=np.float32) < 127.5
     ref_skeleton = skeletonize(ref)
-    ref_distance = distance_transform_edt(~ref_skeleton)
-    result["missing_skeleton_1px"] = float((ref_skeleton & (ref_distance > 1.0)).sum()
+    pred_distance = distance_transform_edt(~skeleton)
+    result["missing_skeleton_1px"] = float((ref_skeleton & (pred_distance > 1.0)).sum()
                                            / max(1, int(ref_skeleton.sum())))
     distance_to_ref_ink = distance_transform_edt(~ref)
     result["extra_ink_ratio"] = float((ink & (distance_to_ref_ink > 3)).sum() / max(1, int(ink.sum())))
@@ -160,7 +160,7 @@ def apply_candidate(path, images, device):
     output = []
     for gray in images:
         ink = 1.0 - gray.astype(np.float32) / 255.0
-        defect = defect_regions((gray < 128).astype(np.uint8)).astype(np.float32)
+        defect = defect_regions(gray < 128).astype(np.float32)
         repaired = repair_image(model, ink, defect, device)
         output.append(np.clip((1.0 - repaired) * 255, 0, 255).round().astype(np.uint8))
     return np.stack(output)

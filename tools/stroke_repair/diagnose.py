@@ -101,7 +101,7 @@ def decode(vae, latents, cfg, microbatch):
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 rgb = vae.decode(z / cfg.vae_scaling_factor + cfg.vae_shift_factor).sample.float()
             gray = rgb.mean(1).clamp(-1, 1).add_(1).mul_(127.5).round_().byte().squeeze(1)
-            result.append(gray.permute(0, 2, 1).contiguous().cpu().numpy())
+            result.append(gray.cpu().numpy())
     return np.concatenate(result)
 
 
