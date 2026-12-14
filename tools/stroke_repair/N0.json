@@ -1,0 +1,16 @@
+{
+  "parent": "runs/serve_incoming/runs/clean7_pair/S4/checkpoints/0050000.pt",
+  "data_root": "assets/clean7",
+  "output": "runs/stroke_repair/N0",
+  "steps": 2000,
+  "batch": 512,
+  "microbatch": 128,
+  "pair_microbatch": 32,
+  "pair_fraction": 0.25,
+  "pair_gradient_ratio": 0.25,
+  "lr": 0.000003,
+  "warmup": 100,
+  "ema_decay": 0.999,
+  "save_every": 500,
+  "seed": 90
+}

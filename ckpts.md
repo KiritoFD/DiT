@@ -479,3 +479,5 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 2026-12-14 03:05 CST，`runs/stroke_repair/R0/checkpoints/0005000.pt` 与 `runs/stroke_repair/R1/checkpoints/0005000.pt` 均已完成（1,851,318,603 / 1,851,318,603 字节，配套 `.pt.done`）。R0 与 R1 仅用于研究对照，均未通过最终 200 字验收；R2 随后于 07:25 完成。
 
 2026-12-14 10:56 CST，`runs/stroke_repair/R2/checkpoints/0005000.pt` 已完成，配套 `.pt.done`；RepairNet `runs/stroke_repair/repair_net/checkpoints/0010000.pt` 已完成，completion 标记 step 10000、1,097,041 参数。R0/R1/R2 及 RepairNet 均为研究检查点，固定 200 字评测仍在运行，尚未择优或作为发布权重。
+
+2026-12-14 19:17 CST，`runs/stroke_repair/N0_double_dropout_invalid/checkpoints/{0000500,0001000,0001500}.pt` 是误用重复 condition-dropout 的无效短训检查点，已归档，仅作审计证据，不用于评测、续训或发布。Corrected N0 从 pred50k EMA 新建AdamW后重跑，step500 checkpoint待保存。

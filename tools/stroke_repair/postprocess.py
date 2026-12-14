@@ -12,6 +12,19 @@ from skimage.morphology import skeletonize
 NEIGHBORS = ((-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1))
 
 
+def _binary_mask(mask):
+    source = np.asarray(mask)
+    if source.ndim != 2:
+        raise ValueError("mask must be HxW")
+    if source.dtype == np.bool_:
+        return source
+    if np.issubdtype(source.dtype, np.integer):
+        if source.min() < 0:
+            raise ValueError("integer mask must be nonnegative")
+        return source > (0 if source.max() <= 1 else 127)
+    return source > 0.5
+
+
 def _topology(skeleton):
     padded = np.pad(skeleton.astype(np.uint8), 1)
     endpoints, branches = np.zeros_like(skeleton), np.zeros_like(skeleton)
@@ -93,23 +106,19 @@ def repair_mask(mask, evidence=None, min_gap=1, max_gap=4, min_width_ratio=0.6,
                 max_width_ratio=1.6, min_evidence=0.06, max_spur_length=6):
     """Add only supported local bridges and erase only short low-confidence spurs."""
     source = np.asarray(mask)
-    if source.ndim != 2:
-        raise ValueError("mask must be HxW")
+    binary = _binary_mask(source)
     if source.dtype == np.bool_:
-        binary = source
         soft = source.astype(np.float32)
     elif np.issubdtype(source.dtype, np.integer):
-        soft = source.astype(np.float32) / 255.0
-        binary = source > 127
+        soft = source.astype(np.float32) / (1.0 if source.max() <= 1 else 255.0)
     else:
         soft = np.clip(source.astype(np.float32), 0, 1)
-        binary = soft > 0.5
     if evidence is not None:
         weak = np.asarray(evidence, dtype=np.float32)
         if weak.shape != binary.shape:
             raise ValueError("evidence shape mismatch")
         if np.issubdtype(np.asarray(evidence).dtype, np.integer):
-            weak = weak / 255.0
+            weak = weak / (1.0 if weak.max() <= 1 else 255.0)
         weak = np.clip(weak, 0, 1)
     else:
         weak = soft
@@ -185,10 +194,9 @@ def repair_mask(mask, evidence=None, min_gap=1, max_gap=4, min_width_ratio=0.6,
     remaining_core = skeleton.copy()
     removal = np.zeros_like(binary)
     removed_spurs = 0
-    h, w = skeleton.shape
     for start in zip(*np.nonzero(spur_endpoints)):
-        path, _ = _trace_spur(skeleton, start, branches, max_spur_length)
-        if path is None or len(path) < 2:
+        path, reaches_branch = _trace_spur(skeleton, start, branches, max_spur_length)
+        if path is None or not reaches_branch or len(path) < 2:
             continue
         widths = 2 * distance[np.array(path)[:, 0], np.array(path)[:, 1]]
         if float(np.median(widths)) > 3.0 or float(weak[np.array(path)[:, 0], np.array(path)[:, 1]].mean()) > 0.35:
@@ -213,23 +221,36 @@ def repair_mask(mask, evidence=None, min_gap=1, max_gap=4, min_width_ratio=0.6,
 
 def defect_regions(mask, max_gap=4, max_spur_length=6):
     """Return local regions eligible for learned repair, not a whole-image mask."""
-    source = np.asarray(mask)
-    if source.dtype == np.bool_:
-        binary = source
-    elif np.issubdtype(source.dtype, np.integer):
-        binary = source > 127
-    else:
-        binary = source > 0.5
+    binary = _binary_mask(mask)
     skeleton = skeletonize(binary)
-    endpoints, _ = _topology(skeleton)
     distance = distance_transform_edt(binary)
-    regions = cv2.dilate(skeleton.astype(np.uint8), np.ones((5, 5), np.uint8))
-    points = list(zip(*np.nonzero(endpoints)))
-    for i, a in enumerate(points):
-        for b in points[i + 1:]:
-            if 1 <= np.linalg.norm(np.array(a) - b) <= max_gap:
-                cv2.line(regions, (a[1], a[0]), (b[1], b[0]), 1, 3)
-    return (regions > 0) & (distance <= 4)
+    endpoints, _ = _endpoint_data(skeleton, distance)
+    regions = np.zeros(binary.shape, dtype=np.uint8)
+    for i, left in enumerate(endpoints):
+        for right in endpoints[i + 1:]:
+            gap = float(np.linalg.norm(np.array(right["point"]) - left["point"]))
+            if left["component"] == right["component"] or not 1 <= gap <= max_gap:
+                continue
+            if np.dot(left["tangent"], right["tangent"]) > -0.35:
+                continue
+            width_ratio = min(left["width"], right["width"]) / max(left["width"], right["width"], 1e-6)
+            if not 0.6 <= width_ratio <= 1.6:
+                continue
+            a, b = left["point"], right["point"]
+            thickness = max(3, int(round((left["width"] + right["width"]) / 2)))
+            cv2.line(regions, (a[1], a[0]), (b[1], b[0]), 1, thickness)
+    branches = _topology(skeleton)[1]
+    for endpoint in endpoints:
+        path, reaches_branch = _trace_spur(skeleton, endpoint["point"], branches, max_spur_length)
+        if path is None or not reaches_branch:
+            continue
+        widths = 2 * distance[np.array(path)[:, 0], np.array(path)[:, 1]]
+        if float(np.median(widths)) > 3.0:
+            continue
+        for y, x in path:
+            cv2.circle(regions, (x, y), 2, 1, -1)
+    regions = cv2.dilate(regions, np.ones((3, 3), np.uint8)) > 0
+    return regions & (distance <= 4)
 
 
 __all__ = ["repair_mask", "defect_regions", "_topology", "_trace_spur"]

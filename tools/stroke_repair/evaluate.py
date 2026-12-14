@@ -74,7 +74,7 @@ def image_metrics(gray, reference=None):
     spurs = 0
     for start in zip(*np.nonzero(endpoints)):
         path, junction = _trace_spur(skeleton, start, branches, 6)
-        if path is not None and not junction and len(path) >= 2:
+        if path is not None and junction and len(path) >= 2:
             path_widths = 2 * distance[np.array(path)[:, 0], np.array(path)[:, 1]]
             spurs += int(float(np.median(path_widths)) <= 3.0)
     result = dict(endpoints=int(endpoints.sum()), branches=int(branches.sum()),
@@ -155,6 +155,12 @@ def apply_candidate(path, images, device):
     checkpoint = torch.load(path, map_location="cpu", weights_only=False)
     if "model" not in checkpoint:
         raise ValueError("Candidate repair checkpoint has no model state")
+    if checkpoint.get("version") == 2:
+        from tools.stroke_repair.repair_net_v2 import RepairNetV2, repair_image_v2
+        model = RepairNetV2(tuple(checkpoint["config"]["channels"])).to(device).eval().requires_grad_(False)
+        model.load_state_dict(checkpoint["model"], strict=True)
+        return np.stack([repair_image_v2(model, image, device, checkpoint["config"]["threshold"])
+                         for image in images])
     model = RepairNet(tuple(checkpoint["config"]["channels"])).to(device).eval().requires_grad_(False)
     model.load_state_dict(checkpoint["model"], strict=True)
     output = []
@@ -190,8 +196,13 @@ def evaluate(cfg):
     if cfg["candidate"] == "cpu":
         repaired = []
         for gray in parent_images:
-            mask, _ = repair_mask(gray < 128, evidence=1.0 - gray.astype(np.float32) / 255.0)
-            repaired.append(np.where(mask > 0, 0, 255).astype(np.uint8))
+            binary = gray < 128
+            evidence = np.clip((128.0 - gray.astype(np.float32)) / 128.0, 0, 1)
+            mask, _ = repair_mask(binary, evidence=evidence)
+            output = gray.copy()
+            output[mask.astype(bool) & ~binary] = 0
+            output[binary & ~mask.astype(bool)] = 255
+            repaired.append(output)
         candidate_images = np.stack(repaired)
         candidate_kind = "cpu_repair"
     elif "ema" in candidate_ckpt:

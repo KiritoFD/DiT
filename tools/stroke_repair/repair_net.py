@@ -89,7 +89,19 @@ def _unit(vector):
 
 def _paint_line(image, start, vector, length, width, value):
     end = np.rint(start + vector * length).astype(int)
-    cv2.line(image, tuple(np.rint(start).astype(int)[::-1]), tuple(end[::-1]), float(value), width, cv2.LINE_8)
+    cv2.line(image, tuple(np.rint(start).astype(int)), tuple(end), float(value), width, cv2.LINE_8)
+
+
+def _local_tangent(points, index, radius=6):
+    center_yx = points[index].astype(np.float32)
+    offsets_yx = points.astype(np.float32) - center_yx
+    local_yx = offsets_yx[(offsets_yx ** 2).sum(1) <= radius ** 2]
+    if len(local_yx) < 2:
+        raise ValueError("Need at least two nearby skeleton points to estimate tangent")
+    centered_xy = local_yx[:, ::-1] - local_yx[:, ::-1].mean(0)
+    eigenvalues, eigenvectors = np.linalg.eigh(centered_xy.T @ centered_xy)
+    tangent = eigenvectors[:, np.argmax(eigenvalues)].astype(np.float32)
+    return _unit(tangent)
 
 
 def degrade(clean, rng):
@@ -105,9 +117,9 @@ def degrade(clean, rng):
     operation = int(rng.integers(4))
     index = int(rng.integers(len(points)))
     center = points[index][::-1].astype(np.float32)
-    gy, gx = np.gradient(fields[1])
-    tangent = _unit(np.array([gy[tuple(points[index])], gx[tuple(points[index])]], np.float32))
-    angle = math.atan2(tangent[0], tangent[1]) + float(rng.uniform(-0.7, 0.7))
+    tangent = _local_tangent(points, index)
+    tangent_angle = math.atan2(tangent[1], tangent[0])
+    angle = tangent_angle + float(rng.uniform(-0.7, 0.7))
     vector = np.array([math.cos(angle), math.sin(angle)], np.float32)
     if operation == 0:
         length = int(rng.integers(1, 7))
@@ -133,9 +145,10 @@ def degrade(clean, rng):
         damaged[y0:y1, x0:x1] = moved
         synthetic[y0:y1, x0:x1] = 1
     else:
-        length = int(rng.integers(2, 7))
-        width = int(rng.integers(1, 4))
-        spur_angle = angle + float(rng.uniform(0.45, 1.25))
+        length = int(rng.integers(8, 17))
+        width = int(rng.integers(1, 3))
+        side = -1 if rng.random() < 0.5 else 1
+        spur_angle = tangent_angle + side * float(rng.uniform(1.3, 2.5))
         _paint_line(synthetic, center, np.array([math.cos(spur_angle), math.sin(spur_angle)]), length, width, 1)
         damaged[synthetic > 0] = np.maximum(damaged[synthetic > 0], float(rng.uniform(0.65, 1.0)))
     if rng.random() < 0.3:
@@ -204,6 +217,14 @@ def load_config(path):
 
 def run_smoke():
     torch.manual_seed(7)
+    probe = np.zeros((32, 48), dtype=np.uint8)
+    _paint_line(probe, np.array((8, 19), np.float32), np.array((1, 0), np.float32), 10, 1, 1)
+    if not probe[19, 8:19].all() or probe[8:19, 19].any():
+        raise RuntimeError("Synthetic x/y line coordinates are transposed")
+    points = np.array([(24, x) for x in range(16, 33)], dtype=np.int32)
+    tangent = _local_tangent(points, 8)
+    if abs(float(tangent[0])) < 0.99:
+        raise RuntimeError("Local skeleton tangent is not aligned with the horizontal stroke")
     model = RepairNet((24, 48, 96, 192))
     parameters = sum(p.numel() for p in model.parameters())
     if not 1_000_000 <= parameters <= 3_000_000:
@@ -212,6 +233,8 @@ def run_smoke():
     clean = np.zeros((64, 64), np.float32)
     cv2.line(clean, (12, 32), (50, 32), 1.0, 5, cv2.LINE_AA)
     damaged, defect = degrade(clean, np.random.default_rng(3))
+    if not defect.any() or not np.isfinite(damaged).all():
+        raise RuntimeError("Synthetic degradation produced invalid data")
     features = torch.from_numpy(build_features(damaged, defect))[None]
     residual = model(features)
     defect_tensor = torch.from_numpy(defect)[None, None]

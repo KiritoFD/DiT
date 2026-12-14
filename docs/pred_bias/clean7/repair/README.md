@@ -4,6 +4,8 @@
 
 笔画修复 poster（CPU BF16、同噪声、CFG1、Heun50，8 字×3 槽，宋徽宗楷/王羲之行/米芾行）：[父点 vs R0 5K](R0_5000_cpu_compare.png) · [父点 vs R0 vs R1 5K](R0_R1_5000_cpu_compare.png)。整体接近父点，尚无证据宣称断笔或毛刺改善，见[实验记录](../../../experiments/STROKE_REPAIR_20261213.md)。
 
+VAE 转置修正后的20字 round-trip：[对照图](vae_roundtrip_corrected.png)，Ink-IoU 0.9781 / SSIM 0.9869；此前 0.1137 的 Ink-IoU 是额外 H/W 转置造成，不能据此决定重训 VAE。
+
 4090，50K EMA，20 字 × 8 槽，Heun 50 步，每字沿用 121201 起的固定噪声。单字参考来自训练清单第一张匹配图。CFG 仅调书家分支，保留 STD 和书体。四档合批使用 FP32 合成速度，原 poster 单独采样，因此扫参的 CFG 1 与原版有数值差异。平均连通块分别为 4.244 和 4.313。
 
 原图 256² 灰度小于 128 为墨。cc 为八邻域连通块，large 至少 32 像素，specks 至多 6 像素，fragments 是面积小于 max(4,0.005×墨量) 的组件占总墨量百分比。endpoints 为骨架八邻域端点，holes 统计至少 20 像素的白洞，ink 为墨占百分比，cosine 为 320 维布局余弦。所有指标逐图平均。合法的点、飞白和粗糙边缘也会影响这些数字。

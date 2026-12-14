@@ -1,0 +1,15 @@
+{
+  "output": "runs/stroke_repair/repair_net_v2_fixed",
+  "data_csv": "assets/clean7/train.csv",
+  "pair_dir": "runs/stroke_repair/repair_v2_data_strict",
+  "steps": 5000,
+  "batch": 32,
+  "microbatch": 8,
+  "workers": 4,
+  "channels": [24, 48, 96, 192],
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "save_every": 1000,
+  "threshold": 0.9,
+  "seed": 92
+}
