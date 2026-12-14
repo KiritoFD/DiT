@@ -472,3 +472,10 @@ Alpha05 endpoint0103000.pt (1,851,289,545 bytes), atomic marker SHA `59ed20ca890
 2026-12-13，4090 clean7_pair 50K 完成，已严格加载 40K、50K EMA 并采样。3090 clean7 已严格加载 40K EMA 采样。文件标记见 docs/pred_bias/clean7/posters/metrics.json。
 
 2026-12-13，3090 runs/clean7/S4/checkpoints/0042928.pt 的原子标记及大小 1,851,285,065 字节匹配。pred50k 为 4090 配对 50K 的 EMA 推理副本，不是该纯 S4 停点。
+
+
+2026-12-13，3090 笔画修复父点为 `runs/serve_incoming/runs/clean7_pair/S4/checkpoints/0050000.pt`，step 50000，仅含 EMA、配置和架构，不含父优化器。新 R0/R1/R2 从该 EMA 初始化并建立新优化器，输出到 `runs/stroke_repair/{R0,R1,R2}`；尚未完成最终验收。
+
+2026-12-14 03:05 CST，`runs/stroke_repair/R0/checkpoints/0005000.pt` 与 `runs/stroke_repair/R1/checkpoints/0005000.pt` 均已完成（1,851,318,603 / 1,851,318,603 字节，配套 `.pt.done`）。R0 与 R1 仅用于研究对照，均未通过最终 200 字验收；R2 随后于 07:25 完成。
+
+2026-12-14 10:56 CST，`runs/stroke_repair/R2/checkpoints/0005000.pt` 已完成，配套 `.pt.done`；RepairNet `runs/stroke_repair/repair_net/checkpoints/0010000.pt` 已完成，completion 标记 step 10000、1,097,041 参数。R0/R1/R2 及 RepairNet 均为研究检查点，固定 200 字评测仍在运行，尚未择优或作为发布权重。

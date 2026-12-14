@@ -1,0 +1,17 @@
+{
+  "parent": "runs/serve_incoming/runs/clean7_pair/S4/checkpoints/0050000.pt",
+  "data_csv": "assets/clean7/train.csv",
+  "std_soft_root": "assets/clean7/std_bbox64",
+  "vae_path": "pretrained_models/sd-vae-ft-ema",
+  "characters": 200,
+  "seeds": [
+    11,
+    29
+  ],
+  "cfg_scale": 1.0,
+  "heun_steps": 50,
+  "microbatch": 2,
+  "target_slot": "\u5b8b\u5fbd\u5b97_\u6977",
+  "candidate": "runs/stroke_repair/R0/checkpoints/0005000.pt",
+  "output": "runs/stroke_repair/eval_R0"
+}

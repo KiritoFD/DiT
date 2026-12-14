@@ -1,0 +1,14 @@
+{
+  "output": "runs/stroke_repair/repair_net",
+  "data_csv": "runs/stroke_repair/manifest.csv",
+  "steps": 10000,
+  "batch": 32,
+  "microbatch": 8,
+  "workers": 4,
+  "image_size": 256,
+  "channels": [24, 48, 96, 192],
+  "lr": 0.0002,
+  "weight_decay": 0.01,
+  "save_every": 2500,
+  "seed": 90
+}
